@@ -5,3 +5,10 @@ desktop.ini
 *.bak
 *.log
 __pycache__/
+
+# Non-runtime / dev documentation & reports
+_md_states_report.txt
+common/bop/_test.txt
+common/**/*_documentation.md
+common/strategic_locations/documentation.md
+gfx/**/*.psd

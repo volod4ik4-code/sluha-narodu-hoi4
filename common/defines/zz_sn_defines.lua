@@ -2,5 +2,7 @@
 -- Define глобальний: ліміт 10 армій діє для фельдмаршалів усіх країн.
 NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 10
 NDefines.NPolitics.BASE_POLITICAL_POWER_INCREASE = 1
+NDefines.NProduction.BASE_FACTORY_SPEED = 12
+NDefines.NProduction.POWERED_FACTORY_SPEED = 15
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 17.5
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 22.5
