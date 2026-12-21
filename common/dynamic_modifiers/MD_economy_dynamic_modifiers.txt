@@ -865,8 +865,7 @@ TAT_tatarin_nati_modifier = {
 
 advanced_production_modifier = {
 	icon = GFX_idea_composit_production_spirit
-	country_resource_cost_microchips = country_microchip_production_var
-	country_resource_cost_composites = country_composite_production_var
+	# country_resource_cost_microchips / composites removed
 }
 
 african_union_reforms_modifier = {
@@ -979,7 +978,7 @@ chaebols_force_dynamic_modifier = {
 
 civilian_microchip_consumption_modifier = {
 	icon = GFX_idea_microchip_spirit
-	country_resource_cost_microchips = country_base_civilian_microchip_consumption_var
+	# country_resource_cost_microchips removed
 	stability_factor = country_base_microchip_civ_consumption_stab_var
 }
 
@@ -1446,7 +1445,7 @@ the_donju_dynamic_modifier = {
 the_great_chip_race_modifier = {
 	icon = "GFX_idea_microchip_spirit"
 	production_speed_microchip_plant_factor = tai_microchip_const_boost_var
-	local_resources_microchips_factor = tai_microchip_prod_boost_var
+	# local_resources_microchips_factor removed
 }
 
 the_military_dynamic_modifier = {

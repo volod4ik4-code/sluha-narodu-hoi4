@@ -447,21 +447,4 @@ characters = {
 			legacy_id = 1
 		}
 	}
-	UKR_igor_kolomoyskyy = {
-		name = UKR_igor_kolomoyskyy
-		country_leader = {
-			ideology = autoritarian_democracy
-			expire = "1965.1.1.1"
-			traits = {}
-			id = -1
-		}
-		field_marshal = {
-			traits = { politically_connected }
-			skill = 2
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
-		}
-	}
 }

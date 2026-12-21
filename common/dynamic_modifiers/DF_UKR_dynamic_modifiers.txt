@@ -19,7 +19,6 @@ UKR_ukraine_army_idea = {
 	special_forces_out_of_supply_factor = UKR_AFU_special_forces_out_of_supply_factor
 	command_power_gain = UKR_AFU_command_power_gain
 	grant_medal_cost_factor = UKR_AFU_grant_medal_cost_factor
-	planning_speed = UKR_AFU_planning_speed
 	conscription = UKR_AFU_conscription
 	paratrooper_attack_factor = UKR_AFU_paratrooper_attack_factor
 	air_accidents_factor = UKR_ukrainian_air_forces_air_accidents_factor

@@ -162,7 +162,7 @@ buildings = {
 	}
 	renewable_energy_infra = {
 		show_on_map = 1
-		base_cost = 18000
+		base_cost = 6000
 		icon_frame = 10
 		damage_factor = 1
 		value = 1
@@ -258,7 +258,7 @@ buildings = {
 	}
 	supply_node = {
 		show_on_map = 1
-		base_cost = 20000
+		base_cost = 15000
 		disabled_in_dmz = yes
 		icon_frame = 15
 		centered = yes
@@ -304,7 +304,7 @@ buildings = {
 		}
 	}
 	agriculture_district = {
-		base_cost = 15000
+		base_cost = 5000
 		per_level_extra_cost = 1250
 		icon_frame = 33
 		damage_factor = 1
@@ -816,7 +816,7 @@ buildings = {
 		}
 		spawn_point = nuclear_reactor_spawn
 		show_on_map = 1
-		base_cost = 50000
+		base_cost = 25000
 		icon_frame = 27
 		nuclear_reactor = yes
 		value = 10
@@ -843,7 +843,7 @@ buildings = {
 		}
 		spawn_point = nuclear_reactor_spawn
 		show_on_map = 1
-		base_cost = 65000
+		base_cost = 30000
 		icon_frame = 27
 		value = 10
 		infrastructure_construction_effect = yes
