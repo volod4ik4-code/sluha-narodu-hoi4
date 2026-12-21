@@ -1,0 +1,162 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_law_blocking_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+block_bureau_change = {
+	block_bureau_increase = yes
+	block_bureau_decrease = yes
+}
+
+block_bureau_decrease = {
+	custom_effect_tooltip = BLOCK_BUREAU_DECREASE_TT
+	clr_country_flag = bureau_decrease_blocked
+	set_country_flag = {
+		flag = bureau_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_bureau_increase = {
+	custom_effect_tooltip = BLOCK_BUREAU_INCREASE_TT
+	clr_country_flag = bureau_increase_blocked
+	set_country_flag = {
+		flag = bureau_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_defence_change = {
+	block_defence_increase = yes
+	block_defence_decrease = yes
+}
+
+block_defence_decrease = {
+	custom_effect_tooltip = BLOCK_DEFENCE_DECREASE_TT
+	clr_country_flag = defence_decrease_blocked
+	set_country_flag = {
+		flag = defence_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_defence_increase = {
+	custom_effect_tooltip = BLOCK_DEFENCE_INCREASE_TT
+	clr_country_flag = defence_increase_blocked
+	set_country_flag = {
+		flag = defence_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_edu_change = {
+	block_edu_increase = yes
+	block_edu_decrease = yes
+}
+
+block_edu_decrease = {
+	custom_effect_tooltip = BLOCK_EDU_DECREASE_TT
+	clr_country_flag = edu_decrease_blocked
+	set_country_flag = {
+		flag = edu_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_edu_increase = {
+	custom_effect_tooltip = BLOCK_EDU_INCREASE_TT
+	clr_country_flag = edu_increase_blocked
+	set_country_flag = {
+		flag = edu_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_health_change = {
+	block_health_increase = yes
+	block_health_decrease = yes
+}
+
+block_health_decrease = {
+	custom_effect_tooltip = BLOCK_HEALTH_DECREASE_TT
+	clr_country_flag = health_decrease_blocked
+	set_country_flag = {
+		flag = health_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_health_increase = {
+	custom_effect_tooltip = BLOCK_HEALTH_INCREASE_TT
+	clr_country_flag = health_increase_blocked
+	set_country_flag = {
+		flag = health_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_police_change = {
+	block_police_increase = yes
+	block_police_decrease = yes
+}
+
+block_police_decrease = {
+	custom_effect_tooltip = BLOCK_POLICE_DECREASE_TT
+	clr_country_flag = police_decrease_blocked
+	set_country_flag = {
+		flag = police_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_police_increase = {
+	custom_effect_tooltip = BLOCK_POLICE_INCREASE_TT
+	clr_country_flag = police_increase_blocked
+	set_country_flag = {
+		flag = police_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_social_change = {
+	block_social_increase = yes
+	block_social_decrease = yes
+}
+
+block_social_decrease = {
+	custom_effect_tooltip = BLOCK_SOCIAL_DECREASE_TT
+	clr_country_flag = social_decrease_blocked
+	set_country_flag = {
+		flag = social_decrease_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_social_increase = {
+	custom_effect_tooltip = BLOCK_SOCIAL_INCREASE_TT
+	clr_country_flag = social_increase_blocked
+	set_country_flag = {
+		flag = social_increase_blocked
+		days = 365
+		value = 1
+	}
+}
+
+block_trade_decrease = {
+	custom_effect_tooltip = BLOCK_TRADE_DECREASE_TT
+	clr_country_flag = trade_decrease_blocked
+	set_country_flag = {
+		flag = trade_decrease_blocked
+		days = 365
+		value = 1
+	}
+}

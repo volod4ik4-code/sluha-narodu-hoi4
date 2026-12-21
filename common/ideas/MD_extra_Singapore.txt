@@ -1,0 +1,57 @@
+# Ідеї MD, на які посилається економіка (з ideas/Singapore.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		SIN_centralized_education_idea = {
+			picture = shared_research
+			modifier = {
+				custom_modifier_tooltip = SIN_centralized_education_idea_tt
+				education_cost_multiplier_modifier = 0.25
+				stability_factor = 0.05
+				research_speed_factor = 0.10
+				foreign_influence_auto_influence_cap_modifier = 1
+			}
+		}
+		SIN_decentralize_the_government_idea = {
+			picture = political_freedom
+			modifier = {
+				custom_modifier_tooltip = SIN_decentralize_the_government_idea_tt
+				bureaucracy_cost_multiplier_modifier = -0.20
+				political_power_gain = 0.25
+				stability_factor = 0.05
+				population_tax_income_multiplier_modifier = -0.03
+			}
+		}
+		SIN_temasek = {
+			name = SIN_temasek_holdings
+			picture = temasek_holdings
+			modifier = {
+				corporate_tax_income_multiplier_modifier = 0.35
+				return_on_investment_modifier = 0.02
+				investment_cost_modifier = -0.08
+				investment_duration_modifier = -0.30
+				trade_opinion_factor = 0.15
+				extra_trade_to_target_factor = 0.10
+				political_power_gain = 0.05
+				foreign_influence_modifier = 0.04
+				custom_modifier_tooltip = temasek_dividend_income
+			}
+		}
+		gateway_to_asia = {
+			name = gateway_to_asia
+			picture = gateway_to_asia
+			allowed_civil_war = { always = yes }
+			cancel = {
+				NOT = {
+					controls_state = 530
+				}
+			}
+			modifier = {
+				trade_opinion_factor = 0.50
+				consumer_goods_factor = -0.03
+				political_power_factor = 0.15
+				production_speed_buildings_factor = 0.1
+				custom_modifier_tooltip = gateway_to_asia_income
+			}
+		}
+	}
+}

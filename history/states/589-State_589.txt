@@ -1,0 +1,23 @@
+state = { 
+	id = 589 
+	name = "STATE_589" 
+	manpower = 157930 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = HUN 
+		set_variable = { productivity_state_var = 689.196 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.591 } # MD
+		
+		victory_points = { 7119 30 }
+		
+		buildings = {
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = HUN 
+	}
+	provinces = { 2795 7119 18145 }
+}

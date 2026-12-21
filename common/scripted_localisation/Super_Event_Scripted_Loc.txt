@@ -1,0 +1,124 @@
+#Titles
+defined_text = {
+	name = get_super_event_title
+	
+	text = {
+		trigger = {
+			has_global_flag = Start_of_ATO_SP
+		}
+		localization_key = "sp_event_UKR_start_of_ato_title"
+	}
+	 text = { 
+		trigger = {
+			has_global_flag = separatist_victory_SP
+		}
+		localization_key = "sp_event_separatist_victory_title"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = ukraine_victory_against_separatists_SP
+		}
+		localization_key = "sp_event_ukraine_victory_against_separatists_title"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = yanukovich_overthrow_SP
+		}
+		localization_key = "sp_event_yanukovich_overthrow_title"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = special_military_operation_SP
+		}
+		localization_key = "sp_event_special_military_operation_title"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = start_of_civil_war_in_ukraine_SP
+		}
+		localization_key = "sp_event_start_of_civil_war_in_ukraine_title"
+	}
+}
+
+#Quotes
+defined_text = {
+	name = get_super_event_quote
+
+	text = { 
+		trigger = {
+			has_global_flag = Start_of_ATO_SP
+		}
+		localization_key = "sp_event_UKR_start_of_ato_quote"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = separatist_victory_SP
+		}
+		localization_key = "sp_event_separatist_victory_quote"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = ukraine_victory_against_separatists_SP
+		}
+		localization_key = "sp_event_ukraine_victory_against_separatists_quote"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = yanukovich_overthrow_SP
+		}
+		localization_key = "sp_event_yanukovich_overthrow_quote"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = special_military_operation_SP
+		}
+		localization_key = "sp_event_special_military_operation_quote"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = start_of_civil_war_in_ukraine_SP
+		}
+		localization_key = "sp_event_start_of_civil_war_in_ukraine_quote"
+	}
+}
+
+#Remarks
+defined_text = {
+	name = get_super_event_remark
+	text = { 
+		trigger = {
+			has_global_flag = Start_of_ATO_SP
+		}
+		localization_key = "sp_event_UKR_start_of_ato_remark"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = separatist_victory_SP
+		}
+		localization_key = "sp_event_separatist_victory_remark"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = ukraine_victory_against_separatists_SP
+		}
+		localization_key = "sp_event_ukraine_victory_against_separatists_remark"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = yanukovich_overthrow_SP
+		}
+		localization_key = "sp_event_yanukovich_overthrow_remark"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = special_military_operation_SP
+		}
+		localization_key = "sp_event_special_military_operation_remark"
+	}
+	text = { 
+		trigger = {
+			has_global_flag = start_of_civil_war_in_ukraine_SP
+		}
+		localization_key = "sp_event_start_of_civil_war_in_ukraine_remark"
+	}
+}

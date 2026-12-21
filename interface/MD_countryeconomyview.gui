@@ -1,0 +1,2580 @@
+guiTypes = {
+    containerWindowType = {
+		name = "MD_topbar_economy_buttons_container"
+		position = { x = 1044 y = 7 }
+
+		buttonType ={
+			name ="topbar_hide_money_bg"
+			spriteType = "GFX_investments_arrow_left"
+			position = { x=0 y=0 }
+			pdx_tooltip = "HIDE_MONEY_TOOLTIP"
+		}
+
+		buttonType ={
+			name ="topbar_show_money_bg"
+			spriteType = "GFX_investments_arrow_right"
+			position = { x=0 y=0 }
+			pdx_tooltip = "SHOW_MONEY_TOOLTIP"
+		}
+    }
+    containerWindowType = {
+		name = "MD_topbar_economy_stats_container"
+		position = { x = 1044 y = 4 }
+
+        containerWindowType = {
+            name = "topbar_debt_container"
+            position = { x = 20 y = 0 }
+
+            buttonType ={
+                name ="topbar_debt_bg"
+                spriteType = "GFX_generic_box_wider"
+                position = { x=0 y=0 }
+                pdx_tooltip = "DEBT_TOOLTIP"
+                pdx_tooltip_delayed = "DEBT_TOOLTIP_DELAYED"
+            }
+
+            iconType = {
+                name ="topbar_debt_icon"
+                spriteType = "GFX_debt"
+                position = { x= -1 y = 0 }
+                alwaystransparent = yes
+            }
+
+            instantTextBoxType = {
+                name ="topbar_debt_text"
+                position = { x= 22 y = 4 }
+                font = "hoi_18mbs"
+                text = "[debt_display]"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "topbar_treasury_container"
+            position = { x = 102 y = 0 }
+
+            buttonType ={
+                name ="topbar_treasury_bg"
+                spriteType = "GFX_generic_box_wider"
+                position = { x=0 y=0 }
+                pdx_tooltip = "TREASURY_TOOLTIP"
+                pdx_tooltip_delayed = "TREASURY_TOOLTIP_DELAYED"
+                clicksound = click_default
+            }
+
+            iconType = {
+                name ="topbar_treasury_icon"
+                spriteType = "GFX_treasury"
+                position = { x= -3 y = 0 }
+                alwaystransparent = yes
+            }
+
+            instantTextBoxType = {
+                name ="topbar_treasury_text"
+                position = { x= 19 y = 4 }
+                font = "hoi_18mbs"
+                text = "[?treasury|3]"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+        }
+        containerWindowType = {
+            name = "topbar_electricity_container"
+            position = { x = 184 y = 0 }
+
+            buttonType ={
+                name ="topbar_electricity_bg"
+                spriteType = "GFX_generic_box_wider"
+                position = { x=0 y=0 }
+                pdx_tooltip = "UNFULFILLED_ENERGY_TOOLTIP"
+                clicksound = click_default
+            }
+
+            iconType = {
+                name ="topbar_electricity_icon"
+                spriteType = "GFX_topbar_energy_balance"
+                position = { x= 1 y = 2 }
+                alwaystransparent = yes
+            }
+
+            instantTextBoxType = {
+                name ="topbar_electricity_text"
+                position = { x= 21 y = 4 }
+                font = "hoi_18mbs"
+                text = "[energy_total_net_energy_balance]"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+        }
+	}
+
+    containerWindowType = {
+		name = "MD_diplo_economy_stats_container"
+        position = { x=0 y=0 }
+
+        containerWindowType = {
+            name = "diplo_economy_stats_container"
+            position = { x=515 y=115 }
+
+            containerWindowType = {
+                name = "diplo_debt_container"
+                position = { x = 0 y = 0 }
+
+                iconType = {
+                    name ="diplo_debt_icon"
+                    spriteType = "GFX_debt"
+                    position = { x= -3 y = 0 }
+                }
+
+                instantTextBoxType = {
+                    name ="diplo_debt_text"
+                    position = { x= 10 y = 5 }
+                    font = "hoi_16mbs"
+                    text = "[?debt|0]"
+                    format = right
+                    maxWidth = 55
+                    maxHeight = 24
+                    fixedsize = yes
+
+                    pdx_tooltip = "F_DEBT_TOOLTIP"
+                }
+            }
+            containerWindowType = {
+                name = "diplo_treasury_container"
+                position = { x = 0 y = 25 }
+
+                iconType = {
+                    name ="diplo_treasury_icon"
+                    spriteType = "GFX_treasury"
+                    position = { x= -3 y = 0 }
+                }
+
+                instantTextBoxType = {
+                    name ="diplo_treasury_text"
+                    position = { x= 10 y = 5 }
+                    font = "hoi_16mbs"
+                    text = "[?treasury|0]"
+                    format = right
+                    maxWidth = 55
+                    maxHeight = 24
+                    fixedsize = yes
+
+                    pdx_tooltip = "F_TREASURY_TOOLTIP"
+                }
+            }
+        }
+
+        containerWindowType = {
+            name = "diplo_economy_stats2_container"
+            position = { x=16 y=517 }
+			size = { width = 247 height = 48 }
+            margin = { left=4 top=11 }
+
+            background = {
+                name = "Background"
+                quadTextureSprite ="GFX_MD_tiled_window1"
+            }
+
+            containerWindowType = {
+                name = "tax_rate_diplo"
+                position = { x=0 y=0 }
+
+                buttonType ={
+                    name ="tax_rate_bg"
+                    spriteType = "GFX_generic_box_wider"
+                    position = { x=0 y=0 }
+
+                }
+
+                iconType = {
+                    name ="tax_rate_icon"
+                    spriteType = "GFX_tax_rate"
+                    position = { x= -2 y = 0 }
+                }
+
+                instantTextBoxType = {
+                    name ="tax_rate_text"
+                    position = { x= 20 y = 4 }
+                    font = "hoi_18mbs"
+                    text = "[?tax_rate|0]%"
+                    format = centre
+                    maxWidth = 55
+                    maxHeight = 24
+                    fixedsize = yes
+
+                    pdx_tooltip = "F_TAX_RATE_TOOLTIP"
+                    pdx_tooltip_delayed = "F_TAX_GAIN_TOOLTIP_DELAYED"
+                }
+            }
+
+            containerWindowType = {
+                name = "diplo_daily_income_container"
+                position = {x=79 y=0}
+
+                buttonType ={
+                    name ="diplo_daily_income_bg"
+                    spriteType = "GFX_generic_box_wider"
+                    position = { x=0 y=0 }
+
+                }
+
+                iconType = {
+                    name ="diplo_daily_income_icon"
+                    spriteType = "GFX_daily_income"
+                    position = { x= -2 y = 0 }
+                }
+
+                instantTextBoxType = {
+                    name ="diplo_daily_income_text"
+                    position = { x= 20 y = 4 }
+                    font = "hoi_18mbs"
+                    text = "[?display_income]"
+                    format = centre
+                    maxWidth = 55
+                    maxHeight = 24
+                    fixedsize = yes
+
+                    pdx_tooltip = "F_TAX_GAIN_TOOLTIP"
+                    pdx_tooltip_delayed = "F_TAX_GAIN_TOOLTIP_DELAYED"
+                }
+            }
+
+            containerWindowType = {
+                name = "diplo_daily_expense_container"
+                position = {x=158 y=0 }
+
+                buttonType ={
+                    name ="diplo_daily_expense_bg"
+                    spriteType = "GFX_generic_box_wider"
+                    position = { x=0 y=0 }
+                }
+
+                iconType = {
+                    name ="diplo_daily_expense_icon"
+                    spriteType = "GFX_daily_expense"
+                    position = { x= -2 y = 0 }
+                }
+
+                instantTextBoxType = {
+                    name ="diplo_daily_expense_text"
+                    position = { x= 20 y = 4 }
+                    font = "hoi_18mbs"
+                    text = "[?display_expense]"
+                    format = centre
+                    maxWidth = 55
+                    maxHeight = 24
+                    fixedsize = yes
+
+                    pdx_tooltip = "F_EXPENSE_GAIN_TOOLTIP"
+                    pdx_tooltip_delayed = "F_EXPENSE_GAIN_TOOLTIP_DELAYED"
+                }
+            }
+        }
+    }
+
+    containerWindowType = {
+        name = "MD_tradeview_market_prices"
+		position = { x=5 y=455}
+        size = { width=514 height=50 }
+        margin = { left=-3 top = 10 }
+
+        background = {
+            name = "Background"
+            quadTextureSprite ="GFX_MD_tiled_window1"
+        }
+    
+        containerWindowType = {
+            name = "fossil_fuels"
+            position = { x=0 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_FOSSIL_FUELS"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                pdx_tooltip = "MARKET_PRICES_FOSSIL_FUELS_TT"
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame = 1
+                position = { x = 15 y = 2 }
+            }
+        }
+
+        containerWindowType = {
+            name = "light_metals"
+            position = { x=84 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+                pdx_tooltip = "MARKET_PRICES_LIGHT_METALS_TT"
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_LIGHT_METALS"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame = 2
+                position = { x = 15 y = 2 }
+                alwaystransparent = yes
+            }
+        }
+
+        containerWindowType = {
+            name = "rubber"
+            position = { x=168 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+                pdx_tooltip = "MARKET_PRICES_RUBBER_TT"
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_RUBBER"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame = 3
+                position = { x = 15 y = 2 }
+                alwaystransparent = yes
+            }
+        }
+
+        containerWindowType = {
+            name = "technology_metals"
+            position = { x=252 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+                pdx_tooltip = "MARKET_PRICES_TECHNOLOGY_METALS_TT"
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_TECHNOLOGY_METALS"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame = 4
+                position = { x = 15 y = 2 }
+                alwaystransparent = yes
+            }
+        }
+
+        containerWindowType = {
+            name = "steel"
+            position = { x=336 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+                pdx_tooltip = "MARKET_PRICES_STEEL_TT"
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_STEEL"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame =5
+                position = { x = 15 y = 2 }
+                alwaystransparent = yes
+            }
+        }
+
+        containerWindowType = {
+            name = "precious_metals"
+            position = { x=420 y=0 }
+            size = { width = 50 height = 50 }
+
+            iconType = {
+                name ="background"
+                spriteType = "GFX_generic_box_smallest"
+                position = { x = 15 y = 2 }
+                pdx_tooltip = "MARKET_PRICES_PRECIOUS_METALS_TT"
+            }
+            instantTextBoxType = {
+                name = "value"
+                position = { x = 25 y = 6 }
+                font = "hoi_18mbs"
+                text = "MARKET_PRICES_PRECIOUS_METALS"
+                format = right
+                maxWidth = 55
+                maxHeight = 24
+                fixedsize = yes
+                alwaystransparent = yes
+            }
+            iconType = {
+                name = "icon"
+                spriteType = "GFX_resources_strip"
+                frame = 6
+                position = { x = 15 y = 2 }
+                alwaystransparent = yes
+            }
+        }
+    }
+
+    containerWindowType = {
+        name = "MD_countryeconomyview_tabs"
+		position = { x=-10 y=0}
+        size = { width=720 height=100%% }
+
+        containerWindowType = {
+			name = "tabs"
+			position = { x=-540 y=-8 }
+			size = { width = 100%% height = 30 }
+
+            iconType ={
+                name ="trade_divider"
+                spriteType = "GFX_trade_divider"
+                position = { x=550 y = 50 }
+                Orientation = "UPPER_LEFT"
+            }
+
+			buttonType = {
+				name = "trade_tab"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_tab_large"
+				text = "TRADE_TAB"
+				buttonFont = "hoi_20b"
+				frame = 1
+				clicksound = click_default
+				Orientation = "CENTER"
+			}
+
+			buttonType = {
+				name = "economy_tab"
+				position = { x = 250 y = 0 }
+				quadTextureSprite = "GFX_tab_large"
+				buttonFont = "hoi_20b"
+				frame = 2
+				text = "ECONOMY_TAB"
+				clicksound = click_default
+				Orientation = "CENTER"
+			}
+		}
+    }
+
+    containerWindowType = {
+        name = "MD_countryeconomyview"
+        position = { x = -560 y = -375 }
+        orientation = center
+        size = { width = 1120 height = 750 }
+        moveable = yes
+        click_to_front = yes
+        fade_time = 200
+        fade_type = linear
+        show_sound = menu_open_window
+
+        iconType = {
+            name = "sn_md_econ_bg"
+            spriteType = "GFX_sn_md_econ_bg"
+            position = { x = 0 y = 0 }
+        }
+
+        instantTextboxType = {
+            name = "title"
+            position = { x = 20 y = 9 }
+            font = "hoi_24header"
+            text = "ECONOMY_TITLE"
+            maxWidth = 600
+            maxHeight = 30
+            format = left
+            fixedsize = yes
+        }
+
+        buttonType = {
+            name = "economy_refresh_button"
+            spriteType = "GFX_refresh_button"
+            position = { x = 1044 y = 7 }
+            pdx_tooltip = "REFRESH_ECONOMYVIEW_TOOLTIP"
+            clicksound = click_default
+        }
+
+        buttonType = {
+            name = "economy_close_button"
+            spriteType = "GFX_closebutton"
+            position = { x = 1082 y = 7 }
+            pdx_tooltip = "CLOSE"
+            shortcut = "ESCAPE"
+            clicksound = click_close
+        }
+        iconType = {
+            name = "stats_balance_background"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 20 y = 52 }
+            pdx_tooltip = "BALANCE_TOOLTIP"
+            pdx_tooltip_delayed = "BALANCE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_0"
+            position = { x = 23 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_BAL"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_0"
+            position = { x = 23 y = 80 }
+            font = "hoi_20bs"
+            text = "BALANCE_VALUE"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "stats_treasury_background"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 156 y = 52 }
+            pdx_tooltip = "TREASURY_TOOLTIP"
+            pdx_tooltip_delayed = "TREASURY_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_1"
+            position = { x = 159 y = 59 }
+            font = "hoi_16mbs"
+            text = "TREASURY_TITLE"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_1"
+            position = { x = 159 y = 80 }
+            font = "hoi_20bs"
+            text = "TREASURY_VALUE"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "stats_debt_background"
+            spriteType = "GFX_sn_md_kpi_debt"
+            position = { x = 292 y = 52 }
+            pdx_tooltip = "DEBT_TOOLTIP"
+            pdx_tooltip_delayed = "DEBT_TOOLTIP_DELAYED"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_2"
+            position = { x = 295 y = 56 }
+            font = "hoi_16mbs"
+            text = "DEBT_TITLE"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_2"
+            position = { x = 295 y = 74 }
+            font = "hoi_20bs"
+            text = "DEBT_VALUE"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_hint_2"
+            position = { x = 295 y = 96 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_DEBT_HINT"
+            maxWidth = 122
+            maxHeight = 16
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "gdp_bg"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 428 y = 52 }
+            pdx_tooltip = "NUM_GDP_TOTAL_DESC"
+            pdx_tooltip_delayed = "NUM_GDP_TOTAL_DELAYED_DESC"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_3"
+            position = { x = 431 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_GDP"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_3"
+            position = { x = 431 y = 80 }
+            font = "hoi_20bs"
+            text = "NUM_GDP_TOTAL"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "gdpc_bg"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 564 y = 52 }
+            pdx_tooltip = "NUM_GDP_PER_CAPITA_DESC"
+            pdx_tooltip_delayed = "GDP_PER_CAPITA_DELAYED_DESC"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_4"
+            position = { x = 567 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_GDPC"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_4"
+            position = { x = 567 y = 80 }
+            font = "hoi_20bs"
+            text = "NUM_GDP_PER_CAPITA"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "productivity_bg"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 700 y = 52 }
+            pdx_tooltip = "NUM_PRODUCTIVITY_DESC"
+            pdx_tooltip_delayed = "NUM_PRODUCTIVITY_DELAYED_DESC"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_5"
+            position = { x = 703 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_PROD"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_5"
+            position = { x = 703 y = 80 }
+            font = "hoi_20bs"
+            text = "NUM_PRODUCTIVITY"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "inflation_bg"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 836 y = 52 }
+            pdx_tooltip = "NUM_INFLATION_DESC"
+            pdx_tooltip_delayed = "NUM_INFLATION_DELAYED_DESC"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_6"
+            position = { x = 839 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_INFL"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_6"
+            position = { x = 839 y = 80 }
+            font = "hoi_20bs"
+            text = "NUM_INFLATION"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "sn_uah_bg"
+            spriteType = "GFX_sn_md_kpi_card"
+            position = { x = 972 y = 52 }
+            pdx_tooltip = "SN_UAH_RATE_TT"
+        }
+        instantTextboxType = {
+            name = "kpi_lbl_7"
+            position = { x = 975 y = 59 }
+            font = "hoi_16mbs"
+            text = "SN_UI_KPI_UAH"
+            maxWidth = 122
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "kpi_val_7"
+            position = { x = 975 y = 80 }
+            font = "hoi_18mbs"
+            text = "SN_UAH_RATE_VAL"
+            maxWidth = 122
+            maxHeight = 26
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "income_header_title"
+            position = { x = 28 y = 133 }
+            font = "hoi_20bs"
+            text = "TOTAL_INCOME_TITLE"
+            maxWidth = 220
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+        }
+        instantTextboxType = {
+            name = "income_header_value"
+            position = { x = 254 y = 133 }
+            font = "hoi_20bs"
+            text = "TOTAL_INCOME"
+            maxWidth = 164
+            maxHeight = 24
+            format = right
+            fixedsize = yes
+        }
+        iconType = {
+            name = "population_income_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 166 }
+            pdx_tooltip = "PERSONAL_INCOME_TAXES_TOOLTIP"
+            pdx_tooltip_delayed = "PERSONAL_INCOME_TAXES_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "population_income_label"
+            position = { x = 36 y = 169 }
+            font = "hoi_18mbs"
+            text = "POPULATION_INCOME_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "population_income_value"
+            position = { x = 296 y = 169 }
+            font = "hoi_18mbs"
+            text = "POPULATION_INCOME"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "corporation_income_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 194 }
+            pdx_tooltip = "CORPORATE_INCOME_TAXES_TOOLTIP"
+            pdx_tooltip_delayed = "CORPORATE_INCOME_TAXES_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "corporation_income_label"
+            position = { x = 36 y = 197 }
+            font = "hoi_18mbs"
+            text = "CORPORATION_INCOME_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "corporation_income_value"
+            position = { x = 296 y = 197 }
+            font = "hoi_18mbs"
+            text = "CORPORATION_INCOME"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "resources_income_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 222 }
+            pdx_tooltip = "TRADE_INCOME_REVENUES_TOOLTIP"
+            pdx_tooltip_delayed = "TRADE_INCOME_REVENUES_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "resources_income_label"
+            position = { x = 36 y = 225 }
+            font = "hoi_18mbs"
+            text = "RESOURCES_INCOME_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "resources_income_value"
+            position = { x = 296 y = 225 }
+            font = "hoi_18mbs"
+            text = "RESOURCES_INCOME"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "additional_income_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 250 }
+            pdx_tooltip = "ADDITIONAL_INCOME_REVENUES_TOOLTIP"
+            pdx_tooltip_delayed = "ADDITIONAL_INCOME_REVENUES_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "additional_income_label"
+            position = { x = 36 y = 253 }
+            font = "hoi_18mbs"
+            text = "ADDITIONAL_INCOME_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "additional_income_value"
+            position = { x = 296 y = 253 }
+            font = "hoi_18mbs"
+            text = "ADDITIONAL_INCOME"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "expenses_header_title"
+            position = { x = 28 y = 285 }
+            font = "hoi_20bs"
+            text = "TOTAL_EXPENSES_TITLE"
+            maxWidth = 220
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+        }
+        instantTextboxType = {
+            name = "expenses_header_value"
+            position = { x = 254 y = 285 }
+            font = "hoi_20bs"
+            text = "TOTAL_EXPENSES"
+            maxWidth = 164
+            maxHeight = 24
+            format = right
+            fixedsize = yes
+        }
+        iconType = {
+            name = "bureaucracy_expense_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 318 }
+            pdx_tooltip = "BUREAUCRACY_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "BUREAUCRACY_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "bureaucracy_expense_label"
+            position = { x = 36 y = 321 }
+            font = "hoi_18mbs"
+            text = "BUREAUCRACY_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bureaucracy_expense_value"
+            position = { x = 296 y = 321 }
+            font = "hoi_18mbs"
+            text = "BUREAUCRACY_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "defence_expense_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 346 }
+            pdx_tooltip = "DEFENCE_SPENDING_TOOLTIP"
+            pdx_tooltip_delayed = "DEFENCE_SPENDING_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "defence_expense_label"
+            position = { x = 36 y = 349 }
+            font = "hoi_18mbs"
+            text = "DEFENCE_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "defence_expense_value"
+            position = { x = 296 y = 349 }
+            font = "hoi_18mbs"
+            text = "DEFENCE_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "security_expense_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 374 }
+            pdx_tooltip = "POLICE_SPENDING_TOOLTIP"
+            pdx_tooltip_delayed = "POLICE_SPENDING_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "security_expense_label"
+            position = { x = 36 y = 377 }
+            font = "hoi_18mbs"
+            text = "SECURITY_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "security_expense_value"
+            position = { x = 296 y = 377 }
+            font = "hoi_18mbs"
+            text = "SECURITY_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "education_expense_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 402 }
+            pdx_tooltip = "EDUCATION_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "EDUCATION_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "education_expense_label"
+            position = { x = 36 y = 405 }
+            font = "hoi_18mbs"
+            text = "EDUCATION_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "education_expense_value"
+            position = { x = 296 y = 405 }
+            font = "hoi_18mbs"
+            text = "EDUCATION_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "health_expense_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 430 }
+            pdx_tooltip = "HEALTHCARE_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "HEALTHCARE_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "health_expense_label"
+            position = { x = 36 y = 433 }
+            font = "hoi_18mbs"
+            text = "HEALTH_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "health_expense_value"
+            position = { x = 296 y = 433 }
+            font = "hoi_18mbs"
+            text = "HEALTH_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "welfare_expense_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 458 }
+            pdx_tooltip = "WELFARE_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "WELFARE_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "welfare_expense_label"
+            position = { x = 36 y = 461 }
+            font = "hoi_18mbs"
+            text = "WELFARE_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "welfare_expense_value"
+            position = { x = 296 y = 461 }
+            font = "hoi_18mbs"
+            text = "WELFARE_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "infrastructure_expense_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 486 }
+            pdx_tooltip = "INFRA_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "INFRA_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "infrastructure_expense_label"
+            position = { x = 36 y = 489 }
+            font = "hoi_18mbs"
+            text = "INFRASTRUCTURE_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "infrastructure_expense_value"
+            position = { x = 296 y = 489 }
+            font = "hoi_18mbs"
+            text = "INFRASTRUCTURE_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "debt_expense_row"
+            spriteType = "GFX_sn_md_row_alt"
+            position = { x = 28 y = 514 }
+            pdx_tooltip = "INTEREST_EXPENSE_TOOLTIP"
+            pdx_tooltip_delayed = "INTEREST_EXPENSE_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "debt_expense_label"
+            position = { x = 36 y = 517 }
+            font = "hoi_18mbs"
+            text = "DEBT_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "debt_expense_value"
+            position = { x = 296 y = 517 }
+            font = "hoi_18mbs"
+            text = "DEBT_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "additional_expense_row"
+            spriteType = "GFX_sn_md_row"
+            position = { x = 28 y = 542 }
+            pdx_tooltip = "ADDITIONAL_EXPENSES_TOOLTIP"
+            pdx_tooltip_delayed = "ADDITIONAL_EXPENSES_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "additional_expense_label"
+            position = { x = 36 y = 545 }
+            font = "hoi_18mbs"
+            text = "ADDITIONAL_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "additional_expense_value"
+            position = { x = 296 y = 545 }
+            font = "hoi_18mbs"
+            text = "ADDITIONAL_EXPENSE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "sn_corruption_expense_row"
+            spriteType = "GFX_sn_md_row_red"
+            position = { x = 28 y = 570 }
+            pdx_tooltip = "SN_CORR_MD_EXPENSE_TT"
+        }
+        instantTextboxType = {
+            name = "sn_corruption_expense_label"
+            position = { x = 36 y = 573 }
+            font = "hoi_18mbs"
+            text = "SN_CORR_MD_EXPENSE_LABEL"
+            maxWidth = 260
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "sn_corruption_expense_value"
+            position = { x = 296 y = 573 }
+            font = "hoi_18mbs"
+            text = "SN_CORR_MD_EXPENSE_VALUE"
+            maxWidth = 116
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "buildings_header_title"
+            position = { x = 28 y = 602 }
+            font = "hoi_18mbs"
+            text = "SN_UI_H_BUILDINGS"
+            maxWidth = 300
+            maxHeight = 22
+            format = left
+            fixedsize = yes
+        }
+        iconType = {
+            name = "bld_civ_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 28 y = 634 }
+            pdx_tooltip = "total_civilian_factories_amount_tt"
+            pdx_tooltip_delayed = "total_civilian_factories_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_civ_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 1
+            scale = 0.52
+            position = { x = 33 y = 640 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_civ_lbl"
+            position = { x = 59 y = 643 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_CIV"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_civ_val"
+            position = { x = 104 y = 642 }
+            font = "hoi_18mbs"
+            text = "[?industrial_complex_total]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bld_off_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 161 y = 634 }
+            pdx_tooltip = "total_offices_amount_tt"
+            pdx_tooltip_delayed = "total_offices_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_off_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 35
+            scale = 0.52
+            position = { x = 166 y = 640 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_off_lbl"
+            position = { x = 192 y = 643 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_OFF"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_off_val"
+            position = { x = 237 y = 642 }
+            font = "hoi_18mbs"
+            text = "[?office_park_total]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bld_mil_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 294 y = 634 }
+            pdx_tooltip = "total_military_factories_amount_tt"
+            pdx_tooltip_delayed = "total_military_factories_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_mil_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 2
+            scale = 0.52
+            position = { x = 299 y = 640 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_mil_lbl"
+            position = { x = 325 y = 643 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_MIL"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_mil_val"
+            position = { x = 370 y = 642 }
+            font = "hoi_18mbs"
+            text = "[?military_factory_total]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bld_nav_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 28 y = 678 }
+            pdx_tooltip = "total_naval_yard_amount_tt"
+            pdx_tooltip_delayed = "total_naval_yard_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_nav_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 4
+            scale = 0.52
+            position = { x = 33 y = 684 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_nav_lbl"
+            position = { x = 59 y = 687 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_NAV"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_nav_val"
+            position = { x = 104 y = 686 }
+            font = "hoi_18mbs"
+            text = "[?num_of_naval_factories]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bld_agr_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 161 y = 678 }
+            pdx_tooltip = "total_agriculture_district_amount_tt"
+            pdx_tooltip_delayed = "total_agriculture_district_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_agr_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 33
+            scale = 0.52
+            position = { x = 166 y = 684 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_agr_lbl"
+            position = { x = 192 y = 687 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_AGR"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_agr_val"
+            position = { x = 237 y = 686 }
+            font = "hoi_18mbs"
+            text = "[?agriculture_district_total]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "bld_ref_bg"
+            spriteType = "GFX_sn_md_mini_bld"
+            position = { x = 294 y = 678 }
+            pdx_tooltip = "total_refineries_amount_tt"
+            pdx_tooltip_delayed = "total_refineries_amount_tt_delayed"
+        }
+        iconType = {
+            name = "bld_ref_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 38
+            scale = 0.52
+            position = { x = 299 y = 684 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_ref_lbl"
+            position = { x = 325 y = 687 }
+            font = "hoi_16mbs"
+            text = "SN_UI_BLD_REF"
+            maxWidth = 52
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "bld_ref_val"
+            position = { x = 370 y = 686 }
+            font = "hoi_18mbs"
+            text = "[?synthetic_refinery_total]"
+            maxWidth = 44
+            maxHeight = 22
+            format = right
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "taxes_header_title"
+            position = { x = 452 y = 131 }
+            font = "hoi_20bs"
+            text = "SN_UI_H_TAXES"
+            maxWidth = 500
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+        }
+        iconType = {
+            name = "pop_tax_bg"
+            spriteType = "GFX_sn_md_ctrl_card"
+            position = { x = 450 y = 162 }
+            pdx_tooltip = "POPULATION_TAX_RATE_TT"
+        }
+        instantTextboxType = {
+            name = "pop_tax_title"
+            position = { x = 452 y = 169 }
+            font = "hoi_16mbs"
+            text = "SN_UI_TAX_POP"
+            maxWidth = 132
+            maxHeight = 20
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_population_tax"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 460 y = 198 }
+            pdx_tooltip = "decreases_population_tax_tooltip"
+            pdx_tooltip_delayed = "decreases_population_tax_delayed_tooltip"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "pop_tax_val"
+            position = { x = 484 y = 199 }
+            font = "hoi_20bs"
+            text = "[?population_tax_rate]%"
+            maxWidth = 68
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_population_tax"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 552 y = 198 }
+            pdx_tooltip = "increases_population_tax_tooltip"
+            pdx_tooltip_delayed = "increases_population_tax_delayed_tooltip"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "corp_tax_bg"
+            spriteType = "GFX_sn_md_ctrl_card"
+            position = { x = 594 y = 162 }
+            pdx_tooltip = "CORPORATE_TAX_RATE_TT"
+        }
+        instantTextboxType = {
+            name = "corp_tax_title"
+            position = { x = 596 y = 169 }
+            font = "hoi_16mbs"
+            text = "SN_UI_TAX_CORP"
+            maxWidth = 132
+            maxHeight = 20
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_corporate_tax"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 604 y = 198 }
+            pdx_tooltip = "decreases_corporate_tax_tooltip"
+            pdx_tooltip_delayed = "decreases_corporate_tax_delayed_tooltip"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "corp_tax_val"
+            position = { x = 628 y = 199 }
+            font = "hoi_20bs"
+            text = "[?corporate_tax_rate]%"
+            maxWidth = 68
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_corporate_tax"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 696 y = 198 }
+            pdx_tooltip = "increases_corporate_tax_tooltip"
+            pdx_tooltip_delayed = "increases_corporate_tax_delayed_tooltip"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "cb_rate_bg"
+            spriteType = "GFX_sn_md_ctrl_card"
+            position = { x = 738 y = 162 }
+            pdx_tooltip = "CB_POLICY_RATE_TT"
+        }
+        instantTextboxType = {
+            name = "cb_rate_title"
+            position = { x = 740 y = 169 }
+            font = "hoi_16mbs"
+            text = "CB_POLICY_RATE"
+            maxWidth = 132
+            maxHeight = 20
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "cb_rate_val"
+            position = { x = 740 y = 199 }
+            font = "hoi_20bs"
+            text = "[?cb_policy_rate]%"
+            maxWidth = 132
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "austerity_button"
+            spriteType = "GFX_sn_md_btn_208"
+            position = { x = 882 y = 162 }
+            pdx_tooltip = "austerity_button_tooltip"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "austerity_button_icon"
+            spriteType = "GFX_daily_expense"
+            scale = 0.75
+            position = { x = 892 y = 168 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "austerity_button_label"
+            position = { x = 918 y = 169 }
+            font = "hoi_18mbs"
+            text = "AUSTERITY_BUTTON"
+            maxWidth = 164
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+
+        buttonType = {
+            name = "print_money_button"
+            spriteType = "GFX_sn_md_btn_208"
+            position = { x = 882 y = 202 }
+            pdx_tooltip = "print_money_button_tooltip"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "print_money_icon"
+            spriteType = "GFX_printer"
+            scale = 0.68
+            position = { x = 892 y = 208 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "print_money_label"
+            position = { x = 918 y = 209 }
+            font = "hoi_18mbs"
+            text = "SN_UI_PRINT_BTN"
+            maxWidth = 164
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "leasing_header_title"
+            position = { x = 452 y = 260 }
+            font = "hoi_20bs"
+            text = "LEASING_TITLE"
+            maxWidth = 180
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+            pdx_tooltip = "LEASING_BACKGROUND_TOOLTIP"
+        }
+        iconType = {
+            name = "lease_civ_bg"
+            spriteType = "GFX_sn_md_lease_row"
+            position = { x = 450 y = 294 }
+            pdx_tooltip = "lease_civilian_factories_tt"
+            pdx_tooltip_delayed = "lease_civilian_factories_delayed_tt"
+        }
+        iconType = {
+            name = "lease_civ_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 1
+            scale = 0.52
+            position = { x = 456 y = 305 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "lease_civ_lbl"
+            position = { x = 484 y = 298 }
+            font = "hoi_16mbs"
+            text = "SN_UI_LEASE_CIV"
+            maxWidth = 142
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_leased_civilian_factories"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 486 y = 315 }
+            pdx_tooltip = "lease_civilian_factories_tt"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "lease_civ_val"
+            position = { x = 514 y = 317 }
+            font = "hoi_18mbs"
+            text = "[?leased_civilian_factories]"
+            maxWidth = 48
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_leased_civilian_factories"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 566 y = 315 }
+            pdx_tooltip = "lease_civilian_factories_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "lease_mil_bg"
+            spriteType = "GFX_sn_md_lease_row"
+            position = { x = 450 y = 350 }
+            pdx_tooltip = "lease_military_factories_tt"
+            pdx_tooltip_delayed = "lease_military_factories_delayed_tt"
+        }
+        iconType = {
+            name = "lease_mil_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 2
+            scale = 0.52
+            position = { x = 456 y = 361 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "lease_mil_lbl"
+            position = { x = 484 y = 354 }
+            font = "hoi_16mbs"
+            text = "SN_UI_LEASE_MIL"
+            maxWidth = 142
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_leased_military_factories"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 486 y = 371 }
+            pdx_tooltip = "lease_military_factories_tt"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "lease_mil_val"
+            position = { x = 514 y = 373 }
+            font = "hoi_18mbs"
+            text = "[?leased_military_factories]"
+            maxWidth = 48
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_leased_military_factories"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 566 y = 371 }
+            pdx_tooltip = "lease_military_factories_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "lease_nav_bg"
+            spriteType = "GFX_sn_md_lease_row"
+            position = { x = 450 y = 406 }
+            pdx_tooltip = "lease_naval_dockyards_tt"
+            pdx_tooltip_delayed = "lease_naval_dockyards_delayed_tt"
+        }
+        iconType = {
+            name = "lease_nav_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 4
+            scale = 0.52
+            position = { x = 456 y = 417 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "lease_nav_lbl"
+            position = { x = 484 y = 410 }
+            font = "hoi_16mbs"
+            text = "SN_UI_LEASE_NAV"
+            maxWidth = 142
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_leased_dockyards"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 486 y = 427 }
+            pdx_tooltip = "lease_naval_dockyards_tt"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "lease_nav_val"
+            position = { x = 514 y = 429 }
+            font = "hoi_18mbs"
+            text = "[?leased_dockyards]"
+            maxWidth = 48
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_leased_dockyards"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 566 y = 427 }
+            pdx_tooltip = "lease_naval_dockyards_tt"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "projects_header_title"
+            position = { x = 664 y = 260 }
+            font = "hoi_20bs"
+            text = "CONSTRUCTION_TITLE"
+            maxWidth = 280
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+            pdx_tooltip = "CONSTRUCTION_BACKGROUND_TOOLTIP"
+        }
+        instantTextboxType = {
+            name = "projects_header_hint"
+            position = { x = 960 y = 263 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_HINT"
+            maxWidth = 130
+            maxHeight = 20
+            format = right
+            fixedsize = yes
+        }
+        buttonType = {
+            name = "industrial_projects"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 662 y = 294 }
+            pdx_tooltip = "industrial_projects_tt"
+            pdx_tooltip_delayed = "industrial_projects_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "industrial_projects_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 662 y = 294 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "industrial_projects_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 1
+            scale = 0.50
+            position = { x = 668 y = 298 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "industrial_projects_lbl"
+            position = { x = 696 y = 301 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_CIV"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "retool_shipyards"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 882 y = 294 }
+            pdx_tooltip = "retool_shipyards_tt"
+            pdx_tooltip_delayed = "retool_shipyards_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "retool_shipyards_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 882 y = 294 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "retool_shipyards_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 4
+            scale = 0.50
+            position = { x = 888 y = 298 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "retool_shipyards_lbl"
+            position = { x = 916 y = 301 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_NAV"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "arms_industry_stipends"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 662 y = 330 }
+            pdx_tooltip = "arms_industry_stipends_tt"
+            pdx_tooltip_delayed = "arms_industry_stipends_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "arms_industry_stipends_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 662 y = 330 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "arms_industry_stipends_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 2
+            scale = 0.50
+            position = { x = 668 y = 334 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "arms_industry_stipends_lbl"
+            position = { x = 696 y = 337 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_MIL"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "advanced_manufacturing"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 882 y = 330 }
+            pdx_tooltip = "advanced_manufacturing_tt"
+            pdx_tooltip_delayed = "advanced_manufacturing_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "advanced_manufacturing_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 882 y = 330 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "advanced_manufacturing_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 36
+            scale = 0.50
+            position = { x = 888 y = 334 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "advanced_manufacturing_lbl"
+            position = { x = 916 y = 337 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_ADV"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "service_constructions"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 662 y = 366 }
+            pdx_tooltip = "service_constructions_tt"
+            pdx_tooltip_delayed = "service_constructions_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "service_constructions_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 662 y = 366 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "service_constructions_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 35
+            scale = 0.50
+            position = { x = 668 y = 370 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "service_constructions_lbl"
+            position = { x = 696 y = 373 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_OFF"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "energy_grid_modernization"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 882 y = 366 }
+            pdx_tooltip = "energy_grid_modernization_tt"
+            pdx_tooltip_delayed = "energy_grid_modernization_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "energy_grid_modernization_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 882 y = 366 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "energy_grid_modernization_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 30
+            scale = 0.50
+            position = { x = 888 y = 370 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "energy_grid_modernization_lbl"
+            position = { x = 916 y = 373 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_ENG"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "infrastructure_investiture"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 662 y = 402 }
+            pdx_tooltip = "infrastructure_investiture_tt"
+            pdx_tooltip_delayed = "infrastructure_investiture_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "infrastructure_investiture_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 662 y = 402 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "infrastructure_investiture_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 3
+            scale = 0.50
+            position = { x = 668 y = 406 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "infrastructure_investiture_lbl"
+            position = { x = 696 y = 409 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_INFRA"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "strategic_defense_infrastructure"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 882 y = 402 }
+            pdx_tooltip = "strategic_defense_infrastructure_tt"
+            pdx_tooltip_delayed = "strategic_defense_infrastructure_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "strategic_defense_infrastructure_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 882 y = 402 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "strategic_defense_infrastructure_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 7
+            scale = 0.50
+            position = { x = 888 y = 406 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "strategic_defense_infrastructure_lbl"
+            position = { x = 916 y = 409 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_DEF"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "agro_industrial_expansion"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 662 y = 438 }
+            pdx_tooltip = "agro_industrial_expansion_tt"
+            pdx_tooltip_delayed = "agro_industrial_expansion_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "agro_industrial_expansion_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 662 y = 438 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "agro_industrial_expansion_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 33
+            scale = 0.50
+            position = { x = 668 y = 442 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "agro_industrial_expansion_lbl"
+            position = { x = 696 y = 445 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_AGRO"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "strategic_rd_sites"
+            spriteType = "GFX_sn_md_proj_btn"
+            position = { x = 882 y = 438 }
+            pdx_tooltip = "strategic_rd_sites_tt"
+            pdx_tooltip_delayed = "strategic_rd_sites_delayed_tt"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "strategic_rd_sites_glow"
+            spriteType = "GFX_sn_md_proj_glow"
+            position = { x = 882 y = 438 }
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "strategic_rd_sites_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 20
+            scale = 0.50
+            position = { x = 888 y = 442 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "strategic_rd_sites_lbl"
+            position = { x = 916 y = 445 }
+            font = "hoi_16mbs"
+            text = "SN_UI_PROJ_RD"
+            maxWidth = 170
+            maxHeight = 20
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "workforce_header_title"
+            position = { x = 452 y = 492 }
+            font = "hoi_20bs"
+            text = "WORKFORCE_TITLE"
+            maxWidth = 400
+            maxHeight = 24
+            format = left
+            fixedsize = yes
+        }
+        iconType = {
+            name = "wf_unemp_bg"
+            spriteType = "GFX_sn_md_wf_kpi"
+            position = { x = 450 y = 526 }
+            pdx_tooltip = "EMPLOYMENT_TOOLTIP"
+            pdx_tooltip_delayed = "EMPLOYMENT_TOOLTIP_DELAYED"
+        }
+        instantTextboxType = {
+            name = "wf_unemp_lbl"
+            position = { x = 454 y = 531 }
+            font = "hoi_16mbs"
+            text = "SN_UI_WF_UNEMP"
+            maxWidth = 200
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "wf_unemp_val"
+            position = { x = 454 y = 550 }
+            font = "hoi_18mbs"
+            text = "UNEMPLOYMENT_RATE_VALUE"
+            maxWidth = 200
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "wf_thresh_bg"
+            spriteType = "GFX_sn_md_wf_kpi"
+            position = { x = 666 y = 526 }
+            pdx_tooltip = "UNEMPLOYMENT_THRESHOLD_TT"
+        }
+        instantTextboxType = {
+            name = "wf_thresh_lbl"
+            position = { x = 670 y = 531 }
+            font = "hoi_16mbs"
+            text = "SN_UI_WF_THRESH"
+            maxWidth = 200
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "wf_thresh_val"
+            position = { x = 670 y = 550 }
+            font = "hoi_18mbs"
+            text = "UNEMPLOYMENT_THRESHOLD_VALUE"
+            maxWidth = 200
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "wf_fill_bg"
+            spriteType = "GFX_sn_md_wf_kpi"
+            position = { x = 882 y = 526 }
+            pdx_tooltip = "EMPLOYMENT_AVERAGE_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_AVERAGE_TT_DELAYED"
+        }
+        instantTextboxType = {
+            name = "wf_fill_lbl"
+            position = { x = 886 y = 531 }
+            font = "hoi_16mbs"
+            text = "SN_UI_WF_FILL"
+            maxWidth = 200
+            maxHeight = 18
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "wf_fill_val"
+            position = { x = 886 y = 550 }
+            font = "hoi_18mbs"
+            text = "WORKERS_FULLFILLMENT_VALUE"
+            maxWidth = 200
+            maxHeight = 22
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        iconType = {
+            name = "emp_civ_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 450 y = 586 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_CIV_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_CIV_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_civ_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 1
+            scale = 0.48
+            position = { x = 458 y = 591 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_civ_lbl"
+            position = { x = 484 y = 593 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_CIV"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_civilian_factories"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 464 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_civ_val"
+            position = { x = 492 y = 619 }
+            font = "hoi_20bs"
+            text = "[?civilian_factory_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_civilian_factories"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 620 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "emp_mil_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 666 y = 586 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_MIL_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_MIL_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_mil_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 2
+            scale = 0.48
+            position = { x = 674 y = 591 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_mil_lbl"
+            position = { x = 700 y = 593 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_MIL"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_military_factories"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 680 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_mil_val"
+            position = { x = 708 y = 619 }
+            font = "hoi_20bs"
+            text = "[?military_factory_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_military_factories"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 836 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "emp_off_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 882 y = 586 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_OFFICES_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_OFFICES_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_off_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 35
+            scale = 0.48
+            position = { x = 890 y = 591 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_off_lbl"
+            position = { x = 916 y = 593 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_OFFICES"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_offices"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 896 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_off_val"
+            position = { x = 924 y = 619 }
+            font = "hoi_20bs"
+            text = "[?ROOT.office_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_offices"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 1052 y = 618 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "emp_nav_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 450 y = 656 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_SHIPYARD_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_SHIPYARD_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_nav_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 4
+            scale = 0.48
+            position = { x = 458 y = 661 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_nav_lbl"
+            position = { x = 484 y = 663 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_SHIPYARD"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_dockyards"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 464 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_nav_val"
+            position = { x = 492 y = 689 }
+            font = "hoi_20bs"
+            text = "[?ROOT.naval_factory_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_dockyards"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 620 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "emp_agr_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 666 y = 656 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_AGRICULTURE_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_AGRICULTURE_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_agr_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 33
+            scale = 0.48
+            position = { x = 674 y = 661 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_agr_lbl"
+            position = { x = 700 y = 663 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_AGRICULTURE"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_agriculture"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 680 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_agr_val"
+            position = { x = 708 y = 689 }
+            font = "hoi_20bs"
+            text = "[?ROOT.agriculture_district_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_agriculture"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 836 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+        iconType = {
+            name = "emp_ref_bg"
+            spriteType = "GFX_sn_md_emp_card"
+            position = { x = 882 y = 656 }
+            pdx_tooltip = "EMPLOYMENT_CHANGE_REFINERIES_TT"
+            pdx_tooltip_delayed = "EMPLOYMENT_CHANGE_REFINERIES_TT_DELAYED"
+        }
+        iconType = {
+            name = "emp_ref_ico"
+            spriteType = "GFX_buildings_strip"
+            frame = 38
+            scale = 0.48
+            position = { x = 890 y = 661 }
+            alwaystransparent = yes
+        }
+        instantTextboxType = {
+            name = "emp_ref_lbl"
+            position = { x = 916 y = 663 }
+            font = "hoi_16mbs"
+            text = "EMPLOYMENT_CHANGE_REFINERIES"
+            maxWidth = 166
+            maxHeight = 18
+            format = left
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "decrease_employment_refineries"
+            spriteType = "GFX_sn_econ_minus"
+            position = { x = 896 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_DECREASE_TT"
+            clicksound = click_default
+        }
+        instantTextboxType = {
+            name = "emp_ref_val"
+            position = { x = 924 y = 689 }
+            font = "hoi_20bs"
+            text = "[?ROOT.synthetic_refinery_employment_var|.0%]"
+            maxWidth = 124
+            maxHeight = 24
+            format = centre
+            fixedsize = yes
+            alwaystransparent = yes
+        }
+        buttonType = {
+            name = "increase_employment_refineries"
+            spriteType = "GFX_sn_econ_plus"
+            position = { x = 1052 y = 688 }
+            pdx_tooltip = "CHANGE_EMPLOYMENT_INCREASE_TT"
+            clicksound = click_default
+        }
+    }
+}

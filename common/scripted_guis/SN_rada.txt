@@ -1,0 +1,274 @@
+scripted_gui = {
+	# кнопка «Верховна Рада» у правому стовпчику екрана, над кнопкою театрів (з прицілом)
+	SN_rada_button_window = {
+		context_type = player_context
+		window_name = "SN_rada_button_window"
+		visible = { original_tag = UKR }
+		effects = {
+			SN_rada_open_click = {
+				if = {
+					limit = { has_variable = sn_show_rada }
+					clear_variable = sn_show_rada
+				}
+				else = {
+					sn_bill_sync_md_lvl = yes
+					if = { limit = { check_variable = { sn_bill_cat > 0.5 } } sn_bill_calc = yes }
+					set_variable = { sn_show_rada = 1 }
+				}
+			}
+		}
+	}
+
+	# ВКЛАДКА 1: Склад Ради (півколо + фракції)
+	SN_rada_window = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "SN_rada_window"
+		dirty = sn_show_rada
+		visible = {
+			original_tag = UKR
+			has_variable = sn_show_rada
+			NOT = { check_variable = { sn_rada_tab = 1 } }
+		}
+		effects = {
+			SN_rada_close_click = { clear_variable = sn_show_rada }
+			sn_rada_tab_parl_btn_click = {
+				set_variable = { sn_rada_tab = 0 }
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rada_tab_budg_btn_click = {
+				set_variable = { sn_rada_tab = 1 }
+				sn_bill_sync_md_lvl = yes
+				if = { limit = { check_variable = { sn_bill_cat > 0.5 } } sn_bill_calc = yes }
+				add_to_variable = { sn_show_rada = 1 }
+			}
+		}
+		dynamic_lists = {
+			sn_rada_grid = { # півколо: одна точка на депутата
+				array = parliament_main_array
+				index = parliament_main_index
+				change_scope = no
+				entry_container = sn_rada_seat
+			}
+			sn_rada_bar_grid = { # смуга розподілу місць: 1 піксель на депутата
+				array = parliament_main_array
+				index = sn_rada_bar_index
+				change_scope = no
+				entry_container = sn_rada_bar_seg
+			}
+		}
+		properties = {
+			sn_rada_seat_icon = {
+				frame = v
+				x = parliament_x_array^parliament_main_index
+				y = parliament_y_array^parliament_main_index
+			}
+			sn_rada_bar_icon = {
+				frame = v
+				x = sn_rada_bar_index
+			}
+		}
+	}
+
+	# ВКЛАДКА 2: Бюджет і витрати (7 статей законів MD + голосування в Раді на + і на -)
+	SN_rada_budget_window = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "SN_rada_budget_window"
+		dirty = sn_show_rada
+		visible = {
+			original_tag = UKR
+			has_variable = sn_show_rada
+			check_variable = { sn_rada_tab = 1 }
+		}
+		triggers = {
+			# Видимість нижніх leaf-віджетів (idle vs active bill)
+			sn_rb_idle_title_visible = { NOT = { check_variable = { sn_bill_cat > 0.5 } } }
+			sn_rb_idle_desc_visible = { NOT = { check_variable = { sn_bill_cat > 0.5 } } }
+
+			sn_rb_act_title_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_withdraw_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_act_votes_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_act_factions_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_act_factors_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_lobby_talks_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_lobby_envelopes_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_lobby_speech_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_lobby_oligarchs_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_lobby_rally_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_vote_now_btn_visible = { check_variable = { sn_bill_cat > 0.5 } }
+
+			# Кнопки скорочення (внести законопроєкт у Раду на -1 рівень, 25 ПВ)
+			sn_rb_minus_mil_click_enabled = { has_political_power > 24.99 NOT = { has_idea = defence_00 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_mil } }
+			sn_rb_minus_bur_click_enabled = { has_political_power > 24.99 NOT = { has_idea = bureau_01 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_bur } }
+			sn_rb_minus_edu_click_enabled = { has_political_power > 24.99 NOT = { has_idea = edu_01 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_edu } }
+			sn_rb_minus_health_click_enabled = { has_political_power > 24.99 NOT = { has_idea = health_01 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_health } }
+			sn_rb_minus_soc_click_enabled = { has_political_power > 24.99 NOT = { has_idea = social_01 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_soc } }
+			sn_rb_minus_pol_click_enabled = { has_political_power > 24.99 NOT = { has_idea = police_01 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_pol } }
+			sn_rb_minus_hpriv_click_enabled = { has_political_power > 24.99 NOT = { has_idea = fully_privatized_healthcare } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_cut_hpriv } }
+
+			# Кнопки підвищення (внести законопроєкт у Раду на +1 рівень, 25 ПВ)
+			sn_rb_plus_mil_click_enabled = { has_political_power > 24.99 NOT = { has_idea = defence_09 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_mil } }
+			sn_rb_plus_bur_click_enabled = { has_political_power > 24.99 NOT = { has_idea = bureau_05 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_bur } }
+			sn_rb_plus_edu_click_enabled = { has_political_power > 24.99 NOT = { has_idea = edu_05 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_edu } }
+			sn_rb_plus_health_click_enabled = { has_political_power > 24.99 NOT = { has_idea = health_06 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_health } }
+			sn_rb_plus_soc_click_enabled = { has_political_power > 24.99 NOT = { has_idea = social_06 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_soc } }
+			sn_rb_plus_pol_click_enabled = { has_political_power > 24.99 NOT = { has_idea = police_05 } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_pol } }
+			sn_rb_plus_hpriv_click_enabled = { has_political_power > 24.99 NOT = { has_idea = fully_nationalized_healthcare } NOT = { check_variable = { sn_bill_cat > 0.5 } } NOT = { has_country_flag = sn_bill_cd_hpriv } }
+
+			# Лобіювання (усі кнопки потребують політвлади!) та голосування
+			sn_rb_lobby_talks_btn_click_enabled = { has_political_power > 39.99 NOT = { has_country_flag = sn_lobby_talks } }
+			sn_rb_lobby_envelopes_btn_click_enabled = { has_political_power > 14.99 check_variable = { treasury > 0.3 } NOT = { has_country_flag = sn_lobby_envelopes } }
+			sn_rb_lobby_speech_btn_click_enabled = { has_political_power > 24.99 NOT = { has_country_flag = sn_lobby_speech } }
+			sn_rb_lobby_oligarchs_btn_click_enabled = { has_political_power > 19.99 NOT = { has_country_flag = sn_lobby_oligarchs } }
+			sn_rb_lobby_rally_btn_click_enabled = { has_political_power > 29.99 NOT = { has_country_flag = sn_lobby_rally } }
+			sn_rb_vote_now_btn_click_enabled = { check_variable = { sn_bill_cat > 0.5 } }
+			sn_rb_withdraw_btn_click_enabled = { check_variable = { sn_bill_cat > 0.5 } }
+		}
+		effects = {
+			SN_rada_close_click = { clear_variable = sn_show_rada }
+			sn_rada_tab_parl_btn_click = {
+				set_variable = { sn_rada_tab = 0 }
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rada_tab_budg_btn_click = {
+				set_variable = { sn_rada_tab = 1 }
+				sn_bill_sync_md_lvl = yes
+				if = { limit = { check_variable = { sn_bill_cat > 0.5 } } sn_bill_calc = yes }
+				add_to_variable = { sn_show_rada = 1 }
+			}
+
+			# Внесення законопроєктів на скорочення (-1 рівень через голосування у Раді)
+			sn_rb_minus_mil_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_mil = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_bur_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_bur = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_edu_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_edu = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_health_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_health = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_soc_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_soc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_pol_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_pol = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_minus_hpriv_click = {
+				add_political_power = -25
+				sn_bill_submit_cut_hpriv = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+
+			# Внесення законопроєктів на підвищення (+1 рівень через голосування у Раді)
+			sn_rb_plus_mil_click = {
+				add_political_power = -25
+				sn_bill_submit_mil = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_bur_click = {
+				add_political_power = -25
+				sn_bill_submit_bur = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_edu_click = {
+				add_political_power = -25
+				sn_bill_submit_edu = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_health_click = {
+				add_political_power = -25
+				sn_bill_submit_health = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_soc_click = {
+				add_political_power = -25
+				sn_bill_submit_soc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_pol_click = {
+				add_political_power = -25
+				sn_bill_submit_pol = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_plus_hpriv_click = {
+				add_political_power = -25
+				sn_bill_submit_hpriv = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+
+			# Лобіювання (усі з ціною політвлади; поступка олігархам — на 180 днів!)
+			sn_rb_lobby_talks_btn_click = {
+				add_political_power = -40
+				set_country_flag = sn_lobby_talks
+				add_to_variable = { sn_bill_bonus = 15 }
+				sn_bill_calc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_lobby_envelopes_btn_click = {
+				add_political_power = -15
+				set_country_flag = sn_lobby_envelopes
+				add_to_variable = { sn_bill_bonus = 30 }
+				subtract_from_variable = { treasury = 0.3 }
+				add_to_variable = { sn_corruption = 2 }
+				clamp_variable = { var = sn_corruption max = 100 }
+				if = { limit = { has_variable = sn_corruption NOT = { has_variable = sn_ppu0 } } sn_corr_md_calc = yes }
+				ingame_update_setup = yes
+				sn_bill_calc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_lobby_speech_btn_click = {
+				add_political_power = -25
+				set_country_flag = sn_lobby_speech
+				add_to_variable = { sn_bill_bonus = 15 }
+				sn_bill_calc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_lobby_oligarchs_btn_click = {
+				add_political_power = -20
+				set_country_flag = sn_lobby_oligarchs
+				set_country_flag = { flag = sn_oligarch_concession days = 180 value = 1 }
+				add_to_variable = { sn_bill_bonus = 30 }
+				sn_angry_add_m15 = yes
+				if = { limit = { has_variable = sn_corruption NOT = { has_variable = sn_ppu0 } } sn_corr_md_calc = yes }
+				sn_bill_calc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_lobby_rally_btn_click = {
+				add_political_power = -30
+				set_country_flag = sn_lobby_rally
+				add_to_variable = { sn_bill_bonus = 15 }
+				add_stability = -0.02
+				sn_bill_calc = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_vote_now_btn_click = {
+				remove_mission = sn_bill_vote
+				sn_bill_vote_effect = yes
+				add_to_variable = { sn_show_rada = 1 }
+			}
+			sn_rb_withdraw_btn_click = {
+				remove_mission = sn_bill_vote
+				set_variable = { sn_bill_cat = 0 }
+				sn_bill_clear_lobby = yes
+				add_to_variable = { sn_econ_dirty = 1 }
+				add_to_variable = { sn_show_rada = 1 }
+			}
+		}
+	}
+}

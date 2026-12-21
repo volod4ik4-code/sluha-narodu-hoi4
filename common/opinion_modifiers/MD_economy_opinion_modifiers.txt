@@ -1,0 +1,126 @@
+# Модифікатори думок MD, на які посилається економіка. Згенеровано md_port.py.
+opinion_modifiers = {
+	EU_member_opinion = { 
+		value = 20
+	}
+	MB_branded_terrorist = {
+		value = -20
+		years = 3
+	}
+	MB_counter_bloc = {
+		value = 25
+		years = 3
+	}
+	MB_crackdown_patron = {
+		value = 20
+		months = 24
+	}
+	MB_funding_repression = {
+		value = -25
+		months = 18
+	}
+	MB_funding_subversion = {
+		value = -25
+		months = 18
+	}
+	MB_solidarity = {
+		value = 15
+		months = 12
+	}
+	MB_sponsored_network = {
+		value = 30
+		months = 24
+	}
+	Taliban_Are_Terrorists = {
+		value = -100
+	}
+	Taliban_Are_Terrorists_Trade = {
+		trade = yes
+		value = -200
+	}
+	broke_trade_agreement = {
+		value = -25
+		decay = 1
+	}
+	did_not_support_us = {
+		value = -25
+		decay = 1
+	}
+	diplomatic_facade = {
+		value = -20
+		decay = 0.5
+	}
+	full_blockades_isr = {
+		value = -20
+		decay = 0.005
+	}
+	granted_bailout = {
+		value = 25
+		decay = 5
+	}
+	investments_construction_opinion = {
+		value = 25
+		decay = 5
+		months = 5
+	}
+	muslim_brotherhood_relations = {
+		value = 20
+	}
+	mutual_investment_treaty_opinion = {
+		value = 30
+	}
+	mutual_investment_treaty_trade_opinion = {
+		value = 30
+		trade = yes
+	}
+	mutual_trade_agreement = {
+		trade = yes
+		value = 100
+	}
+	mutual_trade_opinion = {
+		value = 25
+	}
+	part_blockades_isr = {
+		value = -10
+		decay = 0.005
+	}
+	portuguese_speaking = {
+		value = 5
+	}
+	pro_american = {
+		value = 50
+	}
+	recent_actions_negative = {
+		value = -25
+		months = 48
+		decay = 1
+	}
+	refused_aid_large = {
+		value = -30
+		decay = 0.1
+	}
+	refused_aid_massive = {
+		value = -45
+		decay = 0.1
+	}
+	refused_aid_regular = {
+		value = -15
+		decay = 0.1
+	}
+	sent_us_food_aid_large = {
+		value = 30
+		decay = 0.1
+	}
+	sent_us_food_aid_massive = {
+		value = 50
+		decay = 0.1
+	}
+	sent_us_food_aid_regular = {
+		value = 10
+		decay = 0.1
+	}
+	stole_our_water = {
+		value = -40
+		decay = 0.5
+	}
+}

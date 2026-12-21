@@ -1,0 +1,83 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_BRA_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+BRA_calculate_amazon_system = {
+	set_variable = { BRA_acres_current = 0 }
+	add_to_variable = { var = BRA_acres_current value = BRA_acres_conserved }
+	add_to_variable = { var = BRA_acres_current value = BRA_acres_wild }
+
+	
+	set_variable = { var = BRA_wild_acreage_ratio value = BRA_acres_wild }
+	set_variable = { var = BRA_conserved_acreage_ratio value = BRA_acres_conserved }
+	if = {
+		limit = { check_variable = { BRA_acres_current > 0 } }
+		divide_variable = { var = BRA_wild_acreage_ratio value = BRA_acres_current }
+		divide_variable = { var = BRA_conserved_acreage_ratio value = BRA_acres_current }
+	}
+	else = {
+		set_variable = { var = BRA_wild_acreage_ratio value = 0 }
+		set_variable = { var = BRA_conserved_acreage_ratio value = 0 }
+	}
+
+	
+	set_variable = { var = BRA_current_target_ratio value = BRA_acres_current }
+	set_temp_variable = { var = temp_penalties value = BRA_acres_current }
+	if = {
+		limit = { check_variable = { BRA_acres_target > 0 } }
+		divide_variable = { var = BRA_current_target_ratio value = BRA_acres_target }
+		divide_temp_variable = { var = temp_penalties value = BRA_acres_target }
+	}
+	else = {
+		set_variable = { var = BRA_current_target_ratio value = 0 }
+		set_temp_variable = { var = temp_penalties value = 0 }
+	}
+
+	
+	set_temp_variable = { temp_ratio_penalties = BRA_wild_acreage_ratio }
+	multiply_temp_variable = { temp_ratio_penalties = -1 }
+	set_variable = { MDX.BRA_amazon_penalties = temp_ratio_penalties }
+	set_variable = { MDX.BRA_building_slots_factor = temp_ratio_penalties }
+
+	clamp_variable = { var = MDX.BRA_building_slots_factor min = -1 max = 0 }
+	clamp_variable = { var = MDX.BRA_amazon_penalties min = -0.50 max = 0 }
+
+	
+	if = { limit = { check_variable = { BRA_current_target_ratio < 1.0 } }
+		set_temp_variable = { tmp_stability = BRA_current_target_ratio }
+		multiply_temp_variable = { tmp_stability = 100 }
+		multiply_temp_variable = { tmp_stability = -0.001 }
+
+		set_temp_variable = { tmp_neutral_drift = 0.10 }
+		multiply_temp_variable = { tmp_neutral_drift = BRA_current_target_ratio }
+		multiply_temp_variable = { tmp_neutral_drift = 0.5 }
+	}
+	else = {
+		set_temp_variable = { tmp_stability = 0 }
+		set_temp_variable = { tmp_neutral_drift = 0 }
+	}
+
+	
+	clamp_variable = { var = BRA_acres_conserved min = 0 }
+	clamp_variable = { var = BRA_acres_wild min = 0 }
+	clamp_variable = { var = BRA_wild_acreage_ratio min = 0 }
+	clamp_variable = { var = BRA_conserved_acreage_ratio min = 0 }
+	clamp_variable = { var = BRA_current_target_ratio min = 0 }
+
+	
+	for_each_scope_loop = {
+		array = MDX.amazon_states
+		if = {
+			limit = { has_state_flag = improve_local_conservation_efforts }
+			set_temp_variable = { temp_ratio_penalties2 = temp_ratio_penalties }
+
+			multiply_temp_variable = { temp_ratio_penalties2 = 0.75 }
+
+			set_variable = { BRA_amazon_penalties = temp_ratio_penalties2 }
+			set_variable = { BRA_building_slots_factor = temp_ratio_penalties2 }
+		}
+		else = {
+			set_variable = { BRA_amazon_penalties = temp_ratio_penalties }
+			set_variable = { BRA_building_slots_factor = temp_ratio_penalties }
+		}
+	}
+}

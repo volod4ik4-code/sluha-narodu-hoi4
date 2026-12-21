@@ -1,0 +1,105 @@
+capital = 634
+set_variable = { cash = 1 }
+set_variable = { debt = -73 }
+
+recruit_character = CRI_sergey_aksyonov
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело CRM; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.65 }
+set_variable = { gdp_per_capita = 3.922 }
+set_variable = { domestic_influence_amount = 50 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	balanced_protections
+	standard_maintenance
+	us_dollar
+	standard_regulations
+	stagnation
+	bureau_03
+	defence_04
+	police_04
+	edu_03
+	health_03
+	social_05
+	corruption_level_07
+	oligarchs
+	farmers
+	small_medium_business_owners
+	volunteer_army
+	volunteer_women
+	export_economy
+	intervention_local_security
+	officer_basic_training
+	orthodox_christian
+	slightly_regulated_immigration
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+
+	add_ideas = {
+		volunteer_only
+		# export_focus # торгівля — закон MD
+		civilian_economy
+	}
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_grand_doctrine = mass_assault
+
+	set_cosmetic_tag = CRI_UKR_cosmetic
+
+	set_politics = {
+		ruling_party = autoritarian_democracy
+		last_election = "2010.10.31"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 12
+		conservatism_democracy = 10
+		social_democracy = 2
+		nationalism = 11
+		communism = 18
+		autoritarian_democracy = 47
+	}
+}

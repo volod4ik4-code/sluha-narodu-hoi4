@@ -1,0 +1,52 @@
+spriteTypes = {
+	spriteType = { name = "GFX_sn_econ_ico_treasury" textureFile = "gfx/interface/sn_economy/sn_econ_ico_treasury.png" }
+	spriteType = { name = "GFX_sn_econ_ico_balance" textureFile = "gfx/interface/sn_economy/sn_econ_ico_balance.png" }
+	spriteType = { name = "GFX_sn_econ_ico_debt" textureFile = "gfx/interface/sn_economy/sn_econ_ico_debt.png" }
+	spriteType = { name = "GFX_sn_econ_ico_corruption" textureFile = "gfx/interface/sn_economy/sn_econ_ico_corruption.png" }
+	spriteType = { name = "GFX_sn_econ_tb_118" textureFile = "gfx/interface/sn_economy/sn_econ_tb_118.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_tb_104" textureFile = "gfx/interface/sn_economy/sn_econ_tb_104.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_tb_96" textureFile = "gfx/interface/sn_economy/sn_econ_tb_96.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_tb_84" textureFile = "gfx/interface/sn_economy/sn_econ_tb_84.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_bg" textureFile = "gfx/interface/sn_economy/sn_econ_bg.png" }
+	spriteType = { name = "GFX_sn_econ_row" textureFile = "gfx/interface/sn_economy/sn_econ_row.png" }
+	spriteType = { name = "GFX_sn_econ_box" textureFile = "gfx/interface/sn_economy/sn_econ_box.png" }
+	spriteType = { name = "GFX_sn_econ_box2" textureFile = "gfx/interface/sn_economy/sn_econ_box2.png" }
+	spriteType = { name = "GFX_sn_econ_minus" textureFile = "gfx/interface/sn_economy/sn_econ_minus.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_plus" textureFile = "gfx/interface/sn_economy/sn_econ_plus.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_econ_btn" textureFile = "gfx/interface/sn_economy/sn_econ_btn.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_idea_sn_taxes" textureFile = "gfx/interface/sn_economy/sn_idea_taxes.png" }
+	spriteType = { name = "GFX_idea_sn_army" textureFile = "gfx/interface/sn_economy/sn_idea_army.png" }
+	spriteType = { name = "GFX_idea_sn_bureau" textureFile = "gfx/interface/sn_economy/sn_idea_bureau.png" }
+	spriteType = { name = "GFX_idea_sn_edu" textureFile = "gfx/interface/sn_economy/sn_idea_edu.png" }
+	spriteType = { name = "GFX_idea_sn_health" textureFile = "gfx/interface/sn_economy/sn_idea_health.png" }
+	spriteType = { name = "GFX_idea_sn_social" textureFile = "gfx/interface/sn_economy/sn_idea_social.png" }
+	spriteType = { name = "GFX_idea_sn_police" textureFile = "gfx/interface/sn_economy/sn_idea_police.png" }
+	spriteType = { name = "GFX_idea_sn_corruption" textureFile = "gfx/interface/sn_economy/sn_idea_corruption.png" }
+	spriteType = { name = "GFX_idea_sn_inflation" textureFile = "gfx/interface/sn_economy/sn_idea_inflation.png" }
+	spriteType = { name = "GFX_idea_sn_cycle" textureFile = "gfx/interface/sn_economy/sn_idea_cycle.png" }
+	spriteType = { name = "GFX_idea_sn_debt" textureFile = "gfx/interface/sn_economy/sn_idea_debt.png" }
+	spriteType = { name = "GFX_idea_sn_poptax" textureFile = "gfx/interface/sn_economy/sn_idea_poptax.png" }
+	spriteType = { name = "GFX_idea_sn_nbu" textureFile = "gfx/interface/sn_economy/sn_idea_nbu.png" }
+	spriteType = { name = "GFX_idea_sn_uah" textureFile = "gfx/interface/sn_economy/sn_idea_uah.png" }
+	spriteType = { name = "GFX_idea_sn_unemp" textureFile = "gfx/interface/sn_economy/sn_idea_unemp.png" }
+	spriteType = { name = "GFX_idea_sn_migr" textureFile = "gfx/interface/sn_economy/sn_idea_migr.png" }
+	spriteType = { name = "GFX_idea_sn_liter" textureFile = "gfx/interface/sn_economy/sn_idea_liter.png" }
+	spriteType = { name = "GFX_idea_sn_dev" textureFile = "gfx/interface/sn_economy/sn_idea_dev.png" }
+	spriteType = { name = "GFX_idea_sn_energy" textureFile = "gfx/interface/sn_economy/sn_idea_energy.png" }
+	spriteType = { name = "GFX_sn_md_econ_bg" textureFile = "gfx/interface/sn_economy/sn_md_econ_bg.png" }
+	spriteType = { name = "GFX_sn_md_kpi_card" textureFile = "gfx/interface/sn_economy/sn_md_kpi_card.png" }
+	spriteType = { name = "GFX_sn_md_kpi_debt" textureFile = "gfx/interface/sn_economy/sn_md_kpi_debt.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_md_row" textureFile = "gfx/interface/sn_economy/sn_md_row.png" }
+	spriteType = { name = "GFX_sn_md_row_alt" textureFile = "gfx/interface/sn_economy/sn_md_row_alt.png" }
+	spriteType = { name = "GFX_sn_md_row_red" textureFile = "gfx/interface/sn_economy/sn_md_row_red.png" }
+	spriteType = { name = "GFX_sn_md_mini_bld" textureFile = "gfx/interface/sn_economy/sn_md_mini_bld.png" }
+	spriteType = { name = "GFX_sn_md_ctrl_card" textureFile = "gfx/interface/sn_economy/sn_md_ctrl_card.png" }
+	spriteType = { name = "GFX_sn_md_btn_208" textureFile = "gfx/interface/sn_economy/sn_md_btn_208.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_md_lease_row" textureFile = "gfx/interface/sn_economy/sn_md_lease_row.png" }
+	spriteType = { name = "GFX_sn_md_proj_btn" textureFile = "gfx/interface/sn_economy/sn_md_proj_btn.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_md_proj_glow" textureFile = "gfx/interface/sn_economy/sn_md_proj_glow.png" }
+	spriteType = { name = "GFX_sn_md_wf_kpi" textureFile = "gfx/interface/sn_economy/sn_md_wf_kpi.png" }
+	spriteType = { name = "GFX_sn_md_emp_card" textureFile = "gfx/interface/sn_economy/sn_md_emp_card.png" }
+	spriteType = { name = "GFX_sn_state_bld_tile" textureFile = "gfx/interface/sn_economy/sn_state_bld_tile.png" }
+	spriteType = { name = "GFX_sn_md_energy_bg" textureFile = "gfx/interface/sn_economy/sn_md_energy_bg.png" }
+}

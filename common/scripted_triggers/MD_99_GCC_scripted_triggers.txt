@@ -1,0 +1,20 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_GCC_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+jihadist_government = {
+	custom_trigger_tooltip = {
+		tooltip = GCC_jihadist_government_tt
+		OR = {
+			salafist_caliphate_are_in_power = yes
+			salafist_caliphate_are_in_coalition = yes
+		}
+	}
+}
+
+no_jihadist_government = {
+	custom_trigger_tooltip = {
+		tooltip = GCC_jihadist_government_tt_NOT
+		NOT = { salafist_caliphate_are_in_power = yes }
+		NOT = { salafist_caliphate_are_in_coalition = yes }
+	}
+}

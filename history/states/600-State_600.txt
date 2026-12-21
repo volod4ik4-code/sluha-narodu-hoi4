@@ -1,0 +1,48 @@
+state = { 
+	id = 600 
+	name = "STATE_600" 
+	manpower = 79529 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 2 
+	history = { 
+		victory_points = { 6182 3 }
+		victory_points = { 6457 3 }
+		victory_points = { 6938 3 }
+		victory_points = { 7254 3 }
+		victory_points = { 7489 3 }
+		victory_points = { 7530 3 }
+		victory_points = { 8095 3 }
+		victory_points = { 8409 3 }
+		victory_points = { 8509 3 }
+		victory_points = { 10050 3 }
+		victory_points = { 10523 3 }
+		victory_points = { 12038 3 }
+		victory_points = { 17006 3 }
+		victory_points = { 17028 3 }
+		victory_points = { 17030 3 }
+		victory_points = { 17047 3 }
+		victory_points = { 17059 3 }
+		victory_points = { 17061 3 }
+		victory_points = { 17070 3 }
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.008 } # MD
+		
+		victory_points = { 5015 2 }
+		victory_points = { 6894 2 }
+		victory_points = { 8299 3 }
+		
+		buildings = {
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = CRI 
+		add_core_of = UKR 
+		add_core_of = CRT
+
+	}
+	provinces = { 1100 1431 4836 5015 5400 5931 6182 6457 6894 6938 7254 7326 7489 7530 7574 8095 8299 8409 8509 9010 9679 10050 10212 10358 10523 11782 12038 16960 16969 16983 16987 16990 16997 17006 17015 17023 17024 17028 17030 17047 17055 17059 17060 17061 17070 }
+}

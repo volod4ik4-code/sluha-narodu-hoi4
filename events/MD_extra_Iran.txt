@@ -1,0 +1,1561 @@
+# Події MD, на які посилається економіка. Згенеровано md_port.py.
+add_namespace = PER_majlis
+country_event = {
+	id = PER_majlis.31
+	title = PER_majlis.31.t
+	desc = PER_majlis.31.d
+	picture = GFX_iran_majles
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			OR = {
+				always = no
+				has_country_flag = PER_buru_cool_down_02
+			}
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.31.a
+		log = "[GetDateText]: [This.GetName]: PER_majlis.31.a executed"
+		if = {
+			limit = {
+				has_country_flag = PER_removed_bureau_01
+			}
+			if = {
+				limit = {
+					has_idea = bureau_02
+				}
+				swap_ideas = {
+					remove_idea = bureau_02
+					add_idea = bureau_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_03
+				}
+				swap_ideas = {
+					remove_idea = bureau_03
+					add_idea = bureau_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_04
+				}
+				swap_ideas = {
+					remove_idea = bureau_04
+					add_idea = bureau_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_05
+				}
+				swap_ideas = {
+					remove_idea = bureau_05
+					add_idea = bureau_01
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_bureau_02
+			}
+			if = {
+				limit = {
+					has_idea = bureau_01
+				}
+				swap_ideas = {
+					remove_idea = bureau_01
+					add_idea = bureau_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_03
+				}
+				swap_ideas = {
+					remove_idea = bureau_03
+					add_idea = bureau_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_04
+				}
+				swap_ideas = {
+					remove_idea = bureau_04
+					add_idea = bureau_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_05
+				}
+				swap_ideas = {
+					remove_idea = bureau_05
+					add_idea = bureau_02
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_bureau_03
+			}
+			if = {
+				limit = {
+					has_idea = bureau_01
+				}
+				swap_ideas = {
+					remove_idea = bureau_01
+					add_idea = bureau_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_02
+				}
+				swap_ideas = {
+					remove_idea = bureau_02
+					add_idea = bureau_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_04
+				}
+				swap_ideas = {
+					remove_idea = bureau_04
+					add_idea = bureau_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_05
+				}
+				swap_ideas = {
+					remove_idea = bureau_05
+					add_idea = bureau_03
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_bureau_04
+			}
+			if = {
+				limit = {
+					has_idea = bureau_01
+				}
+				swap_ideas = {
+					remove_idea = bureau_01
+					add_idea = bureau_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_02
+				}
+				swap_ideas = {
+					remove_idea = bureau_02
+					add_idea = bureau_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_03
+				}
+				swap_ideas = {
+					remove_idea = bureau_03
+					add_idea = bureau_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_05
+				}
+				swap_ideas = {
+					remove_idea = bureau_05
+					add_idea = bureau_04
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_bureau_05
+			}
+			if = {
+				limit = {
+					has_idea = bureau_01
+				}
+				swap_ideas = {
+					remove_idea = bureau_01
+					add_idea = bureau_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_02
+				}
+				swap_ideas = {
+					remove_idea = bureau_02
+					add_idea = bureau_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_03
+				}
+				swap_ideas = {
+					remove_idea = bureau_03
+					add_idea = bureau_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = bureau_04
+				}
+				swap_ideas = {
+					remove_idea = bureau_04
+					add_idea = bureau_05
+				}
+			}
+		}
+		block_bureau_change = yes
+		clr_country_flag = PER_removed_bureau_01
+		clr_country_flag = PER_removed_bureau_02
+		clr_country_flag = PER_removed_bureau_03
+		clr_country_flag = PER_removed_bureau_04
+		clr_country_flag = PER_removed_bureau_05
+		set_country_flag = {
+			flag = PER_buru_cool_down
+			days = 5
+			value = 1
+		}
+		set_country_flag = {
+			flag = PER_buru_cool_down_02
+			days = 14
+			value = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.31.b
+		log = "[GetDateText]: [This.GetName]: PER_majlis.31.b executed"
+		set_country_flag = {
+			flag = PER_buru_cool_down_02
+			days = 14
+			value = 1
+		}
+		set_temp_variable = { party_popularity_increase = -0.015 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		newline = yes
+		add_political_power = -75
+		newline = yes
+		random_list = {
+			20 = { block_defence_change = yes }
+			20 = { block_police_change = yes }
+			60 = { }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = PER_majlis.32
+	title = PER_majlis.32.t
+	desc = PER_majlis.32.d
+	picture = GFX_iran_majles
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			OR = {
+				always = no
+				has_country_flag = PER_police_cool_down_2
+			}
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.32.a
+		log = "[GetDateText]: [This.GetName]: PER_majlis.32.a executed"
+		if = {
+			limit = {
+				has_country_flag = PER_removed_police_01
+			}
+			if = {
+				limit = {
+					has_idea = police_02
+				}
+				swap_ideas = {
+					remove_idea = police_02
+					add_idea = police_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_03
+				}
+				swap_ideas = {
+					remove_idea = police_03
+					add_idea = police_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_04
+				}
+				swap_ideas = {
+					remove_idea = police_04
+					add_idea = police_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_05
+				}
+				swap_ideas = {
+					remove_idea = police_05
+					add_idea = police_01
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_police_02
+			}
+			if = {
+				limit = {
+					has_idea = police_01
+				}
+				swap_ideas = {
+					remove_idea = police_01
+					add_idea = police_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_03
+				}
+				swap_ideas = {
+					remove_idea = police_03
+					add_idea = police_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_04
+				}
+				swap_ideas = {
+					remove_idea = police_04
+					add_idea = police_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_05
+				}
+				swap_ideas = {
+					remove_idea = police_05
+					add_idea = police_02
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_police_03
+			}
+			if = {
+				limit = {
+					has_idea = police_01
+				}
+				swap_ideas = {
+					remove_idea = police_01
+					add_idea = police_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_02
+				}
+				swap_ideas = {
+					remove_idea = police_02
+					add_idea = police_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_04
+				}
+				swap_ideas = {
+					remove_idea = police_04
+					add_idea = police_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_05
+				}
+				swap_ideas = {
+					remove_idea = police_05
+					add_idea = police_03
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_police_04
+			}
+			if = {
+				limit = {
+					has_idea = police_01
+				}
+				swap_ideas = {
+					remove_idea = police_01
+					add_idea = police_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_02
+				}
+				swap_ideas = {
+					remove_idea = police_02
+					add_idea = police_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_03
+				}
+				swap_ideas = {
+					remove_idea = police_03
+					add_idea = police_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_05
+				}
+				swap_ideas = {
+					remove_idea = police_05
+					add_idea = police_04
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_police_05
+			}
+			if = {
+				limit = {
+					has_idea = police_01
+				}
+				swap_ideas = {
+					remove_idea = police_01
+					add_idea = police_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_02
+				}
+				swap_ideas = {
+					remove_idea = police_02
+					add_idea = police_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_03
+				}
+				swap_ideas = {
+					remove_idea = police_03
+					add_idea = police_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = police_04
+				}
+				swap_ideas = {
+					remove_idea = police_04
+					add_idea = police_05
+				}
+			}
+		}
+		block_police_change = yes
+		clr_country_flag = PER_removed_police_01
+		clr_country_flag = PER_removed_police_02
+		clr_country_flag = PER_removed_police_03
+		clr_country_flag = PER_removed_police_04
+		clr_country_flag = PER_removed_police_05
+		set_country_flag = {
+			flag = PER_police_cool_down
+			days = 5
+			value = 1
+		}
+		set_country_flag = {
+			flag = PER_police_cool_down_2
+			days = 14
+			value = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.32.b
+		log = "[GetDateText]: [This.GetName]: PER_majlis.32.b executed"
+		set_country_flag = {
+			flag = PER_police_cool_down_2
+			days = 14
+			value = 1
+		}
+		set_temp_variable = { party_popularity_increase = -0.015 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		newline = yes
+		add_political_power = -75
+		newline = yes
+		random_list = {
+			20 = { block_edu_change = yes }
+			20 = { block_health_change = yes }
+			60 = { }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = PER_majlis.33
+	title = PER_majlis.33.t
+	desc = PER_majlis.33.d
+	picture = GFX_iran_majles
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			OR = {
+				always = no
+				has_country_flag = PER_edu_cool_down_2
+			}
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.33.a
+		log = "[GetDateText]: [This.GetName]: PER_majlis.33.a executed"
+		if = {
+			limit = {
+				has_country_flag = PER_removed_edu_01
+			}
+			if = {
+				limit = {
+					has_idea = edu_02
+				}
+				swap_ideas = {
+					remove_idea = edu_02
+					add_idea = edu_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_03
+				}
+				swap_ideas = {
+					remove_idea = edu_03
+					add_idea = edu_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_04
+				}
+				swap_ideas = {
+					remove_idea = edu_04
+					add_idea = edu_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_05
+				}
+				swap_ideas = {
+					remove_idea = edu_05
+					add_idea = edu_01
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_edu_02
+			}
+			if = {
+				limit = {
+					has_idea = edu_01
+				}
+				swap_ideas = {
+					remove_idea = edu_01
+					add_idea = edu_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_03
+				}
+				swap_ideas = {
+					remove_idea = edu_03
+					add_idea = edu_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_04
+				}
+				swap_ideas = {
+					remove_idea = edu_04
+					add_idea = edu_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_05
+				}
+				swap_ideas = {
+					remove_idea = edu_05
+					add_idea = edu_02
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_edu_03
+			}
+			if = {
+				limit = {
+					has_idea = edu_01
+				}
+				swap_ideas = {
+					remove_idea = edu_01
+					add_idea = edu_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_02
+				}
+				swap_ideas = {
+					remove_idea = edu_02
+					add_idea = edu_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_04
+				}
+				swap_ideas = {
+					remove_idea = edu_04
+					add_idea = edu_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_05
+				}
+				swap_ideas = {
+					remove_idea = edu_05
+					add_idea = edu_03
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_edu_04
+			}
+			if = {
+				limit = {
+					has_idea = edu_01
+				}
+				swap_ideas = {
+					remove_idea = edu_01
+					add_idea = edu_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_02
+				}
+				swap_ideas = {
+					remove_idea = edu_02
+					add_idea = edu_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_03
+				}
+				swap_ideas = {
+					remove_idea = edu_03
+					add_idea = edu_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_05
+				}
+				swap_ideas = {
+					remove_idea = edu_05
+					add_idea = edu_04
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_edu_05
+			}
+			if = {
+				limit = {
+					has_idea = edu_01
+				}
+				swap_ideas = {
+					remove_idea = edu_01
+					add_idea = edu_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_02
+				}
+				swap_ideas = {
+					remove_idea = edu_02
+					add_idea = edu_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_03
+				}
+				swap_ideas = {
+					remove_idea = edu_03
+					add_idea = edu_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = edu_04
+				}
+				swap_ideas = {
+					remove_idea = edu_04
+					add_idea = edu_05
+				}
+			}
+		}
+		block_edu_change = yes
+		clr_country_flag = PER_removed_edu_01
+		clr_country_flag = PER_removed_edu_02
+		clr_country_flag = PER_removed_edu_03
+		clr_country_flag = PER_removed_edu_04
+		clr_country_flag = PER_removed_edu_05
+		set_country_flag = {
+			flag = PER_edu_cool_down
+			days = 5
+			value = 1
+		}
+		set_country_flag = {
+			flag = PER_edu_cool_down_2
+			days = 14
+			value = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.33.b
+		log = "[GetDateText]: [This.GetName]: PER_majlis.33.b executed"
+		set_country_flag = {
+			flag = PER_edu_cool_down_2
+			days = 14
+			value = 1
+		}
+		set_temp_variable = { party_popularity_increase = -0.015 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		newline = yes
+		add_political_power = -75
+		newline = yes
+		random_list = {
+			20 = { block_social_change = yes }
+			20 = { block_bureau_change = yes }
+			60 = { }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = PER_majlis.34
+	title = PER_majlis.34.t
+	desc = PER_majlis.34.d
+	picture = GFX_iran_majles
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			OR = {
+				always = no
+				has_country_flag = PER_health_cool_down_2
+			}
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.34.a
+		log = "[GetDateText]: [This.GetName]: PER_majlis.34.a executed"
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_01
+			}
+			if = {
+				limit = {
+					has_idea = health_02
+				}
+				swap_ideas = {
+					remove_idea = health_02
+					add_idea = health_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_03
+				}
+				swap_ideas = {
+					remove_idea = health_03
+					add_idea = health_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_04
+				}
+				swap_ideas = {
+					remove_idea = health_04
+					add_idea = health_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_05
+				}
+				swap_ideas = {
+					remove_idea = health_05
+					add_idea = health_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_06
+				}
+				swap_ideas = {
+					remove_idea = health_06
+					add_idea = health_01
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_02
+			}
+			if = {
+				limit = {
+					has_idea = health_01
+				}
+				swap_ideas = {
+					remove_idea = health_01
+					add_idea = health_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_03
+				}
+				swap_ideas = {
+					remove_idea = health_03
+					add_idea = health_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_04
+				}
+				swap_ideas = {
+					remove_idea = health_04
+					add_idea = health_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_05
+				}
+				swap_ideas = {
+					remove_idea = health_05
+					add_idea = health_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_06
+				}
+				swap_ideas = {
+					remove_idea = health_06
+					add_idea = health_02
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_03
+			}
+			if = {
+				limit = {
+					has_idea = health_01
+				}
+				swap_ideas = {
+					remove_idea = health_01
+					add_idea = health_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_02
+				}
+				swap_ideas = {
+					remove_idea = health_02
+					add_idea = health_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_04
+				}
+				swap_ideas = {
+					remove_idea = health_04
+					add_idea = health_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_05
+				}
+				swap_ideas = {
+					remove_idea = health_05
+					add_idea = health_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_06
+				}
+				swap_ideas = {
+					remove_idea = health_06
+					add_idea = health_03
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_04
+			}
+			if = {
+				limit = {
+					has_idea = health_01
+				}
+				swap_ideas = {
+					remove_idea = health_01
+					add_idea = health_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_02
+				}
+				swap_ideas = {
+					remove_idea = health_02
+					add_idea = health_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_03
+				}
+				swap_ideas = {
+					remove_idea = health_03
+					add_idea = health_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_05
+				}
+				swap_ideas = {
+					remove_idea = health_05
+					add_idea = health_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_06
+				}
+				swap_ideas = {
+					remove_idea = health_06
+					add_idea = health_04
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_05
+			}
+			if = {
+				limit = {
+					has_idea = health_01
+				}
+				swap_ideas = {
+					remove_idea = health_01
+					add_idea = health_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_02
+				}
+				swap_ideas = {
+					remove_idea = health_02
+					add_idea = health_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_03
+				}
+				swap_ideas = {
+					remove_idea = health_03
+					add_idea = health_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_04
+				}
+				swap_ideas = {
+					remove_idea = health_04
+					add_idea = health_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_06
+				}
+				swap_ideas = {
+					remove_idea = health_06
+					add_idea = health_05
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_health_06
+			}
+			if = {
+				limit = {
+					has_idea = health_01
+				}
+				swap_ideas = {
+					remove_idea = health_01
+					add_idea = health_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_02
+				}
+				swap_ideas = {
+					remove_idea = health_02
+					add_idea = health_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_03
+				}
+				swap_ideas = {
+					remove_idea = health_03
+					add_idea = health_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_04
+				}
+				swap_ideas = {
+					remove_idea = health_04
+					add_idea = health_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = health_05
+				}
+				swap_ideas = {
+					remove_idea = health_05
+					add_idea = health_06
+				}
+			}
+		}
+		block_health_change = yes
+		clr_country_flag = PER_removed_health_01
+		clr_country_flag = PER_removed_health_02
+		clr_country_flag = PER_removed_health_03
+		clr_country_flag = PER_removed_health_04
+		clr_country_flag = PER_removed_health_05
+		clr_country_flag = PER_removed_health_06
+		set_country_flag = {
+			flag = PER_health_cool_down
+			days = 5
+			value = 1
+		}
+		set_country_flag = {
+			flag = PER_health_cool_down_2
+			days = 14
+			value = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.34.b
+		log = "[GetDateText]: [This.GetName]: PER_majlis.34.b executed"
+		set_country_flag = {
+			flag = PER_health_cool_down_2
+			days = 14
+			value = 1
+		}
+		set_temp_variable = { party_popularity_increase = -0.015 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		newline = yes
+		add_political_power = -25
+		newline = yes
+		random_list = {
+			20 = { block_police_change = yes }
+			20 = { block_defence_change = yes }
+			60 = { }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = PER_majlis.35
+	title = PER_majlis.35.t
+	desc = PER_majlis.35.d
+	picture = GFX_iran_majles
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			OR = {
+				always = no
+				has_country_flag = PER_social_cool_down_2
+			}
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.35.a
+		log = "[GetDateText]: [This.GetName]: PER_majlis.35.a executed"
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_01
+			}
+			if = {
+				limit = {
+					has_idea = social_02
+				}
+				swap_ideas = {
+					remove_idea = social_02
+					add_idea = social_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_03
+				}
+				swap_ideas = {
+					remove_idea = social_03
+					add_idea = social_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_04
+				}
+				swap_ideas = {
+					remove_idea = social_04
+					add_idea = social_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_05
+				}
+				swap_ideas = {
+					remove_idea = social_05
+					add_idea = social_01
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_06
+				}
+				swap_ideas = {
+					remove_idea = social_06
+					add_idea = social_01
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_02
+			}
+			if = {
+				limit = {
+					has_idea = social_01
+				}
+				swap_ideas = {
+					remove_idea = social_01
+					add_idea = social_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_03
+				}
+				swap_ideas = {
+					remove_idea = social_03
+					add_idea = social_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_04
+				}
+				swap_ideas = {
+					remove_idea = social_04
+					add_idea = social_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_05
+				}
+				swap_ideas = {
+					remove_idea = social_05
+					add_idea = social_02
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_06
+				}
+				swap_ideas = {
+					remove_idea = social_06
+					add_idea = social_02
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_03
+			}
+			if = {
+				limit = {
+					has_idea = social_01
+				}
+				swap_ideas = {
+					remove_idea = social_01
+					add_idea = social_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_02
+				}
+				swap_ideas = {
+					remove_idea = social_02
+					add_idea = social_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_04
+				}
+				swap_ideas = {
+					remove_idea = social_04
+					add_idea = social_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_05
+				}
+				swap_ideas = {
+					remove_idea = social_05
+					add_idea = social_03
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_06
+				}
+				swap_ideas = {
+					remove_idea = social_06
+					add_idea = social_03
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_04
+			}
+			if = {
+				limit = {
+					has_idea = social_01
+				}
+				swap_ideas = {
+					remove_idea = social_01
+					add_idea = social_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_02
+				}
+				swap_ideas = {
+					remove_idea = social_02
+					add_idea = social_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_03
+				}
+				swap_ideas = {
+					remove_idea = social_03
+					add_idea = social_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_05
+				}
+				swap_ideas = {
+					remove_idea = social_05
+					add_idea = social_04
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_06
+				}
+				swap_ideas = {
+					remove_idea = social_06
+					add_idea = social_04
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_05
+			}
+			if = {
+				limit = {
+					has_idea = social_01
+				}
+				swap_ideas = {
+					remove_idea = social_01
+					add_idea = social_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_02
+				}
+				swap_ideas = {
+					remove_idea = social_02
+					add_idea = social_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_03
+				}
+				swap_ideas = {
+					remove_idea = social_03
+					add_idea = social_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_04
+				}
+				swap_ideas = {
+					remove_idea = social_04
+					add_idea = social_05
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_06
+				}
+				swap_ideas = {
+					remove_idea = social_06
+					add_idea = social_05
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_country_flag = PER_removed_social_06
+			}
+			if = {
+				limit = {
+					has_idea = social_01
+				}
+				swap_ideas = {
+					remove_idea = social_01
+					add_idea = social_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_02
+				}
+				swap_ideas = {
+					remove_idea = social_02
+					add_idea = social_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_03
+				}
+				swap_ideas = {
+					remove_idea = social_03
+					add_idea = social_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_04
+				}
+				swap_ideas = {
+					remove_idea = social_04
+					add_idea = social_06
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = social_05
+				}
+				swap_ideas = {
+					remove_idea = social_05
+					add_idea = social_06
+				}
+			}
+		}
+		block_social_change = yes
+		clr_country_flag = PER_removed_social_01
+		clr_country_flag = PER_removed_social_02
+		clr_country_flag = PER_removed_social_03
+		clr_country_flag = PER_removed_social_04
+		clr_country_flag = PER_removed_social_05
+		clr_country_flag = PER_removed_social_06
+		set_country_flag = {
+			flag = PER_social_cool_down
+			days = 5
+			value = 1
+		}
+		set_country_flag = {
+			flag = PER_social_cool_down_2
+			days = 14
+			value = 1
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	
+	option = {
+		name = PER_majlis.35.b
+		log = "[GetDateText]: [This.GetName]: PER_majlis.35.b executed"
+		set_country_flag = {
+			flag = PER_social_cool_down_2
+			days = 14
+			value = 1
+		}
+		set_temp_variable = { party_popularity_increase = -0.015 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		newline = yes
+		add_political_power = -25
+		newline = yes
+		random_list = {
+			20 = { block_police_change = yes }
+			20 = { block_defence_change = yes }
+			60 = { }
+		}
+		ai_chance = { base = 1 }
+	}
+}

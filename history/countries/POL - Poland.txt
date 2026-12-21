@@ -1,0 +1,117 @@
+capital = 48
+set_variable = { cash = 1 }
+set_variable = { debt = -365 }
+
+set_variable = { corruption_value = 40 } 
+set_variable = { criminality_value = 10 }
+
+recruit_character = POL_bronislaw_komorowski
+recruit_character = POL_andrzej_duda
+recruit_character = POL_karol_nawrocki
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело POL; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.75 }
+set_variable = { gdp_per_capita = 16.178 }
+set_variable = { domestic_influence_amount = 300 }
+set_variable = { debt = 225.9 }
+set_variable = { treasury = 43 }
+set_variable = { corporate_tax_rate = 30 }
+set_variable = { population_tax_rate = 22 }
+set_variable = { int_investments = 0 }
+set_variable = { inflation_rate_var = 0.07154 }
+set_variable = { cb_policy_rate = 17 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	extensive_maintenance
+	us_dollar
+	strong_regulations
+	stable_growth
+	corruption_level_07
+	international_bankers
+	the_clergy
+	farmers
+	bureau_03
+	defence_02
+	police_02
+	edu_03
+	health_03
+	social_04
+	semi_consumption_economy
+	partial_draft_army
+	volunteer_women
+	intervention_limited_interventionism
+	officer_international_education
+	christian
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = liberal_democracy
+		last_election = "2010.02.07"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	add_ideas = {
+		POL_rapid_economy
+		POL_catholic_nation
+		POL_fast_es_eco
+		POL_eastern_NATO_shield
+		POL_political_polarization
+		POL_EU_subsidies
+		POL_eastern_neighbor_concerns
+		volunteer_only
+		# free_trade # торгівля — закон MD
+		civilian_economy
+}
+
+	set_popularities = {
+		liberal_democracy = 8
+		conservatism_democracy = 30
+		social_democracy = 11
+		nationalism = 33
+		communism = 1
+		autoritarian_democracy = 17
+	}
+}

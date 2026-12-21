@@ -1,0 +1,7 @@
+# «Слуга народу»: реальний вплив курсу гривні (UAH/USD) на економіку й стабільність.
+sn_uah_modifier = {
+	icon = GFX_idea_sn_uah
+	stability_factor = sn_uah_stab_mod
+	interest_rate_multiplier_modifier = sn_uah_int_mod
+	consumer_goods_factor = sn_uah_cg_mod
+}

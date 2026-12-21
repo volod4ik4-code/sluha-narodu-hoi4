@@ -1,0 +1,71 @@
+# Ідеї MD, на які посилається економіка (з ideas/Iraqi.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		IRQ_expulsion_of_foreigners_idea = {
+
+			picture = revolutionary_army
+			cancel = {
+				NOT = {
+					neutrality_neutral_communism_are_in_power = yes
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = IRQ_iranian_influence_hurt2_TT
+				custom_modifier_tooltip = IRQ_american_influence_hurt_TT
+			}
+		}
+		IRQ_expulsion_of_iranian_idea = {
+
+			picture = helmet_iran_red
+			cancel = {
+				NOT = {
+					neutrality_neutral_communism_are_in_power = yes
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = IRQ_iranian_influence_hurt_TT
+			}
+		}
+		IRQ_mosque_income_idea = {
+
+			picture = ISR_allqsa
+			cancel = {
+				NOT = {
+					nationalist_fascist_are_in_power = yes
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = additional_income_IRQ_mosque_income_TT
+			}
+		}
+		IRQ_party_coffers = {
+
+			picture = low_popular_support
+			modifier = {
+				custom_modifier_tooltip = additional_income_IRQ_party_coffers_1
+			}
+		}
+		IRQ_party_coffers2 = {
+
+			name = IRQ_party_coffers
+			picture = war
+			modifier = {
+				civilian_factories_productivity = 0.10
+				offices_productivity = 0.10
+				civilian_industry_tax_modifier = 0.10
+				custom_modifier_tooltip = additional_income_IRQ_party_coffers_2
+			}
+		}
+		IRQ_party_coffers3 = {
+
+			picture = low_popular_support3
+			name = IRQ_party_coffers
+			modifier = {
+				civilian_factories_productivity = 0.10
+				offices_productivity = 0.10
+				civilian_industry_tax_modifier = 0.10
+				custom_modifier_tooltip = additional_income_IRQ_party_coffers_1
+			}
+		}
+	}
+}

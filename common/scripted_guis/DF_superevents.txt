@@ -1,0 +1,71 @@
+scripted_gui = {
+
+	sp_event_window = {
+		window_name = "sp_event_window"
+		context_type = player_context
+
+		visible = {
+			has_global_flag = Visbile_sp_events
+		}
+		
+		triggers = {
+			superevents_start_of_ato_visible = {
+				has_global_flag = Start_of_ATO_SP
+			}
+			superevents_separatist_victory_visible = {
+				has_global_flag = separatist_victory_SP
+			}
+			superevents_ukraine_victory_against_separatists_visible = {
+				has_global_flag = ukraine_victory_against_separatists_SP
+			}
+			superevents_yanukovich_overthrow_visible = {
+				has_global_flag = yanukovich_overthrow_SP
+			}
+			superevents_special_millitary_operation_visible = {
+				has_global_flag = special_military_operation_SP
+			}
+			superevents_start_of_civil_war_in_ukraine_visible = {
+				has_global_flag = start_of_civil_war_in_ukraine_SP
+			}			
+		}
+		
+		############
+		###BUTTON###
+		############
+		
+		effects = {
+			sp_event_close_button_click = {
+				clr_global_flag = Visbile_sp_events
+				
+				if = {
+					limit = { has_global_flag = Start_of_ATO_SP }
+					clr_global_flag = Start_of_ATO_SP
+				}
+				if = {
+					limit = { has_global_flag = separatist_victory_SP }
+					clr_global_flag = separatist_victory_SP
+				}
+				if = {
+					limit = { has_global_flag = ukraine_victory_against_separatists_SP }
+					clr_global_flag = ukraine_victory_against_separatists_SP
+				}
+				if = {
+					limit = { has_global_flag = yanukovich_overthrow_SP }
+					clr_global_flag = yanukovich_overthrow_SP
+				}
+				if = {
+					limit = { has_global_flag = special_military_operation_SP }
+					clr_global_flag = special_military_operation_SP
+				}				
+				if = {
+					limit = { has_global_flag = start_of_civil_war_in_ukraine_SP }
+					clr_global_flag = start_of_civil_war_in_ukraine_SP
+				}				
+			
+				
+				
+
+			}
+		}
+	}
+}

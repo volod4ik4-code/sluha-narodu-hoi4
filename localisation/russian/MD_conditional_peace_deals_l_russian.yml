@@ -1,0 +1,7 @@
+﻿l_russian:
+ CPD_war_reparations_payer:0 "Воєнні репарації (Виплата)"
+ CPD_war_reparations_payer_desc:0 "Унаслідок мирної угоди ми виплачуємо воєнні репарації. Щотижневий грошовий переказ відображається як додаткові витрати в нашому бюджеті протягом §Y1 року§!."
+ CPD_war_reparations_receiver:0 "Воєнні репарації (Отримання)"
+ CPD_war_reparations_receiver_desc:0 "Унаслідок мирної угоди ми отримуємо воєнні репарації. Щотижневий грошовий переказ відображається як додатковий дохід у нашому бюджеті протягом §Y1 року§!."
+ additional_expense_war_reparations_tt:0 "$$[?CPD_reparations_weekly|-3] від §YВоєнних репарацій§!\n"
+ additional_income_war_reparations_tt:0 "$$[?CPD_reparations_weekly|+3] від §YВоєнних репарацій§!\n"

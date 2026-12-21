@@ -1,0 +1,212 @@
+guiTypes = {
+	# кнопка в правому стовпчику (1920x1080: над прицілом театрів, x ~1860, y ~708)
+	containerWindowType = {
+		name = "SN_rada_button_window"
+		position = { x = -66 y = -388 }
+		size = { width = 66 height = 66 }
+		orientation = LOWER_RIGHT
+		buttonType = {
+			name = "SN_rada_open"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sn_rada_button"
+			pdx_tooltip = "SN_RADA_BUTTON_TT"
+			clicksound = click_default
+		}
+	}
+
+	# ВКЛАДКА 1: Склад Верховної Ради (півколо + фракції)
+	containerWindowType = {
+		name = "SN_rada_window"
+		position = { x = -488 y = -298 }
+		orientation = center
+		size = { width = 976 height = 597 }
+		moveable = yes
+		click_to_front = yes
+		iconType = { name = "sn_rada_bg" spriteType = "GFX_sn_rada_bg" position = { x = 0 y = 0 } }
+		instantTextboxType = { name = "sn_rada_title" position = { x = 264 y = 9 } font = "hoi_24header" text = "SN_RADA_TITLE" maxWidth = 448 maxHeight = 30 format = centre fixedsize = yes }
+		buttonType = { name = "sn_rada_tab_parl_btn" position = { x = 88 y = 6 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RADA_TAB_PARL" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RADA_TAB_PARL_TT" clicksound = click_default }
+		buttonType = { name = "sn_rada_tab_budg_btn" position = { x = 718 y = 6 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RADA_TAB_BUDG" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RADA_TAB_BUDG_TT" clicksound = click_default }
+		buttonType = { name = "SN_rada_close" position = { x = 936 y = 6 } quadTextureSprite = "GFX_closebutton" shortcut = "ESCAPE" clicksound = click_close }
+
+		# ліва панель: будівля й голова Ради
+		iconType = { name = "sn_rada_lpanel" spriteType = "GFX_sn_rada_panel" position = { x = 88 y = 52 } }
+		iconType = { name = "sn_rada_building" spriteType = "GFX_sn_rada_building" position = { x = 93 y = 60 } scale = 0.3 }
+		instantTextboxType = { name = "sn_rada_sp_t" position = { x = 88 y = 172 } font = "hoi_16mbs" text = "SN_RADA_SPEAKER_T" maxWidth = 130 maxHeight = 36 format = centre }
+		instantTextboxType = { name = "sn_rada_sp" position = { x = 88 y = 214 } font = "hoi_18mbs" text = "SN_RADA_SPEAKER" maxWidth = 130 maxHeight = 20 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rada_sp_p" position = { x = 88 y = 236 } font = "hoi_16mbs" text = "SN_RADA_SPEAKER_P" maxWidth = 130 maxHeight = 18 format = centre fixedsize = yes }
+
+		# права панель: Президент і олігархи
+		iconType = { name = "sn_rada_rpanel" spriteType = "GFX_sn_rada_panel" position = { x = 758 y = 52 } }
+		instantTextboxType = { name = "sn_rada_pr_t" position = { x = 758 y = 64 } font = "hoi_16mbs" text = "SN_RADA_PRES_T" maxWidth = 130 maxHeight = 18 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rada_pr" position = { x = 758 y = 84 } font = "hoi_24header" text = "SN_RADA_PRES" maxWidth = 130 maxHeight = 26 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rada_note" position = { x = 766 y = 124 } font = "hoi_16mbs" text = "SN_RADA_NOTE" maxWidth = 114 maxHeight = 170 format = centre }
+
+		# півколо
+		containerWindowType = {
+			name = "sn_rada_semicircle"
+			position = { x = 218 y = 43 }
+			size = { width = 550 height = 280 }
+			gridboxtype = {
+				name = "sn_rada_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 100%% height = 0 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+			}
+		}
+		instantTextboxType = { name = "sn_rada_total" position = { x = 383 y = 232 } font = "hoi_36header" text = "SN_RADA_TOTAL" maxWidth = 200 maxHeight = 40 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rada_total_sub" position = { x = 383 y = 274 } font = "hoi_16mbs" text = "SN_RADA_TOTAL_SUB" maxWidth = 200 maxHeight = 18 format = centre fixedsize = yes }
+
+		# смуга розподілу місць і межа більшості (226)
+		containerWindowType = {
+			name = "sn_rada_bar"
+			position = { x = 263 y = 332 }
+			size = { width = 450 height = 16 }
+			gridboxtype = {
+				name = "sn_rada_bar_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 100%% height = 0 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+			}
+		}
+		iconType = { name = "sn_rada_marker" spriteType = "GFX_sn_rada_marker" position = { x = 488 y = 328 } }
+		instantTextboxType = { name = "sn_rada_maj" position = { x = 338 y = 356 } font = "hoi_16mbs" text = "SN_RADA_MAJ" maxWidth = 300 maxHeight = 18 format = centre fixedsize = yes }
+
+		# фракції
+		instantTextboxType = { name = "sn_rada_fr" position = { x = 178 y = 390 } font = "hoi_18mbs" text = "SN_RADA_FACTIONS" maxWidth = 300 maxHeight = 20 fixedsize = yes }
+		iconType = { name = "sn_rada_row1" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 418 } pdx_tooltip = "SN_RADA_TT1" }
+		iconType = { name = "sn_rada_lg1" spriteType = "GFX_sn_rada_legend" frame = 1 position = { x = 188 y = 424 } pdx_tooltip = "SN_RADA_TT1" }
+		instantTextboxType = { name = "sn_rada_n1" position = { x = 214 y = 423 } font = "hoi_18mbs" text = "SN_RADA_N1" maxWidth = 150 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_RADA_TT1" }
+		instantTextboxType = { name = "sn_rada_l1" position = { x = 370 y = 425 } font = "hoi_16mbs" text = "SN_RADA_L1" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_RADA_TT1" }
+		instantTextboxType = { name = "sn_rada_s1" position = { x = 650 y = 425 } font = "hoi_16mbs" text = "SN_RADA_S1" maxWidth = 140 maxHeight = 18 fixedsize = yes format = right pdx_tooltip = "SN_RADA_TT1" }
+		iconType = { name = "sn_rada_row2" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 451 } pdx_tooltip = "SN_RADA_TT2" }
+		iconType = { name = "sn_rada_lg2" spriteType = "GFX_sn_rada_legend" frame = 2 position = { x = 188 y = 457 } pdx_tooltip = "SN_RADA_TT2" }
+		instantTextboxType = { name = "sn_rada_n2" position = { x = 214 y = 456 } font = "hoi_18mbs" text = "SN_RADA_N2" maxWidth = 150 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_RADA_TT2" }
+		instantTextboxType = { name = "sn_rada_l2" position = { x = 370 y = 458 } font = "hoi_16mbs" text = "SN_RADA_L2" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_RADA_TT2" }
+		instantTextboxType = { name = "sn_rada_s2" position = { x = 650 y = 458 } font = "hoi_16mbs" text = "SN_RADA_S2" maxWidth = 140 maxHeight = 18 fixedsize = yes format = right pdx_tooltip = "SN_RADA_TT2" }
+		iconType = { name = "sn_rada_row3" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 484 } pdx_tooltip = "SN_RADA_TT3" }
+		iconType = { name = "sn_rada_lg3" spriteType = "GFX_sn_rada_legend" frame = 3 position = { x = 188 y = 490 } pdx_tooltip = "SN_RADA_TT3" }
+		instantTextboxType = { name = "sn_rada_n3" position = { x = 214 y = 489 } font = "hoi_18mbs" text = "SN_RADA_N3" maxWidth = 150 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_RADA_TT3" }
+		instantTextboxType = { name = "sn_rada_l3" position = { x = 370 y = 491 } font = "hoi_16mbs" text = "SN_RADA_L3" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_RADA_TT3" }
+		instantTextboxType = { name = "sn_rada_s3" position = { x = 650 y = 491 } font = "hoi_16mbs" text = "SN_RADA_S3" maxWidth = 140 maxHeight = 18 fixedsize = yes format = right pdx_tooltip = "SN_RADA_TT3" }
+		iconType = { name = "sn_rada_row4" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 517 } pdx_tooltip = "SN_RADA_TT4" }
+		iconType = { name = "sn_rada_lg4" spriteType = "GFX_sn_rada_legend" frame = 4 position = { x = 188 y = 523 } pdx_tooltip = "SN_RADA_TT4" }
+		instantTextboxType = { name = "sn_rada_n4" position = { x = 214 y = 522 } font = "hoi_18mbs" text = "SN_RADA_N4" maxWidth = 150 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_RADA_TT4" }
+		instantTextboxType = { name = "sn_rada_l4" position = { x = 370 y = 524 } font = "hoi_16mbs" text = "SN_RADA_L4" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_RADA_TT4" }
+		instantTextboxType = { name = "sn_rada_s4" position = { x = 650 y = 524 } font = "hoi_16mbs" text = "SN_RADA_S4" maxWidth = 140 maxHeight = 18 fixedsize = yes format = right pdx_tooltip = "SN_RADA_TT4" }
+		iconType = { name = "sn_rada_row5" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 550 } pdx_tooltip = "SN_RADA_TT5" }
+		iconType = { name = "sn_rada_lg5" spriteType = "GFX_sn_rada_legend" frame = 5 position = { x = 188 y = 556 } pdx_tooltip = "SN_RADA_TT5" }
+		instantTextboxType = { name = "sn_rada_n5" position = { x = 214 y = 555 } font = "hoi_18mbs" text = "SN_RADA_N5" maxWidth = 150 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_RADA_TT5" }
+		instantTextboxType = { name = "sn_rada_l5" position = { x = 370 y = 557 } font = "hoi_16mbs" text = "SN_RADA_L5" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_RADA_TT5" }
+		instantTextboxType = { name = "sn_rada_s5" position = { x = 650 y = 557 } font = "hoi_16mbs" text = "SN_RADA_S5" maxWidth = 140 maxHeight = 18 fixedsize = yes format = right pdx_tooltip = "SN_RADA_TT5" }
+	}
+
+	# ВКЛАДКА 2: Бюджет і витрати (закони MD + голосування в Раді)
+	containerWindowType = {
+		name = "SN_rada_budget_window"
+		position = { x = -488 y = -298 }
+		orientation = center
+		size = { width = 976 height = 597 }
+		moveable = yes
+		click_to_front = yes
+		iconType = { name = "sn_rada_bg" spriteType = "GFX_sn_rada_bg" position = { x = 0 y = 0 } }
+		instantTextboxType = { name = "sn_rada_title" position = { x = 264 y = 9 } font = "hoi_24header" text = "SN_RADA_TITLE" maxWidth = 448 maxHeight = 30 format = centre fixedsize = yes }
+		buttonType = { name = "sn_rada_tab_parl_btn" position = { x = 88 y = 6 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RADA_TAB_PARL" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RADA_TAB_PARL_TT" clicksound = click_default }
+		buttonType = { name = "sn_rada_tab_budg_btn" position = { x = 718 y = 6 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RADA_TAB_BUDG" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RADA_TAB_BUDG_TT" clicksound = click_default }
+		buttonType = { name = "SN_rada_close" position = { x = 936 y = 6 } quadTextureSprite = "GFX_closebutton" shortcut = "ESCAPE" clicksound = click_close }
+
+		instantTextboxType = { name = "sn_rada_budg_hdr" position = { x = 88 y = 54 } font = "hoi_20bs" text = "SN_RADA_BUDG_HDR" maxWidth = 800 maxHeight = 24 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rada_budg_sum" position = { x = 88 y = 78 } font = "hoi_16mbs" text = "SN_RADA_BUDG_SUM" maxWidth = 800 maxHeight = 20 format = centre fixedsize = yes }
+
+		# 1. Оборона
+		iconType = { name = "sn_rb_row_mil" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 106 } pdx_tooltip = "sn_bill_mil_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_mil" position = { x = 190 y = 111 } font = "hoi_18mbs" text = "SN_RB_LBL_MIL" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_mil_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_mil" position = { x = 368 y = 112 } font = "hoi_16mbs" text = "SN_RB_LVL_MIL" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_mil_desc" }
+		instantTextboxType = { name = "sn_rb_cost_mil" position = { x = 600 y = 112 } font = "hoi_16mbs" text = "SN_RB_COST_MIL" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_mil_desc" }
+		buttonType = { name = "sn_rb_minus_mil" position = { x = 724 y = 109 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_MIL_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_mil" position = { x = 760 y = 109 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_MIL_TT" clicksound = click_default }
+
+		# 2. Державний апарат
+		iconType = { name = "sn_rb_row_bur" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 142 } pdx_tooltip = "sn_bill_bur_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_bur" position = { x = 190 y = 147 } font = "hoi_18mbs" text = "SN_RB_LBL_BUR" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_bur_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_bur" position = { x = 368 y = 148 } font = "hoi_16mbs" text = "SN_RB_LVL_BUR" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_bur_desc" }
+		instantTextboxType = { name = "sn_rb_cost_bur" position = { x = 600 y = 148 } font = "hoi_16mbs" text = "SN_RB_COST_BUR" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_bur_desc" }
+		buttonType = { name = "sn_rb_minus_bur" position = { x = 724 y = 145 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_BUR_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_bur" position = { x = 760 y = 145 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_BUR_TT" clicksound = click_default }
+
+		# 3. Освіта
+		iconType = { name = "sn_rb_row_edu" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 178 } pdx_tooltip = "sn_bill_edu_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_edu" position = { x = 190 y = 183 } font = "hoi_18mbs" text = "SN_RB_LBL_EDU" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_edu_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_edu" position = { x = 368 y = 184 } font = "hoi_16mbs" text = "SN_RB_LVL_EDU" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_edu_desc" }
+		instantTextboxType = { name = "sn_rb_cost_edu" position = { x = 600 y = 184 } font = "hoi_16mbs" text = "SN_RB_COST_EDU" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_edu_desc" }
+		buttonType = { name = "sn_rb_minus_edu" position = { x = 724 y = 181 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_EDU_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_edu" position = { x = 760 y = 181 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_EDU_TT" clicksound = click_default }
+
+		# 4. Охорона здоров'я
+		iconType = { name = "sn_rb_row_health" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 214 } pdx_tooltip = "sn_bill_health_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_health" position = { x = 190 y = 219 } font = "hoi_18mbs" text = "SN_RB_LBL_HEALTH" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_health_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_health" position = { x = 368 y = 220 } font = "hoi_16mbs" text = "SN_RB_LVL_HEALTH" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_health_desc" }
+		instantTextboxType = { name = "sn_rb_cost_health" position = { x = 600 y = 220 } font = "hoi_16mbs" text = "SN_RB_COST_HEALTH" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_health_desc" }
+		buttonType = { name = "sn_rb_minus_health" position = { x = 724 y = 217 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_HEALTH_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_health" position = { x = 760 y = 217 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_HEALTH_TT" clicksound = click_default }
+
+		# 5. Соціальний захист
+		iconType = { name = "sn_rb_row_soc" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 250 } pdx_tooltip = "sn_bill_soc_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_soc" position = { x = 190 y = 255 } font = "hoi_18mbs" text = "SN_RB_LBL_SOC" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_soc_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_soc" position = { x = 368 y = 256 } font = "hoi_16mbs" text = "SN_RB_LVL_SOC" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_soc_desc" }
+		instantTextboxType = { name = "sn_rb_cost_soc" position = { x = 600 y = 256 } font = "hoi_16mbs" text = "SN_RB_COST_SOC" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_soc_desc" }
+		buttonType = { name = "sn_rb_minus_soc" position = { x = 724 y = 253 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_SOC_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_soc" position = { x = 760 y = 253 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_SOC_TT" clicksound = click_default }
+
+		# 6. Правоохоронці
+		iconType = { name = "sn_rb_row_pol" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 286 } pdx_tooltip = "sn_bill_pol_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_pol" position = { x = 190 y = 291 } font = "hoi_18mbs" text = "SN_RB_LBL_POL" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_pol_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_pol" position = { x = 368 y = 292 } font = "hoi_16mbs" text = "SN_RB_LVL_POL" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_pol_desc" }
+		instantTextboxType = { name = "sn_rb_cost_pol" position = { x = 600 y = 292 } font = "hoi_16mbs" text = "SN_RB_COST_POL" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_pol_desc" }
+		buttonType = { name = "sn_rb_minus_pol" position = { x = 724 y = 289 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_POL_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_pol" position = { x = 760 y = 289 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_POL_TT" clicksound = click_default }
+
+		# 7. Формат медицини
+		iconType = { name = "sn_rb_row_hpriv" spriteType = "GFX_sn_rada_row" position = { x = 178 y = 322 } pdx_tooltip = "sn_bill_hpriv_desc" }
+		instantTextboxType = { name = "sn_rb_lbl_hpriv" position = { x = 190 y = 327 } font = "hoi_18mbs" text = "SN_RB_LBL_HPRIV" maxWidth = 175 maxHeight = 20 fixedsize = yes pdx_tooltip = "sn_bill_hpriv_desc" }
+		instantTextboxType = { name = "sn_rb_lvl_hpriv" position = { x = 368 y = 328 } font = "hoi_16mbs" text = "SN_RB_LVL_HPRIV" maxWidth = 230 maxHeight = 18 fixedsize = yes pdx_tooltip = "sn_bill_hpriv_desc" }
+		instantTextboxType = { name = "sn_rb_cost_hpriv" position = { x = 600 y = 328 } font = "hoi_16mbs" text = "SN_RB_COST_HPRIV" maxWidth = 114 maxHeight = 18 format = right fixedsize = yes pdx_tooltip = "sn_bill_hpriv_desc" }
+		buttonType = { name = "sn_rb_minus_hpriv" position = { x = 724 y = 325 } quadTextureSprite = "GFX_sn_econ_minus" pdx_tooltip = "SN_RB_MINUS_HPRIV_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_plus_hpriv" position = { x = 760 y = 325 } quadTextureSprite = "GFX_sn_econ_plus" pdx_tooltip = "SN_RB_PLUS_HPRIV_TT" clicksound = click_default }
+
+		# Нижні віджети А: коли немає активного законопроєкту (прямі leaf-віджети з _visible)
+		instantTextboxType = { name = "sn_rb_idle_title" position = { x = 178 y = 382 } font = "hoi_20bs" text = "SN_RB_IDLE_TITLE" maxWidth = 620 maxHeight = 24 format = centre fixedsize = yes }
+		instantTextboxType = { name = "sn_rb_idle_desc" position = { x = 188 y = 414 } font = "hoi_16mbs" text = "SN_RB_IDLE_DESC" maxWidth = 600 maxHeight = 150 format = centre }
+
+		# Нижні віджети Б: коли законопроєкт на розгляді (прямі leaf-віджети з _visible)
+		instantTextboxType = { name = "sn_rb_act_title" position = { x = 178 y = 371 } font = "hoi_18mbs" text = "SN_RB_ACT_TITLE" maxWidth = 440 maxHeight = 24 fixedsize = yes }
+		buttonType = { name = "sn_rb_withdraw_btn" position = { x = 628 y = 366 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_WITHDRAW" buttonFont = "hoi_16mbs" pdx_tooltip = "sn_bill_withdraw_desc" clicksound = click_default }
+		instantTextboxType = { name = "sn_rb_act_votes" position = { x = 178 y = 400 } font = "hoi_18mbs" text = "SN_RB_ACT_VOTES" maxWidth = 620 maxHeight = 22 fixedsize = yes }
+		instantTextboxType = { name = "sn_rb_act_factions" position = { x = 178 y = 424 } font = "hoi_16mbs" text = "SN_RB_ACT_FACTIONS" maxWidth = 620 maxHeight = 20 fixedsize = yes }
+		instantTextboxType = { name = "sn_rb_act_factors" position = { x = 178 y = 446 } font = "hoi_16mbs" text = "SN_RB_ACT_FACTORS" maxWidth = 620 maxHeight = 20 fixedsize = yes }
+
+		buttonType = { name = "sn_rb_lobby_talks_btn" position = { x = 178 y = 478 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_TALKS" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_TALKS_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_lobby_envelopes_btn" position = { x = 403 y = 478 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_ENVELOPES" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_ENVELOPES_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_lobby_speech_btn" position = { x = 628 y = 478 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_SPEECH" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_SPEECH_TT" clicksound = click_default }
+
+		buttonType = { name = "sn_rb_lobby_oligarchs_btn" position = { x = 178 y = 518 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_OLIGARCHS" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_OLIGARCHS_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_lobby_rally_btn" position = { x = 403 y = 518 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_RALLY" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_RALLY_TT" clicksound = click_default }
+		buttonType = { name = "sn_rb_vote_now_btn" position = { x = 628 y = 518 } quadTextureSprite = "GFX_sn_econ_btn" buttonText = "SN_RB_BTN_VOTE_NOW" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_RB_BTN_VOTE_NOW_TT" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "sn_rada_seat"
+		position = { x = 0 y = 0 }
+		size = { width = 20 height = 20 }
+		iconType = { name = "sn_rada_seat_icon" spriteType = "GFX_sn_rada_dots" position = { x = 0 y = 0 } pdx_tooltip = "SN_RADA_SEAT_TT" }
+	}
+	containerWindowType = {
+		name = "sn_rada_bar_seg"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 16 }
+		iconType = { name = "sn_rada_bar_icon" spriteType = "GFX_sn_rada_bar" position = { x = 0 y = 0 } pdx_tooltip = "SN_RADA_SEAT_TT" }
+	}
+}

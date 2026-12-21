@@ -1,0 +1,220 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_agrarian_economy_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+AGRI_allocation_change_effect = {
+	add_to_variable = { agri_crop_allocation^crop_type = allocation_change }
+	clamp_variable = {
+		var = agri_crop_allocation^crop_type
+		min = 0
+		max = 1
+	}
+	custom_effect_tooltip = agri_allocation_change
+}
+
+AGRI_bank_basic_change = {
+	if = {
+		limit = {
+			check_variable = { AGRI_bank_delta > 0 }
+			check_variable = { AGRI_banked_changes_cash > 0 }
+		}
+		AGRI_clear_banked_variables = yes
+	}
+	add_to_variable = { AGRI_banked_changes_basic = AGRI_bank_delta }
+	set_temp_variable = { AGRI_bank_delta_inv = { value = AGRI_bank_delta  multiply = -1 } }
+	add_to_variable = { AGRI_banked_changes_cash = AGRI_bank_delta_inv }
+	AGRI_banked_changes_update_basic = yes
+}
+
+AGRI_bank_cash_change = {
+	if = {
+		limit = {
+			check_variable = { AGRI_bank_delta > 0 }
+			check_variable = { AGRI_banked_changes_basic > 0 }
+		}
+		AGRI_clear_banked_variables = yes
+	}
+	add_to_variable = { AGRI_banked_changes_cash = AGRI_bank_delta }
+	set_temp_variable = { AGRI_bank_delta_inv = { value = AGRI_bank_delta  multiply = -1 } }
+	add_to_variable = { AGRI_banked_changes_basic = AGRI_bank_delta_inv }
+	AGRI_banked_changes_update_cash = yes
+}
+
+AGRI_banked_changes_update_basic = {
+	set_variable = { AGRI_pp_cost = { value = AGRI_banked_changes_cash  multiply = 1000 } }
+	set_variable = { AGRI_pp_check = { value = AGRI_pp_cost  multiply = -1 } }
+}
+
+AGRI_banked_changes_update_cash = {
+	set_variable = { AGRI_pp_cost = { value = AGRI_banked_changes_basic  multiply = 1000 } }
+	set_variable = { AGRI_pp_check = { value = AGRI_pp_cost  multiply = -1 } }
+}
+
+AGRI_civil_war = {
+	if = {
+		limit = { FROM = { is_agrarian_economy = yes } }
+		set_variable = { ROOT.agri_crop_allocation^0 = FROM.agri_crop_allocation^0 }
+		set_variable = { ROOT.agri_crop_allocation^1 = FROM.agri_crop_allocation^1 }
+		set_variable = { ROOT.agri_crop_price^0 = FROM.agri_crop_price^0 }
+		set_variable = { ROOT.agri_crop_price^1 = FROM.agri_crop_price^1 }
+		AGRI_plant_the_seeds = yes
+	}
+}
+
+AGRI_clear_banked_variables = {
+	clear_variable = AGRI_banked_changes_basic
+	clear_variable = AGRI_banked_changes_cash
+	clear_variable = AGRI_pp_cost
+}
+
+AGRI_difficulty_settings = {
+	if = { limit = { is_ai = no }
+		if = {
+			limit = { difficulty < 1 }
+			add_to_variable = { agri_crop_price^0 = 10 }
+			add_to_variable = { agri_crop_price^1 = 15 }
+		}
+		if = {
+			limit = {
+				difficulty > 0
+				difficulty < 2
+			}
+			add_to_variable = { agri_crop_price^0 = 5 }
+			add_to_variable = { agri_crop_price^1 = 10 }
+		}
+		if = {
+			limit = {
+				difficulty > 2
+				difficulty < 4
+			}
+			add_to_variable = { agri_crop_price^0 = -5 }
+			add_to_variable = { agri_crop_price^1 = -10 }
+		}
+		if = {
+			limit = {
+				difficulty > 3
+				difficulty < 5
+			}
+			add_to_variable = { agri_crop_price^0 = -10 }
+			add_to_variable = { agri_crop_price^1 = -15 }
+		}
+	}
+	if = { limit = { is_ai = yes }
+		if = {
+			limit = {
+				difficulty > 2
+				difficulty < 4
+			}
+			add_to_variable = { agri_crop_price^0 = 5 }
+			add_to_variable = { agri_crop_price^1 = 10 }
+		}
+		if = {
+			limit = {
+				difficulty > 3
+				difficulty < 5
+			}
+			add_to_variable = { agri_crop_price^0 = 10 }
+			add_to_variable = { agri_crop_price^1 = 15 }
+		}
+	}
+	AGRI_update_math_variables = yes
+}
+
+AGRI_monthly_changes_math = {
+	set_variable = { AGRI_monthly_changes_basic = { value = AGRI_banked_changes_basic  multiply = 0.5 } }
+	set_variable = { AGRI_monthly_changes_cash = { value = AGRI_banked_changes_cash  multiply = 0.5 } }
+}
+
+AGRI_plant_the_seeds = {
+	if = { limit = { is_agrarian_economy = yes }
+		add_ideas = agrarian_economy
+		AGRI_difficulty_settings = yes
+	}
+}
+
+AGRI_plow_the_fields = {
+	if = { 
+		limit = {
+			OR = {
+				has_country_flag = agriculture_allocation_drift_basic
+				has_country_flag = agriculture_allocation_drift_cash
+			}
+		}
+		set_temp_variable = { allocation_change = AGRI_monthly_changes_basic }
+		set_temp_variable = { crop_type = 0 }
+		AGRI_allocation_change_effect = yes
+		set_temp_variable = { allocation_change = AGRI_monthly_changes_cash }
+		set_temp_variable = { crop_type = 1 }
+		AGRI_allocation_change_effect = yes
+	}
+}
+
+AGRI_price_change_all_crops = {
+	set_temp_variable = { crop_type = 0 }
+	AGRI_price_change_effect = yes
+	set_temp_variable = { crop_type = 1 }
+	AGRI_price_change_effect = yes
+}
+
+AGRI_price_change_effect = {
+	add_to_variable = { agri_crop_price^crop_type = price_change }
+	clamp_variable = {
+		var = agri_crop_price^crop_type
+		min = 0
+		max = 50
+	}
+	custom_effect_tooltip = agri_price_change
+}
+
+AGRI_protection_update = {
+	add_to_variable = { AGRI_protection = AGRI_protections_change }
+	custom_effect_tooltip = AGRI_protections_effect
+}
+
+AGRI_shift_crop_allocation = {
+	set_temp_variable = { crop_type = 0 }
+	AGRI_allocation_change_effect = yes
+	multiply_temp_variable = { allocation_change = -1 }
+	set_temp_variable = { crop_type = 1 }
+	AGRI_allocation_change_effect = yes
+}
+
+AGRI_spread_drought_extreme = {
+	every_neighbor_country = {
+		limit = { NOT = { check_variable = { PREV.influence_array^0 = THIS.id } } }
+		country_event = { id = AGRI_neighbour.3 days = 2 }
+	}
+	var:influence_array^0 = { country_event = { id = AGRI_influencer.3 days = 2 } }
+}
+
+AGRI_spread_drought_major = {
+	every_neighbor_country = {
+		limit = { NOT = { check_variable = { PREV.influence_array^0 = THIS.id } } }
+		country_event = { id = AGRI_neighbour.2 days = 2 }
+	}
+	var:influence_array^0 = { country_event = { id = AGRI_influencer.2 days = 2 } }
+}
+
+AGRI_spread_drought_minor = {
+	every_neighbor_country = {
+		limit = { NOT = { check_variable = { PREV.influence_array^0 = THIS.id } } }
+		country_event = { id = AGRI_neighbour.1 days = 2 }
+	}
+	var:influence_array^0 = { country_event = { id = AGRI_influencer.1 days = 2 } }
+}
+
+AGRI_update_math_variables = {
+	
+	set_variable = { basic_crop_output = { value = agriculture_workers  multiply = agri_crop_allocation^0 } }
+	set_variable = { cash_crop_output = { value = agriculture_workers  multiply = agri_crop_allocation^1 } }
+	
+	set_variable = { basic_crop_total_value = { value = basic_crop_output  multiply = agri_crop_price^0 } }
+	set_variable = { cash_crop_total_value = { value = cash_crop_output  multiply = agri_crop_price^1 } }
+	
+	set_variable = { combined_crop_value = { value = basic_crop_total_value  add = cash_crop_total_value  multiply = 1.85 } }
+	
+	set_variable = { yearly_harvest_value = { value = combined_crop_value  divide = { value = literacy_rate add = { value = literacy_rate equals = 0 } } } }
+	
+	set_variable = { weekly_harvest_billion = { value = yearly_harvest_value  multiply = 0.00019 } }
+	set_variable = { annual_harvest_display = { value = yearly_harvest_value  multiply = 0.1 } }
+	set_variable = { weekly_harvest_display = { value = yearly_harvest_value  multiply = 1.92308 } }
+}

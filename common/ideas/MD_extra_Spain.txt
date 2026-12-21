@@ -1,0 +1,32 @@
+# Ідеї MD, на які посилається економіка (з ideas/Spain.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		SPR_idea_tourist_industry_1 = {
+			name = SPR_idea_tourist_industry_1
+
+			picture = foreign_capital
+
+			modifier = {
+				custom_modifier_tooltip = SPR_idea_tourist_industry_1_tt
+			}
+		}
+		SPR_idea_tourist_industry_2 = {
+			name = SPR_idea_tourist_industry_1
+
+			picture = foreign_capital
+
+			modifier = {
+				custom_modifier_tooltip = SPR_idea_tourist_industry_2_tt
+			}
+		}
+		SPR_idea_tourist_industry_3 = {
+			name = SPR_idea_tourist_industry_1
+
+			picture = foreign_capital
+
+			modifier = {
+				custom_modifier_tooltip = SPR_idea_tourist_industry_3_tt
+			}
+		}
+	}
+}

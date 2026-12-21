@@ -1,0 +1,65 @@
+# Ідеї MD, на які посилається економіка (з ideas/tribute_ideas.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		tribute_idea_CHI = {
+
+			name = CHI_tribute
+			picture = international_treaty2
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = MDX
+				cic_to_target_factor = 0.2
+				extra_trade_to_target_factor = 0.2
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+		tribute_idea_ENG = {
+
+			name = ENG_tribute
+			picture = international_treaty2
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = MDX
+				cic_to_target_factor = 0.2
+				extra_trade_to_target_factor = 0.2
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+		tribute_idea_JAP = {
+
+			name = JAP_tribute
+			picture = international_treaty2
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = MDX
+				cic_to_target_factor = 0.2
+				extra_trade_to_target_factor = 0.2
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+		tribute_idea_RUS = {
+
+			name = RUS_tribute
+			picture = international_treaty2
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = RUS
+				cic_to_target_factor = 0.2
+				extra_trade_to_target_factor = 0.2
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+		tribute_idea_SOV = {
+
+			name = SOV_tribute
+			picture = international_treaty2
+			allowed_civil_war = { always = yes }
+			targeted_modifier = {
+				tag = RUS
+				cic_to_target_factor = 0.2
+				extra_trade_to_target_factor = 0.2
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+	}
+}

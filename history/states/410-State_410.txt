@@ -1,0 +1,37 @@
+state = { 
+	id = 410 
+	name = "STATE_410" 
+	manpower = 188095 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 1 
+	
+	resources = { coal = 32 } 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.029 } # MD
+		
+		victory_points = { 2612 2 }
+		victory_points = { 6343 25 }
+		victory_points = { 7176 2 }
+		victory_points = { 10345 2 }
+		victory_points = { 10502 3 }
+		victory_points = { 10915 10 }
+		victory_points = { 15665 2 }
+		victory_points = { 15736 20 }
+		victory_points = { 15761 10 }
+		victory_points = { 15821 2 }
+		victory_points = { 15854 2 }
+		victory_points = { 15858 15 }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 1728 2219 2612 2663 3225 4659 5320 6343 6353 6767 7176 7191 7777 8609 9457 9714 9878 9902 10155 10345 10502 10508 10676 10915 11348 11985 15580 15665 15683 15727 15731 15736 15750 15761 15762 15780 15796 15798 15812 15821 15827 15844 15849 15854 15858 15887 15903 }
+}

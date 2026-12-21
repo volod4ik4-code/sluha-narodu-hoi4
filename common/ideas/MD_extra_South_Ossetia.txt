@@ -1,0 +1,38 @@
+# Ідеї MD, на які посилається економіка (з ideas/South_Ossetia.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		SOO_Idea_Forestry_Development = {
+
+			picture = soo_lumber
+			modifier = {
+				custom_modifier_tooltip = SOO_Lumber_tt_focus
+			}
+		}
+		SOO_Raise_Import_Tariffs_idea = {
+
+			picture = trade
+			modifier = {
+				consumer_goods_factor = 0.04
+			}
+		}
+		SOO_Roki_tunnel_toll = {
+
+			picture = soo_rori_tunnel
+			modifier = {
+				consumer_goods_factor = 0.01
+			}
+		}
+		SOO_develop_turism = {
+
+			picture = tourism
+		}
+		SOO_help_ossetia = {
+
+			cancel = {
+				NOT = { country_exists = RUS }
+			}
+
+			picture = soo_russia_help_idea
+		}
+	}
+}

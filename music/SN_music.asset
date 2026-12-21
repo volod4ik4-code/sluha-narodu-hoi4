@@ -1,0 +1,37 @@
+music = {
+	name = "sn_ya_lyublyu"
+	file = "sn_ya_lyublyu.ogg"
+	volume = 0.9
+}
+
+# Головна тема меню й загрузки: пісня, яку дав користувач (лише для себе, не для Workshop)
+music = {
+	name = "maintheme"
+	file = "sn_menu_theme.ogg"
+	volume = 0.7
+}
+
+# Плейліст моду «Слуга народу» (лише для особистого користування, не для Workshop)
+music = {
+	name = "sn_leto_i_arbalety"
+	file = "playlist/sn_leto_i_arbalety.ogg"
+	volume = 0.75
+}
+
+music = {
+	name = "sn_sluha_narodu"
+	file = "playlist/sn_sluha_narodu.ogg"
+	volume = 0.75
+}
+
+music = {
+	name = "sn_nikogda_my_ne_budem_bratyami"
+	file = "playlist/sn_nikogda_my_ne_budem_bratyami.ogg"
+	volume = 0.75
+}
+
+music = {
+	name = "sn_vstavai_donbass"
+	file = "playlist/sn_vstavai_donbass.ogg"
+	volume = 0.75
+}

@@ -1,0 +1,60 @@
+bookmarks = {
+	bookmark = {
+		name = "SN_BOOKMARK_NAME"
+		desc = "SN_BOOKMARK_DESC"
+		date = 2015.11.16.12
+		picture = "GFX_2014_date"
+		default_country = UKR
+		default = yes
+
+		UKR = {
+			history = "SN_UKR_DESC"
+			ideology = conservatism_democracy
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+
+		POL = {
+			history = "POL_DW_DESC"
+			ideology = liberal_democracy
+			minor = yes
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		ROM = {
+			history = "ROM_DW_DESC"
+			ideology = liberal_democracy
+			minor = yes
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		MOL = {
+			history = "MOL_DW_DESC"
+			ideology = liberal_democracy
+			minor = yes
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+		BLR = {
+			history = "BLR_DW_DESC"
+			ideology = autoritarian_democracy
+			minor = yes
+			ideas = {
+			}
+			focuses = {
+			}
+		}
+
+		effect = {
+			randomize_weather = 12345
+		}
+	}
+}

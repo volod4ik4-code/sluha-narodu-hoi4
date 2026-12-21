@@ -1,0 +1,14 @@
+characters = {
+	anton_davidchenko = {
+		name = anton_davidchenko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_anton_davidchenko"
+			}
+		}
+		country_leader = {
+			ideology = autoritarian_democracy
+			traits = { }
+		}
+	}
+}

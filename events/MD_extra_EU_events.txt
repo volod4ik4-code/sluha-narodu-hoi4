@@ -1,0 +1,14 @@
+# Події MD, на які посилається економіка. Згенеровано md_port.py.
+add_namespace = EUevent
+country_event = {
+	id = EUevent.21
+	title = EUevent.21.t
+	desc = EUevent.21.d
+	picture = GFX_european_union_flag
+	is_triggered_only = yes
+
+	
+	option = {
+		name = EUevent.21.a
+	}
+}

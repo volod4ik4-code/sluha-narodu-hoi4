@@ -1,0 +1,11 @@
+﻿l_russian:
+ md_available_tech_slot_expansion:0 "§YДоступна комірка для дослідження§!"
+ md_idle_nuclear_reactors:0 "§RНеактивні ядерні реактори§!"
+ md_negative_eletricity:0 "§RДефіцит енергії§!"
+ md_negative_expected_administrative_spending:0 "§RДефіцит адміністративних витрат§!"
+ md_negative_expected_defense_spending:0 "§RСкорочення витрат на оборону§!"
+ md_negative_expected_education_spending:0 "§RСкорочення витрат на освіту§!"
+ md_negative_expected_healthcare_spending:0 "§RНестача фінансування охорони здоров'я§!"
+ md_negative_expected_police_spending:0 "§RДефіцит витрат на поліцію§!"
+ md_negative_expected_social_spending:0 "§RНестача соціальних витрат§!"
+ md_negative_nuclear_fuel:0 "§RДефіцит ядерного палива§!"

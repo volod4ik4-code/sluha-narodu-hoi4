@@ -1,0 +1,211 @@
+guiTypes = {
+	# верхня панель: скарбниця, баланс за тиждень, борг, корупція (на місці схованих панелей DF, x 1043..1457). Згенеровано economy_gen.py.
+	containerWindowType = {
+		name = "sn_econ_topbar"
+		position = { x = 1043 y = 4 }
+		size = { width = 414 height = 30 }
+		buttonType = { name = "sn_econ_tb1" position = { x = 0 y = 0 } spriteType = "GFX_sn_econ_tb_118" pdx_tooltip = "SN_ECON_TB_TREASURY_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_tb1_ico" spriteType = "GFX_sn_econ_ico_treasury" position = { x = 5 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "sn_econ_tb1_txt" position = { x = 26 y = 6 } font = "hoi_18mbs" text = "SN_ECON_TB_TREASURY" maxWidth = 88 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "sn_econ_tb2" position = { x = 122 y = 0 } spriteType = "GFX_sn_econ_tb_104" pdx_tooltip = "SN_ECON_TB_BALANCE_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_tb2_ico" spriteType = "GFX_sn_econ_ico_balance" position = { x = 127 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "sn_econ_tb2_txt" position = { x = 148 y = 6 } font = "hoi_18mbs" text = "SN_ECON_TB_BALANCE" maxWidth = 74 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "sn_econ_tb3" position = { x = 230 y = 0 } spriteType = "GFX_sn_econ_tb_96" pdx_tooltip = "SN_ECON_TB_DEBT_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_tb3_ico" spriteType = "GFX_sn_econ_ico_debt" position = { x = 235 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "sn_econ_tb3_txt" position = { x = 256 y = 6 } font = "hoi_18mbs" text = "SN_ECON_TB_DEBT" maxWidth = 66 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "sn_econ_tb4" position = { x = 330 y = 0 } spriteType = "GFX_sn_econ_tb_84" pdx_tooltip = "SN_ECON_TB_CORR_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_tb4_ico" spriteType = "GFX_sn_econ_ico_corruption" position = { x = 335 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "sn_econ_tb4_txt" position = { x = 356 y = 6 } font = "hoi_18mbs" text = "SN_ECON_TB_CORR" maxWidth = 54 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+	}
+	# вікно «Державний бюджет»
+	containerWindowType = {
+		name = "sn_econ_window"
+		position = { x = -500 y = -430 }
+		orientation = center
+		size = { width = 1000 height = 860 }
+		moveable = yes
+		click_to_front = yes
+		iconType = { name = "sn_econ_bg" spriteType = "GFX_sn_econ_bg" position = { x = 0 y = 0 } }
+		instantTextboxType = { name = "sn_econ_title" position = { x = 0 y = 9 } font = "hoi_24header" text = "SN_ECON_TITLE" maxWidth = 1000 maxHeight = 30 format = centre fixedsize = yes }
+		buttonType = { name = "sn_econ_close" position = { x = 960 y = 6 } quadTextureSprite = "GFX_closebutton" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "sn_econ_box0" spriteType = "GFX_sn_econ_box2" position = { x = 20 y = 50 } pdx_tooltip = "SN_ECON_GDP_TT" }
+		instantTextboxType = { name = "sn_econ_box0_l" position = { x = 20 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_GDP" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_GDP_TT" }
+		instantTextboxType = { name = "sn_econ_box0_v" position = { x = 20 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_GDP_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_GDP_TT" }
+		iconType = { name = "sn_econ_box1" spriteType = "GFX_sn_econ_box2" position = { x = 182 y = 50 } pdx_tooltip = "SN_ECON_GROWTH_TT" }
+		instantTextboxType = { name = "sn_econ_box1_l" position = { x = 182 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_GROWTH" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_GROWTH_TT" }
+		instantTextboxType = { name = "sn_econ_box1_v" position = { x = 182 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_GROWTH_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_GROWTH_TT" }
+		iconType = { name = "sn_econ_box2" spriteType = "GFX_sn_econ_box2" position = { x = 344 y = 50 } pdx_tooltip = "SN_ECON_TB_TREASURY_TT" }
+		instantTextboxType = { name = "sn_econ_box2_l" position = { x = 344 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_TREASURY" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_TREASURY_TT" }
+		instantTextboxType = { name = "sn_econ_box2_v" position = { x = 344 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_TREASURY_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_TREASURY_TT" }
+		iconType = { name = "sn_econ_box3" spriteType = "GFX_sn_econ_box2" position = { x = 506 y = 50 } pdx_tooltip = "SN_ECON_TB_BALANCE_TT" }
+		instantTextboxType = { name = "sn_econ_box3_l" position = { x = 506 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_BALANCE" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_BALANCE_TT" }
+		instantTextboxType = { name = "sn_econ_box3_v" position = { x = 506 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_BALANCE_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_BALANCE_TT" }
+		iconType = { name = "sn_econ_box4" spriteType = "GFX_sn_econ_box2" position = { x = 668 y = 50 } pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		instantTextboxType = { name = "sn_econ_box4_l" position = { x = 668 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_DEBT" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		instantTextboxType = { name = "sn_econ_box4_v" position = { x = 668 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_DEBT_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		iconType = { name = "sn_econ_box5" spriteType = "GFX_sn_econ_box2" position = { x = 830 y = 50 } pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_box5_l" position = { x = 830 y = 56 } font = "hoi_16mbs" text = "SN_ECON_BOX_INFL" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_box5_v" position = { x = 830 y = 76 } font = "hoi_24header" text = "SN_ECON_BOX_INFL_V" maxWidth = 150 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_h_rev" position = { x = 24 y = 116 } font = "hoi_18mbs" text = "SN_ECON_H_REV" maxWidth = 300 maxHeight = 20 fixedsize = yes }
+		instantTextboxType = { name = "sn_econ_h_rev1" position = { x = 200 y = 118 } font = "hoi_16mbs" text = "SN_ECON_H_LVL" maxWidth = 110 maxHeight = 18 fixedsize = yes }
+		instantTextboxType = { name = "sn_econ_h_rev2" position = { x = 320 y = 118 } font = "hoi_16mbs" text = "SN_ECON_H_SUM" maxWidth = 100 maxHeight = 18 fixedsize = yes }
+		instantTextboxType = { name = "sn_econ_h_exp" position = { x = 514 y = 116 } font = "hoi_18mbs" text = "SN_ECON_H_EXP" maxWidth = 300 maxHeight = 20 fixedsize = yes }
+		instantTextboxType = { name = "sn_econ_h_exp1" position = { x = 690 y = 118 } font = "hoi_16mbs" text = "SN_ECON_H_LVL" maxWidth = 110 maxHeight = 18 fixedsize = yes }
+		instantTextboxType = { name = "sn_econ_h_exp2" position = { x = 810 y = 118 } font = "hoi_16mbs" text = "SN_ECON_H_SUM" maxWidth = 100 maxHeight = 18 fixedsize = yes }
+		iconType = { name = "sn_econ_r_corp" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 140 } pdx_tooltip = "SN_ECON_TT_CORP" }
+		instantTextboxType = { name = "sn_econ_n_corp" position = { x = 30 y = 145 } font = "hoi_18mbs" text = "SN_ECON_N_CORP" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_CORP" }
+		instantTextboxType = { name = "sn_econ_l_corp" position = { x = 200 y = 145 } font = "hoi_18mbs" text = "SN_ECON_L_CORP" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_CORP" }
+		instantTextboxType = { name = "sn_econ_a_corp" position = { x = 320 y = 145 } font = "hoi_18mbs" text = "SN_ECON_A_CORP" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_CORP" }
+		buttonType = { name = "sn_p_corp_minus" position = { x = 424 y = 142 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_CORP_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_corp_plus" position = { x = 456 y = 142 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_CORP_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_popr" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 168 } pdx_tooltip = "SN_ECON_TT_POPR" }
+		instantTextboxType = { name = "sn_econ_n_popr" position = { x = 30 y = 173 } font = "hoi_18mbs" text = "SN_ECON_N_POPR" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POPR" }
+		instantTextboxType = { name = "sn_econ_l_popr" position = { x = 200 y = 173 } font = "hoi_18mbs" text = "SN_ECON_L_POPR" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POPR" }
+		instantTextboxType = { name = "sn_econ_a_popr" position = { x = 320 y = 173 } font = "hoi_18mbs" text = "SN_ECON_A_POPR" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POPR" }
+		buttonType = { name = "sn_p_popr_minus" position = { x = 424 y = 170 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_POPR_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_popr_plus" position = { x = 456 y = 170 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_POPR_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_exp" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 196 } pdx_tooltip = "SN_ECON_TT_EXP" }
+		instantTextboxType = { name = "sn_econ_n_exp" position = { x = 30 y = 201 } font = "hoi_18mbs" text = "SN_ECON_N_EXP" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXP" }
+		instantTextboxType = { name = "sn_econ_l_exp" position = { x = 200 y = 201 } font = "hoi_18mbs" text = "SN_ECON_L_EXP" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXP" }
+		instantTextboxType = { name = "sn_econ_a_exp" position = { x = 320 y = 201 } font = "hoi_18mbs" text = "SN_ECON_A_EXP" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXP" }
+		iconType = { name = "sn_econ_r_erev" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 224 } pdx_tooltip = "SN_ECON_TT_EREV" }
+		instantTextboxType = { name = "sn_econ_n_erev" position = { x = 30 y = 229 } font = "hoi_18mbs" text = "SN_ECON_N_EREV" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EREV" }
+		instantTextboxType = { name = "sn_econ_l_erev" position = { x = 200 y = 229 } font = "hoi_18mbs" text = "SN_ECON_L_EREV" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EREV" }
+		instantTextboxType = { name = "sn_econ_a_erev" position = { x = 320 y = 229 } font = "hoi_18mbs" text = "SN_ECON_A_EREV" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EREV" }
+		iconType = { name = "sn_econ_r_frev" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 252 } pdx_tooltip = "SN_ECON_TT_FREV" }
+		instantTextboxType = { name = "sn_econ_n_frev" position = { x = 30 y = 257 } font = "hoi_18mbs" text = "SN_ECON_N_FREV" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FREV" }
+		instantTextboxType = { name = "sn_econ_l_frev" position = { x = 200 y = 257 } font = "hoi_18mbs" text = "SN_ECON_L_FREV" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FREV" }
+		instantTextboxType = { name = "sn_econ_a_frev" position = { x = 320 y = 257 } font = "hoi_18mbs" text = "SN_ECON_A_FREV" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FREV" }
+		iconType = { name = "sn_econ_r_lost" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 280 } pdx_tooltip = "SN_ECON_TT_LOST" }
+		instantTextboxType = { name = "sn_econ_n_lost" position = { x = 30 y = 285 } font = "hoi_18mbs" text = "SN_ECON_N_LOST" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LOST" }
+		instantTextboxType = { name = "sn_econ_l_lost" position = { x = 200 y = 285 } font = "hoi_18mbs" text = "SN_ECON_L_LOST" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LOST" }
+		instantTextboxType = { name = "sn_econ_a_lost" position = { x = 320 y = 285 } font = "hoi_18mbs" text = "SN_ECON_A_LOST" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LOST" }
+		iconType = { name = "sn_econ_r_rev" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 308 } pdx_tooltip = "SN_ECON_TT_REV" }
+		instantTextboxType = { name = "sn_econ_n_rev" position = { x = 30 y = 313 } font = "hoi_18mbs" text = "SN_ECON_N_REV" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_REV" }
+		instantTextboxType = { name = "sn_econ_l_rev" position = { x = 200 y = 313 } font = "hoi_18mbs" text = "SN_ECON_L_REV" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_REV" }
+		instantTextboxType = { name = "sn_econ_a_rev" position = { x = 320 y = 313 } font = "hoi_18mbs" text = "SN_ECON_A_REV" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_REV" }
+		iconType = { name = "sn_econ_r_bal" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 336 } pdx_tooltip = "SN_ECON_TT_BAL" }
+		instantTextboxType = { name = "sn_econ_n_bal" position = { x = 30 y = 341 } font = "hoi_18mbs" text = "SN_ECON_N_BAL" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BAL" }
+		instantTextboxType = { name = "sn_econ_l_bal" position = { x = 200 y = 341 } font = "hoi_18mbs" text = "SN_ECON_L_BAL" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BAL" }
+		instantTextboxType = { name = "sn_econ_a_bal" position = { x = 320 y = 341 } font = "hoi_18mbs" text = "SN_ECON_A_BAL" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BAL" }
+		iconType = { name = "sn_econ_r_mil" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 140 } pdx_tooltip = "SN_ECON_TT_MIL" }
+		instantTextboxType = { name = "sn_econ_n_mil" position = { x = 520 y = 145 } font = "hoi_18mbs" text = "SN_ECON_N_MIL" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIL" }
+		instantTextboxType = { name = "sn_econ_l_mil" position = { x = 690 y = 145 } font = "hoi_18mbs" text = "SN_ECON_L_MIL" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIL" }
+		instantTextboxType = { name = "sn_econ_a_mil" position = { x = 810 y = 145 } font = "hoi_18mbs" text = "SN_ECON_A_MIL" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIL" }
+		buttonType = { name = "sn_p_mil_minus" position = { x = 914 y = 142 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_MIL_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_mil_plus" position = { x = 946 y = 142 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_MIL_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_bur" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 168 } pdx_tooltip = "SN_ECON_TT_BUR" }
+		instantTextboxType = { name = "sn_econ_n_bur" position = { x = 520 y = 173 } font = "hoi_18mbs" text = "SN_ECON_N_BUR" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BUR" }
+		instantTextboxType = { name = "sn_econ_l_bur" position = { x = 690 y = 173 } font = "hoi_18mbs" text = "SN_ECON_L_BUR" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BUR" }
+		instantTextboxType = { name = "sn_econ_a_bur" position = { x = 810 y = 173 } font = "hoi_18mbs" text = "SN_ECON_A_BUR" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_BUR" }
+		buttonType = { name = "sn_p_bur_minus" position = { x = 914 y = 170 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_BUR_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_bur_plus" position = { x = 946 y = 170 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_BUR_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_edu" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 196 } pdx_tooltip = "SN_ECON_TT_EDU" }
+		instantTextboxType = { name = "sn_econ_n_edu" position = { x = 520 y = 201 } font = "hoi_18mbs" text = "SN_ECON_N_EDU" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EDU" }
+		instantTextboxType = { name = "sn_econ_l_edu" position = { x = 690 y = 201 } font = "hoi_18mbs" text = "SN_ECON_L_EDU" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EDU" }
+		instantTextboxType = { name = "sn_econ_a_edu" position = { x = 810 y = 201 } font = "hoi_18mbs" text = "SN_ECON_A_EDU" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EDU" }
+		buttonType = { name = "sn_p_edu_minus" position = { x = 914 y = 198 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_EDU_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_edu_plus" position = { x = 946 y = 198 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_EDU_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_health" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 224 } pdx_tooltip = "SN_ECON_TT_HEALTH" }
+		instantTextboxType = { name = "sn_econ_n_health" position = { x = 520 y = 229 } font = "hoi_18mbs" text = "SN_ECON_N_HEALTH" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HEALTH" }
+		instantTextboxType = { name = "sn_econ_l_health" position = { x = 690 y = 229 } font = "hoi_18mbs" text = "SN_ECON_L_HEALTH" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HEALTH" }
+		instantTextboxType = { name = "sn_econ_a_health" position = { x = 810 y = 229 } font = "hoi_18mbs" text = "SN_ECON_A_HEALTH" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HEALTH" }
+		buttonType = { name = "sn_p_health_minus" position = { x = 914 y = 226 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_HEALTH_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_health_plus" position = { x = 946 y = 226 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_HEALTH_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_soc" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 252 } pdx_tooltip = "SN_ECON_TT_SOC" }
+		instantTextboxType = { name = "sn_econ_n_soc" position = { x = 520 y = 257 } font = "hoi_18mbs" text = "SN_ECON_N_SOC" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_SOC" }
+		instantTextboxType = { name = "sn_econ_l_soc" position = { x = 690 y = 257 } font = "hoi_18mbs" text = "SN_ECON_L_SOC" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_SOC" }
+		instantTextboxType = { name = "sn_econ_a_soc" position = { x = 810 y = 257 } font = "hoi_18mbs" text = "SN_ECON_A_SOC" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_SOC" }
+		buttonType = { name = "sn_p_soc_minus" position = { x = 914 y = 254 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_SOC_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_soc_plus" position = { x = 946 y = 254 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_SOC_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_pol" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 280 } pdx_tooltip = "SN_ECON_TT_POL" }
+		instantTextboxType = { name = "sn_econ_n_pol" position = { x = 520 y = 285 } font = "hoi_18mbs" text = "SN_ECON_N_POL" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POL" }
+		instantTextboxType = { name = "sn_econ_l_pol" position = { x = 690 y = 285 } font = "hoi_18mbs" text = "SN_ECON_L_POL" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POL" }
+		instantTextboxType = { name = "sn_econ_a_pol" position = { x = 810 y = 285 } font = "hoi_18mbs" text = "SN_ECON_A_POL" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_POL" }
+		buttonType = { name = "sn_p_pol_minus" position = { x = 914 y = 282 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_POL_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_pol_plus" position = { x = 946 y = 282 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_POL_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_uexp" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 308 } pdx_tooltip = "SN_ECON_TT_UEXP" }
+		instantTextboxType = { name = "sn_econ_n_uexp" position = { x = 520 y = 313 } font = "hoi_18mbs" text = "SN_ECON_N_UEXP" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UEXP" }
+		instantTextboxType = { name = "sn_econ_l_uexp" position = { x = 690 y = 313 } font = "hoi_18mbs" text = "SN_ECON_L_UEXP" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UEXP" }
+		instantTextboxType = { name = "sn_econ_a_uexp" position = { x = 810 y = 313 } font = "hoi_18mbs" text = "SN_ECON_A_UEXP" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UEXP" }
+		iconType = { name = "sn_econ_r_eimp" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 336 } pdx_tooltip = "SN_ECON_TT_EIMP" }
+		instantTextboxType = { name = "sn_econ_n_eimp" position = { x = 520 y = 341 } font = "hoi_18mbs" text = "SN_ECON_N_EIMP" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EIMP" }
+		instantTextboxType = { name = "sn_econ_l_eimp" position = { x = 690 y = 341 } font = "hoi_18mbs" text = "SN_ECON_L_EIMP" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EIMP" }
+		instantTextboxType = { name = "sn_econ_a_eimp" position = { x = 810 y = 341 } font = "hoi_18mbs" text = "SN_ECON_A_EIMP" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EIMP" }
+		iconType = { name = "sn_econ_r_int" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 364 } pdx_tooltip = "SN_ECON_TT_INT" }
+		instantTextboxType = { name = "sn_econ_n_int" position = { x = 520 y = 369 } font = "hoi_18mbs" text = "SN_ECON_N_INT" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INT" }
+		instantTextboxType = { name = "sn_econ_l_int" position = { x = 690 y = 369 } font = "hoi_18mbs" text = "SN_ECON_L_INT" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INT" }
+		instantTextboxType = { name = "sn_econ_a_int" position = { x = 810 y = 369 } font = "hoi_18mbs" text = "SN_ECON_A_INT" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INT" }
+		iconType = { name = "sn_econ_r_expt" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 392 } pdx_tooltip = "SN_ECON_TT_EXPT" }
+		instantTextboxType = { name = "sn_econ_n_expt" position = { x = 520 y = 397 } font = "hoi_18mbs" text = "SN_ECON_N_EXPT" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXPT" }
+		instantTextboxType = { name = "sn_econ_l_expt" position = { x = 690 y = 397 } font = "hoi_18mbs" text = "SN_ECON_L_EXPT" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXPT" }
+		instantTextboxType = { name = "sn_econ_a_expt" position = { x = 810 y = 397 } font = "hoi_18mbs" text = "SN_ECON_A_EXPT" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_EXPT" }
+		instantTextboxType = { name = "sn_econ_h_macro" position = { x = 24 y = 428 } font = "hoi_18mbs" text = "SN_ECON_H_MACRO" maxWidth = 600 maxHeight = 20 fixedsize = yes }
+		iconType = { name = "sn_econ_r_nbu" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 452 } pdx_tooltip = "SN_ECON_TT_NBU" }
+		instantTextboxType = { name = "sn_econ_n_nbu" position = { x = 30 y = 457 } font = "hoi_18mbs" text = "SN_ECON_N_NBU" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_NBU" }
+		instantTextboxType = { name = "sn_econ_l_nbu" position = { x = 200 y = 457 } font = "hoi_18mbs" text = "SN_ECON_L_NBU" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_NBU" }
+		instantTextboxType = { name = "sn_econ_a_nbu" position = { x = 320 y = 457 } font = "hoi_18mbs" text = "SN_ECON_A_NBU" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_NBU" }
+		buttonType = { name = "sn_p_nbu_minus" position = { x = 424 y = 454 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_NBU_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_nbu_plus" position = { x = 456 y = 454 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_NBU_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_infl" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 486 } pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_n_infl" position = { x = 30 y = 491 } font = "hoi_18mbs" text = "SN_ECON_N_INFL" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_l_infl" position = { x = 200 y = 491 } font = "hoi_18mbs" text = "SN_ECON_L_INFL" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_INFL_TT" }
+		instantTextboxType = { name = "sn_econ_a_infl" position = { x = 320 y = 491 } font = "hoi_18mbs" text = "SN_ECON_A_INFL" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_INFL_TT" }
+		iconType = { name = "sn_econ_r_cycle" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 520 } pdx_tooltip = "SN_ECON_TT_CYCLE" }
+		instantTextboxType = { name = "sn_econ_n_cycle" position = { x = 30 y = 525 } font = "hoi_18mbs" text = "SN_ECON_N_CYCLE" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_CYCLE" }
+		instantTextboxType = { name = "sn_econ_l_cycle" position = { x = 200 y = 525 } font = "hoi_18mbs" text = "SN_ECON_L_CYCLE" maxWidth = 108 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_CYCLE" }
+		buttonType = { name = "sn_econ_stim" position = { x = 312 y = 519 } spriteType = "GFX_sn_econ_btn" buttonText = "SN_ECON_STIM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_ECON_STIM_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_hpriv" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 554 } pdx_tooltip = "SN_ECON_TT_HPRIV" }
+		instantTextboxType = { name = "sn_econ_n_hpriv" position = { x = 30 y = 559 } font = "hoi_18mbs" text = "SN_ECON_N_HPRIV" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HPRIV" }
+		instantTextboxType = { name = "sn_econ_l_hpriv" position = { x = 200 y = 559 } font = "hoi_18mbs" text = "SN_ECON_L_HPRIV" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HPRIV" }
+		instantTextboxType = { name = "sn_econ_a_hpriv" position = { x = 320 y = 559 } font = "hoi_18mbs" text = "SN_ECON_A_HPRIV" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_HPRIV" }
+		buttonType = { name = "sn_p_hpriv_minus" position = { x = 424 y = 556 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_HPRIV_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_p_hpriv_plus" position = { x = 456 y = 556 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_HPRIV_PLUS_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_debt2" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 452 } pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		instantTextboxType = { name = "sn_econ_n_debt2" position = { x = 520 y = 457 } font = "hoi_18mbs" text = "SN_ECON_N_DEBT2" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		instantTextboxType = { name = "sn_econ_l_debt2" position = { x = 690 y = 457 } font = "hoi_18mbs" text = "SN_ECON_L_DEBT2" maxWidth = 108 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TB_DEBT_TT" }
+		buttonType = { name = "sn_econ_repay" position = { x = 802 y = 451 } spriteType = "GFX_sn_econ_btn" buttonText = "SN_ECON_REPAY" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_ECON_REPAY_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_rate" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 486 } pdx_tooltip = "SN_ECON_TT_RATE" }
+		instantTextboxType = { name = "sn_econ_n_rate" position = { x = 520 y = 491 } font = "hoi_18mbs" text = "SN_ECON_N_RATE" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_RATE" }
+		instantTextboxType = { name = "sn_econ_l_rate" position = { x = 690 y = 491 } font = "hoi_18mbs" text = "SN_ECON_L_RATE" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_RATE" }
+		instantTextboxType = { name = "sn_econ_a_rate" position = { x = 810 y = 491 } font = "hoi_18mbs" text = "SN_ECON_A_RATE" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_RATE" }
+		iconType = { name = "sn_econ_r_imf" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 520 } pdx_tooltip = "SN_ECON_IMF_TT" }
+		instantTextboxType = { name = "sn_econ_n_imf" position = { x = 520 y = 525 } font = "hoi_18mbs" text = "SN_ECON_N_IMF" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_IMF_TT" }
+		instantTextboxType = { name = "sn_econ_l_imf" position = { x = 690 y = 525 } font = "hoi_18mbs" text = "SN_ECON_L_IMF" maxWidth = 108 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_IMF_TT" }
+		buttonType = { name = "sn_econ_imf" position = { x = 802 y = 519 } spriteType = "GFX_sn_econ_btn" buttonText = "SN_ECON_IMF" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_ECON_IMF_TT" clicksound = click_default }
+		iconType = { name = "sn_econ_r_inv" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 554 } pdx_tooltip = "SN_ECON_TT_INV" }
+		instantTextboxType = { name = "sn_econ_n_inv" position = { x = 520 y = 559 } font = "hoi_18mbs" text = "SN_ECON_N_INV" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INV" }
+		instantTextboxType = { name = "sn_econ_l_inv" position = { x = 690 y = 559 } font = "hoi_18mbs" text = "SN_ECON_L_INV" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INV" }
+		instantTextboxType = { name = "sn_econ_a_inv" position = { x = 810 y = 559 } font = "hoi_18mbs" text = "SN_ECON_A_INV" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_INV" }
+		instantTextboxType = { name = "sn_econ_h_soc" position = { x = 24 y = 592 } font = "hoi_18mbs" text = "SN_ECON_H_SOC" maxWidth = 600 maxHeight = 20 fixedsize = yes }
+		iconType = { name = "sn_econ_r_unemp" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 616 } pdx_tooltip = "SN_ECON_TT_UNEMP" }
+		instantTextboxType = { name = "sn_econ_n_unemp" position = { x = 30 y = 621 } font = "hoi_18mbs" text = "SN_ECON_N_UNEMP" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UNEMP" }
+		instantTextboxType = { name = "sn_econ_l_unemp" position = { x = 200 y = 621 } font = "hoi_18mbs" text = "SN_ECON_L_UNEMP" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UNEMP" }
+		instantTextboxType = { name = "sn_econ_a_unemp" position = { x = 320 y = 621 } font = "hoi_18mbs" text = "SN_ECON_A_UNEMP" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UNEMP" }
+		iconType = { name = "sn_econ_r_migr" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 650 } pdx_tooltip = "SN_ECON_TT_MIGR" }
+		instantTextboxType = { name = "sn_econ_n_migr" position = { x = 30 y = 655 } font = "hoi_18mbs" text = "SN_ECON_N_MIGR" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIGR" }
+		instantTextboxType = { name = "sn_econ_l_migr" position = { x = 200 y = 655 } font = "hoi_18mbs" text = "SN_ECON_L_MIGR" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIGR" }
+		instantTextboxType = { name = "sn_econ_a_migr" position = { x = 320 y = 655 } font = "hoi_18mbs" text = "SN_ECON_A_MIGR" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_MIGR" }
+		iconType = { name = "sn_econ_r_liter" spriteType = "GFX_sn_econ_row" position = { x = 20 y = 684 } pdx_tooltip = "SN_ECON_TT_LITER" }
+		instantTextboxType = { name = "sn_econ_n_liter" position = { x = 30 y = 689 } font = "hoi_18mbs" text = "SN_ECON_N_LITER" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LITER" }
+		instantTextboxType = { name = "sn_econ_l_liter" position = { x = 200 y = 689 } font = "hoi_18mbs" text = "SN_ECON_L_LITER" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LITER" }
+		instantTextboxType = { name = "sn_econ_a_liter" position = { x = 320 y = 689 } font = "hoi_18mbs" text = "SN_ECON_A_LITER" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_LITER" }
+		iconType = { name = "sn_econ_r_uah" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 616 } pdx_tooltip = "SN_ECON_TT_UAH" }
+		instantTextboxType = { name = "sn_econ_n_uah" position = { x = 520 y = 621 } font = "hoi_18mbs" text = "SN_ECON_N_UAH" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UAH" }
+		instantTextboxType = { name = "sn_econ_l_uah" position = { x = 690 y = 621 } font = "hoi_18mbs" text = "SN_ECON_L_UAH" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UAH" }
+		instantTextboxType = { name = "sn_econ_a_uah" position = { x = 810 y = 621 } font = "hoi_18mbs" text = "SN_ECON_A_UAH" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_UAH" }
+		iconType = { name = "sn_econ_r_energy" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 650 } pdx_tooltip = "SN_ECON_TT_ENERGY" }
+		instantTextboxType = { name = "sn_econ_n_energy" position = { x = 520 y = 655 } font = "hoi_18mbs" text = "SN_ECON_N_ENERGY" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_ENERGY" }
+		instantTextboxType = { name = "sn_econ_l_energy" position = { x = 690 y = 655 } font = "hoi_18mbs" text = "SN_ECON_L_ENERGY" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_ENERGY" }
+		instantTextboxType = { name = "sn_econ_a_energy" position = { x = 810 y = 655 } font = "hoi_18mbs" text = "SN_ECON_A_ENERGY" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_ENERGY" }
+		iconType = { name = "sn_econ_r_fund" spriteType = "GFX_sn_econ_row" position = { x = 510 y = 684 } pdx_tooltip = "SN_ECON_TT_FUND" }
+		instantTextboxType = { name = "sn_econ_n_fund" position = { x = 520 y = 689 } font = "hoi_18mbs" text = "SN_ECON_N_FUND" maxWidth = 168 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FUND" }
+		instantTextboxType = { name = "sn_econ_l_fund" position = { x = 690 y = 689 } font = "hoi_18mbs" text = "SN_ECON_L_FUND" maxWidth = 118 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FUND" }
+		instantTextboxType = { name = "sn_econ_a_fund" position = { x = 810 y = 689 } font = "hoi_18mbs" text = "SN_ECON_A_FUND" maxWidth = 100 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TT_FUND" }
+		buttonType = { name = "sn_econ_fund_minus" position = { x = 914 y = 686 } spriteType = "GFX_sn_econ_minus" pdx_tooltip = "SN_ECON_FUND_MINUS_TT" clicksound = click_default }
+		buttonType = { name = "sn_econ_fund_plus" position = { x = 946 y = 686 } spriteType = "GFX_sn_econ_plus" pdx_tooltip = "SN_ECON_FUND_PLUS_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_econ_corrl" position = { x = 24 y = 728 } font = "hoi_18mbs" text = "SN_ECON_CORR_LINE" maxWidth = 760 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_ECON_TB_CORR_TT" }
+		buttonType = { name = "sn_econ_corr_btn" position = { x = 802 y = 722 } spriteType = "GFX_sn_econ_btn" buttonText = "SN_ECON_CORR_BTN" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_ECON_CORR_BTN_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_econ_foot" position = { x = 24 y = 764 } font = "hoi_16mbs" text = "SN_ECON_FOOT" maxWidth = 952 maxHeight = 80 fixedsize = yes }
+	}
+}

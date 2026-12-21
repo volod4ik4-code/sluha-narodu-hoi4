@@ -1,0 +1,20 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/00_internal_factions_trigger.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+internal_faction_swap_allowed = {
+	if = {
+		limit = {
+			original_tag = MDX
+			has_idea = industrial_conglomerates
+		}
+		JAP_zombie_companies_resolved = yes
+	}
+	if = {
+		limit = {
+			original_tag = MDX
+		}
+		NOT = {
+			has_country_flag = cannot_change_factions_flag
+		}
+	}
+}

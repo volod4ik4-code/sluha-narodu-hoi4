@@ -1,0 +1,4 @@
+﻿l_russian:
+ calculate_new_education_spending_tt:0 "Після того як ми отримаємо нову комірку досліджень, збільшення витрат на освіту становитиме: [?research_slot_tot|%0R]\n"
+ gdp_c_gain_slot:0 "§YОновити§! комірку"
+ gdp_gain_slot:0 "§YДодати§! комірку"

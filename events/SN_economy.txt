@@ -1,0 +1,72 @@
+# «Слуга народу»: події власної економіки — дефолт, рейтинги, економічний цикл. Згенеровано economy_gen.py.
+add_namespace = sn_econ
+
+# ставка за боргом 25% і більше
+country_event = {
+	id = sn_econ.1
+	title = sn_econ.1.t
+	desc = sn_econ.1.desc
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = sn_econ.1.a
+		custom_effect_tooltip = sn_econ.1.a.tt
+		hidden_effect = { sn_economy_default = yes }
+	}
+	option = {
+		name = sn_econ.1.b
+		custom_effect_tooltip = sn_econ.1.b.tt
+		hidden_effect = { sn_economy_austerity = yes }
+	}
+}
+
+# ставка понад 15%: рейтинг знижено
+country_event = {
+	id = sn_econ.2
+	title = sn_econ.2.t
+	desc = sn_econ.2.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = sn_econ.2.a
+		custom_effect_tooltip = sn_econ.2.a.tt
+		hidden_effect = {
+			set_country_flag = { flag = sn_downgrade days = 365 value = 1 }
+			set_country_flag = { flag = sn_downgrade_cd days = 545 value = 1 }
+			sn_economy_calc = yes
+		}
+	}
+}
+
+# цикл вгору
+country_event = {
+	id = sn_econ.10
+	title = sn_econ.10.t
+	desc = sn_econ.10.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = { name = sn_econ.10.a }
+}
+
+# цикл вниз
+country_event = {
+	id = sn_econ.11
+	title = sn_econ.11.t
+	desc = sn_econ.11.desc
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	option = { name = sn_econ.11.a }
+}
+
+# криза після піднесення чи буму
+country_event = {
+	id = sn_econ.12
+	title = sn_econ.12.t
+	desc = sn_econ.12.desc
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	option = {
+		name = sn_econ.12.a
+		add_stability = -0.03
+	}
+}

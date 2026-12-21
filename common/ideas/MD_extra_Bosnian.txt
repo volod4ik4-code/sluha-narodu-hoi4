@@ -1,0 +1,47 @@
+# Ідеї MD, на які посилається економіка (з ideas/Bosnian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		BOS_EUFOR = {
+			picture = EU_Roundel
+			allowed_civil_war = { always = yes }
+			modifier = {
+				custom_modifier_tooltip = bos_save_by_peacekeepersEUFOR
+				custom_modifier_tooltip = BOS_EUFOR_aid_money
+				required_garrison_factor = -0.2
+				resistance_activity = -0.2
+				civilian_intel_to_others = 50
+				hidden_modifier = {
+					ai_focus_peaceful_factor = 0.20
+				}
+				consumer_goods_factor = 0.15
+			}
+		}
+		BOS_SFOR = {
+			picture = MNNA
+			allowed_civil_war = { always = yes }
+			modifier = {
+				custom_modifier_tooltip = bos_save_by_peacekeepers
+				political_power_gain = -0.10
+				stability_factor = 0.15
+				required_garrison_factor = -0.2
+				resistance_activity = -0.2
+				civilian_intel_to_others = 50
+				custom_modifier_tooltip = BOS_united_nations_aid
+				production_speed_buildings_factor = 0.15
+				consumer_goods_factor = 0.20
+				hidden_modifier = {
+					ai_focus_peaceful_factor = 0.20
+				}
+			}
+		}
+		BOS_diaspora_remittances = {
+			picture = positive_gold
+			allowed_civil_war = { always = yes }
+			modifier = {
+				custom_modifier_tooltip = BOS_diaspora_remittances_TT
+				consumer_goods_factor = -0.05
+				population_tax_income_multiplier_modifier = 0.03
+			}
+		}
+	}
+}

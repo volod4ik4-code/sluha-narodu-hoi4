@@ -1,0 +1,101 @@
+capital = 594
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело VOJ; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.65 }
+set_variable = { gdp_per_capita = 1.148 }
+set_variable = { domestic_influence_amount = 10 }
+set_variable = { debt = 2 }
+set_variable = { treasury = 1 }
+set_variable = { int_investments = 0 }
+set_variable = { corporate_tax_rate = 6 }
+set_variable = { population_tax_rate = 8 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	extensive_maintenance
+	us_dollar
+	standard_regulations
+	corruption_level_06
+	sunni
+	stagnation
+	defence_01
+	edu_03
+	health_03
+	social_02
+	bureau_02
+	police_04
+	volunteer_army
+	volunteer_women
+	farmers
+	the_clergy
+	orthodox_christian
+	international_bankers
+	officer_military_school
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = liberal_democracy
+		last_election = "2012.05.06"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 42
+		conservatism_democracy = 28
+		social_democracy = 15
+		nationalism = 10
+		autoritarian_democracy = 5
+		communism = 0
+	}
+
+	add_ideas = {
+		volunteer_only
+		# free_trade # торгівля — закон MD
+		civilian_economy
+	}
+}

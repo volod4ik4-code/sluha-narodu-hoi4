@@ -1,0 +1,18 @@
+# «Слуга народу»: курс гривні (старт після калібрування + щомісячне оновлення).
+on_actions = {
+	on_startup = {
+		effect = {
+			UKR = { sn_uah_init = yes }
+		}
+	}
+	on_weekly_UKR = {
+		effect = {
+			sn_uah_calc_pace = yes
+		}
+	}
+	on_monthly_UKR = {
+		effect = {
+			sn_uah_monthly = yes
+		}
+	}
+}

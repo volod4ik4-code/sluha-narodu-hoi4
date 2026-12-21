@@ -1,0 +1,111 @@
+capital = 16
+set_variable = { cash = 1 }
+set_variable = { debt = -37 }
+
+recruit_character = BLR_aleksandr_lukashenko
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело BLR; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.55 }
+set_variable = { gdp_per_capita = 8.053 }
+set_variable = { domestic_influence_amount = 120 }
+set_variable = { debt = 8.247 }
+set_variable = { int_investments = 0 }
+set_variable = { treasury = 3 }
+set_variable = { inflation_rate_var = 0.2 }
+set_variable = { cb_policy_rate = 5 }
+set_variable = { corporate_tax_rate = 25 }
+set_variable = { population_tax_rate = 14 }
+add_ideas = {
+	partially_nationalized_healthcare
+	balanced_protections
+	standard_maintenance
+	russia_rouble
+	standard_regulations
+	stagnation
+	corruption_level_08
+	farmers
+	the_military
+	intelligence_community
+	bureau_02
+	defence_02
+	police_05
+	edu_04
+	health_03
+	social_03
+	mixed_economy
+	partial_draft_army
+	volunteer_women
+	officer_military_school
+	orthodox_christian
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = autoritarian_democracy
+		last_election = "2010.12.12"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 8
+		conservatism_democracy = 5
+		nationalism = 11
+		communism = 4
+		autoritarian_democracy = 72
+	}
+
+	add_ideas = {
+		BEL_autocratic_rule
+		BEL_dependence_on_russia
+		BEL_weak_economy
+		BEL_kgb_security_apparatus
+		BEL_isolation_from_west
+		BEL_state_propaganda
+
+		limited_conscription
+		# limited_exports # торгівля — закон MD
+		low_economic_mobilisation
+	}
+
+}

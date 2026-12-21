@@ -1,0 +1,26 @@
+state = { 
+	id = 325 
+	name = "STATE_325" 
+	manpower = 239797 
+	
+	state_category = slot_10 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = SLO 
+		set_variable = { productivity_state_var = 690.0 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.609 } # MD
+		
+		victory_points = { 9180 100 }
+		
+		buildings = {
+			industrial_complex = 1
+			internet_station = 1
+			offices = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = SLO 
+	}
+	provinces = { 9180 }
+}

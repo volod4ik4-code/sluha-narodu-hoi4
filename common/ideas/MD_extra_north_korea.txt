@@ -1,0 +1,150 @@
+# Ідеї MD, на які посилається економіка (з ideas/north_korea.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CHI_china_economic_assistant = {
+			picture = nko_china_invest_idea
+			cancel = {
+				OR = {
+					NOT = { country_exists = MDX }
+					MDX = { NOT = { check_variable = { ruling_party = 4 } } }
+					has_war_with = MDX
+				}
+			}
+			modifier = { custom_modifier_tooltip = china_economics_assistant_TT }
+			targeted_modifier = {
+				tag = MDX
+				foreign_influence_modifier = 0.1
+			}
+		}
+		NKO_china_economic_assistant = {
+			picture = nko_china_invest_idea
+			allowed_civil_war = { check_variable = { ruling_party = 4 } }
+			cancel = {
+				OR = {
+					NOT = { country_exists = MDX }
+					NOT = { check_variable = { ruling_party = 4 } }
+					has_war_with = MDX
+				}
+			}
+			modifier = {
+				base_fuel_gain = 1250
+				interest_rate_multiplier_modifier = -2
+				custom_modifier_tooltip = china_economic_assistant_TT
+				custom_modifier_tooltip = CHI_north_korea_influency_TT
+			}
+		}
+		NKO_international_sanctions_idea = {
+			picture = nko_un_sanctions
+			modifier = {
+				political_power_factor = -0.10
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = -0.25
+				local_resources_oil_factor = -0.35
+				local_resources_aluminium_factor = -0.35
+				local_resources_rubber_factor = -0.35
+				local_resources_tungsten_factor = -0.35
+				local_resources_steel_factor = -0.35
+				local_resources_chromium_factor = -0.35
+				investment_cost_modifier = 0.25
+				investment_duration_modifier = 0.50
+			}
+		}
+		NKO_jangmadang_idea = {
+			picture = nko_jangmadang_idea
+			modifier = {
+				stability_factor = 0.05
+				corporate_tax_income_multiplier_modifier = 0.05
+				foreign_subversive_activites = 0.2
+				custom_modifier_tooltip = Jangmadang_come_TT
+			}
+		}
+		NKO_korean_repair_civil_workers = {
+			picture = sov_korean_works_idea
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_idea = NKO_korean_russian_friendship } }
+			modifier = {
+				custom_modifier_tooltip = NKO_workers_civil_sov_tt
+				repair_speed_industrial_complex_factor = 0.10
+				repair_speed_infrastructure_factor = 0.10
+			}
+		}
+		NKO_korean_repair_civil_workers_sov = {
+			picture = sov_korean_works_idea
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_idea = NKO_korean_russian_friendship } }
+			modifier = {
+				custom_modifier_tooltip = NKO_workers_civil_tt
+				recruitable_population = -0.02
+			}
+		}
+		NKO_korean_repair_frontline_workers = {
+			picture = sov_korean_workers_idea
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_idea = NKO_korean_russian_friendship } }
+			modifier = {
+				custom_modifier_tooltip = NKO_workers_frontline_sov_tt
+				repair_speed_arms_factory_factor = 0.10
+				repair_speed_rail_way_factor = 0.10
+				repair_speed_dockyard_factor = 0.10
+				repair_speed_air_base_factor = 0.10
+				repair_speed_naval_base_factor = 0.10
+			}
+		}
+		NKO_korean_repair_frontline_workers_sov = {
+			picture = sov_korean_workers_idea
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_idea = NKO_korean_russian_friendship } }
+			modifier = {
+				custom_modifier_tooltip = NKO_workers_frontline_tt
+				recruitable_population = -0.02
+			}
+		}
+		NKO_korean_russian_friendship = {
+			picture = nko_russian_friendship_idea
+			allowed_civil_war = { always = yes }
+			cancel = {
+				OR = {
+					RUS = {
+						OR = {
+							is_subject = yes
+							has_war_with = MDX
+							has_government = liberal_democracy
+						}
+					}
+					MDX = {
+						OR = {
+							AND = {
+								is_subject = no
+								NOT = { has_government = communism }
+							}
+							AND = {
+								is_subject = yes
+								NOT = { is_subject_of = RUS }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				political_power_gain = 0.05
+				surrender_limit = 0.01
+				guarantee_cost = -0.10
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea NKO_korean_russian_friendship"
+				RUS = { give_guarantee = MDX }
+				MDX = { give_guarantee = RUS }
+			}
+		}
+		SOV_korean_stream_idea = {
+			picture = sov_gas_streams_idea
+			cancel = { NOT = { has_idea = NKO_korean_russian_friendship } }
+			modifier = {
+				custom_modifier_tooltip = NKO_streams_pays_tt
+				custom_modifier_tooltip = SOV_potocs_influency_TT
+				country_resource_oil = 10
+				custom_modifier_tooltip = SOV_gazprom_mechanic_stream_tt
+			}
+		}
+	}
+}

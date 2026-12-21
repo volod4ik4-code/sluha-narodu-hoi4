@@ -1,0 +1,49 @@
+# Ідеї MD, на які посилається економіка (з ideas/05_united_kingdom.txt). Згенеровано md_port.py.
+ideas = {
+	hidden_ideas = {
+		ENG_ADS_money = {
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				custom_modifier_tooltip = ENG_ADS_money_tt
+			}
+		}
+	}
+	country = {
+		ENG_good_friday_agreement = {
+			name = ENG_good_friday_agreement
+			picture = firearm_wall_sheep
+			modifier = {
+				custom_modifier_tooltip = ENG_additional_expenditure_goodfriday_TT
+				hidden_modifier = {
+					stability_factor = 0.10
+					expected_police_modifier = 0.15
+				}
+			}
+		}
+		ENG_the_macabre_alliance = {
+			name = ENG_the_macabre_alliance
+			picture = oil_profits
+			cancel = {
+				OR = {
+					MDX = {
+						has_idea = corruption_level_01
+						check_variable = {
+							cartel_political_influence < 1
+						}
+					}
+					MDX = {
+						has_idea = corruption_level_01
+					}
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = ENG_additional_expenditure_Colombia_TT
+				hidden_modifier = {
+					corruption_cost_factor = 0.15
+				}
+			}
+		}
+	}
+}

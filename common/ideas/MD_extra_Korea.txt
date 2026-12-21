@@ -1,0 +1,15 @@
+# Ідеї MD, на які посилається економіка (з ideas/Korea.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		KOR_samsung_phone_sales = {
+			picture = public_service_investment_idea
+
+			modifier = {
+				custom_modifier_tooltip = KOR_samsung_phone_sales_TT
+				civilian_intel_factor = 0.1
+				office_park_income_tax_modifier = 0.03
+				production_speed_offices_factor = 0.1
+			}
+		}
+	}
+}

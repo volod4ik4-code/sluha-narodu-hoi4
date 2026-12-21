@@ -1,0 +1,19 @@
+# Ідеї MD, на які посилається економіка (з ideas/event_horizon.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		EH_intensive_research_effort_idea = {
+			allowed_civil_war = { always = yes }
+			picture = improved_per_capita_productivity_idea
+
+			cancel = { NOT = { has_war_with = MDX } }
+
+			modifier = {
+				research_speed_factor = 0.1
+				education_cost_multiplier_modifier = 0.15
+				scientist_research_bonus_factor = 0.15
+				scientist_xp_gain_factor = 0.05
+				scientist_breakthrough_bonus_factor = 0.3
+			}
+		}
+	}
+}

@@ -1,0 +1,537 @@
+guiTypes = {
+	containerWindowType = {
+		name = "Start_gui"
+		position = { x = 0 y = 0 }
+		size = { width = 1300 height = 770 }
+		orientation = center
+		origo = center
+		moveable = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_startgui_background"
+			position = { x = 49 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_title"
+			position = { x = 399 y = 10 }
+			font = "hoi_36header"
+			text = "start_gui_title_text"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "information_country_startgui_button"
+			position = { x = 73 y = 69 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_info_text"
+		}
+
+		buttonType = {
+			name = "information_country_mechanics_startgui_button"
+			position = { x = 73 y = 159 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_mechanics"
+		}
+
+		buttonType = {
+			name = "information_mod_startgui_button"
+			position = { x = 73 y = 249 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_mod_info_text"
+		}
+
+		buttonType = {
+			name = "information_whats_new_startgui_button"
+			position = { x = 73 y = 341 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_whats_new"
+		}
+		############################################
+        ################# ПИСАНИНА #################
+		############################################
+		instantTextBoxType = {
+			name = "mod_dev_status_title"
+			position = { x = 551 y = 180 }
+			font = "hoi_36header"
+			text = "mod_dev_status_title"
+			maxWidth = 700
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mod_dev_status_desc"
+			position = { x = 651 y = 280 }
+			font = "hoi_18mbs"
+			text = "mod_dev_status_desc"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mod_dev_status_footer"
+			position = { x = 552 y = 430 }
+			font = "hoi_36header"
+			text = "mod_dev_status_footer"
+			maxWidth = 700
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_opt_text"
+			position = { x = 115 y = 500 }
+			font = "hoi_36header"
+			text = "start_gui_map_optimize"
+			maxWidth = 500
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_opt_desc_text"
+			position = { x = 115 y = 540 }
+			font = "hoi_16mbs"
+			text = "start_gui_map_optimize_desc"
+			maxWidth = 400
+			alwaystransparent = yes
+		}
+		############################################
+        ############### ОПТИМИЗАЦИЯ ################
+		############################################
+
+		buttonType = {
+			name = "generic_checkbox"
+			position = { x = 71 y = 499 }
+			quadTextureSprite = "GFX_generic_checkbox"
+			clicksound = click_checkbox
+		}
+
+		buttonType = {
+			name = "play_startgui_button"
+			position = { x = 427 y = 690 }
+			quadTextureSprite = "GFX_startgui_button"
+			font = "hoi_36header"			
+			text = "start_gui_play_text"
+		}
+
+		buttonType = {
+			name = "close_startgui_button"
+			position = { x = 11260 y = 32 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+		}
+	}
+
+	# Country info container
+	containerWindowType = {
+		name = "Start_gui_country_info"
+		position = { x = 0 y = 0 }
+		size = { width = 1300 height = 770 }
+		orientation = center
+		origo = center
+		moveable = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_startgui_background"
+			position = { x = 49 y = 0 }
+		}
+
+		iconType = {
+			name = "startgui_leader"
+			position = { x = 989 y = 77 }
+			quadTextureSprite = "GFX_pol_leader_frame"
+		}
+
+		iconType = {
+			name = "leader_frametton"
+			position = { x = 983 y = 71 }
+			quadTextureSprite = "GFX_pol_leader_frame"
+		}	
+
+		iconType = {
+			name = "startgui_country_name"
+			position = { x = 583 y = 101 }
+			quadTextureSprite = "GFX_pol_leader_frame"
+			scale = 0.65
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_leader_name"
+			position = { x = 819 y = 295 }
+			font = "hoi_30header"
+			text = "[get_leader_name_startgui]"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_title"
+			position = { x = 399 y = 10 }
+			font = "hoi_36header"
+			text = "start_gui_title_text"
+			maxWidth = 500
+			format = centre
+		}
+		
+		instantTextBoxType = {
+			name = "country_info_text"
+			position = { x = 562 y = 370 }
+			font = "hoi_30header"
+			text = "[COUNTRY_INFO_STARTGUI]"
+			maxWidth = 675
+			format = centre
+		}
+
+		buttonType = {
+			name = "information_country_startgui_button"
+			position = { x = 73 y = 69 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_info_text"
+		}
+
+		buttonType = {
+			name = "information_country_mechanics_startgui_button"
+			position = { x = 73 y = 159 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_mechanics"
+		}
+
+		buttonType = {
+			name = "information_mod_startgui_button"
+			position = { x = 73 y = 249 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_mod_info_text"
+		}
+
+		buttonType = {
+			name = "information_whats_new_startgui_button"
+			position = { x = 73 y = 341 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_whats_new"
+		}
+
+
+		buttonType = {
+			name = "play_startgui_button"
+			position = { x = 427 y = 690 }
+			quadTextureSprite = "GFX_startgui_button"
+			font = "hoi_36header"			
+			text = "start_gui_play_text"
+		}
+
+		buttonType = {
+			name = "close_startgui_button"
+			position = { x = 11260 y = 32 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+		}
+	}
+
+	# Mod info container
+	containerWindowType = {
+		name = "Start_gui_mod_info"
+		position = { x = 0 y = 0 }
+		size = { width = 1300 height = 770 }
+		orientation = center
+		origo = center
+		moveable = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_startgui_background"
+			position = { x = 49 y = 0 }
+		}
+
+		buttonType = {
+			name = "information_country_startgui_button"
+			position = { x = 73 y = 69 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_info_text"
+		}
+
+		buttonType = {
+			name = "information_country_mechanics_startgui_button"
+			position = { x = 73 y = 159 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_mechanics"
+		}
+
+		buttonType = {
+			name = "information_mod_startgui_button"
+			position = { x = 73 y = 249 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_mod_info_text"
+		}
+
+		buttonType = {
+			name = "information_whats_new_startgui_button"
+			position = { x = 73 y = 341 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_whats_new"
+		}
+
+		instantTextBoxType = {
+			name = "mod_dev_title"
+			position = { x = 562 y = 150 }
+			font = "hoi_36header"
+			text = "start_gui_dev_text"
+			maxWidth = 700
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mod_dev_text"
+			position = { x = 562 y = 250 }
+			font = "hoi_36header"
+			text = "DEVELOPERS"
+			maxWidth = 700
+			format = centre
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_title"
+			position = { x = 399 y = 10 }
+			font = "hoi_36header"
+			text = "start_gui_title_text"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+
+		buttonType = {
+			name = "play_startgui_button"
+			position = { x = 427 y = 690 }
+			quadTextureSprite = "GFX_startgui_button"
+			font = "hoi_36header"			
+			text = "start_gui_play_text"
+		}
+
+		buttonType = {
+			name = "close_startgui_button"
+			position = { x = 11260 y = 32 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+		}
+	}
+	###################################################
+    ###################################################
+	##############  Whats new container  ##############
+	###################################################
+	###################################################
+	containerWindowType = {
+		name = "Start_gui_whats_new"
+		position = { x = 0 y = 0 }
+		size = { width = 1300 height = 770 }
+		orientation = center
+		origo = center
+		moveable = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_startgui_background"
+			position = { x = 49 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "patch_notes_text"
+			position = { x = 562 y = 125 }
+			font = "hoi_36header"
+			text = "patch_notes_text"
+			maxWidth = 645
+			maxHeight = 500
+			format = centre
+			alwaystransparent = yes
+			scrollbarType = standardtext_slider
+		}
+
+		buttonType = {
+			name = "information_country_startgui_button"
+			position = { x = 73 y = 69 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_info_text"
+		}
+
+		buttonType = {
+			name = "information_country_mechanics_startgui_button"
+			position = { x = 73 y = 159 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_mechanics"
+		}
+
+		buttonType = {
+			name = "information_mod_startgui_button"
+			position = { x = 73 y = 249 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_mod_info_text"
+		}
+
+		buttonType = {
+			name = "information_whats_new_startgui_button"
+			position = { x = 73 y = 341 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_whats_new"
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_title"
+			position = { x = 399 y = 10 }
+			font = "hoi_36header"
+			text = "start_gui_title_text"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+
+		buttonType = {
+			name = "play_startgui_button"
+			position = { x = 427 y = 690 }
+			quadTextureSprite = "GFX_startgui_button"
+			font = "hoi_36header"			
+			text = "start_gui_play_text"
+		}
+
+		buttonType = {
+			name = "close_startgui_button"
+			position = { x = 11260 y = 32 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+		}
+	}
+
+	# Start_gui_country_mechanics
+	containerWindowType = {
+		name = "Start_gui_country_mechanics"
+		position = { x = 0 y = 0 }
+		size = { width = 1300 height = 770 }
+		orientation = center
+		origo = center
+		moveable = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_startgui_background"
+			position = { x = 49 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "mechanic_1_text"
+			position = { x = 562 y = 125 }
+			font = "hoi_36header"
+			text = "1"
+			maxWidth = 645
+			maxHeight = 500
+			format = centre
+			alwaystransparent = yes
+			scrollbarType = standardtext_slider
+		}
+
+		instantTextBoxType = {
+			name = "mechanic_2_text"
+			position = { x = 562 y = 175 }
+			font = "hoi_36header"
+			text = "2"
+			maxWidth = 645
+			maxHeight = 500
+			format = centre
+			alwaystransparent = yes
+			scrollbarType = standardtext_slider
+		}
+
+		instantTextBoxType = {
+			name = "mechanic_3_text"
+			position = { x = 562 y = 225 }
+			font = "hoi_36header"
+			text = "3"
+			maxWidth = 645
+			maxHeight = 500
+			format = centre
+			alwaystransparent = yes
+			scrollbarType = standardtext_slider
+		}		
+
+		buttonType = {
+			name = "information_country_startgui_button"
+			position = { x = 73 y = 69 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_info_text"
+		}
+
+		buttonType = {
+			name = "information_country_mechanics_startgui_button"
+			position = { x = 73 y = 159 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_country_mechanics"
+		}
+
+		buttonType = {
+			name = "information_mod_startgui_button"
+			position = { x = 73 y = 249 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_mod_info_text"
+		}
+
+		buttonType = {
+			name = "information_whats_new_startgui_button"
+			position = { x = 73 y = 341 }
+			quadTextureSprite = "GFX_startgui_leftbutton"
+			font = "hoi_36header"			
+			text = "start_gui_whats_new"
+		}
+
+		instantTextBoxType = {
+			name = "start_gui_title"
+			position = { x = 399 y = 10 }
+			font = "hoi_36header"
+			text = "start_gui_title_text"
+			maxWidth = 500
+			format = centre
+			alwaystransparent = yes
+		}
+
+
+		buttonType = {
+			name = "play_startgui_button"
+			position = { x = 427 y = 690 }
+			quadTextureSprite = "GFX_startgui_button"
+			font = "hoi_36header"			
+			text = "start_gui_play_text"
+		}
+
+		buttonType = {
+			name = "close_startgui_button"
+			position = { x = 11260 y = 32 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+		}
+	}
+}

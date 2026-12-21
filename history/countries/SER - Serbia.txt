@@ -1,0 +1,105 @@
+capital = 636
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело SER; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.65 }
+set_variable = { gdp_per_capita = 8.901 }
+set_variable = { domestic_influence_amount = 180 }
+set_variable = { debt = 70 }
+set_variable = { treasury = 20.3 }
+set_variable = { int_investments = 0 }
+set_variable = { inflation_rate_var = 0.15454 }
+set_variable = { cb_policy_rate = 5 }
+set_variable = { corporate_tax_rate = 16 }
+set_variable = { population_tax_rate = 22 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	standard_maintenance
+	us_dollar
+	standard_regulations
+	stagnation
+	corruption_level_09
+	small_medium_business_owners
+	landowners
+	the_clergy
+	bureau_02
+	defence_04
+	police_05
+	edu_03
+	health_03
+	social_03
+	semi_consumption_economy
+	draft_army
+	volunteer_women
+	intervention_limited_interventionism
+	officer_military_school
+	orthodox_christian
+	no_currency_backing
+}
+
+2013.11.21 = {
+
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = conservatism_democracy 
+		last_election = "2012.05.20"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 10
+		conservatism_democracy = 42
+		social_democracy = 15
+		nationalism = 25
+		communism = 3
+		autoritarian_democracy = 5
+	}
+
+	add_ideas = {
+		volunteer_only
+		# export_focus # торгівля — закон MD
+		civilian_economy
+	}
+}
+

@@ -1,0 +1,2 @@
+# Країна-заглушка для країн MD, яких нема на нашій карті. Згенеровано md_port.py.
+MDX = "countries/MD_placeholder.txt"

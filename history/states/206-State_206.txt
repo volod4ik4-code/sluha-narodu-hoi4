@@ -1,0 +1,25 @@
+state = { 
+	id = 206 
+	name = "STATE_206" 
+	manpower = 182032 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = POL 
+		set_variable = { productivity_state_var = 666.217 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.708 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.008 } # MD
+		
+		victory_points = { 3173 30 }
+		
+		buildings = {
+			internet_station = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = POL 
+	}
+	provinces = { 3173 }
+}

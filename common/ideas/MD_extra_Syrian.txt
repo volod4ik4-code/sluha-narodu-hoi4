@@ -1,0 +1,137 @@
+# Ідеї MD, на які посилається економіка (з ideas/Syrian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		idea_syrian_development_projects = {
+
+
+
+
+			picture = sustainable_development
+
+			modifier = {
+				custom_modifier_tooltip = TT_SYR_DEVELOPMENT_PROJECTS
+			}
+		}
+		subsidized_counter_terror_operations = {
+
+
+
+
+			picture = army_cons
+
+			modifier = {
+				custom_modifier_tooltip = TT_SYR_COUNTER_TERROR_SUBSIDIZATION
+			}
+		}
+		syria_agricultural_subsidies = {
+
+
+
+
+			picture = agriculture
+
+			modifier = {
+				stability_factor = 0.10
+				monthly_population = 0.10
+				custom_modifier_tooltip = TT_SYR_AGRICULTURAL_SUBSIDIES
+			}
+		}
+		syria_bakdash = {
+
+
+
+			picture = export_bakdash
+
+			modifier = {
+				custom_modifier_tooltip = TT_SYR_BAKDASH_MODIFIER
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		syria_decreased_agricultural_subsidies = {
+
+
+
+
+			picture = agriculture
+
+			modifier = {
+				stability_factor = 0.05
+				monthly_population = 0.05
+				custom_modifier_tooltip = TT_SYR_AGRICULTURAL_SUBSIDIES_DECREASED
+			}
+		}
+		syria_increased_agricultural_subsidies = {
+
+
+
+
+			picture = agriculture
+
+			modifier = {
+				stability_factor = 0.15
+				monthly_population = 0.15
+				custom_modifier_tooltip = TT_SYR_AGRICULTURAL_SUBSIDIES_INCREASED
+			}
+		}
+		syrian_digital_investment1 = {
+
+
+
+
+			picture = electric_grid
+
+			modifier = {
+				production_speed_internet_station_factor = 0.1
+				custom_modifier_tooltip = TT_SYR_DIGITAL_COSTS1
+			}
+		}
+		syrian_digital_investment2 = {
+
+
+
+
+			picture = electric_grid
+
+			modifier = {
+				production_speed_internet_station_factor = 0.2
+				custom_modifier_tooltip = TT_SYR_DIGITAL_COSTS2
+			}
+		}
+		syrian_digital_investment3 = {
+
+
+
+
+			picture = electric_grid
+
+			modifier = {
+				production_speed_internet_station_factor = 0.3
+				custom_modifier_tooltip = TT_SYR_DIGITAL_COSTS3
+			}
+		}
+		syrian_digital_investment4 = {
+
+
+
+
+			picture = electric_grid
+
+			modifier = {
+				production_speed_internet_station_factor = 0.4
+				custom_modifier_tooltip = TT_SYR_DIGITAL_COSTS4
+			}
+		}
+		syrian_digital_investment5 = {
+
+
+
+
+			picture = electric_grid
+
+			modifier = {
+				production_speed_internet_station_factor = 0.5
+				custom_modifier_tooltip = TT_SYR_DIGITAL_COSTS5
+			}
+		}
+	}
+}

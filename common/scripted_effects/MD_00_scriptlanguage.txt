@@ -1,0 +1,18 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_scriptlanguage.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+for = { custom_effect_tooltip = script.0.for }
+
+from = { custom_effect_tooltip = script.0.from }
+
+newline = { custom_effect_tooltip = script.0.newline }
+
+no = { custom_effect_tooltip = script.0.no }
+
+of = { custom_effect_tooltip = script.0.of }
+
+opinion = { custom_effect_tooltip = script.0.opinion }
+
+to = { custom_effect_tooltip = script.0.to }
+
+yes = { custom_effect_tooltip = script.0.yes }

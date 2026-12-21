@@ -1,0 +1,338 @@
+spriteTypes = {	
+
+    ### images
+
+	spriteType = {
+		name = "GFX_UKR_volunteer_battalions_image"
+		textureFile = "gfx/interface/decisions/UKR_volunteer_battalions_image.dds"
+	}
+
+	### Generic
+
+	spriteType = {
+		name = "GFX_decision_icon_of_AK"
+		texturefile = "gfx/interface/decisions/icon_of_AK.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_icon_of_IFV"
+		texturefile = "gfx/interface/decisions/icon_of_IFV.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_decision_icon_of_Tank"
+		texturefile = "gfx/interface/decisions/icon_of_Tank.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_icon_of_elections"
+		texturefile = "gfx/interface/decisions/icon_of_elections.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_decision_icon_of_Unknown_man"
+		texturefile = "gfx/interface/decisions/icon_of_Unknown_man.dds"
+	}
+	### categories
+
+	spriteType = {
+		name = "GFX_decision_UKR_icon_of_ATO"
+		texturefile = "gfx/interface/decisions/UKR/icon_of_ATO.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_icon_of_SBU"
+		texturefile = "gfx/interface/decisions/UKR/icon_of_SBU.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_decision_UKR_separatism_icon"
+		texturefile = "gfx/interface/decisions/UKR/decision_UKR_separatism_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_icon_of_maidan_category"
+		texturefile = "gfx/interface/decisions/UKR/maidan/icon_of_maidan_category.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_maidan_end_of_regime"
+		texturefile = "gfx/interface/decisions/UKR/maidan/UKR_maidan_end_of_regime.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_maidan_mass_arests"
+		texturefile = "gfx/interface/decisions/UKR/maidan/UKR_maidan_mass_arests.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_afu_icon"
+		texturefile = "gfx/interface/decisions/UKR/icon_of_AFU.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_ukraine_start_offensive_icon"
+		texturefile = "gfx/interface/decisions/UKR/ukraine_start_offensive_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_verkhovna_rada_icon"
+		texturefile = "gfx/interface/decisions/UKR/Verkhovna_rada_decision.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_UKR_maidan_supress_the_protests"
+		texturefile = "gfx/interface/decisions/UKR/maidan/UKR_maidan_supress_the_protests.dds"
+	}
+
+	spriteType = {
+        name = "GFX_decision_UKR_maidan_radicalisation"
+        texturefile = "gfx/interface/decisions/UKR/maidan/UKR_maidan_radicalisation.dds"
+    }
+
+    spriteType = {
+        name = "GFX_decision_UKR_maidan_zavoz"
+        texturefile = "gfx/interface/decisions/UKR/maidan/UKR_maidan_zavoz.dds"
+    }
+
+	spriteType = {
+		name = "GFX_decision_flag_of_dpr"
+		texturefile = "gfx/interface/decisions/UKR/flag_of_dpr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_flag_of_lpr"
+		texturefile = "gfx/interface/decisions/UKR/flag_of_lpr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_flag_of_opr"
+		texturefile = "gfx/interface/decisions/UKR/flag_of_opr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_flag_of_kpr"
+		texturefile = "gfx/interface/decisions/UKR/flag_of_kpr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_coat_of_arms_donetsk_oblast"
+		texturefile = "gfx/interface/decisions/UKR/coat_of_arms_donetsk_oblast.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_coat_of_arms_kharkov_oblast"
+		texturefile = "gfx/interface/decisions/UKR/coat_of_arms_kharkov_oblast.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_coat_of_arms_luhansk_oblast"
+		texturefile = "gfx/interface/decisions/UKR/coat_of_arms_luhansk_oblast.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_DPR_recruitment_militia"
+		texturefile = "gfx/interface/decisions/DPR/DPR_recruitment_militia.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_DPR_offensive_icon"
+		texturefile = "gfx/interface/decisions/DPR/DPR_offensive_icon.dds"
+	}
+
+
+
+	spriteType = {
+		name = "GFX_decision_coat_of_arms_odessa_oblast"
+		texturefile = "gfx/interface/decisions/UKR/coat_of_arms_odessa_oblast.dds"
+	}
+
+	#ukr volounteers batalions
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_11"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/11.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_aidar"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/aidar.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_artemivsk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/aretmivsk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_bogdan"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/bogdan.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_chernygiv"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/chernygiv.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_dnipro"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/dnipro.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_dnipro2"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/dnipro2.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_dnipropetrovsk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/dnipropetrovsk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_donbass"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/donbass.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_goldgates"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/goldgates.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_ivanofrankovsk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/ivanofrankovsk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kharkov"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kharkov.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kherson"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kherson.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kiev"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kiev.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kievskarus"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kievskarus.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kirovograd"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kirovograd.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kiyv2"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kiyv2.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kremenchuk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kremenchuk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_krivbas"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/krivbas.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_kulchickogo"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/kulchickogo.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_luhansk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/luhansk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_lviv"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/lviv.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_mikolaiv"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/mikolaiv.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_mirotvorec"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/mirotvorec.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_oun"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/oun.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_poltava"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/poltava.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_praviysektor"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/praviysektor.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_shatarsk"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/shatarsk.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_sich"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/sich.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_sicheslav"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/sicheslav.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_slabozansina"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/slabozansina.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_storm"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/storm.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_svitaz"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/svitaz.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_batalion_vinitsa"
+		texturefile = "gfx/interface/decisions/UKR/volunteer_battalions/vinitsa.png"
+	}
+
+	## Brigades and battalions
+	spriteType = {
+		name = "GFX_decision_UKR_Reserve_corp_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/Reserve_corp_icon.png"
+	}	
+	spriteType = {
+		name = "GFX_decision_UKR_63_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/63.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_54_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/54.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_53_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/53.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_44_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/44.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_43_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/43.png"
+	}	
+	spriteType = {
+		name = "GFX_decision_UKR_40_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/40.png"
+	}	
+	spriteType = {
+		name = "GFX_decision_UKR_3_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/3b.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_4_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/4b.png"
+	}	
+	spriteType = {
+		name = "GFX_decision_UKR_137_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/137.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_35_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/35.png"
+	}
+	spriteType = {
+		name = "GFX_decision_UKR_38_bryhada_icon"
+		texturefile = "gfx/interface/decisions/UKR/brigades_icons/38.png"
+	}
+
+}

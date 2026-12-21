@@ -1,0 +1,11 @@
+# Ідеї MD, на які посилається економіка (з ideas/05_philippines.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		PHI_locked_corruption = {
+			picture = corruption_1
+			allowed_civil_war = { always = yes }
+			modifier = {
+			}
+		}
+	}
+}

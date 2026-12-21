@@ -1,0 +1,514 @@
+﻿l_russian:
+ RAIDS: "Нальоти"
+ RAIDS_WINDOW_TITLE: "Військові нальоти"
+ RAIDS_TARGET_CATEGORIES_TEXT: "Категорії нальотів"
+ raid_category_air_raids: "Повітряний наліт"
+ raid_category_nuclear_raids: "Ядерний удар"
+ raid_category_paratrooper_raids: "Повітряний десант"
+ raid_category_naval_commando_raids: "Наліт морської піхоти"
+ raid_category_land_infiltration_raids: "Армійський наліт"
+ raid_category_header_air_raids: "Повітряні нальоти"
+ raid_category_header_nuclear_raids: "Ядерні нальоти"
+ raid_category_header_paratrooper_raids: "Десантні нальоти"
+ raid_category_header_naval_commando_raids: "Морські нальоти"
+ raid_category_header_land_infiltration_raids: "Сухопутні нальоти"
+ tooltip_raid_category_air_raids: "§HПовітряні бомбардування§!\nПовітряні удари одним авіакрилом, спрямовані на ураження конкретної цілі."
+ tooltip_raid_category_nuclear_raids: "§HЯдерні нальоти§!\nУдари, що здійснюються стратегічними бомбардувальниками або балістичними ракетами з ядерною зброєю."
+ tooltip_raid_category_paratrooper_raids: "§HДесантні нальоти§!\nНевеликі нальоти, що здійснюються підрозділами десанту, які висаджуються в тилу ворога для проведення небезпечних диверсійних місій."
+ tooltip_raid_category_naval_commando_raids: "§HНальоти морської піхоти§!\nНевеликі нальоти, що здійснюються морськими піхотинцями в прибережних районах з використанням невеликих швидкісних катерів і подібного обладнання для швидкого нанесення удару та подальшого зникнення до того, як противник встигне відреагувати."
+ tooltip_raid_category_land_infiltration_raids: "§HСухопутні нальоти§!\nНальоти малих масштабів, які проводяться сухопутними силами в тилу ворога з застосуванням прихованості та підступів для проведення швидких тактик удару і втечі." # (&+)
+ tooltip_launch_all_button_first: "§GКлацніть§!, щоби запустити всі готові нальоти."
+ tooltip_launch_all_button_second: "Готові до запуску нальоти: $NUM|H$"
+ tooltip_launch_button_enabled: "§GКлацніть§!, щоби запустити наліт."
+ tooltip_launch_button_disabled: "§RНаліт не готовий до запуску§!"
+ tooltip_launch_button_right_click: "§GКлацніть§!, щоби знайти §Y$NAME$§!."
+ tooltip_for_expand_button: "§GКлацніть§!, щоби розгорнути."
+ tooltip_for_collapse_button: "§GКлацніть§!, щоби згорнути."
+ tooltip_for_no_items: "§RНічого§!"
+ raid_type_facility_strike: "Удар по комплексі"
+ raid_type_facility_strike_desc: "Авіаудар по ворожому експериментальному комплексі з ціллю завдати комплексу серйозної шкоди й абияким проєктам, які там реалізуються."
+
+ raid_type_lock_bombing_raid: "Бомбардування шлюзів"
+ raid_type_lock_bombing_raid_desc: "Літаки, оснащені спеціальними стрибучими бомбами, намагаються зруйнувати шлюзи, щоб унеможливити прохід каналом."
+ raid_type_lock_bombing_raid_no_bba: "$raid_type_lock_bombing_raid$"
+ raid_type_lock_bombing_raid_no_bba_desc: "$raid_type_lock_bombing_raid_desc$"
+
+ raid_type_dam_bombing_raid: "Бомбардування греблі"
+ raid_type_dam_bombing_raid_desc: "Літаки, оснащені спеціальними стрибучими бомбами, намагаються зруйнувати греблю, знижуючи її ефективність і ускладнюючи пересування ворога в цьому районі."
+ raid_type_dam_bombing_raid_no_bba: "$raid_type_dam_bombing_raid$"
+ raid_type_dam_bombing_raid_no_bba_desc: "$raid_type_dam_bombing_raid_desc$"
+
+ raid_type_gun_emplacement_raid: "Удар по позиції для гармати"
+ raid_type_gun_emplacement_raid_desc: "Екіпаж бомбардувальників, оснащених сейсмічною бомбою, намагається знищити позицію для $mega_gun_emplacement_gen$."
+ raid_type_gun_emplacement_raid_no_bba: "$raid_type_gun_emplacement_raid$"
+ raid_type_gun_emplacement_raid_no_bba_desc: "$raid_type_gun_emplacement_raid_desc$"
+
+ raid_type_mega_gun_emplacement_strike: "Удар по позиції для мегагармати"
+ raid_type_mega_gun_emplacement_strike_desc: "Удар по позиції для великої гармати з використанням сейсмічних бомб."
+ raid_type_mega_gun_emplacement_strike_no_bba: "$raid_type_mega_gun_emplacement_strike$"
+ raid_type_mega_gun_emplacement_strike_no_bba_desc: "$raid_type_mega_gun_emplacement_strike_desc$"
+
+ raid_type_oilfield_raid: "Наліт на нафтове родовище"
+ raid_type_oilfield_raid_desc: "Авіаудар, спрямований на знищення великого нафтового родовища та пов'язаних із ним переробних заводів, щоби серйозно порушити виробництво пального противника на тривалий період часу."
+ raid_type_nuclear_strike: "Ядерний удар"
+ raid_type_nuclear_strike_desc: "Стратегічний бомбардувальник і його супровід долетять до визначеної цілі та скинуть атомну бомбу. Потім бомбардувальник намагатиметься покинути зону, щоби не потрапити у вибухову хвилю."
+ raid_type_nuclear_missile_strike: "Ракетно-ядерний удар"
+ raid_type_nuclear_missile_strike_desc: "Ракета дальнього радіусу дії вийде на суборбітальну балістичну траєкторію з визначеного місця запуску в напрямі наміченої цілі. У відповідний момент боєголовка на борту ракети спричинить атомний вибух."
+ raid_type_nuclear_missile_strike_submarine: "Підводний ракетно-ядерний удар"
+ raid_type_nuclear_missile_strike_submarine_desc: "$raid_type_nuclear_missile_strike_desc$"
+ raid_type_paratrooper_facility_sabotage: "Диверсійний наліт на комплекс"
+ raid_type_paratrooper_facility_sabotage_desc: "Команда десантників висаджується на ворожий комплекс і намагається знищити життєво важливе обладнання за допомогою встановлених зарядів, щоби зірвати їхній науковий прогрес."
+ raid_type_mine_sabotage_raid: "Диверсійний наліт на копальню"
+ raid_type_mine_sabotage_raid_desc: "Команда десантників висаджується на великий ворожий комплекс копалень і намагається підірвати заряди, які надовго виведуть з ладу виробництво."
+ raid_type_pathfinder_raid: "Наліт слідопитів"
+ raid_type_pathfinder_raid_desc: "Група десантників висаджується в тилу ворога, щоби підготуватися до майбутнього вторгнення, знищуючи важливі мости, влаштовуючи засідки та загалом відволікаючи увагу."
+ raid_type_commando_port_raid: "Наліт морпіхів на порт"
+ raid_type_commando_port_raid_desc: "Група морських піхотинців відправляється для знищення великої, контрольованої ворогом $naval_base_gen$. Кораблі в порту також можуть постраждати."
+ raid_type_commando_facility_raid: "Наліт морпіхів на комплекс"
+ raid_type_commando_facility_raid_desc: "Група морських піхотинців відправляється для знищення експериментального комплексу у прибережній провінції."
+ raid_type_airfield_raid: "Наліт на аеродром"
+ raid_type_supply_hub_raid: "Наліт на центр постачання"
+ raid_type_rescue_captured_general: "Визволити схопленого командувача"
+ raid_type_rescue_captured_general_desc: "Група бійців проникає в тил ворога, щоб знайти та врятувати командира, якого супротивник тримає в полоні." # (@VZ)
+ raid_type_rescue_captured_general_captive_line: "Тут у полоні утримується §Y$NAME$§!." # (@VZ)
+ raid_type_demo_dam_raid: "Демонстраційний підрив греблі" # (&)
+ raid_type_AUS_reichstag_bombing: "Бомбардування Райхстаґу"
+ raid_type_AUS_reichstag_bombing_desc: "Відправивши групу бомбардувальників атакувати головну штаб-квартиру ворога та символічне місце сили Німеччини, ми зможемо підняти бойовий дух наших людей, одночасно завдавши удару нашим ворогам."
+ raid_type_ENG_reichstag_bombing: "Бомбардування Райхстаґу"
+ raid_type_ENG_reichstag_bombing_desc: "Відправивши групу бомбардувальників атакувати головну штаб-квартиру ворога та символічне місце сили Німеччини, ми зможемо підняти бойовий дух наших людей, одночасно завдавши удару бойовому духу ворога."
+ raid_type_GER_eben_emael_raid: "Наліт на Ебен-Емаель"
+ raid_type_GER_eben_emael_raid_desc: "Штурмовий загін десантників і планерів атакуватиме стратегічно важливу фортецю зверху, а також захопить ключові мости, автомобільні та залізничні шляхи в цьому районі, щоби прокласти шлях основним атакуючим силам."
+ raid_type_GER_big_ben_bombing: "Бомбардування Біґ-Бена"
+ raid_type_GER_statue_of_liberty_bombing: "Бомбардування Статуї Свободи"
+ raid_type_GER_kremlin_bombing: "Бомбардування Кремля"
+ raid_type_ENG_operation_jericho: "Операція «Єрихон»"
+ raid_type_ENG_operation_jericho_desc: "За інформацією французького опору, Німеччина утримує в Ам'єні велику кількість бійців опору. Відправивши ескадрилью літаків, щоби пробити отвір у стінах в'язниці, ми зможемо звільнити велику кількість цих бійців опору."
+ raid_type_thermonuclear_strike: "Термоядерний удар"
+ raid_type_thermonuclear_strike_desc: "Стратегічний бомбардувальник і його супровід долетять до визначеної цілі та скинуть термоядерну бомбу. Потім бомбардувальник спробує покинути зону, щоби не потрапити у вибухову хвилю."
+ raid_type_thermonuclear_missile_strike: "Ракетно-термоядерний удар"
+ raid_type_thermonuclear_missile_strike_desc: "Ракета дальнього радіусу дії вийде на суборбітальну балістичну траєкторію з визначеного місця запуску в напрямку наміченої цілі. У відповідний момент на борту ракети відбудеться термоядерний вибух боєголовки."
+ raid_type_thermonuclear_missile_strike_submarine: "Підводний ракетно-термоядерний удар"
+ raid_type_thermonuclear_missile_strike_submarine_desc: "$raid_type_thermonuclear_missile_strike_desc$"
+ raid_type_CHI_huansheng_raid: "Операція «Хуаньшен»"
+ raid_type_CHI_huansheng_raid_desc: "Наша розвідка стверджує, що металургійний завод Явата і військово-морський арсенал Сасебо, хоч і є цінними цілями, але на даний момент є надто складними для наших ВПС, щоби завдати по них належного удару. Тому було вирішено, що найефективнішим способом зупинити цю війну буде пробудження свідомості японського народу проти звірств, скоєних імперіалістичними японськими агресорами в Китаї, шляхом скидання листівок над такими містами, як Наґасакі, Фукуока, Саґа й Осака." # (&?)
+ raid_type_CHI_tokyo_imperial_palace_bombing: "Бомбардування Токійського імператорського палацу" # (@VZ)
+ raid_type_CHI_tokyo_imperial_palace_bombing_desc: "Відправивши групу бомбардувальників для удару по головному штабу ворога та символічному осередку імперської влади Японії, ми зможемо підняти бойовий дух нашого народу й водночас завдати удару по моральному стану ворога." # (@VZ)
+ raid_type_CHI_national_diet_bombing: "Бомбардування будівлі парламенту Японії" # (@VZ)
+ raid_type_CHI_national_diet_bombing_desc: "Відправивши групу бомбардувальників для удару по головному штабу ворога та символічному осередку влади Японії, ми зможемо підняти бойовий дух нашого народу й водночас завдати удару по моральному стану ворога." # (@VZ)
+ raid_type_CHI_hakko_ichiu_bombing: "Бомбардування пам'ятника «Хакко Ічіу»" # (@VZ)
+ raid_type_CHI_hakko_ichiu_bombing_desc: "Відправивши групу бомбардувальників для удару по символу японського імперіалізму, ми покажемо слабкість Японії та зміцнимо бойовий дух нашого народу." # (@VZ)
+ raid_type_CHI_great_wall_raid_land: "Диверсійний рейд до Великого муру" # (@VZ)
+ raid_type_CHI_great_wall_raid_land_desc: "Мур уже не має того оборонного значення, що колись, але все ще може надати закопаному в землю ворогу перевагу. Відправивши невеликі групи бійців, ми зможемо проникнути за ворожі лінії та підірвати вдало закладені заряди, щоб знівелювати цю перевагу." # (@VZ)
+ raid_type_JAP_pearl_harbor_strike: "Удар по Перл-Гарбору" # (@VZ)
+ raid_type_JAP_pearl_harbor_strike_desc: "Відправивши групу бомбардувальників для удару по головному військово-морському штабу й флоту ворога в Тихому океані, ми зможемо підняти моральний дух нашого народу, завдавши нищівного удару по бойовому духу та морських силах супротивника. Завдяки цьому наш флот зможе вільно діяти протягом 6 місяців!" # (@VZ)
+ success_modifier_completed_kido_butai_focus: "виконано фокус §Y$JAP_form_the_kido_butai$§!"
+ success_modifier_completed_kido_butai_focus_improvement: "- Виконати фокус §Y$JAP_form_the_kido_butai$§!"
+ success_modifier_completed_midget_submarine_project: "виконано проєкт §Y$sp_naval_midget_submarine$§!"
+ success_modifier_completed_midget_submarine_project_improvement: "- Виконати проєкт §Y$sp_naval_midget_submarine$§!"
+
+ raid_type_CZE_sokolov_raid_pfot: "Рейд на Фалкнов" # (@VZ)
+ raid_type_CZE_sokolov_raid_pfot_desc: "$raid_type_GER_eben_emael_raid_desc$"
+
+ RAID_TARGET_NAME: "$WHAT|H$ в області $LOCATION|H$"
+ TOOLTIP_POTENTIAL_TARGET_ENTRY: "§GКлацніть§!, щоби здійснити наліт на: $CONTROLLER_FLAG$$TARGET_NAME$."
+ TOOLTIP_POTENTIAL_TARGET_ENTRY_NOT_ALLOWED: "§RНе можна§! здійснити наліт на: $CONTROLLER_FLAG$$TARGET_NAME$."
+ TOOLTIP_POTENTIAL_TARGET_ENTRY_INTEL: "Відомості про ціль: $CURRENT|H$"
+ TOOLTIP_POTENTIAL_TARGET_MULTIPLE_RAIDS: "§LДоступні декілька нальотів:§!"
+ TOOLTIP_POTENTIAL_TARGET_RAID_HEADER_ALLOWED: "£trigger_yes£ $RAID|H$"
+ TOOLTIP_POTENTIAL_TARGET_RAID_HEADER_NOT_ALLOWED: "£trigger_no£ $RAID|H$"
+ TOOLTIP_POTENTIAL_TARGET_RAID_DESC: "$TEXT|L$"
+ TOOLTIP_POTENTIAL_TARGET_LAUNCH_CONDITION: "§RНе виконано умови для запуску:§!"
+ TOOLTIP_TARGET_FACILITY_ONGOING_PROJECT_DESC: "Наразі ведеться робота над:\n  $PROJECT_NAME|H$"
+ TOOLTIP_TARGET_FACILITY_NO_ONGOING_PROJECT_DESC: "No ongoing project"
+ TOOLTIP_TARGET_FACILITY_PROJECT_UNKNOWN_DESC: "Поточний проєкт невідомий через недостатні відомості про ціль ($CURRENT|R1$/$REQUIRED|H1$)"
+ MAP_ICON_RAID_TARGET_HEADER: "Спланувати наліт"
+ RAID_SHIFT_CLICK_QUICK_START: "§GShift + клацнути§!, щоби миттєво підготувати наліт."
+ MAP_ICON_RAID_UNIT_HEADER: "Обрати учасників нальоту"
+ TOOLTIP_MAP_ICON_RAID_UNITS_HEADER: "Доступно учасників нальоту: $NUM|H$"
+ TOOLTIP_MAP_ICON_RAID_UNIT_ENTRY: "- $NAME|H$ ($SUCCESS$)"
+ TOOLTIP_MAP_ICON_RAID_UNITS_DELAYED: "§GКлацніть§!, щоб обрати учасника."
+ raid_creation_target: "Ціль"
+ raid_creation_unit: "Учасник"
+ raid_creation_source: "Похідна точка"
+ raid_inst_list_title: "Поточні нальоти"
+ raid_inst_item_desc: "$TYPE$ на ціль $TARGET$"
+ raid_inst_item_desc_target_only: "Наліт на ціль $TARGET$"
+ raid_inst_create: "Створити £command_power $COST|H0$"
+ raid_inst_start: "Почати"
+ raid_inst_cancel: "Скасувати"
+ raid_inst_auto_complete: "Авто. запускати"
+ raid_inst_auto_complete_disabled: "§gВимкнено§!"
+ tooltip_raid_auto_launch_disabled: "Автоматичний запуск наразі §Rвимкнений§!."
+ raid_inst_risk_taking_high: "Висока"
+ raid_inst_risk_taking_low: "Низька"
+ raid_inst_risk_taking_medium: "Середня"
+ raid_inst_type_desc: "$NAME$"
+ raid_inst_target_desc: "$NAME$"
+ raid_inst_unit_desc: "$NAME$"
+ raid_inst_source_desc: "Джерело: $NAME$"
+ RAID_SUCCESS_CHANCE_LEVEL_VERY_LOW: "§RМайже нульова§!"
+ RAID_SUCCESS_CHANCE_LEVEL_LOW: "§OНизька§!"
+ RAID_SUCCESS_CHANCE_LEVEL_MEDIUM: "§YСередня§!"
+ RAID_SUCCESS_CHANCE_LEVEL_HIGH: "§7Висока§!"
+ RAID_SUCCESS_CHANCE_LEVEL_VERY_HIGH: "§GДуже висока§!"
+ RAID_SUCCESS_CHANCE_VALUE_VERY_LOW: "§R$VAL|0%$§!"
+ RAID_SUCCESS_CHANCE_VALUE_LOW: "§O$VAL|0%$§!"
+ RAID_SUCCESS_CHANCE_VALUE_MEDIUM: "§Y$VAL|0%$§!"
+ RAID_SUCCESS_CHANCE_VALUE_HIGH: "§7$VAL|0%$§!"
+ RAID_SUCCESS_CHANCE_VALUE_VERY_HIGH: "§G$VAL|0%$§!"
+ RAID_SUCCESS_MODIFIER_VALUE_BAD: "$VAL|R0%=$"
+ RAID_SUCCESS_MODIFIER_VALUE_NEUTRAL: "$VAL|Y0%=$"
+ RAID_SUCCESS_MODIFIER_VALUE_GOOD: "$VAL|G0%=$"
+ raid_inst_progress_desc: "$PHASE$: $PROGRESS|0%$"
+ raid_inst_action_launch: "Запустити"
+ RAID_INST_PHASE_NONE: "Жодна"
+ RAID_INST_PHASE_ASSEMBLING: "Збірка"
+ RAID_INST_PHASE_PREPARING: "Підготовка"
+ RAID_INST_PHASE_PREPARED: "Підготовано"
+ RAID_INST_PHASE_IN_PROGRESS: "Проводиться"
+ RAID_INST_PHASE_ENDED: "Закінчено"
+ RAID_INST_OUTCOME_NONE: "Жодного"
+ RAID_INST_OUTCOME_FAILURE: "Критична поразка"
+ RAID_INST_OUTCOME_LIMITED_SUCCESS: "Частковий успіх"
+ RAID_INST_OUTCOME_SUCCESS: "Успіх"
+ RAID_INST_OUTCOME_CRITICAL_SUCCESS: "Критичний успіх"
+ RAID_INST_OUTCOME_CANCELED: "Скасовано"
+ raid_source_desc: "$WHAT|H$ в області $LOCATION|H$"
+ tooltip_raid_source_map_hover: "Запустити з точки $WHAT|H$ в області $LOCATION|H$" # (&)
+ RISK_TAKING_HEADER: "Узяття ризику"
+ PREPARATION_HEADER: "Підготовка"
+ SUCCESS_CHANCE_HEADER: "Імовірність успіху"
+ EQUIPMENT_LIST_HEADER: "Додаткове оснащення"
+ equipment_list_type_header: "Оснащення"
+ equipment_list_current_amount_header: "Зібрано"
+ equipment_list_required_amount_header: "Необхідно"
+ EFFECT_RAID_GIVE_UNIT_EXPERIENCE: "Рейдовий загін отримує $VAL|H0%$ од. досвіду до наступного рівня."
+ EFFECT_RAID_DAMAGE_UNIT_STRENGTH: "Рейдові загони отримують §R$VAL|0$§! од. шкоди."
+ EFFECT_RAID_DAMAGE_UNIT_STRENGTH_RATIO: "Рейдові загони пошкоджуються на §R$VAL|%0$§!."
+ EFFECT_RAID_DAMAGE_UNIT_ORG: "Рейдові загони втрачають §R$VAL|0$§! од. організації."
+ EFFECT_RAID_DAMAGE_UNIT_ORG_RATIO: "Рейдові загони втрачають §R$VAL|%0$§! організації."
+ EFFECT_RAID_DAMAGE_UNIT_STRENGTH_ORG: "Рейдовий загін отримує §R$STR_VAL|0$§! од. та втрачає §R$ORG_VAL|0$§! од. організації."
+ EFFECT_RAID_DAMAGE_UNIT_STRENGTH_ORG_RATIO: "Рейдовий загін отримує §R$STR_VAL|%0$§! та втрачає §R$ORG_VAL|%0$§! організації."
+ EFFECT_RAID_DAMAGE_PLANE: "§R$VAL|0$§! літаків втрачено"
+ EFFECT_RAID_DAMAGE_PLANE_RATIO: "§R$VAL|%0$§! літаків втрачено"
+ RAID_SUCCESS_CHANCE: "Імовірність успіху: $VAL|%+=0$"
+ TOOLTIP_SUCCESS_CHANCE_REAL_NUMBER_DEBUG: "    §g(точна ймовірність: $VAL|%1$, базова величина: $BASE_VAL|%1$)§!"
+ TOOLTIP_SUCCESS_CHANCE_MODIFIER: "§g$VAL$: $MODIFIER$§!"
+ TOOLTIP_SUCCESS_CHANCE_MODIFIER_DEBUG: "    §g(модифікатор: $VAL|%1+=$, величина з джерела: $SOURCE_VAL$)§!"
+ tooltip_success_chance_base: "Базова ймовірність: $VAL|%0H$"
+ tooltip_success_chance_risk: "Базовий ризик: $VAL|%0H$"
+ prep_time: "час на підготовку"
+ raid_remaining_time: "Часу залишилося: $DURATION|H$"
+ raid_preparation_time: "Час на підготовку: $DURATION|H$"
+ raid_details_view_title_create: "Спланувати наліт" # (&)
+ raid_details_view_title_assembling: "Наліт збирається" # (&)
+ raid_details_view_title_preparing: "Наліт готується" # (&)
+ raid_details_view_title_prepared: "Наліт готовий" # (&)
+ raid_details_view_title_in_progress: "Наліт запускається" # (&)
+ raid_details_view_title_ended: "Наліт закінчився" # (&)
+ tooltip_additional_equipment_header: "Наліт потребує зібрати перелічене оснащення, перш ніж почнеться підготовка."
+ tooltip_raid_launch_button_assembling: "Наліт §Hзбирається§!" # (&)
+ tooltip_raid_launch_button_preparing: "Наліт готується ($PROGRESS|H0%$)" # (&)
+
+ raid_filter_tooltip_explanation: "§HНальоти§! дозволяють вам завдавати точні удари по важливих цілях, здобуваючи стратегічні переваги."
+ raid_filter_tooltip_explanation_extra: "§HЦілі нальотів§! показані на мапі. Скористайтеся фільтровими кнопками нижче, щоби підлаштувати, які цілі буде показано."
+ raid_filter_normal_button_prompt_show: "§GКлацніть§!, щоби показати категорію $CATEGORY|H$ в цьому режимі мапи."
+ raid_filter_normal_button_prompt_hide: "§GКлацніть§!, щоби приховати категорію $CATEGORY|H$ в цьому режимі мапи."
+ raid_filter_free_selection_button_prompt_enable: "§GКлацніть§!, щоби почати планувати $CATEGORY|H$."
+ raid_filter_free_selection_button_prompt_disable: "§GКлацніть§!, щоби зупинити планувати $CATEGORY|H$."
+ raid_filter_expand_prompt: "§GКлацніть§!, щоби показати категорії нальотів."
+ raid_filter_collapse_prompt: "§GКлацніть§!, щоби приховати категорії нальотів."
+
+ raid_success_chance_risk_taking: "Узяття ризику: $VAL$"
+ raid_disaster_risk_risk_taking: "Узяття ризику: $VAL|%0-=$"
+ raid_success_chance_modifier_value: "$VAL|%0+=$"
+ tooltip_raid_disaster_risk_header: "Ризик критичної поразки: $VAL|%-0$"
+ tooltip_raid_disaster_description: "§gЯкщо наліт закінчиться §Rкритичною поразкою§!, наші загони не тільки не зможуть дієво вдарити по цілі, але також понесуть нищівні втрати.§!"
+ tooltip_risk_taking_header: "Узяття ризику: $SETTING|H$"
+ tooltip_risk_taking_description: "Беручи на себе більші ризики, ви можете збільшити §Gймовірність успіху§! ціною §Rкритичної поразки§! в разі неуспіху." # (&?)
+ tooltip_risk_taking_effect_success: "Збільшує ймовірність успіху на $VAL|%0+=$."
+ tooltip_risk_taking_effect_disaster: "Збільшує ризик критичної поразки на $VAL|%0-=$."
+ tooltip_success_chance_capped_by_risk: "§RІмовірність успіху обмежена через високий ризик критичної поразки ($RISK|%0H$)§!"
+ raid_disaster_risk_value: "$VAL|%0-$"
+ raid_unit_selection_prompt: "Обрати загін:"
+ raid_unit_success_chance_header: "Змінює ймовірність успіху на: $VAL|%0+=$"
+ raid_source_list_item_name: "$SOURCE_TYPE|H$"
+ raid_source_selection_prompt: "Обрати $SOURCE_TYPE|H$:" # (&?): переглянути
+ raid_source_selection_prompt_generic: "Обрати початкову точку:"
+ raid_source_distance_to_target: "$DIST|0H$ км"
+ raid_source_tooltip_header: "Використати цю точку ($SOURCE$) як початок нальоту" # (&): поліпшити
+ raid_source_tooltip_distance: "Відстань до цілі: $DIST|0H$ км"
+
+ tooltip_raid_auto_launch_description: "Розпочати наліт автоматично після підготовки, а §Hймовірність успіху§! перевищить вказаний поріг."
+ tooltip_raid_auto_launch_threshold: "Розпочати наліт, коли §Hймовірність успіху§! перевищить $VAL$."
+
+ # Raid Outcome Tooltips
+ raid_aborted_tt: "§RЗавдання покинуто§!\n" # (&?)
+ dud_missile_tt: "Ракета не вибухнула" # (&?)
+ missile_hit_wrong_target_tt: "Ракета вдарила хибну ціль" # (&?)
+ raid_nuclear_strike_tt: "Ядерний удар" # (&?)
+ raid_nuclear_secondary_target_tt: "Не вдалося належним чином ударити по цілі" # (&?)
+
+ raid_repair_speed_tt: "[THIS.GETName] отримує вповільнення до ремонту на 30 дн."
+ raid_damage_to_ships_tt: "Абиякі кораблі в порту понесуть §R$DAMAGE$%§! шкоди"
+
+ raid_facility_damage_tt: "Експериментальний комплекс отримує §R$DAMAGE$%§! пошкоджень. Проєкти в комплексі будуть уповільнені, поки його не буде полагоджено.\n" # (&?)
+
+ raid_building_destroyed_tt: "Споруду §Y$BUILDING$§! §Rзнищено§! внаслідок нальоту."
+ raid_building_levels_destroyed_tt: "Споруда §Y$BUILDING$§! втрачає §R$DESTROY$§! рівн., а §R$DAMAGE$§! рівн. пошкоджено."
+
+ operation_jericho_failure_tt: "Наліт був повною катастрофою. Жодному в'язневі не вдалося втекти. Контроль ворога над регіоном посилюється." # (@VZ)
+ operation_jericho_limited_success_tt: "Під час зухвалого бомбардувального нальоту вдалося пробити діру в стіні в'язниці. Однак багато в'язнів дістали поранень або не змогли втекти." # (@VZ)
+ operation_jericho_success_tt: "Під час зухвалого бомбардувального нальоту вдалося пробити велику діру в стіні в'язниці. Частина в'язнів зазнала поранень або не змогла втекти, але значній кількості вдалося вирватися на волю, де їх зустрів місцевий рух опору." # (@VZ)
+ operation_jericho_critical_success_tt: "Під час зухвалого бомбардувального нальоту вдалося пробити величезну діру в стіні в'язниці без жодних поранень серед ув'язнених. Більшості в'язнів вдалося втекти, і їх зустрів місцевий рух опору." # (@VZ)
+
+ operation_huansheng_failure_tt: "Наліт був повною катастрофою. Жоден бомбардувальник не досяг своєї зони скидання, і багато з них було збито корабельною ППО." # (@VZ)
+ operation_huansheng_limited_success_tt: "Під час зухвалого бомбардувального нальоту вдалося розкидати листівки над більшістю визначених міст. Проте здебільшого вони розлетілися у важкодоступних місцях і були швидко прибрані силами противника." # (@VZ)
+ operation_huansheng_success_tt: "Під час зухвалого бомбардувального нальоту вдалося розкидати листівки над усіма визначеними містами. Частина листівок упала на дахи або в лісистій місцевості, але більшість потрапила в доступні та густонаселені райони, де їх швидко розібрали місцеві жителі." # (@VZ)
+ operation_huansheng_critical_success_tt: "Під час зухвалого бомбардувального нальоту вдалося розкидати листівки над усіма визначеними містами. Усі вони потрапили в доступні та густонаселені райони, де їх миттєво підібрали місцеві жителі, поширюючи звістку про японське вторгнення повсюди." # (@VZ)
+
+
+ # History Entries
+ commando_port_raid_history_entry: "Успішно взято участь у нальоті морпіхів на порт"
+
+ # Modifiers from raids
+ dam_blown_modifier: "Дамбу підірвано"
+ refinery_damaged_modifier: "Нафтопереробні заводи пошкоджено"
+ refinery_critically_damaged_modifier: "$refinery_damaged_modifier$"
+ refinery_lightly_damaged_modifier: "$refinery_damaged_modifier$"
+ steel_mines_damaged_modifier: "Сталевидобувні копальні пошкоджено"
+ steel_mines_critically_damaged_modifier: "$steel_mines_damaged_modifier$"
+ steel_mines_lightly_damaged_modifier: "$steel_mines_damaged_modifier$"
+ pathfinder_infiltration_modifier: "Проникнення слідопитів"
+ eben_emael_raided_critical_modifier: "$eben_emael_raided_modifier$"
+ eben_emael_raided_success_modifier: "$eben_emael_raided_modifier$"
+ eben_emael_raided_limited_success_modifier: "$eben_emael_raided_modifier$"
+ eben_emael_raided_modifier: "На Ебен-Емаель здійснено наліт"
+ kiel_canal_damaged_modifier: "Кільський канал пошкоджено"
+ kiel_canal_damaged_tt: "Канал закритий через пошкодження шлюзів"
+ kiel_canal_damaged_tt_NOT: "$kiel_canal_damaged_tt$"
+ panama_canal_damaged_modifier: "Панамський канал пошкоджено"
+ sokolov_raided_modifier: "Рейд на Фалкнов здійснено"
+ sokolov_raided_limited_success_modifier: "$sokolov_raided_modifier$"
+ sokolov_raided_success_modifier: "$sokolov_raided_modifier$"
+ sokolov_raided_critical_modifier: "$sokolov_raided_modifier$"
+
+ tooltip_raid_warning_counterplay_header: "§GЩоби збільшити ймовірність успішного захисту:§!"
+ tooltip_raid_success_chance_improvement_header: "§GЩоби збільшити ймовірність успішного нальоту:§!"
+ tooltip_raid_modifier_effect_improvement: "  §g(поточний ефект:§! $VALUE$/$MAX$ §gвід§! $SOURCE$§g)§!"
+ tooltip_raid_modifier_effect_improvement_no_source: "  §g(поточний ефект:§! $VALUE$/$MAX$§g)§!"
+ tooltip_raid_warning_success_chance_header: "Шанс відбити наліт: $VALUE|H%1$"
+
+ # Success chance modifiers
+ # If you want a separate negative or positive statement, add a specific *_positive or *_negative entry
+ success_modifier_prep_time: "§Hпідготовка§!"
+ success_modifier_prep_time_negative: "недостатня §Hпідготовка§!"
+ success_modifier_anti_air: "ворожа §HППО§!"
+ success_modifier_anti_air_improvement: "- Побудуйте §Hустановки ППО§! в регіоні"
+ success_modifier_anti_air_source: "$VAL|H0$/$MAX|H0$ установок ППО"
+ success_modifier_radar: "ворожі §Hрадари§!"
+ success_modifier_radar_improvement: "- Побудуйте §Hрадари§! в регіоні"
+ success_modifier_radar_source: "$VAL|H0$/$MAX|H0$ радарів"
+ success_modifier_enemy_units: "ворожі §Hдивізії на захисті§!"
+ success_modifier_enemy_units_improvement: "- Поставте §Hдивізії§! на захист цілі"
+ success_modifier_enemy_units_source: "$VAL|H0$/$MAX|H0$ дивізій"
+ success_modifier_interception: "ворожі §Hзавдання з перехоплення§!"
+ success_modifier_interception_improvement: "- Почніть §Hзавдання з перехоплення§! в регіоні"
+ success_modifier_interception_source: "$VAL|H0$/$MAX|H0$ літаків"
+ success_modifier_air_superiority: "§Hперевага в повітрі§!"
+ success_modifier_air_superiority_improvement: "- Збільште §Hперевагу в повітрі§! над регіоном"
+ success_modifier_air_superiority_counterplay: "- Зменште ворожу §Hперевагу в повітрі§! над регіоном"
+ success_modifier_air_superiority_source: "$VAL|H%0$ переваги в повітрі"
+ success_modifier_air_superiority_source_counterplay: "$VAL|H%0$ ворожої переваги в повітрі"
+ success_modifier_resistance: "§Hспротив§! §gу місці призначення§!"
+ success_modifier_resistance_improvement: "- Посильте §Hспротив§! у регіоні"
+ success_modifier_resistance_counterplay: "- Послабте §Hспротив§! у регіоні"
+ success_modifier_resistance_source: "$VAL|H%%0$ спротиву"
+ success_modifier_experience: "§Hдосвід§! юніта"
+ success_modifier_experience_negative: "низький §Hдосвід§! юніта"
+ success_modifier_air_defence: "§Hпротиповітряний захист§! юніта"
+ success_modifier_air_defence_negative: "низький §Hпротиповітряний захист§! юніта"
+ success_modifier_air_agility: "§Hманевреність§! юніта"
+ success_modifier_air_agility_negative: "низька §Hманевреність§! юніта"
+ success_modifier_reliability: "§Hнадійність§! юніта"
+ success_modifier_reliability_negative: "низька §Hнадійність§! юніта"
+ success_modifier_strategic_bomber: "сила §Hстрат. бомбардування§! рейдового юніта"
+ success_modifier_strategic_bomber_negative: "низька сила §Hстрат. бомбардування§! рейдового юніта"
+ success_modifier_recon: "сила §Hрозвідки§! юніта"
+ success_modifier_recon_negative: "низька сила §Hрозвідки§! юніта"
+ success_modifier_organisation: "§Hорганізація§! юніта"
+ success_modifier_organisation_negative: "низька §Hорганізація§! юніта"
+ success_modifier_intel: "§Hвідомості про ціль§!"
+ success_modifier_intel_improvement: "- Збільште §Hвідомості про ціль§!"
+ success_modifier_intel_source: "$VAL|H0$/$MAX|H0$ відомостей про ціль"
+ success_modifier_strength: "§Hсила§! юніта"
+ success_modifier_strength_negative: "низька §Hсила§! юніта"
+ success_modifier_enemy_defense_aggregate: "ворожа §Hпротидія§!"
+
+ raid_command_cost_can_afford: "£command_power $COST|H0$"
+ raid_command_cost_cannot_afford: "£command_power $COST|R0$"
+ raid_insufficient_command_power: "§RНедостатньо командної влади§! (потрібно £command_power $COST|R0$)"
+
+ raid_type_outcome_header: "$RAID_TYPE$ — результат" # (&+)
+ raid_type_outcome_header_actor: "$RAID_TYPE|H$ (завершено)" # (&+)
+ raid_type_outcome_header_victim: "Ураження ($RAID_TYPE|H$)" # (&+)
+ tooltip_raid_no_valid_unit: "§RЖодна військова частина не виконує умови:§!"
+ tooltip_raid_cannot_reach: "§RЦілі не можна досягти§!"
+ tooltip_raid_already_launched: "§RЦей наліт уже було запущено, що можна зробити лише раз§!"
+ tooltip_raid_only_launch_once: "Цей наліт можна запустити лише §Hраз§!"
+ tooltip_raid_on_cooldown: "§RЦей наліт не можна влаштовувати проти цієї цілі ще $DAYS$ дн.§!"
+ raid_outcome_title: "Наліт: $OUTCOME$"
+ tooltip_raid_missing_equipment_header: "§RВідсутнє оснащення на складі:§!"
+ tooltip_raid_missing_equipment_entry: "- $EQUIPMENT$, $AMOUNT|H$ од."
+ tooltip_raid_waiting_for_equipment: "§RОчікування оснащення:§!"
+ tooltip_raid_insufficient_target_information: "§RНедостатньо відомостей про ціль для запуску ($CURRENT|0H$/$REQUIRED|0H$)§!"
+ RAID_OUTCOME_DISMISS: "Відхилити" # (&?)
+ TOOLTIP_RAID_OUTCOME_DISMISS: "Відхилити звіт." # (&?)
+
+ tooltip_raid_warning_header: "§RВиявлено наліт на підході:§!" # (&?)
+ tooltip_raid_warning_description: "$COUNTRY$: $RAID$"
+ tooltip_raid_result: "$RAID_DESC|H$ завершено: $OUTCOME_TYPE|H$." # (&?)
+ tooltip_raid_view_details_prompt: "§GКлацніть§!, щоби переглянути подробиці."
+ tooltip_raid_close_report_prompt: "§GКлацніть ПКМ§!, щоби відхилити звіт." # (&?)
+
+ cancel_raid_popup_title: "Підтвердити скасування"
+ cancel_raid_popup_desc: "Ви справді хочете §Rперервати§!: $RAID|H$?"
+
+ raid_intel_level: "Відомості про ціль: $AMOUNT|H0$"
+ raid_intel_min: "Мінімум: $AMOUNT|H0$"
+ raid_intel_tooltip_header: "§HВідомості про ціль: $AMOUNT|0$§!"
+
+ raid_target_intel_from_civilian_intel: "- Від цивільних розвідданих по країні: $AMOUNT|+1$"
+ raid_target_intel_from_army_intel: "- Від армійських розвідданих по країні: $AMOUNT|+1$"
+ raid_target_intel_from_navy_intel: "- Від флотських розвідданих по країні: $AMOUNT|+1$"
+ raid_target_intel_from_airforce_intel: "- Від авіаційних розвідданих по країні: $AMOUNT|+1$"
+
+ raid_target_intel_from_network_strength: "- Від сили мережі: $AMOUNT|+1$"
+ raid_target_intel_from_controlled_neighbour_states: "- Від сусідніх областей від контролем: $AMOUNT|+1$"
+ raid_target_intel_from_air_superiority: "- Від переваги в повітрі: $AMOUNT|+1$"
+ raid_target_intel_from_decryption: "- Від зламаних ворожих шифрів: $AMOUNT|+1$"
+ raid_target_intel_from_enemy_counter_intel: "- Від ворожих розвідданих: $AMOUNT|+1$"
+
+ # Unlock Tooltip
+ SP_UNLOCK_RAID: "Відкриває наліт: $RAID_TYPE|Y$."
+ SP_UNLOCK_RAID_CATEGORY: "Відкриває: $RAID_CATEGORY|Y$."
+
+
+ raid_category_fluff_text_air_raids: "§LКомандування ВПС§!" # (@VZ)
+ raid_category_fluff_text_nuclear_raids: "§LСтратегічне командування§!" # (@VZ)
+ raid_category_fluff_text_naval_commando_raids: "§LКомандування ВМС§!" # (@VZ)
+ raid_category_fluff_text_paratrooper_raids: "§LКомандування повітряно-десантних військ§!" # (@VZ)
+ raid_category_fluff_text_land_infiltration_raids: "§LПідрозділ таємних диверсантів§!" # (@VZ)
+
+ ENG_raid_category_fluff_text_air_raids: "§LБомбардувальне командування Королівських ВПС§!" # (@VZ)
+ ENG_raid_category_fluff_text_nuclear_raids: "§LСтратегічне командування§!" # (@VZ)
+ ENG_raid_category_fluff_text_naval_commando_raids: "§LБригада спеціальної служби§!" # (@VZ)
+ ENG_raid_category_fluff_text_paratrooper_raids: "§LОсоблива повітряна служба (SAS)§!" # (@VZ)
+ ENG_raid_category_fluff_text_land_infiltration_raids: "§LLRDG§!" # (@VZ)
+
+ USA_raid_category_fluff_text_air_raids: "§LПС Армії США (USAAF)§!" # (@VZ)
+ USA_raid_category_fluff_text_nuclear_raids: "§LСтратегічне авіаційне командування§!" # (@VZ)
+ USA_raid_category_fluff_text_naval_commando_raids: "§LРейнджери Армії США§!" # (@VZ)
+ USA_raid_category_fluff_text_paratrooper_raids: "§LУправління стратегічних служб (OSS)§!" # (@VZ)
+ USA_raid_category_fluff_text_land_infiltration_raids: "§LУправління стратегічних служб (OSS)§!" # (@VZ)
+
+ FRA_raid_category_fluff_text_air_raids: "§LВійськово-повітряні сили Франції§!" # (@VZ)
+ FRA_raid_category_fluff_text_nuclear_raids: "§LВійськово-повітряні сили Франції§!" # (@VZ)
+ FRA_raid_category_fluff_text_naval_commando_raids: "§LМорські командос (Commandos Marine)§!" # (@VZ)
+ FRA_raid_category_fluff_text_paratrooper_raids: "§LЦентральне бюро розвідки та дії (BCRA)§!" # (@VZ)
+ FRA_raid_category_fluff_text_land_infiltration_raids: "§LЦентральне бюро розвідки та дії (BCRA)§!" # (@VZ)
+
+ ITA_raid_category_fluff_text_air_raids: "§LКоролівські ВПС Італії (Regia Aeronautica)§!" # (@VZ)
+ ITA_raid_category_fluff_text_nuclear_raids: "§LКоролівські ВПС Італії (Regia Aeronautica)§!" # (@VZ)
+ ITA_raid_category_fluff_text_naval_commando_raids: "§L10-та флотилія MAS§!" # (@VZ)
+ ITA_raid_category_fluff_text_paratrooper_raids: "§LАрдіті§!" # (@VZ)
+ ITA_raid_category_fluff_text_land_infiltration_raids: "§LАрдіті§!" # (@VZ)
+
+ GER_raid_category_fluff_text_air_raids: "§L100-та бомбардувальна ескадра (KG 100)§!" # (@VZ)
+ GER_raid_category_fluff_text_nuclear_raids: "§L100-та бомбардувальна ескадра (KG 100)§!" # (@VZ)
+ GER_raid_category_fluff_text_naval_commando_raids: "§LКрігсмаріне§!" # (@VZ)
+ GER_raid_category_fluff_text_paratrooper_raids: "§LПарашутисти (Фальширм'єгери)§!" # (@VZ)
+ GER_raid_category_fluff_text_land_infiltration_raids: "§LДивізія «Бранденбург»§!" # (@VZ)
+
+ JAP_raid_category_fluff_text_air_raids: "§LАвіаційна служба Імператорської армії§!" # (@VZ)
+ JAP_raid_category_fluff_text_nuclear_raids: "§LАвіаційна служба Імператорської армії§!" # (@VZ)
+ JAP_raid_category_fluff_text_naval_commando_raids: "§LСпеціальні морські десантні сили (SNLF)§!" # (@VZ)
+ JAP_raid_category_fluff_text_paratrooper_raids: "§LТейшін Шюдан§!" # (@VZ)
+ JAP_raid_category_fluff_text_land_infiltration_raids: "§LҐірецу Кутейтай§!" # (@VZ)
+
+ raid_unit_requirements_equipment_header: "- $EQUIPMENT$, $AMOUNT|H$ од."
+ raid_unit_requirements_module_header: "§HМодулі:§!"
+ raid_unit_requirements_module: "$NAME$"
+ raid_unit_requirements_module_group: "- $LIST$"
+ raid_unit_requirements_battalion: "- $NAME$: $LIMIT|H$ батал."
+
+ raid_ship_source_move_warning: "§RПопередження: переміщення призначених до §Hнальотів§! кораблів скасує наліт, але ціль вийде за межі досяжності!§!"
+
+ raid_distance_info: "Відстань від точки $SOURCE$ до цілі $TARGET$: $TOTAL_DISTANCE|0H$ км\nПодолана відстань: $COVERED_DISTANCE|0H$ км\nШвидкість: $SPEED|1H$ км/год"
+ raid_is_waiting_at: "$UNIT|H$ чекає в точці $SOURCE$"
+ raid_is_moving_towards: "$UNIT|H$ рухається до точки $TARGET$"
+ raid_is_on_its_way_to: "$UNIT|H$ прямує до точки $SOURCE$"
+ raid_distance_to_starting_point: "Відстань до початкової точки: $DISTANCE|0H$ км"
+ raid_left_click: "§GКлацніть§!, щоб обрати та перевести камеру на загін."
+
+ airwing_state_raid: "Призначено до нальоту"
+
+ raid_canceled_title: "Наліт скасовано"
+ raid_canceled_cannot_unassign_unit: "Загін $UNIT|H$ наразі має інші накази й його не можна перепризначити.\n\n$RAID|H$ було скасовано." # (&)
+ raid_canceled_cannot_reach_source: "Загін $UNIT|H$ не зміг досягти точки $SOURCE$.\n\n$RAID|H$ було скасовано." # (&)
+ raid_canceled_source_moved_out_of_range: "Загін $SOURCE|H$ вийшов поза досяжність цілі свого нальоту.\n\n$RAID|H$ було скасовано." # (&)
+ raid_canceled_no_unit: "Загін, призначений до нальоту $RAID|H$, більше не існує."
+
+ raid_unit_not_yet_at_source: "$UNIT|H$ рухається до точки $SOURCE$."
+
+ nuclear_bomb: "Ядерна бомба"
+ thermonuclear_bomb: "Термоядерна бомба"
+
+ raid_target_name_probe_defenses: "Оборонні споруди в області $LOCATION|H$"
+ raid_target_name_victory_point: "$VICTORY_POINT|H$"
+ raid_target_name_mine: "£resources_strip|5 §HКопальня§! в області $LOCATION|H$"
+ raid_target_name_oil_field: "£resources_strip|1 §HНафтове родовище§! в області $LOCATION|H$"
+ raid_target_name_eben_emael: "§HФорт Ебен-Емаель§!"
+ raid_target_name_pathfinder_raid: "Висадки в області $LOCATION|H$"
+ raid_target_name_thermonuclear: "$LOCATION|H$"
+
+ raid_target_name_supply_hub: "§H$supply_node$§!"
+ raid_target_name_great_wall: "§H$the_great_wall$§!"
+ raid_target_name_state: "$LOCATION|H$"
+
+ early_nuclear_raid_unlock: "Prepared prototype bomb for deployment" # (!)
+
+ #Custom Raid Names
+ ### PRC
+ #Land
+ raid_type_PRC_weapons_depot_raid: "Рейд на склади зброї" # (@VZ)
+ raid_type_PRC_probe_border_defenses_raid: "Рейд на прикордонні укріплення" # (@VZ)
+ raid_type_SOV_transport_volunteers_to_CZE: "Повітряний міст для радянських добровольців" # (@VZ)
+ raid_type_SOV_transport_volunteers_to_CZE_desc: "Чехословаччина попросила про військову допомогу, проте відсутність спільного кордону ускладнює логістику. Натомість ми можемо зібрати загін добровольців і перекинути їх повітрям, щоб вони воювали у складі чехословацької армії." # (@VZ)
+ raid_target_name_CZE_volunteer_transport: "Аеропорт «Мукачево»" # (@VZ)
+
+ ### Indonesia
+ #Land
+ #raid_type_INS_militia_knil_sabotage_raid: "Raid KNIL Bases"
+ #raid_type_INS_militia_knil_sabotage_raid_desc: "A team of Militias will attempt to raid KNIL bases with the goal of converting Indonesian soldiers to the Republican side, gaining manpower and valuable insights into enemy plans."
+ #raid_type_INS_militia_knil_supply_raid: "Raid Weapon Depots"
+ #raid_type_INS_militia_knil_supply_raid_desc: "A team of Militias will attempt to raid Supply Hubs controlled by the enemy with the goal of stealing equipment for the Republic"
+ #raid_type_INS_militia_loot_caches_raid: "Raid Weapons Caches"
+ #raid_type_INS_militia_loot_caches_raid_desc: "A team of Militias will raid KNIL weapons caches using intelligence from ex-KNIL republicans, attempting to steal large quantities of equipment."
+
+ raid_type_INS_militia_increase_activity_raid: "Спроба партизанського проникнення" # (@VZ)
+ raid_type_INS_militia_increase_activity_raid_desc: "Ми відправимо ополчення до регіону, де вони вийдуть на зв'язок із місцевими революціонерами та створять партизанські осередки. Якщо операція пройде успішно, ми спробуємо проникнути в регіон і відібрати контроль у нідерландців.\n\n§WЦільовий регіон має перебувати в межах досяжності §Yбункера§!, §Yзалізниці§! або §Yвійськово-морської бази§!, що належать республіканцям. Ці споруди можна використовувати як вихідні пункти.§!\n\n§YЕфекти:§!\n§RПризначена дивізія витрачається§!\n§YУспіх:§!\n        §WСтає власником і контролером регіону\n        Збільшує ескалацію на §R1§!§!.\n§YЧастковий успіх:§!\n        §WДодає §Yодин рівень§! активності ополчення, збільшуючи шанси на успіх майбутніх спроб.§!\n§YНевдача:§!\n        §WБез ефектів§!." # (@VZ)
+ #Naval
+ raid_type_INS_militia_port_raid: "Захопити військово-морську базу" # (@VZ)
+ raid_type_INS_militia_port_raid_desc: "Ми відправимо ополченців під виглядом рибалок на невеликих човнах, сподіваючись, що їх не виявлять. Після висадки вони спробують створити партизанські осередки і за сприятливої нагоди за підтримки місцевих партизанів захоплять військово-морську базу. Це дуже ризикована справа: якщо ополченців помітять, операція неодмінно зазнає краху.\n\n§YЕфекти:§!\n§RПризначена дивізія витрачається§!\n§YУспіх:§!\n        §WСтає власником і контролером регіону\n        Збільшує ескалацію на §R1§!§!.\n§YЧастковий успіх:§!\n        §WДодає §Yодин рівень§! активності ополчення, збільшуючи шанси на успіх майбутніх спроб.§!\n§YНевдача:§!\n        §WБез ефектів§!." # (@VZ)
+
+ SIA_pacific_island_raid: "Рейд на тихоокеанський острів" # (@VZ)
+ SIA_pacific_island_raid_desc: "Ми здійснимо рейд на тихоокеанський острів і спробуємо завдати серйозної шкоди розташованим на ньому морським спорудам, кораблям та арміям ворога." # (@VZ)
+
+ raid_tooltip_trigger_title: "$TITLE|H$:"
+
+ ## 1.19.3
+  raid_type_SIA_pacific_island_raid: "$SIA_pacific_island_raid$"
+  raid_type_SIA_pacific_island_raid_desc: "$SIA_pacific_island_raid_desc$\n\n§YEffects:§!\n§YCritical Success / Success / Limited Success:§!\n       §WDamages the §Ynaval base§! and §Ynaval facility§! by §Y3§!/§Y2§!/§Y1§! levels\n       Damages enemy §Yarmies and ships§! in the state by §Y75%§!/§Y50%§!/§Y25%§!§!\n§YFailure:§!\n       §RAssigned division is destroyed§!" # (!)
+  raid_type_SIA_indochina_port_raid: "Raid Indochinese Port" # (!)
+  raid_type_SIA_indochina_port_raid_desc: "Our bombers will strike an enemy naval base in Indochina, cratering its wharves and sinking whatever gunboats lie at anchor. Every port we crater is one less base for the enemy fleet on the Gulf." # (!)

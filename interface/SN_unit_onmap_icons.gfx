@@ -1,0 +1,32 @@
+# Слуга народу: іконки фішок дивізій на карті для всіх юнітів мода (згенеровано sluha_narodu_tools/onmap_icons.py).
+# Картинки ті самі, що в списку шаблонів, зменшені до 30x12. Перекривають ванільні білі _icon_medium_white.
+spriteTypes = {
+	spriteType = { name = "GFX_unit_MLRS_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/MLRS.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_apc_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/apc_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_atgm_company_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/atgm_company.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_atgm_detachment_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/atgm_detachment.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_bbm_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/bbm_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_bmd_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/bmd_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_field_hospital_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/field_hospital.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_air_liaison_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_air_liaison.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_field_hospital_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_field_hospital.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_logistics_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_logistics.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_maintenance_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_maintenance.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_military_police_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_military_police.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_naval_liaison_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_naval_liaison.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_signal_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_signal.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_hq_specops_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/hq_specops.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_ifv_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/ifv_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_logistics_company_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/logistics_company.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_manpads_platoon_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/manpads_platoon.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_mortar_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/mortar.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_motorcycle_battalion_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/motorcycle_battalion.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_rangers_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/rangers_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_sau_artillery_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/sau_artillery.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_sau_artillery_company_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/sau_artillery_company.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_signal_company_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/signal_company.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_sniper_company_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/sniper_company.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_special_forces_infantry_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/special_forces_infantry.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_territorial_defense_unit_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/territorial_defense_unit.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_towed_artillery_icon_medium_white" textureFile = "gfx/interface/counters/sn_onmap/towed_artillery.png" noOfFrames = 2 }
+}

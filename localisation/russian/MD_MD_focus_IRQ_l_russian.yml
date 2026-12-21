@@ -1,0 +1,13 @@
+﻿l_russian:
+ IRQ_american_influence_hurt_TT:0 "[USA.GetFlag] Американский §Hмножитель влияния§! в [IRQ.GetFlag] Ираке: §G-25%§!"
+ IRQ_expulsion_of_foreigners_idea:0 "Высылка иностранцев"
+ IRQ_expulsion_of_iranian_idea:0 "Изгнание иранцев"
+ IRQ_interim_government:0 "£generic_Neutral_Autocracy_small (§HВКА§!) Власть принадлежит Временной коалиционной администрации"
+ IRQ_iranian_influence_hurt2_TT:0 "[PER.GetFlag] Иранский §Hмножитель влияния§! в [IRQ.GetFlag] Ираке: §G-25%§!"
+ IRQ_iranian_influence_hurt_TT:0 "[PER.GetFlag] Иранский §Hмножитель влияния§! в [IRQ.GetFlag] Ираке: §G-15%§!"
+ IRQ_mosque_income_idea:0 "Увеличение налогов на мечеть"
+ IRQ_mosque_income_idea_desc:0 "Для финансирования различных проектов в стране мы увеличили налоги с мечетей."
+ IRQ_party_coffers:0 "Партийная казна"
+ additional_income_IRQ_mosque_income_TT:0 "§HДополнительный доход§! от мечетей: §G$0,200§!"
+ additional_income_IRQ_party_coffers_1:0 "§HДополнительный доход§! от сундуков с припасами: §G$0,100§!"
+ additional_income_IRQ_party_coffers_2:0 "§HДополнительный доход§! от сундуков с припасами: §G$0,300§!"

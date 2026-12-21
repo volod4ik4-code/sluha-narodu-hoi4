@@ -1,0 +1,279 @@
+# «Слуга народу»: розширені графіки статистики (Курс гривні, Інфляція, Корупція, Держборг, Скарбниця).
+# Підключається до MD_00_gdp_display_scripted_effects.txt та MD_01_gdp_scripted_guis.txt.
+
+sn_stats_init_extra = {
+	set_temp_variable = { sn_v_uah = sn_uah_rate }
+	if = { limit = { check_variable = { sn_v_uah < 1 } } set_temp_variable = { sn_v_uah = 21.84 } }
+	set_temp_variable = { sn_v_infl = inflation_rate_var }
+	multiply_temp_variable = { sn_v_infl = 100 }
+	set_temp_variable = { sn_v_corr = sn_corruption }
+	if = { limit = { NOT = { has_variable = sn_corruption } } set_temp_variable = { sn_v_corr = 78 } }
+
+	resize_array = { array = sn_uah_array value = sn_v_uah size = 120 }
+	resize_array = { array = sn_infl_array value = sn_v_infl size = 120 }
+	resize_array = { array = sn_corr_array value = sn_v_corr size = 120 }
+	resize_array = { array = sn_debt_array value = debt size = 120 }
+	resize_array = { array = sn_treas_array value = treasury size = 120 }
+}
+
+sn_stats_record_monthly = {
+	if = { limit = { check_variable = { sn_uah_array^num < 120 } } sn_stats_init_extra = yes }
+	set_temp_variable = { sn_v_infl = inflation_rate_var }
+	multiply_temp_variable = { sn_v_infl = 100 }
+	set_variable = { sn_uah_array^current_gdp_graph_end = sn_uah_rate }
+	set_variable = { sn_infl_array^current_gdp_graph_end = sn_v_infl }
+	set_variable = { sn_corr_array^current_gdp_graph_end = sn_corruption }
+	set_variable = { sn_debt_array^current_gdp_graph_end = debt }
+	set_variable = { sn_treas_array^current_gdp_graph_end = treasury }
+}
+
+sn_stats_shift_extra = {
+	if = { limit = { check_variable = { sn_uah_array^num < 120 } } sn_stats_init_extra = yes }
+	set_temp_variable = { new_index = 11 }
+	for_loop_effect = {
+		start = 0
+		end = 108
+		set_variable = { sn_uah_array^v = sn_uah_array^new_index }
+		set_variable = { sn_infl_array^v = sn_infl_array^new_index }
+		set_variable = { sn_corr_array^v = sn_corr_array^new_index }
+		set_variable = { sn_debt_array^v = sn_debt_array^new_index }
+		set_variable = { sn_treas_array^v = sn_treas_array^new_index }
+		add_to_temp_variable = { new_index = 1 }
+	}
+	for_loop_effect = {
+		start = 108
+		end = 120
+		set_variable = { sn_uah_array^v = sn_uah_array^0 }
+		set_variable = { sn_infl_array^v = sn_infl_array^0 }
+		set_variable = { sn_corr_array^v = sn_corr_array^0 }
+		set_variable = { sn_debt_array^v = sn_debt_array^0 }
+		set_variable = { sn_treas_array^v = sn_treas_array^0 }
+	}
+}
+
+sn_stats_clear_flags = {
+	clr_country_flag = gdp_subgraph_opened
+	clr_country_flag = gdpc_subgraph_opened
+	clr_country_flag = prod_subgraph_opened
+	clr_country_flag = sn_uah_subgraph_opened
+	clr_country_flag = sn_infl_subgraph_opened
+	clr_country_flag = sn_corr_subgraph_opened
+	clr_country_flag = sn_debt_subgraph_opened
+	clr_country_flag = sn_treas_subgraph_opened
+}
+
+# 4. Курс гривні (грн/$)
+recalculate_sn_uah_display = {
+	if = { limit = { check_variable = { sn_uah_array^num < 120 } } sn_stats_init_extra = yes }
+	initialize_x_axis = yes
+	set_temp_variable = { high = sn_uah_array^0 }
+	multiply_temp_variable = { high = 1.6 }
+	find_highest_in_array = { array = sn_uah_array value = max index = max_index }
+	if = { limit = { check_variable = { max > high } } set_temp_variable = { high = max } }
+	set_temp_variable = { low = sn_uah_array^0 }
+	multiply_temp_variable = { low = 0.6 }
+	find_lowest_in_array = { array = sn_uah_array value = min index = min_index }
+	if = { limit = { check_variable = { min < low } } set_temp_variable = { low = min } }
+	set_temp_variable = { diff = high }
+	subtract_from_temp_variable = { diff = low }
+	if = { limit = { check_variable = { diff < 10 } } add_to_temp_variable = { high = 10 } set_temp_variable = { diff = high } subtract_from_temp_variable = { diff = low } }
+	set_temp_variable = { step = diff }
+	multiply_temp_variable = { step = 0.1 }
+	set_temp_variable = { buf = low }
+	for_loop_effect = {
+		start = 0
+		end = 11
+		set_variable = { gdp_scale^v = buf }
+		round_variable = gdp_scale^v
+		add_to_temp_variable = { buf = step }
+	}
+	for_each_loop = {
+		array = sn_uah_array
+		value = v
+		index = i
+		break = break
+		if = { limit = { check_variable = { i > current_gdp_graph_end } } set_temp_variable = { break = 1 } }
+		else = {
+			set_temp_variable = { y_coord = v }
+			subtract_from_temp_variable = { y_coord = low }
+			divide_temp_variable = { y_coord = diff }
+			multiply_temp_variable = { y_coord = 450 }
+			round_variable = y_coord
+			set_variable = { gdp_graph^i = y_coord }
+			add_to_variable = { gdp_graph^i = -50 }
+			set_temp_variable = { tmp = 450 }
+			subtract_from_temp_variable = { tmp = gdp_graph^i }
+			set_variable = { gdp_graph^i = tmp }
+		}
+	}
+	gdp_graph_update_dirty_var = yes
+}
+
+# 5. Інфляція (%)
+recalculate_sn_infl_display = {
+	if = { limit = { check_variable = { sn_infl_array^num < 120 } } sn_stats_init_extra = yes }
+	initialize_x_axis = yes
+	set_temp_variable = { high = 60 }
+	find_highest_in_array = { array = sn_infl_array value = max index = max_index }
+	if = { limit = { check_variable = { max > high } } set_temp_variable = { high = max } add_to_temp_variable = { high = 10 } }
+	set_temp_variable = { low = 0 }
+	find_lowest_in_array = { array = sn_infl_array value = min index = min_index }
+	if = { limit = { check_variable = { min < low } } set_temp_variable = { low = min } }
+	set_temp_variable = { diff = high }
+	subtract_from_temp_variable = { diff = low }
+	if = { limit = { check_variable = { diff < 10 } } set_temp_variable = { diff = 10 } }
+	set_temp_variable = { step = diff }
+	multiply_temp_variable = { step = 0.1 }
+	set_temp_variable = { buf = low }
+	for_loop_effect = {
+		start = 0
+		end = 11
+		set_variable = { gdp_scale^v = buf }
+		round_variable = gdp_scale^v
+		add_to_temp_variable = { buf = step }
+	}
+	for_each_loop = {
+		array = sn_infl_array
+		value = v
+		index = i
+		break = break
+		if = { limit = { check_variable = { i > current_gdp_graph_end } } set_temp_variable = { break = 1 } }
+		else = {
+			set_temp_variable = { y_coord = v }
+			subtract_from_temp_variable = { y_coord = low }
+			divide_temp_variable = { y_coord = diff }
+			multiply_temp_variable = { y_coord = 450 }
+			round_variable = y_coord
+			set_variable = { gdp_graph^i = y_coord }
+			add_to_variable = { gdp_graph^i = -50 }
+			set_temp_variable = { tmp = 450 }
+			subtract_from_temp_variable = { tmp = gdp_graph^i }
+			set_variable = { gdp_graph^i = tmp }
+		}
+	}
+	gdp_graph_update_dirty_var = yes
+}
+
+# 6. Корупція (0..100)
+recalculate_sn_corr_display = {
+	if = { limit = { check_variable = { sn_corr_array^num < 120 } } sn_stats_init_extra = yes }
+	initialize_x_axis = yes
+	set_temp_variable = { low = 0 }
+	set_temp_variable = { high = 100 }
+	set_temp_variable = { diff = 100 }
+	set_temp_variable = { step = 10 }
+	set_temp_variable = { buf = 0 }
+	for_loop_effect = {
+		start = 0
+		end = 11
+		set_variable = { gdp_scale^v = buf }
+		round_variable = gdp_scale^v
+		add_to_temp_variable = { buf = step }
+	}
+	for_each_loop = {
+		array = sn_corr_array
+		value = v
+		index = i
+		break = break
+		if = { limit = { check_variable = { i > current_gdp_graph_end } } set_temp_variable = { break = 1 } }
+		else = {
+			set_temp_variable = { y_coord = v }
+			divide_temp_variable = { y_coord = 100 }
+			multiply_temp_variable = { y_coord = 450 }
+			round_variable = y_coord
+			set_variable = { gdp_graph^i = y_coord }
+			add_to_variable = { gdp_graph^i = -50 }
+			set_temp_variable = { tmp = 450 }
+			subtract_from_temp_variable = { tmp = gdp_graph^i }
+			set_variable = { gdp_graph^i = tmp }
+		}
+	}
+	gdp_graph_update_dirty_var = yes
+}
+
+# 7. Держборг ($ млрд)
+recalculate_sn_debt_display = {
+	if = { limit = { check_variable = { sn_debt_array^num < 120 } } sn_stats_init_extra = yes }
+	initialize_x_axis = yes
+	set_temp_variable = { high = sn_debt_array^0 }
+	multiply_temp_variable = { high = 1.6 }
+	find_highest_in_array = { array = sn_debt_array value = max index = max_index }
+	if = { limit = { check_variable = { max > high } } set_temp_variable = { high = max } }
+	set_temp_variable = { low = 0 }
+	set_temp_variable = { diff = high }
+	if = { limit = { check_variable = { diff < 10 } } set_temp_variable = { diff = 10 } }
+	set_temp_variable = { step = diff }
+	multiply_temp_variable = { step = 0.1 }
+	set_temp_variable = { buf = 0 }
+	for_loop_effect = {
+		start = 0
+		end = 11
+		set_variable = { gdp_scale^v = buf }
+		round_variable = gdp_scale^v
+		add_to_temp_variable = { buf = step }
+	}
+	for_each_loop = {
+		array = sn_debt_array
+		value = v
+		index = i
+		break = break
+		if = { limit = { check_variable = { i > current_gdp_graph_end } } set_temp_variable = { break = 1 } }
+		else = {
+			set_temp_variable = { y_coord = v }
+			divide_temp_variable = { y_coord = diff }
+			multiply_temp_variable = { y_coord = 450 }
+			round_variable = y_coord
+			set_variable = { gdp_graph^i = y_coord }
+			add_to_variable = { gdp_graph^i = -50 }
+			set_temp_variable = { tmp = 450 }
+			subtract_from_temp_variable = { tmp = gdp_graph^i }
+			set_variable = { gdp_graph^i = tmp }
+		}
+	}
+	gdp_graph_update_dirty_var = yes
+}
+
+# 8. Скарбниця ($ млрд)
+recalculate_sn_treas_display = {
+	if = { limit = { check_variable = { sn_treas_array^num < 120 } } sn_stats_init_extra = yes }
+	initialize_x_axis = yes
+	set_temp_variable = { high = 10 }
+	find_highest_in_array = { array = sn_treas_array value = max index = max_index }
+	if = { limit = { check_variable = { max > high } } set_temp_variable = { high = max } multiply_temp_variable = { high = 1.2 } }
+	set_temp_variable = { low = 0 }
+	find_lowest_in_array = { array = sn_treas_array value = min index = min_index }
+	if = { limit = { check_variable = { min < low } } set_temp_variable = { low = min } }
+	set_temp_variable = { diff = high }
+	subtract_from_temp_variable = { diff = low }
+	if = { limit = { check_variable = { diff < 5 } } set_temp_variable = { diff = 5 } }
+	set_temp_variable = { step = diff }
+	multiply_temp_variable = { step = 0.1 }
+	set_temp_variable = { buf = low }
+	for_loop_effect = {
+		start = 0
+		end = 11
+		set_variable = { gdp_scale^v = buf }
+		round_variable = gdp_scale^v
+		add_to_temp_variable = { buf = step }
+	}
+	for_each_loop = {
+		array = sn_treas_array
+		value = v
+		index = i
+		break = break
+		if = { limit = { check_variable = { i > current_gdp_graph_end } } set_temp_variable = { break = 1 } }
+		else = {
+			set_temp_variable = { y_coord = v }
+			subtract_from_temp_variable = { y_coord = low }
+			divide_temp_variable = { y_coord = diff }
+			multiply_temp_variable = { y_coord = 450 }
+			round_variable = y_coord
+			set_variable = { gdp_graph^i = y_coord }
+			add_to_variable = { gdp_graph^i = -50 }
+			set_temp_variable = { tmp = 450 }
+			subtract_from_temp_variable = { tmp = gdp_graph^i }
+			set_variable = { gdp_graph^i = tmp }
+		}
+	}
+	gdp_graph_update_dirty_var = yes
+}

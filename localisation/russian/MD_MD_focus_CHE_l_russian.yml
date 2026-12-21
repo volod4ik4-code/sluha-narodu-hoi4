@@ -1,0 +1,10 @@
+﻿l_russian:
+ CHE_black_market_idea:0 "Чёрный рынок: §Y[GEO.GetNameWithFlag]§!"
+ CHE_black_market_idea_arm:0 "Чёрный рынок: §Y[GEO.GetNameWithFlag]§! §Y[ARM.GetNameWithFlag]§!"
+ CHE_black_market_idea_aze:0 "Чёрный рынок: §Y[GEO.GetNameWithFlag]§! §Y[AZE.GetNameWithFlag]§!"
+ CHE_black_market_idea_per:0 "Чёрный рынок: §Y[GEO.GetNameWithFlag]§! §Y[ARM.GetNameWithFlag]§! §Y[PER.GetNameWithFlag]§!"
+ CHE_black_market_idea_tur:0 "Чёрный рынок: §Y[GEO.GetNameWithFlag]§! §Y[AZE.GetNameWithFlag]§! §Y[TUR.GetNameWithFlag]§!"
+ CHE_narcos4_idea:0 "Героиновая эпидемия"
+ CHE_narcos4_idea_desc:0 "Приток легкодоступного героина на местный рынок представляет собой серьёзную проблему для Чечни и здоровья её жителей, и регион пытается решить эту обостряющуюся проблему."
+ CHE_narcos5_idea:0 "Героиновая эпидемия"
+ CHE_narcos5_idea_desc:0 "Приток легкодоступного героина на местный рынок представляет собой серьёзную проблему для Чечни и здоровья её жителей, и регион пытается решить эту обостряющуюся проблему."

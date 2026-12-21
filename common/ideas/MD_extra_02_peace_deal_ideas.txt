@@ -1,0 +1,29 @@
+# Ідеї MD, на які посилається економіка (з ideas/02_peace_deal_ideas.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CPD_war_reparations_payer = {
+			allowed_civil_war = { always = yes }
+			picture = debt
+
+			on_remove = {
+				clear_variable = CPD_reparations_weekly
+			}
+
+			modifier = {
+				stability_factor = -0.05
+			}
+		}
+		CPD_war_reparations_receiver = {
+			allowed_civil_war = { always = yes }
+			picture = gold
+
+			on_remove = {
+				clear_variable = CPD_reparations_weekly
+			}
+
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
+	}
+}

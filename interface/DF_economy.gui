@@ -1,0 +1,711 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "economy_button_window"
+		position = { x = 1303 y = 5 }
+		size = { width = 76 height = 30 }
+
+		background = {
+			name = "Background"	
+			spriteType = "GFX_mini_tooltip"
+		}
+
+		buttonType = {
+			name = "cash_button"
+			spriteType = "GFX_cash_smol"
+			position = { x = 5 y = 5 }
+			clicksound = click_close
+		}
+
+		buttonType = {
+			name = "debt_button"
+			spriteType = "GFX_im_broke_bae_smol"
+			position = { x = 5 y = 7 }
+			clicksound = click_close
+		}
+
+		instantTextBoxType = {
+			name = "cash_balance_value"
+			position = { x = 23 y = 5 }
+			font = hoi_18mbs
+			borderSize = { x = 0 y = 0}
+			maxWidth = 47
+			maxHeight = 14
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "[?cash]"
+		}
+	}
+
+	containerWindowType = {
+		name = "debt_window"
+		position = { x = 1379 y = 5 }
+		size = { width = 76 height = 30 }
+
+		background = {
+			name = "Background"	
+			spriteType = "GFX_mini_tooltip"
+		}
+
+		buttonType = {
+			name = "debt_button"
+			spriteType = "GFX_im_broke_bae_smol"
+			position = { x = 5 y = 5 }
+			clicksound = click_close
+		}
+
+		instantTextBoxType = {
+			name = "debt_value"
+			position = { x = 23 y = 5 }
+			font = hoi_18mbs
+			borderSize = { x = 0 y = 0}
+			maxWidth = 47
+			maxHeight = 14
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "debt_value_top"
+		}
+	}	
+
+	containerWindowType = {
+		name = "economy_window"
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 510 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = no
+		clipping = no
+
+		background = {
+			name = "Background"	
+			spriteType = "GFX_economy_background"
+		}
+
+		buttonType = {
+			name = "close_button"
+			spriteType = "GFX_closebutton"
+			position = { x = 561 y = 8 }
+			clicksound = click_close
+			shortcut = ESCAPE
+		}
+
+		###############
+		###INTERFACE###
+		###############
+
+		iconType = {
+			name = "cash_bg"
+			spriteType = GFX_generic_text_bg_88
+			position = { x = 265 y = 25 }
+			tooltip = cash_balance_value_tt
+			pdx_tooltip_delayed = cash_balance_value_tt2
+		}
+
+		iconType = {
+			name = "cash_icon"
+			spriteType = "GFX_cash_smol"
+			position = { x = 268 y = 28 }
+			tooltip = cash_balance_value_tt
+			pdx_tooltip_delayed = cash_balance_value_tt2
+		}
+
+		instantTextBoxType = {
+			name = "cash_balance_value"
+			position = { x = 295 y = 26 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 67
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "cash_balance"
+			tooltip = cash_balance_value_tt
+			pdx_tooltip_delayed = cash_balance_value_tt2
+		}
+
+		iconType = {
+			name = "debt_bg"
+			spriteType = GFX_generic_text_bg_88
+			position = { x = 275 y = 25 }
+			tooltip = debt_balance_value_tt
+			pdx_tooltip_delayed = debt_balance_value_tt2
+		}
+ 
+		iconType = {
+			name = "debt_icon"
+			spriteType = "GFX_im_broke_bae_smol"
+			position = { x = 278 y = 28 }
+			tooltip = debt_balance_value_tt
+			pdx_tooltip_delayed = debt_balance_value_tt2
+		}
+
+		instantTextBoxType = {
+			name = "debt_balance_value"
+			position = { x = 290 y = 26 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 67
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "debt_balance"
+			tooltip = debt_balance_value_tt
+			pdx_tooltip_delayed = debt_balance_value_tt2
+		}
+
+		instantTextBoxType = {
+			name = "deficit_budget_percentage_from_gdp_value"
+			position = { x = 430 y = 26 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 127
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "deficit_budget_percentage_from_gdp_value"
+			tooltip = deficit_budget_percentage_from_gdp_value_tt
+			pdx_tooltip_delayed = deficit_budget_percentage_from_gdp_value_tt2
+		}
+
+		################
+
+		instantTextBoxType = {
+			name = "state_reserves_value"
+			position = { x = 35 y = 26 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 67
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "state_reserves"
+			tooltip = state_reserves_value_tt
+			pdx_tooltip_delayed = state_reserves_value_tt2
+		}
+
+
+		instantTextBoxType = {
+			name = "income_total"
+			position = { x = 35 y = 110 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "income_total"
+		}
+
+		instantTextBoxType = {
+			name = "corporation_taxes"
+			position = { x = 35 y = 155 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 242
+			fixedsize = yes
+			maxHeight = 1
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "corporation_taxes"
+		}
+
+
+		instantTextBoxType = {
+			name = "people_taxes"
+			position = { x = 35 y = 185 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 115
+			fixedsize = yes
+			maxHeight = 1
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "people_taxes"
+		}
+
+		instantTextBoxType = {
+			name = "sales_taxes"
+			position = { x = 35 y = 217 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 112
+			fixedsize = yes
+			maxHeight = 1
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "sales_taxes"
+		}		
+
+		instantTextBoxType = {
+			name = "resources_income"
+			position = { x = 35 y = 250 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 112
+			fixedsize = yes
+			maxHeight = 1
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "resources_income"
+		}		
+
+		instantTextBoxType = {
+			name = "other_income"
+			position = { x = 35 y = 285 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 112
+			fixedsize = yes
+			maxHeight = 1
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "other_income"
+		}
+
+		instantTextBoxType = {
+			name = "expense_total"
+			position = { x = 320 y = 110 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 199
+			maxHeight = 34
+			format = left
+			fixedsize = yes
+			Orientation = "UPPER_LEFT"
+			text = "expense_total"
+		}
+
+		instantTextBoxType = {
+			name = "healthcare_expense"
+			position = { x = 320 y = 140 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 199
+			maxHeight = 34
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "healthcare_expense"
+		}
+
+		instantTextBoxType = {
+			name = "social_security_expense"
+			position = { x = 320 y = 170 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 225
+			maxHeight = 34
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "social_security_expense"
+		}
+
+		instantTextBoxType = {
+			name = "education_expense"
+			position = { x = 320 y = 200 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 150
+			maxHeight = 64
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "education_expense"
+		}
+
+		instantTextBoxType = {
+			name = "policing_expense"
+			position = { x = 320 y = 230 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "policing_expense"
+		}
+
+		instantTextBoxType = {
+			name = "army_expense"
+			position = { x = 320 y = 260 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 209
+			maxHeight = 32
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "army_expense"
+		}
+
+		instantTextBoxType = {
+			name = "recources_expense"
+			position = { x = 320 y = 290 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 209
+			maxHeight = 32
+			fixedsize = yes
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "recources_expense"
+		}		
+
+		iconType = {
+			name = "economy_divider"
+			spriteType = "GFX_divider"
+			position = { x = 15 y = 320 }
+		}
+
+		iconType = {
+			name = "economy_divider_2"
+			spriteType = "GFX_divider"
+			position = { x = 80 y = 320 }
+		}
+
+		instantTextBoxType = {
+			name = "gdp_value"
+			position = { x = 430 y = 405 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 110
+			maxHeight = 24
+			fixedsize = yes
+			format = right
+			Orientation = "UPPER_LEFT"
+			text = "gdp_value"
+		}
+
+		instantTextBoxType = {
+			name = "gdp_per_population_value"
+			position = { x = 270 y = 440 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 270
+			maxHeight = 24
+			format = right
+			Orientation = "UPPER_LEFT"
+			text = "gdp_per_population_value"
+		}
+
+		instantTextBoxType = {
+			name = "year_inflation_value"
+			position = { x = 30 y = 370 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "year_inflation_text"
+		}
+
+		instantTextBoxType = {
+			name = "inflation_value"
+			position = { x = 30 y = 410 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "inflation_value"
+		}
+
+		instantTextBoxType = {
+			name = "monthly_gdp_growth"
+			position = { x = 30 y = 450 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 270
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "monthly_gdp_growth_value"
+		}		
+
+		instantTextBoxType = {
+			name = "debt_value"
+			position = { x = 315 y = 405 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 125
+			maxHeight = 24
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "debt_value"
+		}
+        ##########################################################
+		##########################################################
+		##########################################################
+		instantTextBoxType = {
+			name = "TAXES"
+			position = { x = 615 y = 30 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "Taxes"
+		}
+
+		buttonType = {
+			name = "increase_income_tax"
+			spriteType = "GFX_plus_button_increase_DF"
+			position = { x = 645 y = 70 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+		instantTextBoxType = {
+			name = "income_tax_precentage"
+			position = { x = 657 y = 45 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "income_tax_precentage"
+		}
+
+		instantTextBoxType = {
+			name = "income_tax_precentage_value"
+			position = { x = 674 y = 72 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "income_tax_precentage_value"
+		}
+
+		buttonType = {
+			name = "decrease_income_tax"
+			spriteType = "GFX_minus_button_decrease_DF"
+			position = { x = 695 y = 70 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+        ##########################################################
+		buttonType = {
+			name = "increase_corporate_tax"
+			spriteType = "GFX_plus_button_increase_DF"
+			position = { x = 645 y = 120 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+		instantTextBoxType = {
+			name = "corporate_tax_precentage"
+			position = { x = 611 y = 99 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "corporate_tax_precentage"
+		}
+
+		instantTextBoxType = {
+			name = "corporate_tax_precentage_value"
+			position = { x = 674 y = 121 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "corporate_tax_precentage_value"
+		}		
+
+		buttonType = {
+			name = "decrease_corporate_tax"
+			spriteType = "GFX_minus_button_decrease_DF"
+			position = { x = 695 y = 120 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+        ##########################################################
+		buttonType = {
+			name = "increase_sales_taxes"
+			spriteType = "GFX_plus_button_increase_DF"
+			position = { x = 645 y = 166 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+		instantTextBoxType = {
+			name = "sales_taxes_precentage"
+			position = { x = 666 y = 145 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "sales_taxes_precentage"
+		}
+
+		instantTextBoxType = {
+			name = "sales_taxes_precentage_value"
+			position = { x = 674 y = 167 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "sales_taxes_precentage_value"
+		}
+
+		buttonType = {
+			name = "decrease_sales_taxes"
+			spriteType = "GFX_minus_button_decrease_DF"
+			position = { x = 695 y = 166 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+
+		instantTextBoxType = {
+			name = "percentage_shadow_economy"
+			position = { x = 620 y = 209 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "precentage_shadow_economy"
+		}
+
+		instantTextBoxType = {
+			name = "unemployed_population_precentage_text"
+			position = { x = 620 y = 249 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "unemployed_population_precentage_text"
+		}
+
+		instantTextBoxType = {
+			name = "number_of_small_businesses_text"
+			position = { x = 620 y = 289 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "number_of_small_businesses_text"
+		}	
+
+		instantTextBoxType = {
+			name = "number_of_individual_enterprises_text"
+			position = { x = 620 y = 329 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "number_of_individual_enterprises_text"
+		}	
+
+		###############################
+		########## KEY RATE ###########
+		###############################
+
+		instantTextBoxType = {
+			name = "key_rate_precentage"
+			position = { x = 610 y = 380 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "key_rate_precentage"
+		}
+
+		buttonType = {
+			name = "increase_key_rate"
+			spriteType = "GFX_plus_button_increase_DF"
+			position = { x = 655 y = 400 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+		instantTextBoxType = {
+			name = "key_rate_precentage_value"
+			position = { x = 680 y = 400 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "key_rate_precentage_value"
+		}
+
+		buttonType = {
+			name = "decrease_key_rate"
+			spriteType = "GFX_minus_button_decrease_DF"
+			position = { x = 705 y = 400 }
+			clicksound = click_close
+			scale = 0.5
+			#tooltip = cental_bank_tt
+			#pdx_tooltip_delayed = cental_bank_tt2
+		}
+
+		instantTextBoxType = {
+			name = "economy_status"
+			position = { x = 610 y = 430 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "economy_status_text"
+		}
+
+		instantTextBoxType = {
+			name = "business_activity"
+			position = { x = 610 y = 465 }
+			font = hoi_24header
+			borderSize = { x = 0 y = 0}
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			Orientation = "UPPER_LEFT"
+			text = "business_activity"
+		}		
+
+	}
+
+}

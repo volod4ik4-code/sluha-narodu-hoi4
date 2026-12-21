@@ -1,0 +1,26 @@
+state = { 
+	id = 565 
+	name = "STATE_565" 
+	manpower = 69298 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 2 
+	history = { 
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.007 } # MD
+		
+		victory_points = { 16678 20 }
+		victory_points = { 18312 5 }
+		
+		buildings = {
+ 
+			infrastructure = 4 
+			16678 = { dam = 1 }
+		}
+		
+		add_core_of = UKR 
+	}
+	provinces = { 16678 18312 18313 }
+}

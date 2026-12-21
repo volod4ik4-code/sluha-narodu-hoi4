@@ -1,0 +1,22 @@
+state = { 
+	id = 72 
+	name = "STATE_72" 
+	manpower = 59293 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.009 } # MD
+		
+		buildings = {
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 4022 5046 7608 9499 10098 10611 11040 11316 11923 12678 12703 12775 12808 12845 18023 }
+}

@@ -1,0 +1,20 @@
+# «Слуга народу»: Україна 2015 — після налаштування економіки MD (MD_economy_on_actions.txt іде раніше за абеткою). Згенеровано md_ukr2015.py.
+on_actions = {
+	on_startup = {
+		effect = {
+			UKR = {
+				sn_md_2015_calibrate = yes
+				if = { limit = { has_variable = sn_corruption NOT = { has_variable = sn_ppu0 } } sn_corr_md_calc = yes }
+			}
+		}
+	}
+	on_weekly_UKR = {
+		effect = {
+			if = { limit = { NOT = { has_country_flag = sn_md_2015_week4 } }
+				add_to_variable = { sn_md_2015_weeks = 1 }
+				sn_md_2015_log = yes
+				if = { limit = { check_variable = { sn_md_2015_weeks > 3 } } set_country_flag = sn_md_2015_week4 }
+			}
+		}
+	}
+}

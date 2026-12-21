@@ -1,0 +1,58 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/00_debt_ratio_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+gdp_debt_ratio_higher_125 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_125_tt
+		check_variable = { debt_ratio > 1.25 }
+	}
+}
+
+gdp_debt_ratio_higher_135 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_135_tt
+		check_variable = { debt_ratio > 1.35 }
+	}
+}
+
+gdp_debt_ratio_higher_145 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_145_tt
+		check_variable = { debt_ratio > 1.45 }
+	}
+}
+
+gdp_debt_ratio_higher_155 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_155_tt
+		check_variable = { debt_ratio > 1.55 }
+	}
+}
+
+gdp_debt_ratio_higher_165 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_165_tt
+		check_variable = { debt_ratio > 1.65 }
+	}
+}
+
+gdp_debt_ratio_higher_175 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_175_tt
+		check_variable = { debt_ratio > 1.75 }
+	}
+}
+
+gdp_debt_ratio_higher_185 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_185_tt
+		check_variable = { debt_ratio > 1.85 }
+	}
+}
+
+gdp_debt_ratio_higher_200 = {
+	custom_trigger_tooltip = {
+		tooltip = gdp_debt_ratio_higher_200_tt
+		check_variable = { debt_ratio > 2.0 }
+	}
+}

@@ -1,0 +1,29 @@
+state = { 
+	id = 550 
+	name = "STATE_550" 
+	manpower = 332741 
+	
+	state_category = slot_10 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = TMR 
+		set_variable = { productivity_state_var = 562.0 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.781 } # MD
+		
+		victory_points = { 5597 30 }
+		victory_points = { 6509 100 }
+		victory_points = { 6776 10 }
+		victory_points = { 16602 7 }
+		victory_points = { 16750 10 }
+		
+		buildings = {
+			fossil_powerplant = 2
+			industrial_complex = 1
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = TMR 
+	}
+	provinces = { 5597 6509 6776 8876 16602 16680 16750 18135 }
+}

@@ -1,0 +1,16 @@
+# Ідеї MD, на які посилається економіка (з ideas/EU_Council_ideas.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		EUU_subsidies_suspended = {
+
+			picture = great_depression 
+			cancel = {
+				NOT = { has_idea = EU_member }
+			}
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+	}
+}

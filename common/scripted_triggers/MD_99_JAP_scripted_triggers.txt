@@ -1,0 +1,10 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_JAP_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+JAP_zombie_companies_resolved = {
+	NOT = { has_idea = JAP_zombie_companies_1 }
+	hidden_trigger = {
+		NOT = { has_idea = JAP_zombie_companies_2 }
+		NOT = { has_idea = JAP_zombie_companies_3 }
+	}
+}

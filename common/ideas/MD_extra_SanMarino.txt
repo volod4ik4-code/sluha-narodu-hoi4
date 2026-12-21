@@ -1,0 +1,89 @@
+# Ідеї MD, на які посилається економіка (з ideas/SanMarino.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		SMA_balance_balance = {
+
+			picture = foreign_capital
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.10
+				corporate_tax_income_multiplier_modifier = 0.10
+				custom_modifier_tooltip = balance_balance_TT
+			}
+		}
+		SMA_balance_economy_i = {
+
+			picture = hyper_inflation
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = -0.20
+				corporate_tax_income_multiplier_modifier = 0.15
+				custom_modifier_tooltip = balance_economy_i_TT
+			}
+		}
+		SMA_balance_economy_ii = {
+
+			picture = hyper_inflation3
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = -0.25
+				corporate_tax_income_multiplier_modifier = 0.20
+				custom_modifier_tooltip = balance_economy_ii_TT
+			}
+		}
+		SMA_balance_tourism_i = {
+
+			picture = inflation
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.15
+				corporate_tax_income_multiplier_modifier = -0.20
+				custom_modifier_tooltip = balance_tourism_i_TT
+			}
+		}
+		SMA_balance_tourism_ii = {
+
+			picture = inflation3
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.20
+				corporate_tax_income_multiplier_modifier = -0.25
+				custom_modifier_tooltip = balance_tourism_ii_TT
+			}
+		}
+		SMA_increased_economy = {
+
+			picture = hyper_inflation3
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = -0.35
+				corporate_tax_income_multiplier_modifier = 0.30
+				custom_modifier_tooltip = balance_economy_TT
+			}
+		}
+		SMA_increased_tourism = {
+
+			picture = inflation3
+
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.30
+				corporate_tax_income_multiplier_modifier = -0.35
+				custom_modifier_tooltip = balance_tourism_TT
+			}
+		}
+	}
+}

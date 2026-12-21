@@ -1,0 +1,9 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/00_religion_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+is_a_christian_nation = {
+	OR = {
+		has_idea = christian
+		original_tag = MDX 
+	}
+}

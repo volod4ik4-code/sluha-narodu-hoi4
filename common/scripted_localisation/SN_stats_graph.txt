@@ -1,0 +1,100 @@
+# «Слуга народу»: заголовки та підписи осі Y для 8 графіків статистики.
+defined_text = {
+	name = sn_stat_graph_title
+	text = { trigger = { has_country_flag = gdpc_subgraph_opened } localization_key = SN_STAT_TITLE_GDPC }
+	text = { trigger = { has_country_flag = prod_subgraph_opened } localization_key = SN_STAT_TITLE_PROD }
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = SN_STAT_TITLE_UAH }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = SN_STAT_TITLE_INFL }
+	text = { trigger = { has_country_flag = sn_corr_subgraph_opened } localization_key = SN_STAT_TITLE_CORR }
+	text = { trigger = { has_country_flag = sn_debt_subgraph_opened } localization_key = SN_STAT_TITLE_DEBT }
+	text = { trigger = { has_country_flag = sn_treas_subgraph_opened } localization_key = SN_STAT_TITLE_TREAS }
+	text = { localization_key = SN_STAT_TITLE_GDP }
+}
+defined_text = {
+	name = sn_stat_yaxis_0
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_0 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_0 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_0_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_0 }
+	text = { localization_key = gdp_graph_dollar_sign_display_0_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_1
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_1 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_1 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_1_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_1 }
+	text = { localization_key = gdp_graph_dollar_sign_display_1_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_2
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_2 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_2 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_2_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_2 }
+	text = { localization_key = gdp_graph_dollar_sign_display_2_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_3
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_3 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_3 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_3_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_3 }
+	text = { localization_key = gdp_graph_dollar_sign_display_3_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_4
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_4 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_4 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_4_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_4 }
+	text = { localization_key = gdp_graph_dollar_sign_display_4_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_5
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_5 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_5 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_5_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_5 }
+	text = { localization_key = gdp_graph_dollar_sign_display_5_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_6
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_6 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_6 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_6_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_6 }
+	text = { localization_key = gdp_graph_dollar_sign_display_6_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_7
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_7 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_7 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_7_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_7 }
+	text = { localization_key = gdp_graph_dollar_sign_display_7_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_8
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_8 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_8 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_8_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_8 }
+	text = { localization_key = gdp_graph_dollar_sign_display_8_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_9
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_9 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_9 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_9_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_9 }
+	text = { localization_key = gdp_graph_dollar_sign_display_9_tt }
+}
+defined_text = {
+	name = sn_stat_yaxis_10
+	text = { trigger = { has_country_flag = sn_uah_subgraph_opened } localization_key = sn_stat_y_uah_10 }
+	text = { trigger = { has_country_flag = sn_infl_subgraph_opened } localization_key = sn_stat_y_pct_10 }
+	text = { trigger = { OR = { has_country_flag = prod_subgraph_opened has_country_flag = sn_corr_subgraph_opened } } localization_key = gdp_graph_no_dollar_sign_display_10_tt }
+	text = { trigger = { OR = { has_country_flag = gdp_subgraph_opened has_country_flag = sn_debt_subgraph_opened has_country_flag = sn_treas_subgraph_opened } } localization_key = sn_stat_y_bn_10 }
+	text = { localization_key = gdp_graph_dollar_sign_display_10_tt }
+}

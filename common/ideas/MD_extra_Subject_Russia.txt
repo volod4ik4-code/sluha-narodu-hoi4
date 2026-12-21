@@ -1,0 +1,230 @@
+# Ідеї MD, на які посилається економіка (з ideas/Subject_Russia.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CHE_black_market_idea = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = narcos
+		modifier = {
+			custom_modifier_tooltip = black_market_tt
+		}
+	}
+		CHE_black_market_idea_arm = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = narcos
+		modifier = {
+			custom_modifier_tooltip = black_market1_tt
+		}
+	}
+		CHE_black_market_idea_aze = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = narcos
+		modifier = {
+			custom_modifier_tooltip = black_market1_tt
+		}
+	}
+		CHE_black_market_idea_per = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = narcos
+		modifier = {
+			custom_modifier_tooltip = black_market2_tt
+		}
+	}
+		CHE_black_market_idea_tur = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = narcos
+		modifier = {
+			custom_modifier_tooltip = black_market2_tt
+		}
+	}
+		CHE_narcos4_idea = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = che_arrows
+		modifier = {
+			monthly_population = -0.08
+			custom_modifier_tooltip = narcos_market_tt
+		}
+	}
+		CHE_narcos5_idea = {
+
+		cancel = {
+			is_subject = yes
+		}
+
+		picture = che_arrows
+		modifier = {
+			monthly_population = -0.08
+			custom_modifier_tooltip = narcos_market2_tt
+		}
+	}
+		CHE_republic_rf = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea CHE_republic_rf"
+				country_lock_all_division_template = yes
+				set_rule = {
+					can_not_declare_war = yes
+				}
+				if = {
+					limit = {
+						NOT = {
+							RUS = {
+								has_idea = SUB_confederation
+								always = no
+								has_idea = SUB_super_confederation
+							}
+						}
+					}
+					RUS = { add_ideas = SUB_confederation }
+				}
+				if = {
+					limit = {
+						RUS = {
+							always = no
+						}
+						NOT = {
+							RUS = {
+								has_idea = SUB_confederation
+								has_idea = SUB_super_confederation
+							}
+						}
+					}
+					RUS = { add_ideas = SUB_super_confederation }
+				}
+			}
+			picture = sov_republic_rf
+			cancel = {
+				NOT = {
+					SUB_is_rf_subject = yes
+				}
+			}
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.1
+				military_spending_cost_factor = 2
+				conscription_law_cost_factor = 2
+				foreign_intervention_law_cost_factor = 2
+				opinion_gain_monthly_factor = -0.50
+				trade_laws_cost_factor = 0.15
+				trade_opinion_factor = -0.4
+				production_speed_buildings_factor = -0.10
+				expected_mil_modifier = -4.00
+				expected_police_modifier = -3.00
+				resource_export_multiplier_modifier = 0.20
+				fascism_drift = -0.15
+				custom_modifier_tooltip = SOV_subject_unfluency_TT
+			}
+			on_remove = {
+				clr_country_flag = SOV_subject_state
+				clr_country_flag = SOV_subject_republic
+				clr_country_flag = SOV_subject_kray
+				clr_country_flag = SOV_subject_oblast
+				clr_country_flag = SOV_subject_okrug
+				clr_country_flag = SOV_subject_governorate
+				RUS = {
+					set_temp_variable = { modify_subjectnalogs = -3 }
+					modify_subjectnalogs_support = yes
+				}
+				country_lock_all_division_template = no
+				set_rule = {
+					can_not_declare_war = no
+				}
+			}
+		}
+		CRM_naval = {
+
+			picture = crm_shipment_idea
+			cancel = {
+				NOT = { CRI = { owns_state = 1112 } }
+			}
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				carrier = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				battleship = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				battle_cruiser = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				cruiser = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				stealth_destroyer = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				frigate = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				corvette = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				missile_submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				attack_submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		CRM_tourism_idea = {
+
+			picture = tourism
+			modifier = {
+				custom_modifier_tooltip = CRM_tourism_TT
+			}
+		}
+		KHM_Idea_Forestry_Development = {
+
+		picture = soo_lumber
+		modifier = {
+			custom_modifier_tooltip = KHM_Lumber_tt_focus
+		}
+	}
+		TAT_develop_turism = {
+			picture = tat_tourism
+			modifier = {
+				tax_gain_multiplier_modifier = 0.02
+			}
+		}
+	}
+}

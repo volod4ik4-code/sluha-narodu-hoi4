@@ -1,0 +1,19 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_AFG_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+AFG_reapply_taliban_opinion_modifiers = {
+	every_other_country = {
+		limit = {
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+			NOT = { original_tag = MDX }
+		}
+		add_opinion_modifier = { target = PREV modifier = Taliban_Are_Terrorists }
+		add_opinion_modifier = { target = PREV modifier = Taliban_Are_Terrorists_Trade }
+	}
+}

@@ -1,0 +1,86 @@
+scripted_gui = {
+	# «Слуга народу»: верхня панель і вікно «Державний бюджет». Згенеровано economy_gen.py.
+	sn_econ_topbar_sg = {
+		context_type = player_context
+		window_name = "sn_econ_topbar"
+		parent_window_name = topbar
+		dirty = sn_econ_dirty
+		visible = {
+			original_tag = UKR
+			has_variable = sn_gdp
+		}
+		effects = {
+			sn_econ_tb1_click = { sn_econ_toggle_window = yes }
+			sn_econ_tb2_click = { sn_econ_toggle_window = yes }
+			sn_econ_tb3_click = { sn_econ_toggle_window = yes }
+			sn_econ_tb4_click = { sn_corr_toggle_window = yes } # корупція — Антикорупційний штаб (SN_corruption.txt)
+		}
+	}
+
+	sn_econ_window_sg = {
+		context_type = player_context
+		window_name = "sn_econ_window"
+		parent_window_token = top_bar
+		dirty = sn_econ_dirty
+		visible = {
+			original_tag = UKR
+			has_variable = sn_show_budget
+		}
+		effects = {
+			sn_econ_close_click = { clear_variable = sn_show_budget add_to_variable = { sn_econ_dirty = 1 } }
+			sn_p_corp_minus_click = { subtract_from_variable = { sn_corp = 1 } add_political_power = -50 sn_economy_calc = yes }
+			sn_p_corp_plus_click = { add_to_variable = { sn_corp = 1 } add_political_power = -50 sn_economy_calc = yes }
+			sn_p_popr_minus_click = { subtract_from_variable = { sn_popr = 1 } add_political_power = -50 sn_economy_calc = yes }
+			sn_p_popr_plus_click = { add_to_variable = { sn_popr = 1 } add_political_power = -50 sn_economy_calc = yes }
+			sn_p_mil_minus_click = { subtract_from_variable = { sn_lvl_mil = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_mil_plus_click = { add_political_power = -25 sn_bill_submit_mil = yes }
+			sn_p_bur_minus_click = { subtract_from_variable = { sn_lvl_bur = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_bur_plus_click = { add_political_power = -25 sn_bill_submit_bur = yes }
+			sn_p_edu_minus_click = { subtract_from_variable = { sn_lvl_edu = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_edu_plus_click = { add_political_power = -25 sn_bill_submit_edu = yes }
+			sn_p_health_minus_click = { subtract_from_variable = { sn_lvl_health = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_health_plus_click = { add_political_power = -25 sn_bill_submit_health = yes }
+			sn_p_soc_minus_click = { subtract_from_variable = { sn_lvl_soc = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_soc_plus_click = { add_political_power = -25 sn_bill_submit_soc = yes }
+			sn_p_pol_minus_click = { subtract_from_variable = { sn_lvl_pol = 1 } add_political_power = -25 sn_economy_calc = yes }
+			sn_p_pol_plus_click = { add_political_power = -25 sn_bill_submit_pol = yes }
+			sn_p_hpriv_minus_click = { subtract_from_variable = { sn_lvl_hpriv = 1 } add_political_power = -50 sn_economy_calc = yes }
+			sn_p_hpriv_plus_click = { add_political_power = -25 sn_bill_submit_hpriv = yes }
+			sn_p_nbu_minus_click = { subtract_from_variable = { sn_nbu = 1 } add_political_power = -25 set_country_flag = { flag = sn_nbu_cd days = 30 value = 1 } sn_economy_calc = yes }
+			sn_p_nbu_plus_click = { add_to_variable = { sn_nbu = 1 } add_political_power = -25 set_country_flag = { flag = sn_nbu_cd days = 30 value = 1 } sn_economy_calc = yes }
+			sn_econ_stim_click = { sn_economy_stimulus = yes }
+			sn_econ_imf_click = { sn_economy_imf = yes }
+			sn_econ_repay_click = { subtract_from_variable = { sn_treasury = 1 } subtract_from_variable = { sn_debt = 1 } sn_economy_calc = yes }
+			sn_econ_corr_btn_click = { sn_corr_toggle_window = yes }
+			sn_econ_fund_minus_click = { subtract_from_variable = { sn_fund = 1 } add_to_variable = { sn_treasury = 1 } sn_economy_calc = yes }
+			sn_econ_fund_plus_click = { subtract_from_variable = { sn_treasury = 1 } add_to_variable = { sn_fund = 1 } sn_economy_calc = yes }
+		}
+		triggers = {
+			sn_p_corp_minus_click_enabled = { check_variable = { sn_corp > 10 } has_political_power > 49.99 }
+			sn_p_corp_plus_click_enabled = { check_variable = { sn_corp < 40 } has_political_power > 49.99 }
+			sn_p_popr_minus_click_enabled = { check_variable = { sn_popr > 5 } has_political_power > 49.99 }
+			sn_p_popr_plus_click_enabled = { check_variable = { sn_popr < 35 } has_political_power > 49.99 }
+			sn_p_mil_minus_click_enabled = { check_variable = { sn_lvl_mil > 0 } has_political_power > 24.99 }
+			sn_p_mil_plus_click_enabled = { check_variable = { sn_lvl_mil < 9 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_mil } }
+			sn_p_bur_minus_click_enabled = { check_variable = { sn_lvl_bur > 0 } has_political_power > 24.99 }
+			sn_p_bur_plus_click_enabled = { check_variable = { sn_lvl_bur < 4 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_bur } }
+			sn_p_edu_minus_click_enabled = { check_variable = { sn_lvl_edu > 0 } has_political_power > 24.99 }
+			sn_p_edu_plus_click_enabled = { check_variable = { sn_lvl_edu < 4 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_edu } }
+			sn_p_health_minus_click_enabled = { check_variable = { sn_lvl_health > 0 } has_political_power > 24.99 }
+			sn_p_health_plus_click_enabled = { check_variable = { sn_lvl_health < 5 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_health } }
+			sn_p_soc_minus_click_enabled = { check_variable = { sn_lvl_soc > 0 } has_political_power > 24.99 }
+			sn_p_soc_plus_click_enabled = { check_variable = { sn_lvl_soc < 5 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_soc } }
+			sn_p_pol_minus_click_enabled = { check_variable = { sn_lvl_pol > 0 } has_political_power > 24.99 }
+			sn_p_pol_plus_click_enabled = { check_variable = { sn_lvl_pol < 4 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_pol } }
+			sn_p_hpriv_minus_click_enabled = { check_variable = { sn_lvl_hpriv > 0 } has_political_power > 49.99 }
+			sn_p_hpriv_plus_click_enabled = { check_variable = { sn_lvl_hpriv < 4 } has_political_power > 24.99 check_variable = { sn_bill_cat < 0.5 } NOT = { has_country_flag = sn_bill_cd_hpriv } }
+			sn_p_nbu_minus_click_enabled = { check_variable = { sn_nbu > -10 } has_political_power > 24.99 NOT = { has_country_flag = sn_nbu_cd } }
+			sn_p_nbu_plus_click_enabled = { check_variable = { sn_nbu < 30 } has_political_power > 24.99 NOT = { has_country_flag = sn_nbu_cd } }
+			sn_econ_stim_click_enabled = { check_variable = { sn_cycle < 4.5 } check_variable = { sn_rate < 20 } OR = { AND = { check_variable = { sn_cycle > -0.5 } check_variable = { sn_cycle < 0.5 } has_political_power > 99.99 } AND = { check_variable = { sn_cycle > 0.5 } check_variable = { sn_cycle < 1.5 } has_political_power > 124.99 } AND = { check_variable = { sn_cycle > 1.5 } check_variable = { sn_cycle < 2.5 } has_political_power > 149.99 } AND = { check_variable = { sn_cycle > 2.5 } check_variable = { sn_cycle < 3.5 } has_political_power > 174.99 } AND = { check_variable = { sn_cycle > 3.5 } check_variable = { sn_cycle < 4.5 } has_political_power > 199.99 } } }
+			sn_econ_imf_click_enabled = { NOT = { has_country_flag = sn_imf_cd } has_political_power > 49.99 check_variable = { sn_rate < 15 } check_variable = { sn_corruption < 90 } }
+			sn_econ_repay_click_enabled = { check_variable = { sn_treasury > 0.999 } check_variable = { sn_debt > 0.999 } }
+			sn_econ_fund_minus_click_enabled = { check_variable = { sn_fund > 0.999 } }
+			sn_econ_fund_plus_click_enabled = { check_variable = { sn_treasury > 0.999 } }
+		}
+	}
+}

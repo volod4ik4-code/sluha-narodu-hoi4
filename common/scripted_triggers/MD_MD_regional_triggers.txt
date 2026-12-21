@@ -1,0 +1,6 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/MD_regional_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+is_russia_state = {
+	is_core_of = RUS
+}

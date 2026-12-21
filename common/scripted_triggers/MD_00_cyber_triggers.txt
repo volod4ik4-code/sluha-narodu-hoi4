@@ -1,0 +1,19 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/00_cyber_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+is_valid_cyber_target = {
+	NOT = {
+		OR = {
+			original_tag = ROOT
+			is_subject_of = ROOT
+			is_in_faction_with = ROOT
+			is_in_array = { array = ROOT.cyber_active_targets value = THIS }
+		}
+	}
+	ROOT = {
+		has_opinion = {
+			target = PREV
+			value < -50
+		}
+	}
+}

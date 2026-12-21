@@ -1,0 +1,25 @@
+state = { 
+	id = 635 
+	name = "STATE_635" 
+	manpower = 209967 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = ROM 
+		set_variable = { productivity_state_var = 546.802 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.774 } # MD
+		
+		victory_points = { 3865 30 }
+		
+		buildings = {
+			internet_station = 1
+			synthetic_refinery = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = ROM 
+	}
+	provinces = { 3865 }
+}

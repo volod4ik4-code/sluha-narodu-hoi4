@@ -1,0 +1,18 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_mio_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+mio_catalog_refresh_no_entries_yes = {
+	clr_country_flag = mio_catalog_no_entries
+	if = { limit = { mio_catalog_any_entry_allowed = no }
+		set_country_flag = mio_catalog_no_entries
+	}
+}
+
+update_mio_catalog_dirty_variable = {
+	if = { limit = { check_variable = { global.mio_catalog_dirty_update_var < 10000 } }
+		add_to_variable = { global.mio_catalog_dirty_update_var = 1 }
+	}
+	else = {
+		set_variable = { global.mio_catalog_dirty_update_var = 1 }
+	}
+}

@@ -1,0 +1,29 @@
+state = { 
+	id = 16 
+	name = "STATE_16" 
+	manpower = 1903287 
+	
+	state_category = slot_28 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = BLR 
+		set_variable = { productivity_state_var = 544.654 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.773 } # MD
+		
+		victory_points = { 12157 100 }
+		
+		buildings = {
+			arms_factory = 1
+			fossil_powerplant = 1
+			industrial_complex = 1
+			internet_station = 1
+			offices = 1
+			rail_terminal = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = BLR 
+	}
+	provinces = { 3123 3327 9626 12157 }
+}

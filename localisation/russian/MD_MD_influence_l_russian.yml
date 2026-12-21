@@ -1,0 +1,9 @@
+﻿l_russian:
+ change_domestic_influence_percentage_tt:0 "Внутрішня незалежність змінюється на [?percent_change|+=%%]\n"
+ change_influencer_tt:0 "Змінює [?var:tag_index.GetFlag]§Y[?var:tag_index.GetAdjective]§! вплив у §Y[?var:influence_target.GetNameWithFlag]§! на [?percent_change|Y%%]\n"
+ change_influencer_tt_error:0 "ERROR: Інфлюенсер і об'єкт впливу — це одне й те саме. Будь ласка, повідомте розробника, якщо ви бачите це повідомлення. Цього не повинно відбуватися."
+ cooldown_influence_limit_14_tooltip:0 "Ви отримуєте §Hвплив§! один раз на §H14§!-денний період від будь-якої прийнятої інвестиційної пропозиції в цій країні.\n"
+ cooldown_influence_limit_30_tooltip:0 "Ви отримуєте §Hвплив§! один раз на §H30§!-денний період від будь-якої прийнятої інвестиційної пропозиції в цій країні.\n"
+ has_foreign_influence:0 "Наявний іноземний вплив\n"
+ influence_drift_modifier:0 "Іноземний вплив на нас"
+ influence_higher_10_tt:0 "§H[ROOT.GetNameWithFlag]§! має понад 10% впливу"

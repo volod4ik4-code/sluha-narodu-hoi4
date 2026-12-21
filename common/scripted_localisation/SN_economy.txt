@@ -1,0 +1,186 @@
+# «Слуга народу»: назви рівнів і стани для вікна «Державний бюджет». Згенеровано economy_gen.py.
+defined_text = {
+	name = sn_lvl_mil_name
+	text = { trigger = { check_variable = { sn_lvl_mil < 0.5 } } localization_key = SN_LVL_MIL_0 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 1.5 } } localization_key = SN_LVL_MIL_1 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 2.5 } } localization_key = SN_LVL_MIL_2 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 3.5 } } localization_key = SN_LVL_MIL_3 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 4.5 } } localization_key = SN_LVL_MIL_4 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 5.5 } } localization_key = SN_LVL_MIL_5 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 6.5 } } localization_key = SN_LVL_MIL_6 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 7.5 } } localization_key = SN_LVL_MIL_7 }
+	text = { trigger = { check_variable = { sn_lvl_mil < 8.5 } } localization_key = SN_LVL_MIL_8 }
+	text = { localization_key = SN_LVL_MIL_9 }
+}
+defined_text = {
+	name = sn_lvl_bur_name
+	text = { trigger = { check_variable = { sn_lvl_bur < 0.5 } } localization_key = SN_LVL_BUR_0 }
+	text = { trigger = { check_variable = { sn_lvl_bur < 1.5 } } localization_key = SN_LVL_BUR_1 }
+	text = { trigger = { check_variable = { sn_lvl_bur < 2.5 } } localization_key = SN_LVL_BUR_2 }
+	text = { trigger = { check_variable = { sn_lvl_bur < 3.5 } } localization_key = SN_LVL_BUR_3 }
+	text = { localization_key = SN_LVL_BUR_4 }
+}
+defined_text = {
+	name = sn_lvl_edu_name
+	text = { trigger = { check_variable = { sn_lvl_edu < 0.5 } } localization_key = SN_LVL_EDU_0 }
+	text = { trigger = { check_variable = { sn_lvl_edu < 1.5 } } localization_key = SN_LVL_EDU_1 }
+	text = { trigger = { check_variable = { sn_lvl_edu < 2.5 } } localization_key = SN_LVL_EDU_2 }
+	text = { trigger = { check_variable = { sn_lvl_edu < 3.5 } } localization_key = SN_LVL_EDU_3 }
+	text = { localization_key = SN_LVL_EDU_4 }
+}
+defined_text = {
+	name = sn_lvl_health_name
+	text = { trigger = { check_variable = { sn_lvl_health < 0.5 } } localization_key = SN_LVL_HEALTH_0 }
+	text = { trigger = { check_variable = { sn_lvl_health < 1.5 } } localization_key = SN_LVL_HEALTH_1 }
+	text = { trigger = { check_variable = { sn_lvl_health < 2.5 } } localization_key = SN_LVL_HEALTH_2 }
+	text = { trigger = { check_variable = { sn_lvl_health < 3.5 } } localization_key = SN_LVL_HEALTH_3 }
+	text = { trigger = { check_variable = { sn_lvl_health < 4.5 } } localization_key = SN_LVL_HEALTH_4 }
+	text = { localization_key = SN_LVL_HEALTH_5 }
+}
+defined_text = {
+	name = sn_lvl_soc_name
+	text = { trigger = { check_variable = { sn_lvl_soc < 0.5 } } localization_key = SN_LVL_SOC_0 }
+	text = { trigger = { check_variable = { sn_lvl_soc < 1.5 } } localization_key = SN_LVL_SOC_1 }
+	text = { trigger = { check_variable = { sn_lvl_soc < 2.5 } } localization_key = SN_LVL_SOC_2 }
+	text = { trigger = { check_variable = { sn_lvl_soc < 3.5 } } localization_key = SN_LVL_SOC_3 }
+	text = { trigger = { check_variable = { sn_lvl_soc < 4.5 } } localization_key = SN_LVL_SOC_4 }
+	text = { localization_key = SN_LVL_SOC_5 }
+}
+defined_text = {
+	name = sn_lvl_pol_name
+	text = { trigger = { check_variable = { sn_lvl_pol < 0.5 } } localization_key = SN_LVL_POL_0 }
+	text = { trigger = { check_variable = { sn_lvl_pol < 1.5 } } localization_key = SN_LVL_POL_1 }
+	text = { trigger = { check_variable = { sn_lvl_pol < 2.5 } } localization_key = SN_LVL_POL_2 }
+	text = { trigger = { check_variable = { sn_lvl_pol < 3.5 } } localization_key = SN_LVL_POL_3 }
+	text = { localization_key = SN_LVL_POL_4 }
+}
+defined_text = {
+	name = sn_lvl_hpriv_name
+	text = { trigger = { check_variable = { sn_lvl_hpriv < 0.5 } } localization_key = SN_LVL_HPRIV_0 }
+	text = { trigger = { check_variable = { sn_lvl_hpriv < 1.5 } } localization_key = SN_LVL_HPRIV_1 }
+	text = { trigger = { check_variable = { sn_lvl_hpriv < 2.5 } } localization_key = SN_LVL_HPRIV_2 }
+	text = { trigger = { check_variable = { sn_lvl_hpriv < 3.5 } } localization_key = SN_LVL_HPRIV_3 }
+	text = { localization_key = SN_LVL_HPRIV_4 }
+}
+defined_text = {
+	name = sn_lvl_cycle_name
+	text = { trigger = { check_variable = { sn_cycle < 0.5 } } localization_key = SN_LVL_CYCLE_0 }
+	text = { trigger = { check_variable = { sn_cycle < 1.5 } } localization_key = SN_LVL_CYCLE_1 }
+	text = { trigger = { check_variable = { sn_cycle < 2.5 } } localization_key = SN_LVL_CYCLE_2 }
+	text = { trigger = { check_variable = { sn_cycle < 3.5 } } localization_key = SN_LVL_CYCLE_3 }
+	text = { trigger = { check_variable = { sn_cycle < 4.5 } } localization_key = SN_LVL_CYCLE_4 }
+	text = { localization_key = SN_LVL_CYCLE_5 }
+}
+defined_text = {
+	name = sn_tier_corp_name
+	text = { trigger = { check_variable = { sn_tier_corp < 0.5 } } localization_key = sn_law_corp_0 }
+	text = { trigger = { check_variable = { sn_tier_corp < 1.5 } } localization_key = sn_law_corp_1 }
+	text = { trigger = { check_variable = { sn_tier_corp < 2.5 } } localization_key = sn_law_corp_2 }
+	text = { trigger = { check_variable = { sn_tier_corp < 3.5 } } localization_key = sn_law_corp_3 }
+	text = { localization_key = sn_law_corp_4 }
+}
+defined_text = {
+	name = sn_tier_popr_name
+	text = { trigger = { check_variable = { sn_tier_popr < 0.5 } } localization_key = sn_law_popr_0 }
+	text = { trigger = { check_variable = { sn_tier_popr < 1.5 } } localization_key = sn_law_popr_1 }
+	text = { trigger = { check_variable = { sn_tier_popr < 2.5 } } localization_key = sn_law_popr_2 }
+	text = { trigger = { check_variable = { sn_tier_popr < 3.5 } } localization_key = sn_law_popr_3 }
+	text = { localization_key = sn_law_popr_4 }
+}
+defined_text = {
+	name = sn_tier_nbu_name
+	text = { trigger = { check_variable = { sn_tier_nbu < 0.5 } } localization_key = sn_law_nbu_0 }
+	text = { trigger = { check_variable = { sn_tier_nbu < 1.5 } } localization_key = sn_law_nbu_1 }
+	text = { trigger = { check_variable = { sn_tier_nbu < 2.5 } } localization_key = sn_law_nbu_2 }
+	text = { localization_key = sn_law_nbu_3 }
+}
+defined_text = {
+	name = sn_tier_infl_name
+	text = { trigger = { check_variable = { sn_tier_infl < 0.5 } } localization_key = sn_law_infl_0 }
+	text = { trigger = { check_variable = { sn_tier_infl < 1.5 } } localization_key = sn_law_infl_1 }
+	text = { trigger = { check_variable = { sn_tier_infl < 2.5 } } localization_key = sn_law_infl_2 }
+	text = { trigger = { check_variable = { sn_tier_infl < 3.5 } } localization_key = sn_law_infl_3 }
+	text = { trigger = { check_variable = { sn_tier_infl < 4.5 } } localization_key = sn_law_infl_4 }
+	text = { localization_key = sn_law_infl_5 }
+}
+defined_text = {
+	name = sn_tier_uah_name
+	text = { trigger = { check_variable = { sn_tier_uah < 0.5 } } localization_key = sn_law_uah_0 }
+	text = { trigger = { check_variable = { sn_tier_uah < 1.5 } } localization_key = sn_law_uah_1 }
+	text = { trigger = { check_variable = { sn_tier_uah < 2.5 } } localization_key = sn_law_uah_2 }
+	text = { localization_key = sn_law_uah_3 }
+}
+defined_text = {
+	name = sn_tier_debt_name
+	text = { trigger = { check_variable = { sn_tier_debt < 0.5 } } localization_key = sn_law_debt_0 }
+	text = { trigger = { check_variable = { sn_tier_debt < 1.5 } } localization_key = sn_law_debt_1 }
+	text = { trigger = { check_variable = { sn_tier_debt < 2.5 } } localization_key = sn_law_debt_2 }
+	text = { localization_key = sn_law_debt_3 }
+}
+defined_text = {
+	name = sn_tier_dev_name
+	text = { trigger = { check_variable = { sn_tier_dev < 0.5 } } localization_key = sn_law_dev_0 }
+	text = { trigger = { check_variable = { sn_tier_dev < 1.5 } } localization_key = sn_law_dev_1 }
+	text = { trigger = { check_variable = { sn_tier_dev < 2.5 } } localization_key = sn_law_dev_2 }
+	text = { trigger = { check_variable = { sn_tier_dev < 3.5 } } localization_key = sn_law_dev_3 }
+	text = { trigger = { check_variable = { sn_tier_dev < 4.5 } } localization_key = sn_law_dev_4 }
+	text = { localization_key = sn_law_dev_5 }
+}
+defined_text = {
+	name = sn_tier_unemp_name
+	text = { trigger = { check_variable = { sn_tier_unemp < 0.5 } } localization_key = sn_law_unemp_0 }
+	text = { trigger = { check_variable = { sn_tier_unemp < 1.5 } } localization_key = sn_law_unemp_1 }
+	text = { trigger = { check_variable = { sn_tier_unemp < 2.5 } } localization_key = sn_law_unemp_2 }
+	text = { trigger = { check_variable = { sn_tier_unemp < 3.5 } } localization_key = sn_law_unemp_3 }
+	text = { trigger = { check_variable = { sn_tier_unemp < 4.5 } } localization_key = sn_law_unemp_4 }
+	text = { localization_key = sn_law_unemp_5 }
+}
+defined_text = {
+	name = sn_tier_energy_name
+	text = { trigger = { check_variable = { sn_tier_energy < 0.5 } } localization_key = sn_law_energy_0 }
+	text = { trigger = { check_variable = { sn_tier_energy < 1.5 } } localization_key = sn_law_energy_1 }
+	text = { trigger = { check_variable = { sn_tier_energy < 2.5 } } localization_key = sn_law_energy_2 }
+	text = { trigger = { check_variable = { sn_tier_energy < 3.5 } } localization_key = sn_law_energy_3 }
+	text = { localization_key = sn_law_energy_4 }
+}
+defined_text = {
+	name = sn_tier_migr_name
+	text = { trigger = { check_variable = { sn_tier_migr < 0.5 } } localization_key = sn_law_migr_0 }
+	text = { trigger = { check_variable = { sn_tier_migr < 1.5 } } localization_key = sn_law_migr_1 }
+	text = { trigger = { check_variable = { sn_tier_migr < 2.5 } } localization_key = sn_law_migr_2 }
+	text = { trigger = { check_variable = { sn_tier_migr < 3.5 } } localization_key = sn_law_migr_3 }
+	text = { localization_key = sn_law_migr_4 }
+}
+defined_text = {
+	name = sn_tier_liter_name
+	text = { trigger = { check_variable = { sn_tier_liter < 0.5 } } localization_key = sn_law_liter_0 }
+	text = { trigger = { check_variable = { sn_tier_liter < 1.5 } } localization_key = sn_law_liter_1 }
+	text = { trigger = { check_variable = { sn_tier_liter < 2.5 } } localization_key = sn_law_liter_2 }
+	text = { trigger = { check_variable = { sn_tier_liter < 3.5 } } localization_key = sn_law_liter_3 }
+	text = { localization_key = sn_law_liter_4 }
+}
+defined_text = {
+	name = sn_lvl_corr_name
+	text = { trigger = { check_variable = { sn_corr_lvl < 0.5 } } localization_key = sn_law_corr_0 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 1.5 } } localization_key = sn_law_corr_1 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 2.5 } } localization_key = sn_law_corr_2 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 3.5 } } localization_key = sn_law_corr_3 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 4.5 } } localization_key = sn_law_corr_4 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 5.5 } } localization_key = sn_law_corr_5 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 6.5 } } localization_key = sn_law_corr_6 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 7.5 } } localization_key = sn_law_corr_7 }
+	text = { trigger = { check_variable = { sn_corr_lvl < 8.5 } } localization_key = sn_law_corr_8 }
+	text = { localization_key = sn_law_corr_9 }
+}
+defined_text = {
+	name = sn_nbu_status
+	text = { trigger = { has_country_flag = sn_nbu_cd } localization_key = SN_ECON_NBU_WAIT }
+	text = { localization_key = SN_ECON_NBU_OK }
+}
+defined_text = {
+	name = sn_imf_status
+	text = { trigger = { has_country_flag = sn_imf_program } localization_key = SN_ECON_IMF_ON }
+	text = { trigger = { has_country_flag = sn_imf_cd } localization_key = SN_ECON_IMF_WAIT }
+	text = { trigger = { check_variable = { sn_rate > 14.999 } } localization_key = SN_ECON_IMF_NO }
+	text = { localization_key = SN_ECON_IMF_OK }
+}

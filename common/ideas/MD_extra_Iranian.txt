@@ -1,0 +1,81 @@
+# Ідеї MD, на які посилається економіка (з ideas/Iranian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		PER_fighting_colonialism = {
+			picture = international_treaty2
+			modifier = {
+				custom_modifier_tooltip = PER_colonialists_TT
+			}
+			targeted_modifier = {
+				tag = MDX
+				defense_bonus_against = 0.10
+			}
+			targeted_modifier = {
+				tag = RUS
+				defense_bonus_against = 0.10
+			}
+			targeted_modifier = {
+				tag = MDX
+				defense_bonus_against = 0.10
+			}
+		}
+		PER_irgc_black_market_exploits = {
+			allowed_civil_war = { always = yes }
+			picture = license_production
+			cancel = {
+				NOT = { has_government = communism }
+			}
+
+			modifier = {
+				custom_modifier_tooltip = irgc_black_market_income_tt
+			}
+		}
+		PER_redirecting_money_from_proxies = {
+			picture = iran_rial
+			modifier = {
+				custom_modifier_tooltip = irgc_black_market_income_tt
+			}
+		}
+		PER_strength_of_our_lobby = {
+			picture = international_treaty2
+
+			modifier = {
+				custom_modifier_tooltip = PER_israeli_influence_hurt_TT
+				custom_modifier_tooltip = PER_american_influence_hurt_TT
+			}
+		}
+		iranian_aid_custom = {
+			picture = iranian_aid
+
+			allowed_civil_war = {
+				OR = {
+					emerging_hardline_shiite_are_in_power = yes
+					emerging_moderate_shiite_are_in_power = yes
+				}
+			}
+
+			cancel = {
+				OR = {
+					has_war_with = MDX
+					MDX = {
+						NOT = {
+							OR = {
+								emerging_hardline_shiite_are_in_power = yes
+								emerging_moderate_shiite_are_in_power = yes
+							}
+						}
+					}
+				}
+			}
+
+			modifier = {
+				experience_gain_army = 0.05
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.10
+				communism_drift = 0.02
+				political_power_gain = -0.20
+				custom_modifier_tooltip = iranian_aid_idea_TT
+			}
+		}
+	}
+}

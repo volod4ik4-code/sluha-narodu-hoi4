@@ -1,0 +1,16 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/00_influence_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+influence_higher_10 = {
+	custom_trigger_tooltip = {
+		tooltip = influence_higher_10_tt
+		any_of = {
+			array = influence_array
+			value = v
+			index = i
+
+			var:v = { tag = ROOT }
+			check_variable = { influence_array_val^i > 9.999 }
+		}
+	}
+}

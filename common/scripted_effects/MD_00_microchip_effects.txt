@@ -1,0 +1,701 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_microchip_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+civilian_microchip_consumption = {
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier }
+			}
+		}
+		add_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier }
+	}
+
+	
+	
+	
+	
+	set_temp_variable = {
+		base_chip_consumption = {
+			value = population_total
+			multiply = gdp_per_capita
+			multiply = 0.00025
+			add = {
+				value = population_total
+				multiply = gdp_per_capita
+				multiply = 0.00025
+				multiply = modifier@civilian_chip_consumption_modifier
+			}
+			add = {
+				value = office_park_total
+				multiply = offices_manpower_fulfillment
+				multiply = 0.25
+				add = {
+					value = office_park_total
+					multiply = offices_manpower_fulfillment
+					multiply = 0.25
+					multiply = modifier@industry_chip_consumption_modifier
+				}
+			}
+			round = yes
+		}
+	}
+
+	set_temp_variable = {
+		total_microchips = {
+			value = resource_produced@microchips
+			subtract = resource_exported@microchips
+			add = resource_imported@microchips
+		}
+	}
+
+	
+	
+	set_temp_variable = { base_stab_adjust = 0 }
+	if = {
+		limit = { has_war = yes }
+		set_temp_variable = {
+			total_microchips = {
+				value = total_microchips
+				subtract = resource_consumed@microchips
+			}
+		}
+
+		if = {
+			limit = { check_variable = { total_microchips < 1 } }
+			
+			set_temp_variable = {
+				base_chip_consumption = {
+					value = base_chip_consumption
+					multiply = -1
+				}
+			}
+			set_temp_variable = { base_stab_adjust = base_chip_consumption }
+			set_temp_variable = { base_chip_consumption = 0 }
+		} else = {
+			set_temp_variable = {
+				total_chip_buffer = {
+					value = total_microchips
+					subtract = base_chip_consumption
+				}
+			}
+
+			if = {
+				
+				
+				limit = { check_variable = { total_chip_buffer < 0 } }
+				
+				set_temp_variable = { base_stab_adjust = total_chip_buffer }
+				set_temp_variable = {
+					base_chip_consumption = {
+						value = base_chip_consumption
+						add = total_chip_buffer
+					}
+				}
+
+			} else = {
+				
+				set_temp_variable = { base_stab_adjust = total_chip_buffer }
+			}
+		}
+	} else = {
+		
+		
+		set_temp_variable = {
+			total_microchips = {
+				value = total_microchips
+				subtract = base_chip_consumption
+			}
+		}
+		set_temp_variable = { base_stab_adjust = total_microchips }
+	}
+
+	set_temp_variable = {
+		base_stab_adjust = {
+			value = base_stab_adjust
+			multiply = 0.001
+			clamp = { min = -0.15 max = 0.15 }
+		}
+	}
+
+	
+	
+	
+	set_variable = { country_base_civilian_microchip_consumption_var = base_chip_consumption }
+	set_variable = { country_base_microchip_civ_consumption_stab_var = base_stab_adjust }
+}
+
+composite_update = {
+	if = { limit = { check_variable = { resource_produced@composites > 0 } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = advanced_production_modifier } } }
+			add_dynamic_modifier = { modifier = advanced_production_modifier }
+		}
+
+		
+		set_temp_variable = { country_rare_remaining = resource@chromium }
+		set_temp_variable = { country_rubber_remaining = resource@rubber }
+
+		set_temp_variable = {
+			country_composite_produced = {
+				value = composite_plant_total
+				multiply = {
+					value = 20
+					add = country_extra_composite_per_plant
+				}
+			}
+		}
+
+		set_temp_variable = { country_composite_reducer = 0 }
+
+		
+		
+		
+		if = {
+			limit = {
+				OR = {
+					check_variable = { country_rare_remaining < 0 }
+					check_variable = { country_rubber_remaining < 0 }
+				}
+			}
+			
+			
+			multiply_temp_variable = { country_rare_remaining = -1 }
+			multiply_temp_variable = { country_rubber_remaining = -1 }
+
+			set_temp_variable = {
+				country_composite_reducer = {
+					value = 0
+					add = {
+						value = 0
+						max = {
+							value = 0
+							max = country_rare_remaining
+						}
+					}
+					add = {
+						value = 0
+						max = {
+							value = 0
+							max = {
+								value = country_rubber_remaining
+								multiply = 1.5
+								round = yes
+							}
+						}
+					}
+				}
+			}
+
+			set_variable = { country_composite_production_var = country_composite_reducer }
+
+			set_temp_variable = {
+				country_composite_reducer_max = {
+					value = country_composite_produced
+					multiply = 0.95
+					round = yes
+				}
+			}
+			
+			clamp_variable = {
+				var = country_composite_production_var
+				min = 0
+				max = country_composite_reducer_max
+			}
+		} else = {
+			
+			set_variable = { country_composite_production_var = 0 }
+		}
+	}
+	else = {
+		set_variable = { country_composite_production_var = 0 }
+	}
+}
+
+md_tech_composite_production_2_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_2 }
+		}
+		set_country_flag = md_applied_composite_production_2
+		set_variable = { country_extra_composite_per_plant = 1 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 1
+		}
+	}
+}
+
+md_tech_composite_production_3_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_3 }
+		}
+		set_country_flag = md_applied_composite_production_3
+		set_variable = { country_extra_composite_per_plant = 2 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 1
+		}
+	}
+}
+
+md_tech_composite_production_4_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_4 }
+		}
+		set_country_flag = md_applied_composite_production_4
+		set_variable = { country_extra_composite_per_plant = 4 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 2
+		}
+	}
+}
+
+md_tech_composite_production_5_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_5 }
+		}
+		set_country_flag = md_applied_composite_production_5
+		set_variable = { country_extra_composite_per_plant = 6 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 2
+		}
+	}
+}
+
+md_tech_composite_production_6_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_6 }
+		}
+		set_country_flag = md_applied_composite_production_6
+		set_variable = { country_extra_composite_per_plant = 8 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 2
+		}
+	}
+}
+
+md_tech_composite_production_7_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_7 }
+		}
+		set_country_flag = md_applied_composite_production_7
+		set_variable = { country_extra_composite_per_plant = 10 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 2
+		}
+	}
+}
+
+md_tech_composite_production_8_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_composite_production_8 }
+		}
+		set_country_flag = md_applied_composite_production_8
+		set_variable = { country_extra_composite_per_plant = 12 }
+		modify_building_resources = {
+			building = composite_plant
+			resource = composites
+			amount = 2
+		}
+	}
+}
+
+md_tech_microchip_production_10_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_10 }
+		}
+		set_country_flag = md_applied_microchip_production_10
+		set_variable = { country_extra_microchip_per_plant = 9 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_2_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_2 }
+		}
+		set_country_flag = md_applied_microchip_production_2
+		set_variable = { country_extra_microchip_per_plant = 1 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_3_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_3 }
+		}
+		set_country_flag = md_applied_microchip_production_3
+		set_variable = { country_extra_microchip_per_plant = 2 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_4_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_4 }
+		}
+		set_country_flag = md_applied_microchip_production_4
+		set_variable = { country_extra_microchip_per_plant = 3 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_5_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_5 }
+		}
+		set_country_flag = md_applied_microchip_production_5
+		set_variable = { country_extra_microchip_per_plant = 4 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_6_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_6 }
+		}
+		set_country_flag = md_applied_microchip_production_6
+		set_variable = { country_extra_microchip_per_plant = 5 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_7_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_7 }
+		}
+		set_country_flag = md_applied_microchip_production_7
+		set_variable = { country_extra_microchip_per_plant = 6 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_8_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_8 }
+		}
+		set_country_flag = md_applied_microchip_production_8
+		set_variable = { country_extra_microchip_per_plant = 7 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+md_tech_microchip_production_9_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = md_applied_microchip_production_9 }
+		}
+		set_country_flag = md_applied_microchip_production_9
+		set_variable = { country_extra_microchip_per_plant = 8 }
+		modify_building_resources = {
+			building = microchip_plant
+			resource = microchips
+			amount = 1
+		}
+	}
+}
+
+microchip_startup = {
+	set_variable = { country_microchip_production_var = 0 }
+	set_variable = { country_composite_production_var = 0 }
+	set_variable = { country_base_civilian_microchip_consumption_var = 0 }
+	set_variable = { country_base_microchip_civ_consumption_stab_var = 0 }
+	set_variable = { country_extra_microchip_per_plant = 0 }
+	set_variable = { country_extra_composite_per_plant = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { resource_produced@microchips > 0 }
+				check_variable = { resource_produced@composites > 0 }
+			}
+		}
+		add_dynamic_modifier = { modifier = advanced_production_modifier }
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier }
+			}
+		}
+		add_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier }
+	}
+
+	
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_2_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_3_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_4_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_5_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_6_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_7_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_8_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_9_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_microchip_production_10_effect = yes
+	}
+
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_2_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_3_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_4_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_5_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_6_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_7_effect = yes
+	}
+	if = {
+		limit = { always = no }
+		md_tech_composite_production_8_effect = yes
+	}
+}
+
+microchip_update = {
+	if = { limit = { check_variable = { microchip_plant_total > 0 } }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = advanced_production_modifier } } }
+			add_dynamic_modifier = { modifier = advanced_production_modifier }
+		}
+
+		
+		set_temp_variable = { country_tech_remaining = resource@tungsten }
+		set_temp_variable = { country_rare_remaining = resource@chromium }
+
+		
+		
+		set_temp_variable = {
+			country_microchip_produced = {
+				value = microchip_plant_total
+				multiply = {
+					value = 20
+					add = country_extra_microchip_per_plant
+				}
+			}
+		}
+
+		set_temp_variable = { country_microchip_reducer = 0 }
+
+		
+		
+		if = {
+			limit = {
+				OR = {
+					check_variable = { country_tech_remaining < 0 }
+					check_variable = { country_rare_remaining < 0 }
+				}
+			}
+			
+			
+			multiply_temp_variable = { country_tech_remaining = -1 }
+			multiply_temp_variable = { country_rare_remaining = -1 }
+
+			set_temp_variable = {
+				country_microchip_reducer = {
+					value = 0
+					add = {
+						value = 0
+						max = {
+							value = 0
+							max = country_rare_remaining
+						}
+					}
+					add = {
+						value = 0
+						max = {
+							value = 0
+							max = {
+								value = country_tech_remaining
+								multiply = 1.25
+								round = yes
+							}
+						}
+					}
+				}
+			}
+
+			set_variable = { country_microchip_production_var = country_microchip_reducer }
+
+			set_temp_variable = {
+				country_microchip_reducer_max = {
+					value = country_microchip_produced
+					multiply = 0.95
+					round = yes
+				}
+			}
+		}
+		else = {
+			
+			set_variable = { country_microchip_production_var = 0 }
+		}
+
+		
+		if = {
+			limit = {
+				check_variable = { energy_difference_variable < 0 }
+			}
+
+			set_variable = {
+				country_microchip_production_var = {
+					value = country_microchip_production_var
+					add = {
+						value = country_microchip_produced
+						subtract = country_microchip_production_var
+						multiply = unfulfilled_energy_demand_dynmod_var
+					}
+					round = yes
+				}
+			}
+		}
+
+		if = {
+			limit = { check_variable = { country_microchip_reducer_max = 0 } }
+			set_temp_variable = { country_microchip_reducer_max = country_microchip_produced }
+		}
+
+		if = { limit = { original_tag = MDX }
+			if = {
+				limit = { check_variable = { country_microchip_production_var > 0 } }
+
+				subtract_from_variable = { country_microchip_production_var = tai_chip_resource_use_improvements }
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = the_great_chip_race_modifier
+					check_variable = { resource_produced@microchips > 0 }
+				}
+				set_variable = {
+					tai_microchip_prod_boost_var = {
+						value = MDX.resource_produced@microchips
+						divide = { value = resource_produced@microchips add = { value = resource_produced@microchips equals = 0 } }
+						clamp = { min = 0.05 max = 0.6 }
+					}
+				}
+
+				set_variable = {
+					tai_microchip_const_boost_var = {
+						value = MDX.resource_produced@microchips
+						divide = { value = resource_produced@microchips add = { value = resource_produced@microchips equals = 0 } }
+						multiply = 0.5
+						clamp = { min = 0.05 max = 0.6 }
+					}
+				}
+			}
+		}
+
+		
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						check_variable = { resource_produced@chromium = 0 }
+						check_variable = { resource_imported@chromium = 0 }
+					}
+					AND = {
+						check_variable = { resource_produced@tungsten = 0 }
+						check_variable = { resource_imported@tungsten = 0 }
+					}
+				}
+			}
+			set_variable = { country_microchip_production_var = country_microchip_produced }
+			set_temp_variable = { country_microchip_reducer_max = country_microchip_produced }
+		}
+
+		clamp_variable = { var = country_microchip_production_var min = 0 max = country_microchip_reducer_max }
+	}
+	else = {
+		set_variable = { country_microchip_production_var = 0 }
+	}
+}

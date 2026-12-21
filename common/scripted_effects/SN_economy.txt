@@ -1,0 +1,744 @@
+# «Слуга народу»: власна економіка (лише Україна) у стилі Millennium Dawn — механіки схожі, код і числа власні.
+# ЗГЕНЕРОВАНО sluha_narodu_tools/economy_gen.py з таблиць sn_economy_sim.py — правити там, а не тут.
+# Гроші — млрд $ на рік, якщо не сказано інше. Старт 2015: ВВП $91 млрд, борг $65.5 млрд, інфляція 43%, облікова ставка 22%.
+# Тиждень: баланс у скарбницю, нестача покривається автоматичними позиками (1.25 × нестача + 1% ВВП, комісія 1%).
+# Місяць: продуктивність росте на sn_growth, корупція дрейфує, інфляція тягнеться до своєї мети, економічний цикл може змінитися.
+
+sn_economy_init = {
+	set_variable = { sn_corp = 25 }
+	set_variable = { sn_popr = 20 }
+	set_variable = { sn_lvl_mil = 3 }
+	set_variable = { sn_lvl_bur = 2 }
+	set_variable = { sn_lvl_edu = 2 }
+	set_variable = { sn_lvl_health = 2 }
+	set_variable = { sn_lvl_soc = 2 }
+	set_variable = { sn_lvl_pol = 2 }
+	set_variable = { sn_lvl_hpriv = 2 }
+	set_variable = { sn_cycle = 1 }
+	set_variable = { sn_nbu = 22 }
+	set_variable = { sn_infl = 43 }
+	set_variable = { sn_treasury = 1.5 }
+	set_variable = { sn_debt = 65.5 }
+	set_variable = { sn_corruption = 78 }
+	set_variable = { sn_anticorruption = 0 }
+	set_variable = { sn_invest_active = 0 }
+	set_variable = { sn_unemp = 9.1 }
+	set_variable = { sn_liter = 70 }
+	set_variable = { sn_uah = 21.8 }
+	set_variable = { sn_power = 165 }
+	set_variable = { sn_fund = 0 }
+	set_variable = { sn_growth = 0 }
+	sn_corruption_init = yes # схеми й олігархи (SN_corruption.txt)
+	# калібрування під ВВП $91 млрд: продуктивність (млн $ на зважену будівлю), податки, база витрат, армія
+	set_variable = { sn_ppu = 1000 }
+	set_variable = { sn_ppu0 = 1000 }
+	sn_economy_count = yes
+	if = {
+		limit = { check_variable = { sn_units > 0 } }
+		set_variable = { sn_ppu = 91000 }
+		divide_variable = { sn_ppu = sn_units }
+	}
+	set_variable = { sn_ppu0 = sn_ppu }
+	# податок на прибуток дає 20% ВВП при ставці 25%: sn_kc = 18.2 / (податкова база × 0.25)
+	set_temp_variable = { sn_t = sn_taxb }
+	divide_temp_variable = { sn_t = 10 }
+	multiply_temp_variable = { sn_t = sn_ppu }
+	divide_temp_variable = { sn_t = 100 }
+	multiply_temp_variable = { sn_t = 0.25 }
+	clamp_temp_variable = { var = sn_t min = 0.001 }
+	set_variable = { sn_kc = 18.2 }
+	divide_variable = { sn_kc = sn_t }
+	# база витрат на мільйон людей: на старті вся база = ВВП
+	set_variable = { sn_spc = 91 }
+	if = { limit = { check_variable = { sn_pop > 0 } } divide_variable = { sn_spc = sn_pop } }
+	# армія коштує 2.5% ВВП при старому розмірі армії й рівні «Помірний»
+	set_variable = { sn_mil_cost0 = 2.275 }
+	set_variable = { sn_mil_units0 = sn_mil_units }
+	sn_economy_calc = yes
+}
+
+sn_economy_count = {
+	set_variable = { var = sn_b_civ value = num_of_civilian_factories }
+	set_variable = { var = sn_b_mil value = num_of_military_factories }
+	set_variable = { var = sn_b_dock value = num_of_naval_factories }
+	set_variable = { sn_b_office = 0 }
+	set_variable = { sn_b_agro = 0 }
+	set_variable = { sn_b_steel = 0 }
+	set_variable = { sn_b_chem = 0 }
+	set_variable = { sn_b_refin = 0 }
+	set_variable = { sn_b_ammo = 0 }
+	set_variable = { sn_pop = 0 }
+	every_controlled_state = {
+		add_to_variable = { PREV.sn_b_office = non_damaged_building_level@offices_building }
+		add_to_variable = { PREV.sn_b_agro = non_damaged_building_level@agro_industrial_complex }
+		add_to_variable = { PREV.sn_b_steel = non_damaged_building_level@steel_mill }
+		add_to_variable = { PREV.sn_b_chem = non_damaged_building_level@chemical_plant }
+		add_to_variable = { PREV.sn_b_refin = non_damaged_building_level@synthetic_refinery }
+		add_to_variable = { PREV.sn_b_ammo = non_damaged_building_level@ammunition_plant }
+		add_to_variable = { PREV.sn_pop = state_population_k }
+	}
+	divide_variable = { sn_pop = 1000 } # млн людей
+	# зважені будівлі: ВВП і податкова база
+	set_variable = { sn_units = 0 }
+	set_temp_variable = { sn_t = sn_b_civ } multiply_temp_variable = { sn_t = 1 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_office } multiply_temp_variable = { sn_t = 2 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_agro } multiply_temp_variable = { sn_t = 0.9 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_mil } multiply_temp_variable = { sn_t = 0.5 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_dock } multiply_temp_variable = { sn_t = 0.5 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_steel } multiply_temp_variable = { sn_t = 1.2 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_chem } multiply_temp_variable = { sn_t = 1.2 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_refin } multiply_temp_variable = { sn_t = 1 } add_to_variable = { sn_units = sn_t }
+	set_temp_variable = { sn_t = sn_b_ammo } multiply_temp_variable = { sn_t = 0.4 } add_to_variable = { sn_units = sn_t }
+	set_variable = { sn_taxb = 0 }
+	set_temp_variable = { sn_t = sn_b_civ } multiply_temp_variable = { sn_t = 2.5 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_office } multiply_temp_variable = { sn_t = 5 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_agro } multiply_temp_variable = { sn_t = 2.5 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_mil } multiply_temp_variable = { sn_t = 0.3 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_dock } multiply_temp_variable = { sn_t = 0.3 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_steel } multiply_temp_variable = { sn_t = 3 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_chem } multiply_temp_variable = { sn_t = 3 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_refin } multiply_temp_variable = { sn_t = 3 } add_to_variable = { sn_taxb = sn_t }
+	set_temp_variable = { sn_t = sn_b_ammo } multiply_temp_variable = { sn_t = 0.3 } add_to_variable = { sn_taxb = sn_t }
+	# розмір армії для бюджету: 20 + 2 за кожну дивізію
+	set_variable = { var = sn_mil_units value = num_divisions }
+	multiply_variable = { sn_mil_units = 2 }
+	add_to_variable = { sn_mil_units = 20 }
+}
+
+sn_economy_levels = {
+	# mil: Символічний, Мізерний, Скромний, Помірний, Посилений, Значний, Високий, Мобілізаційний, Воєнний, Тотальний
+	if = { limit = { check_variable = { sn_lvl_mil < 0.5 } } set_variable = { sn_e_mil_mult = 0.45 } set_variable = { sn_m_mil_org = -0.15 } set_variable = { sn_m_mil_morale = -0.1 } set_variable = { sn_m_mil_train = 0.2 } set_variable = { sn_m_mil_ws = -0.06 } set_variable = { sn_m_mil_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 1.5 } } set_variable = { sn_e_mil_mult = 0.6 } set_variable = { sn_m_mil_org = -0.1 } set_variable = { sn_m_mil_morale = -0.06 } set_variable = { sn_m_mil_train = 0.12 } set_variable = { sn_m_mil_ws = -0.04 } set_variable = { sn_m_mil_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 2.5 } } set_variable = { sn_e_mil_mult = 0.8 } set_variable = { sn_m_mil_org = -0.05 } set_variable = { sn_m_mil_morale = -0.03 } set_variable = { sn_m_mil_train = 0.06 } set_variable = { sn_m_mil_ws = -0.02 } set_variable = { sn_m_mil_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 3.5 } } set_variable = { sn_e_mil_mult = 1 } set_variable = { sn_m_mil_org = 0 } set_variable = { sn_m_mil_morale = 0 } set_variable = { sn_m_mil_train = 0 } set_variable = { sn_m_mil_ws = 0 } set_variable = { sn_m_mil_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 4.5 } } set_variable = { sn_e_mil_mult = 1.3 } set_variable = { sn_m_mil_org = 0.03 } set_variable = { sn_m_mil_morale = 0.02 } set_variable = { sn_m_mil_train = -0.04 } set_variable = { sn_m_mil_ws = 0.01 } set_variable = { sn_m_mil_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 5.5 } } set_variable = { sn_e_mil_mult = 1.7 } set_variable = { sn_m_mil_org = 0.06 } set_variable = { sn_m_mil_morale = 0.04 } set_variable = { sn_m_mil_train = -0.08 } set_variable = { sn_m_mil_ws = 0.02 } set_variable = { sn_m_mil_stab = -0.01 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 6.5 } } set_variable = { sn_e_mil_mult = 2.3 } set_variable = { sn_m_mil_org = 0.1 } set_variable = { sn_m_mil_morale = 0.07 } set_variable = { sn_m_mil_train = -0.12 } set_variable = { sn_m_mil_ws = 0.04 } set_variable = { sn_m_mil_stab = -0.02 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 7.5 } } set_variable = { sn_e_mil_mult = 3.2 } set_variable = { sn_m_mil_org = 0.14 } set_variable = { sn_m_mil_morale = 0.1 } set_variable = { sn_m_mil_train = -0.16 } set_variable = { sn_m_mil_ws = 0.06 } set_variable = { sn_m_mil_stab = -0.03 } }
+	else_if = { limit = { check_variable = { sn_lvl_mil < 8.5 } } set_variable = { sn_e_mil_mult = 4.5 } set_variable = { sn_m_mil_org = 0.18 } set_variable = { sn_m_mil_morale = 0.13 } set_variable = { sn_m_mil_train = -0.2 } set_variable = { sn_m_mil_ws = 0.08 } set_variable = { sn_m_mil_stab = -0.05 } }
+	else = { set_variable = { sn_e_mil_mult = 6.5 } set_variable = { sn_m_mil_org = 0.22 } set_variable = { sn_m_mil_morale = 0.16 } set_variable = { sn_m_mil_train = -0.25 } set_variable = { sn_m_mil_ws = 0.1 } set_variable = { sn_m_mil_stab = -0.07 } }
+	# bur: Мізерне, Скромне, Помірне, Щедре, Максимальне
+	if = { limit = { check_variable = { sn_lvl_bur < 0.5 } } set_variable = { sn_e_bur_pct = 3 } set_variable = { sn_m_bur_pp = -0.3 } set_variable = { sn_e_bur_corr = 0.15 } }
+	else_if = { limit = { check_variable = { sn_lvl_bur < 1.5 } } set_variable = { sn_e_bur_pct = 4 } set_variable = { sn_m_bur_pp = -0.15 } set_variable = { sn_e_bur_corr = 0.05 } }
+	else_if = { limit = { check_variable = { sn_lvl_bur < 2.5 } } set_variable = { sn_e_bur_pct = 5 } set_variable = { sn_m_bur_pp = 0 } set_variable = { sn_e_bur_corr = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_bur < 3.5 } } set_variable = { sn_e_bur_pct = 6.5 } set_variable = { sn_m_bur_pp = 0.15 } set_variable = { sn_e_bur_corr = -0.03 } }
+	else = { set_variable = { sn_e_bur_pct = 8 } set_variable = { sn_m_bur_pp = 0.3 } set_variable = { sn_e_bur_corr = -0.06 } }
+	# edu: Мізерне, Скромне, Помірне, Щедре, Максимальне
+	if = { limit = { check_variable = { sn_lvl_edu < 0.5 } } set_variable = { sn_e_edu_pct = 2.5 } set_variable = { sn_m_edu_res = -0.15 } set_variable = { sn_e_edu_g = -0.6 } }
+	else_if = { limit = { check_variable = { sn_lvl_edu < 1.5 } } set_variable = { sn_e_edu_pct = 4 } set_variable = { sn_m_edu_res = -0.07 } set_variable = { sn_e_edu_g = -0.3 } }
+	else_if = { limit = { check_variable = { sn_lvl_edu < 2.5 } } set_variable = { sn_e_edu_pct = 5.5 } set_variable = { sn_m_edu_res = 0 } set_variable = { sn_e_edu_g = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_edu < 3.5 } } set_variable = { sn_e_edu_pct = 7 } set_variable = { sn_m_edu_res = 0.06 } set_variable = { sn_e_edu_g = 0.3 } }
+	else = { set_variable = { sn_e_edu_pct = 8.5 } set_variable = { sn_m_edu_res = 0.12 } set_variable = { sn_e_edu_g = 0.6 } }
+	# health: Мізерне, Скромне, Помірне, Щедре, Дуже щедре, Максимальне
+	if = { limit = { check_variable = { sn_lvl_health < 0.5 } } set_variable = { sn_e_health_pct = 1.5 } set_variable = { sn_e_health_pop = -0.1 } set_variable = { sn_e_health_stab = -0.06 } }
+	else_if = { limit = { check_variable = { sn_lvl_health < 1.5 } } set_variable = { sn_e_health_pct = 2.5 } set_variable = { sn_e_health_pop = -0.05 } set_variable = { sn_e_health_stab = -0.03 } }
+	else_if = { limit = { check_variable = { sn_lvl_health < 2.5 } } set_variable = { sn_e_health_pct = 3.5 } set_variable = { sn_e_health_pop = 0 } set_variable = { sn_e_health_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_health < 3.5 } } set_variable = { sn_e_health_pct = 4.5 } set_variable = { sn_e_health_pop = 0.04 } set_variable = { sn_e_health_stab = 0.02 } }
+	else_if = { limit = { check_variable = { sn_lvl_health < 4.5 } } set_variable = { sn_e_health_pct = 5.5 } set_variable = { sn_e_health_pop = 0.08 } set_variable = { sn_e_health_stab = 0.04 } }
+	else = { set_variable = { sn_e_health_pct = 7 } set_variable = { sn_e_health_pop = 0.12 } set_variable = { sn_e_health_stab = 0.06 } }
+	# soc: Мізерне, Скромне, Помірне, Щедре, Дуже щедре, Максимальне
+	if = { limit = { check_variable = { sn_lvl_soc < 0.5 } } set_variable = { sn_e_soc_pct = 4 } set_variable = { sn_m_soc_stab = -0.1 } set_variable = { sn_m_soc_pp = -0.15 } }
+	else_if = { limit = { check_variable = { sn_lvl_soc < 1.5 } } set_variable = { sn_e_soc_pct = 6 } set_variable = { sn_m_soc_stab = -0.05 } set_variable = { sn_m_soc_pp = -0.05 } }
+	else_if = { limit = { check_variable = { sn_lvl_soc < 2.5 } } set_variable = { sn_e_soc_pct = 8 } set_variable = { sn_m_soc_stab = 0 } set_variable = { sn_m_soc_pp = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_soc < 3.5 } } set_variable = { sn_e_soc_pct = 10 } set_variable = { sn_m_soc_stab = 0.04 } set_variable = { sn_m_soc_pp = 0.05 } }
+	else_if = { limit = { check_variable = { sn_lvl_soc < 4.5 } } set_variable = { sn_e_soc_pct = 12 } set_variable = { sn_m_soc_stab = 0.08 } set_variable = { sn_m_soc_pp = 0.1 } }
+	else = { set_variable = { sn_e_soc_pct = 14.5 } set_variable = { sn_m_soc_stab = 0.12 } set_variable = { sn_m_soc_pp = 0.15 } }
+	# pol: Мізерне, Скромне, Помірне, Щедре, Максимальне
+	if = { limit = { check_variable = { sn_lvl_pol < 0.5 } } set_variable = { sn_e_pol_pct = 1 } set_variable = { sn_police_anticorr = 0 } set_variable = { sn_m_pol_stab = -0.05 } }
+	else_if = { limit = { check_variable = { sn_lvl_pol < 1.5 } } set_variable = { sn_e_pol_pct = 1.5 } set_variable = { sn_police_anticorr = 0.05 } set_variable = { sn_m_pol_stab = -0.02 } }
+	else_if = { limit = { check_variable = { sn_lvl_pol < 2.5 } } set_variable = { sn_e_pol_pct = 2 } set_variable = { sn_police_anticorr = 0.1 } set_variable = { sn_m_pol_stab = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_pol < 3.5 } } set_variable = { sn_e_pol_pct = 3 } set_variable = { sn_police_anticorr = 0.2 } set_variable = { sn_m_pol_stab = 0.02 } }
+	else = { set_variable = { sn_e_pol_pct = 4 } set_variable = { sn_police_anticorr = 0.35 } set_variable = { sn_m_pol_stab = 0.03 } }
+	# hpriv: Платна, Страхова, Змішана, Переважно державна, Безкоштовна
+	if = { limit = { check_variable = { sn_lvl_hpriv < 0.5 } } set_variable = { sn_e_hpriv_mult = 0.65 } set_variable = { sn_e_hpriv_stab = -0.04 } set_variable = { sn_e_hpriv_pop = -0.04 } }
+	else_if = { limit = { check_variable = { sn_lvl_hpriv < 1.5 } } set_variable = { sn_e_hpriv_mult = 0.85 } set_variable = { sn_e_hpriv_stab = -0.02 } set_variable = { sn_e_hpriv_pop = -0.02 } }
+	else_if = { limit = { check_variable = { sn_lvl_hpriv < 2.5 } } set_variable = { sn_e_hpriv_mult = 1 } set_variable = { sn_e_hpriv_stab = 0 } set_variable = { sn_e_hpriv_pop = 0 } }
+	else_if = { limit = { check_variable = { sn_lvl_hpriv < 3.5 } } set_variable = { sn_e_hpriv_mult = 1.15 } set_variable = { sn_e_hpriv_stab = 0.02 } set_variable = { sn_e_hpriv_pop = 0.02 } }
+	else = { set_variable = { sn_e_hpriv_mult = 1.35 } set_variable = { sn_e_hpriv_stab = 0.03 } set_variable = { sn_e_hpriv_pop = 0.03 } }
+	# cycle: Депресія, Рецесія, Стагнація, Відновлення, Піднесення, Бум
+	if = { limit = { check_variable = { sn_cycle < 0.5 } } set_variable = { sn_e_cyc_g = -4 } set_variable = { sn_e_cyc_infl = -3 } set_variable = { sn_m_cyc_stab = -0.08 } set_variable = { sn_m_cyc_cg = 0.15 } set_variable = { sn_m_cyc_build = -0.1 } }
+	else_if = { limit = { check_variable = { sn_cycle < 1.5 } } set_variable = { sn_e_cyc_g = -2.5 } set_variable = { sn_e_cyc_infl = -2 } set_variable = { sn_m_cyc_stab = -0.03 } set_variable = { sn_m_cyc_cg = 0.08 } set_variable = { sn_m_cyc_build = -0.05 } }
+	else_if = { limit = { check_variable = { sn_cycle < 2.5 } } set_variable = { sn_e_cyc_g = -1 } set_variable = { sn_e_cyc_infl = -1 } set_variable = { sn_m_cyc_stab = -0.01 } set_variable = { sn_m_cyc_cg = 0.03 } set_variable = { sn_m_cyc_build = 0 } }
+	else_if = { limit = { check_variable = { sn_cycle < 3.5 } } set_variable = { sn_e_cyc_g = 0.5 } set_variable = { sn_e_cyc_infl = 0 } set_variable = { sn_m_cyc_stab = 0 } set_variable = { sn_m_cyc_cg = 0 } set_variable = { sn_m_cyc_build = 0.03 } }
+	else_if = { limit = { check_variable = { sn_cycle < 4.5 } } set_variable = { sn_e_cyc_g = 2 } set_variable = { sn_e_cyc_infl = 1.5 } set_variable = { sn_m_cyc_stab = 0.02 } set_variable = { sn_m_cyc_cg = -0.05 } set_variable = { sn_m_cyc_build = 0.06 } }
+	else = { set_variable = { sn_e_cyc_g = 3.5 } set_variable = { sn_e_cyc_infl = 2.5 } set_variable = { sn_m_cyc_stab = 0.04 } set_variable = { sn_m_cyc_cg = -0.1 } set_variable = { sn_m_cyc_build = 0.1 } }
+	# медицина: рівень статті + закон про медицину
+	set_variable = { sn_m_health_pop = sn_e_health_pop }
+	add_to_variable = { sn_m_health_pop = sn_e_hpriv_pop }
+	set_variable = { sn_m_health_stab = sn_e_health_stab }
+	add_to_variable = { sn_m_health_stab = sn_e_hpriv_stab }
+}
+
+sn_economy_calc_core = {
+	sn_economy_levels = yes
+	sn_economy_count = yes
+	# ВВП = зважені будівлі × продуктивність (млн $ на будівлю)
+	set_variable = { sn_gdp = sn_units }
+	divide_variable = { sn_gdp = 10 }
+	multiply_variable = { sn_gdp = sn_ppu }
+	divide_variable = { sn_gdp = 100 }
+	clamp_variable = { var = sn_gdp min = 1 }
+	# податок на прибуток: податкова база будівель (офіси платять найбільше) × продуктивність × ставка
+	set_variable = { sn_rev_corp = sn_taxb }
+	divide_variable = { sn_rev_corp = 10 }
+	multiply_variable = { sn_rev_corp = sn_ppu }
+	divide_variable = { sn_rev_corp = 100 }
+	multiply_variable = { sn_rev_corp = sn_kc }
+	multiply_variable = { sn_rev_corp = sn_corp }
+	divide_variable = { sn_rev_corp = 100 }
+	# податок на доходи громадян: 0.7 від ставки × ВВП
+	set_variable = { sn_rev_pop = sn_gdp }
+	multiply_variable = { sn_rev_pop = sn_popr }
+	multiply_variable = { sn_rev_pop = 0.7 }
+	divide_variable = { sn_rev_pop = 100 }
+	# експорт сировини за торговими угодами
+	set_variable = { sn_rev_exp = 0 }
+	set_temp_variable = { var = sn_t value = resource_exported@oil } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { sn_rev_exp = sn_t }
+	set_temp_variable = { var = sn_t value = resource_exported@aluminium } multiply_temp_variable = { sn_t = 0.02 } add_to_variable = { sn_rev_exp = sn_t }
+	set_temp_variable = { var = sn_t value = resource_exported@rubber } multiply_temp_variable = { sn_t = 0.02 } add_to_variable = { sn_rev_exp = sn_t }
+	set_temp_variable = { var = sn_t value = resource_exported@tungsten } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { sn_rev_exp = sn_t }
+	set_temp_variable = { var = sn_t value = resource_exported@steel } multiply_temp_variable = { sn_t = 0.015 } add_to_variable = { sn_rev_exp = sn_t }
+	set_temp_variable = { var = sn_t value = resource_exported@chromium } multiply_temp_variable = { sn_t = 0.025 } add_to_variable = { sn_rev_exp = sn_t }
+	# розкрадання: база = 0.15% податків за кожен пункт корупції; схеми ділять її між собою, докази зменшують (SN_corruption.txt)
+	set_variable = { sn_rev_base_loss = sn_rev_corp }
+	add_to_variable = { sn_rev_base_loss = sn_rev_pop }
+	multiply_variable = { sn_rev_base_loss = sn_corruption }
+	multiply_variable = { sn_rev_base_loss = 0.15 }
+	divide_variable = { sn_rev_base_loss = 100 }
+	sn_corruption_calc = yes
+	set_variable = { sn_corr_loss_pct = 0 }
+	set_temp_variable = { sn_t = sn_rev_corp }
+	add_to_temp_variable = { sn_t = sn_rev_pop }
+	if = { limit = { check_variable = { sn_t > 0 } } set_variable = { sn_corr_loss_pct = sn_rev_lost } multiply_variable = { sn_corr_loss_pct = 100 } divide_variable = { sn_corr_loss_pct = sn_t } }
+	set_variable = { sn_revenue = sn_rev_corp }
+	add_to_variable = { sn_revenue = sn_rev_pop }
+	# гривня: темп девальвації (дефіцит — з попереднього перерахунку) і множник експорту
+	set_variable = { sn_uah_pace = sn_nbu }
+	subtract_from_variable = { sn_uah_pace = sn_infl }
+	multiply_variable = { sn_uah_pace = -0.5 }
+	add_to_variable = { sn_uah_pace = sn_infl }
+	subtract_from_variable = { sn_uah_pace = 3 }
+	if = { limit = { check_variable = { sn_balance_pct < -5 } } add_to_variable = { sn_uah_pace = 5 } }
+	clamp_variable = { var = sn_uah_pace min = 0 max = 100 }
+	set_variable = { sn_uah_mult = 1 }
+	if = { limit = { check_variable = { sn_uah_pace > 5 } } set_variable = { sn_uah_mult = 1.05 } }
+	if = { limit = { check_variable = { sn_uah_pace > 20 } } set_variable = { sn_uah_mult = 1.12 } }
+	if = { limit = { check_variable = { sn_uah_pace > 40 } } set_variable = { sn_uah_mult = 1.2 } }
+	multiply_variable = { sn_rev_exp = sn_uah_mult }
+	# електроенергія: споживання 160 ТВт·год × ВВП / 91; профіцит продаємо, нестачу імпортуємо дорожче
+	set_variable = { sn_energy_demand = sn_gdp }
+	multiply_variable = { sn_energy_demand = 160 }
+	divide_variable = { sn_energy_demand = 91 }
+	set_variable = { sn_energy_bal = sn_power }
+	subtract_from_variable = { sn_energy_bal = sn_energy_demand }
+	set_variable = { sn_energy_pct = sn_energy_bal }
+	multiply_variable = { sn_energy_pct = 100 }
+	divide_variable = { sn_energy_pct = sn_energy_demand }
+	set_variable = { sn_rev_energy = 0 }
+	set_variable = { sn_exp_energy = 0 }
+	if = { limit = { check_variable = { sn_energy_bal > 0 } } set_variable = { sn_rev_energy = sn_energy_bal } multiply_variable = { sn_rev_energy = 0.04 } }
+	else = { set_variable = { sn_exp_energy = sn_energy_bal } multiply_variable = { sn_exp_energy = -0.07 } }
+	# суверенний фонд: 5% на рік
+	set_variable = { sn_rev_fund = sn_fund }
+	multiply_variable = { sn_rev_fund = 5 }
+	divide_variable = { sn_rev_fund = 100 }
+	add_to_variable = { sn_revenue = sn_rev_exp }
+	add_to_variable = { sn_revenue = sn_rev_energy }
+	add_to_variable = { sn_revenue = sn_rev_fund }
+	subtract_from_variable = { sn_revenue = sn_rev_lost }
+	# інфляційний множник витрат: +0.3% за кожен пункт інфляції понад 3%
+	set_variable = { sn_cm = sn_infl }
+	subtract_from_variable = { sn_cm = 3 }
+	clamp_variable = { var = sn_cm min = 0 }
+	multiply_variable = { sn_cm = 0.003 }
+	add_to_variable = { sn_cm = 1 }
+	# база витрат: населення × витрати на людину; половина росту продуктивності йде в зарплати й пенсії
+	set_temp_variable = { sn_t = sn_ppu }
+	divide_temp_variable = { sn_t = sn_ppu0 }
+	multiply_temp_variable = { sn_t = 0.5 }
+	add_to_temp_variable = { sn_t = 0.5 }
+	set_variable = { sn_spend_base = sn_pop }
+	multiply_variable = { sn_spend_base = sn_spc }
+	multiply_variable = { sn_spend_base = sn_t }
+	set_variable = { sn_exp_bur = sn_spend_base } multiply_variable = { sn_exp_bur = sn_e_bur_pct } multiply_variable = { sn_exp_bur = sn_cm } divide_variable = { sn_exp_bur = 100 }
+	set_variable = { sn_exp_edu = sn_spend_base } multiply_variable = { sn_exp_edu = sn_e_edu_pct } multiply_variable = { sn_exp_edu = sn_cm } divide_variable = { sn_exp_edu = 100 }
+	set_variable = { sn_exp_health = sn_spend_base } multiply_variable = { sn_exp_health = sn_e_health_pct } multiply_variable = { sn_exp_health = sn_e_hpriv_mult } multiply_variable = { sn_exp_health = sn_cm } divide_variable = { sn_exp_health = 100 }
+	set_variable = { sn_exp_soc = sn_spend_base } multiply_variable = { sn_exp_soc = sn_e_soc_pct } multiply_variable = { sn_exp_soc = sn_cm } divide_variable = { sn_exp_soc = 100 }
+	set_variable = { sn_exp_pol = sn_spend_base } multiply_variable = { sn_exp_pol = sn_e_pol_pct } multiply_variable = { sn_exp_pol = sn_cm } divide_variable = { sn_exp_pol = 100 }
+	# армія: вартість на старті × (розмір армії / стартовий) × рівень × інфляція
+	set_variable = { sn_exp_mil = sn_mil_cost0 }
+	multiply_variable = { sn_exp_mil = sn_mil_units }
+	divide_variable = { sn_exp_mil = sn_mil_units0 }
+	multiply_variable = { sn_exp_mil = sn_e_mil_mult }
+	multiply_variable = { sn_exp_mil = sn_cm }
+	# борг: ставка = борг/ВВП ÷ 10 + облікова ставка НБУ × 0.33 + премія за ризик, від 0.8% до 50%
+	set_variable = { sn_debt_ratio = sn_debt }
+	multiply_variable = { sn_debt_ratio = 100 }
+	divide_variable = { sn_debt_ratio = sn_gdp }
+	set_variable = { sn_premium = 0 }
+	if = { limit = { has_country_flag = sn_imf_program } subtract_from_variable = { sn_premium = 1 } }
+	if = { limit = { has_country_flag = sn_downgrade } add_to_variable = { sn_premium = 1.5 } }
+	if = { limit = { has_country_flag = sn_default } add_to_variable = { sn_premium = 5 } }
+	set_variable = { sn_rate = sn_debt_ratio }
+	divide_variable = { sn_rate = 10 }
+	set_temp_variable = { sn_t = sn_nbu }
+	multiply_temp_variable = { sn_t = 0.33 }
+	add_to_variable = { sn_rate = sn_t }
+	add_to_variable = { sn_rate = sn_premium }
+	clamp_variable = { var = sn_rate min = 0.8 max = 50 }
+	set_temp_variable = { sn_t = sn_gdp }
+	multiply_temp_variable = { sn_t = 0.005 }
+	if = { limit = { check_variable = { sn_debt < sn_t } } set_variable = { sn_rate = 0 } }
+	set_variable = { sn_exp_interest = sn_debt }
+	multiply_variable = { sn_exp_interest = sn_rate }
+	divide_variable = { sn_exp_interest = 100 }
+	# разом
+	set_variable = { sn_exp_civil = 0 }
+	add_to_variable = { sn_exp_civil = sn_exp_bur }
+	add_to_variable = { sn_exp_civil = sn_exp_edu }
+	add_to_variable = { sn_exp_civil = sn_exp_health }
+	add_to_variable = { sn_exp_civil = sn_exp_soc }
+	add_to_variable = { sn_exp_civil = sn_exp_pol }
+	set_variable = { sn_expenses = sn_exp_civil }
+	add_to_variable = { sn_expenses = sn_exp_mil }
+	add_to_variable = { sn_expenses = sn_exp_interest }
+	# допомога з безробіття: 0.08% бази за кожен пункт понад 4%
+	set_variable = { sn_exp_unemp = sn_unemp }
+	subtract_from_variable = { sn_exp_unemp = 4 }
+	clamp_variable = { var = sn_exp_unemp min = 0 }
+	multiply_variable = { sn_exp_unemp = sn_spend_base }
+	multiply_variable = { sn_exp_unemp = 0.08 }
+	divide_variable = { sn_exp_unemp = 100 }
+	multiply_variable = { sn_exp_unemp = sn_cm }
+	add_to_variable = { sn_expenses = sn_exp_unemp }
+	add_to_variable = { sn_expenses = sn_exp_energy }
+	set_variable = { sn_balance_year = sn_revenue }
+	subtract_from_variable = { sn_balance_year = sn_expenses }
+	set_variable = { sn_balance_week = sn_balance_year }
+	divide_variable = { sn_balance_week = 52 }
+	set_variable = { sn_balance_month = sn_balance_year }
+	divide_variable = { sn_balance_month = 12 }
+	set_variable = { sn_balance_pct = sn_balance_year }
+	multiply_variable = { sn_balance_pct = 100 }
+	divide_variable = { sn_balance_pct = sn_gdp }
+	# ціни внутрішніх інвестицій і стимулу економіки
+	set_variable = { sn_inv_solar_cost = sn_gdp } multiply_variable = { sn_inv_solar_cost = 0.15 } divide_variable = { sn_inv_solar_cost = 100 }
+	set_variable = { sn_inv_tes_cost = sn_gdp } multiply_variable = { sn_inv_tes_cost = 0.3 } divide_variable = { sn_inv_tes_cost = 100 }
+	set_variable = { sn_inv_nuclear_cost = sn_gdp } multiply_variable = { sn_inv_nuclear_cost = 1 } divide_variable = { sn_inv_nuclear_cost = 100 }
+	set_variable = { sn_inv_civ_cost = sn_gdp } multiply_variable = { sn_inv_civ_cost = 0.12 } divide_variable = { sn_inv_civ_cost = 100 }
+	set_variable = { sn_inv_office_cost = sn_gdp } multiply_variable = { sn_inv_office_cost = 0.25 } divide_variable = { sn_inv_office_cost = 100 }
+	set_variable = { sn_inv_agro_cost = sn_gdp } multiply_variable = { sn_inv_agro_cost = 0.1 } divide_variable = { sn_inv_agro_cost = 100 }
+	set_variable = { sn_stim_cost = sn_cycle }
+	add_to_variable = { sn_stim_cost = 1 }
+	multiply_variable = { sn_stim_cost = sn_gdp }
+	multiply_variable = { sn_stim_cost = 1 }
+	divide_variable = { sn_stim_cost = 100 }
+	set_variable = { sn_stim_pp = sn_cycle } multiply_variable = { sn_stim_pp = 25 } add_to_variable = { sn_stim_pp = 100 }
+	# борговий рівень: 0 дешево (<8%), 1 звичайно, 2 тягар (>15%), 3 дефолт
+	set_variable = { sn_debt_tier = 1 }
+	if = { limit = { check_variable = { sn_rate < 8 } } set_variable = { sn_debt_tier = 0 } }
+	if = { limit = { check_variable = { sn_rate > 15 } } set_variable = { sn_debt_tier = 2 } }
+	if = { limit = { has_country_flag = sn_default } set_variable = { sn_debt_tier = 3 } }
+	# зростання продуктивності, % на рік (складники — для підказки)
+	set_variable = { sn_g_tax = sn_corp }
+	subtract_from_variable = { sn_g_tax = 25 }
+	multiply_variable = { sn_g_tax = -0.06 }
+	set_variable = { sn_g_corr = sn_corruption }
+	multiply_variable = { sn_g_corr = -0.025 }
+	set_variable = { var = sn_g_stab value = stability }
+	subtract_from_variable = { sn_g_stab = 0.5 }
+	multiply_variable = { sn_g_stab = 6 }
+	set_variable = { sn_g_infl = sn_infl }
+	subtract_from_variable = { sn_g_infl = 10 }
+	clamp_variable = { var = sn_g_infl min = 0 }
+	multiply_variable = { sn_g_infl = -0.04 }
+	if = { limit = { check_variable = { sn_infl < 0 } } set_temp_variable = { sn_t = sn_infl } multiply_temp_variable = { sn_t = 0.1 } add_to_variable = { sn_g_infl = sn_t } }
+	set_variable = { sn_g_other = 0 }
+	if = { limit = { has_war = yes } subtract_from_variable = { sn_g_other = 3 } }
+	if = { limit = { check_variable = { sn_debt_ratio > 100 } } subtract_from_variable = { sn_g_other = 1.5 } }
+	set_variable = { sn_growth = 4 }
+	add_to_variable = { sn_growth = sn_e_edu_g }
+	add_to_variable = { sn_growth = sn_g_tax }
+	add_to_variable = { sn_growth = sn_g_corr }
+	add_to_variable = { sn_growth = sn_g_stab }
+	add_to_variable = { sn_growth = sn_e_cyc_g }
+	add_to_variable = { sn_growth = sn_g_infl }
+	add_to_variable = { sn_growth = sn_g_other }
+	# освіченість: +0.03 за пункт понад 70; нестача електроенергії: -1
+	set_variable = { sn_g_liter = sn_liter }
+	subtract_from_variable = { sn_g_liter = 70 }
+	multiply_variable = { sn_g_liter = 0.03 }
+	add_to_variable = { sn_growth = sn_g_liter }
+	if = { limit = { check_variable = { sn_energy_pct < -2 } } subtract_from_variable = { sn_growth = 1 } subtract_from_variable = { sn_g_other = 1 } }
+	# рівень корупції 1..10 (sn_corr_lvl 0..9): індекс / 10 угору
+	set_variable = { sn_corr_lvl = sn_corruption }
+	divide_variable = { sn_corr_lvl = 10 }
+	add_to_variable = { sn_corr_lvl = 0.499 }
+	round_variable = sn_corr_lvl
+	subtract_from_variable = { sn_corr_lvl = 1 }
+	clamp_variable = { var = sn_corr_lvl min = 0 max = 9 }
+	set_variable = { sn_corr_lvl1 = sn_corr_lvl }
+	add_to_variable = { sn_corr_lvl1 = 1 }
+	# ВВП на душу ($), чиста еміграція (% на рік)
+	set_variable = { sn_gdp_pc = sn_gdp } multiply_variable = { sn_gdp_pc = 1000 } if = { limit = { check_variable = { sn_pop > 0 } } divide_variable = { sn_gdp_pc = sn_pop } }
+	set_variable = { sn_migr = sn_unemp } subtract_from_variable = { sn_migr = 6 } multiply_variable = { sn_migr = 0.08 } add_to_variable = { sn_migr = 0.3 }
+	set_temp_variable = { var = sn_t value = stability } multiply_temp_variable = { sn_t = -3 } add_to_temp_variable = { sn_t = 1.5 } add_to_variable = { sn_migr = sn_t }
+	# рівні-закони за значеннями (sn_tier_*)
+	set_variable = { sn_tier_corp = 0 } if = { limit = { check_variable = { sn_corp > 15.5 } } add_to_variable = { sn_tier_corp = 1 } } if = { limit = { check_variable = { sn_corp > 22.5 } } add_to_variable = { sn_tier_corp = 1 } } if = { limit = { check_variable = { sn_corp > 28.5 } } add_to_variable = { sn_tier_corp = 1 } } if = { limit = { check_variable = { sn_corp > 34.5 } } add_to_variable = { sn_tier_corp = 1 } }
+	set_variable = { sn_tier_popr = 0 } if = { limit = { check_variable = { sn_popr > 12.5 } } add_to_variable = { sn_tier_popr = 1 } } if = { limit = { check_variable = { sn_popr > 17.5 } } add_to_variable = { sn_tier_popr = 1 } } if = { limit = { check_variable = { sn_popr > 22.5 } } add_to_variable = { sn_tier_popr = 1 } } if = { limit = { check_variable = { sn_popr > 27.5 } } add_to_variable = { sn_tier_popr = 1 } }
+	set_variable = { sn_tier_nbu = 0 } if = { limit = { check_variable = { sn_nbu > 5.5 } } add_to_variable = { sn_tier_nbu = 1 } } if = { limit = { check_variable = { sn_nbu > 12.5 } } add_to_variable = { sn_tier_nbu = 1 } } if = { limit = { check_variable = { sn_nbu > 20.5 } } add_to_variable = { sn_tier_nbu = 1 } }
+	set_variable = { sn_tier_infl = 0 } if = { limit = { check_variable = { sn_infl > 3 } } add_to_variable = { sn_tier_infl = 1 } } if = { limit = { check_variable = { sn_infl > 8 } } add_to_variable = { sn_tier_infl = 1 } } if = { limit = { check_variable = { sn_infl > 15 } } add_to_variable = { sn_tier_infl = 1 } } if = { limit = { check_variable = { sn_infl > 30 } } add_to_variable = { sn_tier_infl = 1 } } if = { limit = { check_variable = { sn_infl > 60 } } add_to_variable = { sn_tier_infl = 1 } }
+	set_variable = { sn_tier_uah = 0 } if = { limit = { check_variable = { sn_uah_pace > 5 } } add_to_variable = { sn_tier_uah = 1 } } if = { limit = { check_variable = { sn_uah_pace > 20 } } add_to_variable = { sn_tier_uah = 1 } } if = { limit = { check_variable = { sn_uah_pace > 40 } } add_to_variable = { sn_tier_uah = 1 } }
+	set_variable = { sn_tier_unemp = 0 } if = { limit = { check_variable = { sn_unemp > 4 } } add_to_variable = { sn_tier_unemp = 1 } } if = { limit = { check_variable = { sn_unemp > 7 } } add_to_variable = { sn_tier_unemp = 1 } } if = { limit = { check_variable = { sn_unemp > 10 } } add_to_variable = { sn_tier_unemp = 1 } } if = { limit = { check_variable = { sn_unemp > 14 } } add_to_variable = { sn_tier_unemp = 1 } } if = { limit = { check_variable = { sn_unemp > 20 } } add_to_variable = { sn_tier_unemp = 1 } }
+	set_variable = { sn_tier_migr = 0 } if = { limit = { check_variable = { sn_migr > -0.2 } } add_to_variable = { sn_tier_migr = 1 } } if = { limit = { check_variable = { sn_migr > 0.2 } } add_to_variable = { sn_tier_migr = 1 } } if = { limit = { check_variable = { sn_migr > 0.7 } } add_to_variable = { sn_tier_migr = 1 } } if = { limit = { check_variable = { sn_migr > 1.5 } } add_to_variable = { sn_tier_migr = 1 } }
+	set_variable = { sn_tier_liter = 0 } if = { limit = { check_variable = { sn_liter > 60 } } add_to_variable = { sn_tier_liter = 1 } } if = { limit = { check_variable = { sn_liter > 68 } } add_to_variable = { sn_tier_liter = 1 } } if = { limit = { check_variable = { sn_liter > 76 } } add_to_variable = { sn_tier_liter = 1 } } if = { limit = { check_variable = { sn_liter > 84 } } add_to_variable = { sn_tier_liter = 1 } }
+	set_variable = { sn_tier_dev = 0 } if = { limit = { check_variable = { sn_gdp_pc > 1500 } } add_to_variable = { sn_tier_dev = 1 } } if = { limit = { check_variable = { sn_gdp_pc > 3000 } } add_to_variable = { sn_tier_dev = 1 } } if = { limit = { check_variable = { sn_gdp_pc > 6000 } } add_to_variable = { sn_tier_dev = 1 } } if = { limit = { check_variable = { sn_gdp_pc > 12000 } } add_to_variable = { sn_tier_dev = 1 } } if = { limit = { check_variable = { sn_gdp_pc > 25000 } } add_to_variable = { sn_tier_dev = 1 } }
+	set_variable = { sn_tier_energy = 0 } if = { limit = { check_variable = { sn_energy_pct > -10 } } add_to_variable = { sn_tier_energy = 1 } } if = { limit = { check_variable = { sn_energy_pct > -2 } } add_to_variable = { sn_tier_energy = 1 } } if = { limit = { check_variable = { sn_energy_pct > 2 } } add_to_variable = { sn_tier_energy = 1 } } if = { limit = { check_variable = { sn_energy_pct > 8 } } add_to_variable = { sn_tier_energy = 1 } }
+	set_variable = { sn_tier_debt = 0 } if = { limit = { check_variable = { sn_debt_tier > 0.5 } } add_to_variable = { sn_tier_debt = 1 } } if = { limit = { check_variable = { sn_debt_tier > 1.5 } } add_to_variable = { sn_tier_debt = 1 } } if = { limit = { check_variable = { sn_debt_tier > 2.5 } } add_to_variable = { sn_tier_debt = 1 } }
+	add_to_variable = { sn_econ_dirty = 1 }
+}
+
+sn_economy_calc = {
+	sn_economy_calc_core = yes
+	sn_economy_sync_ideas = yes
+}
+
+sn_economy_sync_ideas = {
+	if = { limit = { check_variable = { sn_lvl_mil > -0.5 } check_variable = { sn_lvl_mil < 0.5 } NOT = { has_idea = sn_law_mil_0 } } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_0 }
+	if = { limit = { check_variable = { sn_lvl_mil > 0.5 } check_variable = { sn_lvl_mil < 1.5 } NOT = { has_idea = sn_law_mil_1 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_1 }
+	if = { limit = { check_variable = { sn_lvl_mil > 1.5 } check_variable = { sn_lvl_mil < 2.5 } NOT = { has_idea = sn_law_mil_2 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_2 }
+	if = { limit = { check_variable = { sn_lvl_mil > 2.5 } check_variable = { sn_lvl_mil < 3.5 } NOT = { has_idea = sn_law_mil_3 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_3 }
+	if = { limit = { check_variable = { sn_lvl_mil > 3.5 } check_variable = { sn_lvl_mil < 4.5 } NOT = { has_idea = sn_law_mil_4 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_4 }
+	if = { limit = { check_variable = { sn_lvl_mil > 4.5 } check_variable = { sn_lvl_mil < 5.5 } NOT = { has_idea = sn_law_mil_5 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_5 }
+	if = { limit = { check_variable = { sn_lvl_mil > 5.5 } check_variable = { sn_lvl_mil < 6.5 } NOT = { has_idea = sn_law_mil_6 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_6 }
+	if = { limit = { check_variable = { sn_lvl_mil > 6.5 } check_variable = { sn_lvl_mil < 7.5 } NOT = { has_idea = sn_law_mil_7 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_7 }
+	if = { limit = { check_variable = { sn_lvl_mil > 7.5 } check_variable = { sn_lvl_mil < 8.5 } NOT = { has_idea = sn_law_mil_8 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_9 } remove_ideas = sn_law_mil_9 } add_ideas = sn_law_mil_8 }
+	if = { limit = { check_variable = { sn_lvl_mil > 8.5 } check_variable = { sn_lvl_mil < 9.5 } NOT = { has_idea = sn_law_mil_9 } } if = { limit = { has_idea = sn_law_mil_0 } remove_ideas = sn_law_mil_0 } if = { limit = { has_idea = sn_law_mil_1 } remove_ideas = sn_law_mil_1 } if = { limit = { has_idea = sn_law_mil_2 } remove_ideas = sn_law_mil_2 } if = { limit = { has_idea = sn_law_mil_3 } remove_ideas = sn_law_mil_3 } if = { limit = { has_idea = sn_law_mil_4 } remove_ideas = sn_law_mil_4 } if = { limit = { has_idea = sn_law_mil_5 } remove_ideas = sn_law_mil_5 } if = { limit = { has_idea = sn_law_mil_6 } remove_ideas = sn_law_mil_6 } if = { limit = { has_idea = sn_law_mil_7 } remove_ideas = sn_law_mil_7 } if = { limit = { has_idea = sn_law_mil_8 } remove_ideas = sn_law_mil_8 } add_ideas = sn_law_mil_9 }
+	if = { limit = { check_variable = { sn_lvl_bur > -0.5 } check_variable = { sn_lvl_bur < 0.5 } NOT = { has_idea = sn_law_bur_0 } } if = { limit = { has_idea = sn_law_bur_1 } remove_ideas = sn_law_bur_1 } if = { limit = { has_idea = sn_law_bur_2 } remove_ideas = sn_law_bur_2 } if = { limit = { has_idea = sn_law_bur_3 } remove_ideas = sn_law_bur_3 } if = { limit = { has_idea = sn_law_bur_4 } remove_ideas = sn_law_bur_4 } add_ideas = sn_law_bur_0 }
+	if = { limit = { check_variable = { sn_lvl_bur > 0.5 } check_variable = { sn_lvl_bur < 1.5 } NOT = { has_idea = sn_law_bur_1 } } if = { limit = { has_idea = sn_law_bur_0 } remove_ideas = sn_law_bur_0 } if = { limit = { has_idea = sn_law_bur_2 } remove_ideas = sn_law_bur_2 } if = { limit = { has_idea = sn_law_bur_3 } remove_ideas = sn_law_bur_3 } if = { limit = { has_idea = sn_law_bur_4 } remove_ideas = sn_law_bur_4 } add_ideas = sn_law_bur_1 }
+	if = { limit = { check_variable = { sn_lvl_bur > 1.5 } check_variable = { sn_lvl_bur < 2.5 } NOT = { has_idea = sn_law_bur_2 } } if = { limit = { has_idea = sn_law_bur_0 } remove_ideas = sn_law_bur_0 } if = { limit = { has_idea = sn_law_bur_1 } remove_ideas = sn_law_bur_1 } if = { limit = { has_idea = sn_law_bur_3 } remove_ideas = sn_law_bur_3 } if = { limit = { has_idea = sn_law_bur_4 } remove_ideas = sn_law_bur_4 } add_ideas = sn_law_bur_2 }
+	if = { limit = { check_variable = { sn_lvl_bur > 2.5 } check_variable = { sn_lvl_bur < 3.5 } NOT = { has_idea = sn_law_bur_3 } } if = { limit = { has_idea = sn_law_bur_0 } remove_ideas = sn_law_bur_0 } if = { limit = { has_idea = sn_law_bur_1 } remove_ideas = sn_law_bur_1 } if = { limit = { has_idea = sn_law_bur_2 } remove_ideas = sn_law_bur_2 } if = { limit = { has_idea = sn_law_bur_4 } remove_ideas = sn_law_bur_4 } add_ideas = sn_law_bur_3 }
+	if = { limit = { check_variable = { sn_lvl_bur > 3.5 } check_variable = { sn_lvl_bur < 4.5 } NOT = { has_idea = sn_law_bur_4 } } if = { limit = { has_idea = sn_law_bur_0 } remove_ideas = sn_law_bur_0 } if = { limit = { has_idea = sn_law_bur_1 } remove_ideas = sn_law_bur_1 } if = { limit = { has_idea = sn_law_bur_2 } remove_ideas = sn_law_bur_2 } if = { limit = { has_idea = sn_law_bur_3 } remove_ideas = sn_law_bur_3 } add_ideas = sn_law_bur_4 }
+	if = { limit = { check_variable = { sn_lvl_edu > -0.5 } check_variable = { sn_lvl_edu < 0.5 } NOT = { has_idea = sn_law_edu_0 } } if = { limit = { has_idea = sn_law_edu_1 } remove_ideas = sn_law_edu_1 } if = { limit = { has_idea = sn_law_edu_2 } remove_ideas = sn_law_edu_2 } if = { limit = { has_idea = sn_law_edu_3 } remove_ideas = sn_law_edu_3 } if = { limit = { has_idea = sn_law_edu_4 } remove_ideas = sn_law_edu_4 } add_ideas = sn_law_edu_0 }
+	if = { limit = { check_variable = { sn_lvl_edu > 0.5 } check_variable = { sn_lvl_edu < 1.5 } NOT = { has_idea = sn_law_edu_1 } } if = { limit = { has_idea = sn_law_edu_0 } remove_ideas = sn_law_edu_0 } if = { limit = { has_idea = sn_law_edu_2 } remove_ideas = sn_law_edu_2 } if = { limit = { has_idea = sn_law_edu_3 } remove_ideas = sn_law_edu_3 } if = { limit = { has_idea = sn_law_edu_4 } remove_ideas = sn_law_edu_4 } add_ideas = sn_law_edu_1 }
+	if = { limit = { check_variable = { sn_lvl_edu > 1.5 } check_variable = { sn_lvl_edu < 2.5 } NOT = { has_idea = sn_law_edu_2 } } if = { limit = { has_idea = sn_law_edu_0 } remove_ideas = sn_law_edu_0 } if = { limit = { has_idea = sn_law_edu_1 } remove_ideas = sn_law_edu_1 } if = { limit = { has_idea = sn_law_edu_3 } remove_ideas = sn_law_edu_3 } if = { limit = { has_idea = sn_law_edu_4 } remove_ideas = sn_law_edu_4 } add_ideas = sn_law_edu_2 }
+	if = { limit = { check_variable = { sn_lvl_edu > 2.5 } check_variable = { sn_lvl_edu < 3.5 } NOT = { has_idea = sn_law_edu_3 } } if = { limit = { has_idea = sn_law_edu_0 } remove_ideas = sn_law_edu_0 } if = { limit = { has_idea = sn_law_edu_1 } remove_ideas = sn_law_edu_1 } if = { limit = { has_idea = sn_law_edu_2 } remove_ideas = sn_law_edu_2 } if = { limit = { has_idea = sn_law_edu_4 } remove_ideas = sn_law_edu_4 } add_ideas = sn_law_edu_3 }
+	if = { limit = { check_variable = { sn_lvl_edu > 3.5 } check_variable = { sn_lvl_edu < 4.5 } NOT = { has_idea = sn_law_edu_4 } } if = { limit = { has_idea = sn_law_edu_0 } remove_ideas = sn_law_edu_0 } if = { limit = { has_idea = sn_law_edu_1 } remove_ideas = sn_law_edu_1 } if = { limit = { has_idea = sn_law_edu_2 } remove_ideas = sn_law_edu_2 } if = { limit = { has_idea = sn_law_edu_3 } remove_ideas = sn_law_edu_3 } add_ideas = sn_law_edu_4 }
+	if = { limit = { check_variable = { sn_lvl_health > -0.5 } check_variable = { sn_lvl_health < 0.5 } NOT = { has_idea = sn_law_health_0 } } if = { limit = { has_idea = sn_law_health_1 } remove_ideas = sn_law_health_1 } if = { limit = { has_idea = sn_law_health_2 } remove_ideas = sn_law_health_2 } if = { limit = { has_idea = sn_law_health_3 } remove_ideas = sn_law_health_3 } if = { limit = { has_idea = sn_law_health_4 } remove_ideas = sn_law_health_4 } if = { limit = { has_idea = sn_law_health_5 } remove_ideas = sn_law_health_5 } add_ideas = sn_law_health_0 }
+	if = { limit = { check_variable = { sn_lvl_health > 0.5 } check_variable = { sn_lvl_health < 1.5 } NOT = { has_idea = sn_law_health_1 } } if = { limit = { has_idea = sn_law_health_0 } remove_ideas = sn_law_health_0 } if = { limit = { has_idea = sn_law_health_2 } remove_ideas = sn_law_health_2 } if = { limit = { has_idea = sn_law_health_3 } remove_ideas = sn_law_health_3 } if = { limit = { has_idea = sn_law_health_4 } remove_ideas = sn_law_health_4 } if = { limit = { has_idea = sn_law_health_5 } remove_ideas = sn_law_health_5 } add_ideas = sn_law_health_1 }
+	if = { limit = { check_variable = { sn_lvl_health > 1.5 } check_variable = { sn_lvl_health < 2.5 } NOT = { has_idea = sn_law_health_2 } } if = { limit = { has_idea = sn_law_health_0 } remove_ideas = sn_law_health_0 } if = { limit = { has_idea = sn_law_health_1 } remove_ideas = sn_law_health_1 } if = { limit = { has_idea = sn_law_health_3 } remove_ideas = sn_law_health_3 } if = { limit = { has_idea = sn_law_health_4 } remove_ideas = sn_law_health_4 } if = { limit = { has_idea = sn_law_health_5 } remove_ideas = sn_law_health_5 } add_ideas = sn_law_health_2 }
+	if = { limit = { check_variable = { sn_lvl_health > 2.5 } check_variable = { sn_lvl_health < 3.5 } NOT = { has_idea = sn_law_health_3 } } if = { limit = { has_idea = sn_law_health_0 } remove_ideas = sn_law_health_0 } if = { limit = { has_idea = sn_law_health_1 } remove_ideas = sn_law_health_1 } if = { limit = { has_idea = sn_law_health_2 } remove_ideas = sn_law_health_2 } if = { limit = { has_idea = sn_law_health_4 } remove_ideas = sn_law_health_4 } if = { limit = { has_idea = sn_law_health_5 } remove_ideas = sn_law_health_5 } add_ideas = sn_law_health_3 }
+	if = { limit = { check_variable = { sn_lvl_health > 3.5 } check_variable = { sn_lvl_health < 4.5 } NOT = { has_idea = sn_law_health_4 } } if = { limit = { has_idea = sn_law_health_0 } remove_ideas = sn_law_health_0 } if = { limit = { has_idea = sn_law_health_1 } remove_ideas = sn_law_health_1 } if = { limit = { has_idea = sn_law_health_2 } remove_ideas = sn_law_health_2 } if = { limit = { has_idea = sn_law_health_3 } remove_ideas = sn_law_health_3 } if = { limit = { has_idea = sn_law_health_5 } remove_ideas = sn_law_health_5 } add_ideas = sn_law_health_4 }
+	if = { limit = { check_variable = { sn_lvl_health > 4.5 } check_variable = { sn_lvl_health < 5.5 } NOT = { has_idea = sn_law_health_5 } } if = { limit = { has_idea = sn_law_health_0 } remove_ideas = sn_law_health_0 } if = { limit = { has_idea = sn_law_health_1 } remove_ideas = sn_law_health_1 } if = { limit = { has_idea = sn_law_health_2 } remove_ideas = sn_law_health_2 } if = { limit = { has_idea = sn_law_health_3 } remove_ideas = sn_law_health_3 } if = { limit = { has_idea = sn_law_health_4 } remove_ideas = sn_law_health_4 } add_ideas = sn_law_health_5 }
+	if = { limit = { check_variable = { sn_lvl_soc > -0.5 } check_variable = { sn_lvl_soc < 0.5 } NOT = { has_idea = sn_law_soc_0 } } if = { limit = { has_idea = sn_law_soc_1 } remove_ideas = sn_law_soc_1 } if = { limit = { has_idea = sn_law_soc_2 } remove_ideas = sn_law_soc_2 } if = { limit = { has_idea = sn_law_soc_3 } remove_ideas = sn_law_soc_3 } if = { limit = { has_idea = sn_law_soc_4 } remove_ideas = sn_law_soc_4 } if = { limit = { has_idea = sn_law_soc_5 } remove_ideas = sn_law_soc_5 } add_ideas = sn_law_soc_0 }
+	if = { limit = { check_variable = { sn_lvl_soc > 0.5 } check_variable = { sn_lvl_soc < 1.5 } NOT = { has_idea = sn_law_soc_1 } } if = { limit = { has_idea = sn_law_soc_0 } remove_ideas = sn_law_soc_0 } if = { limit = { has_idea = sn_law_soc_2 } remove_ideas = sn_law_soc_2 } if = { limit = { has_idea = sn_law_soc_3 } remove_ideas = sn_law_soc_3 } if = { limit = { has_idea = sn_law_soc_4 } remove_ideas = sn_law_soc_4 } if = { limit = { has_idea = sn_law_soc_5 } remove_ideas = sn_law_soc_5 } add_ideas = sn_law_soc_1 }
+	if = { limit = { check_variable = { sn_lvl_soc > 1.5 } check_variable = { sn_lvl_soc < 2.5 } NOT = { has_idea = sn_law_soc_2 } } if = { limit = { has_idea = sn_law_soc_0 } remove_ideas = sn_law_soc_0 } if = { limit = { has_idea = sn_law_soc_1 } remove_ideas = sn_law_soc_1 } if = { limit = { has_idea = sn_law_soc_3 } remove_ideas = sn_law_soc_3 } if = { limit = { has_idea = sn_law_soc_4 } remove_ideas = sn_law_soc_4 } if = { limit = { has_idea = sn_law_soc_5 } remove_ideas = sn_law_soc_5 } add_ideas = sn_law_soc_2 }
+	if = { limit = { check_variable = { sn_lvl_soc > 2.5 } check_variable = { sn_lvl_soc < 3.5 } NOT = { has_idea = sn_law_soc_3 } } if = { limit = { has_idea = sn_law_soc_0 } remove_ideas = sn_law_soc_0 } if = { limit = { has_idea = sn_law_soc_1 } remove_ideas = sn_law_soc_1 } if = { limit = { has_idea = sn_law_soc_2 } remove_ideas = sn_law_soc_2 } if = { limit = { has_idea = sn_law_soc_4 } remove_ideas = sn_law_soc_4 } if = { limit = { has_idea = sn_law_soc_5 } remove_ideas = sn_law_soc_5 } add_ideas = sn_law_soc_3 }
+	if = { limit = { check_variable = { sn_lvl_soc > 3.5 } check_variable = { sn_lvl_soc < 4.5 } NOT = { has_idea = sn_law_soc_4 } } if = { limit = { has_idea = sn_law_soc_0 } remove_ideas = sn_law_soc_0 } if = { limit = { has_idea = sn_law_soc_1 } remove_ideas = sn_law_soc_1 } if = { limit = { has_idea = sn_law_soc_2 } remove_ideas = sn_law_soc_2 } if = { limit = { has_idea = sn_law_soc_3 } remove_ideas = sn_law_soc_3 } if = { limit = { has_idea = sn_law_soc_5 } remove_ideas = sn_law_soc_5 } add_ideas = sn_law_soc_4 }
+	if = { limit = { check_variable = { sn_lvl_soc > 4.5 } check_variable = { sn_lvl_soc < 5.5 } NOT = { has_idea = sn_law_soc_5 } } if = { limit = { has_idea = sn_law_soc_0 } remove_ideas = sn_law_soc_0 } if = { limit = { has_idea = sn_law_soc_1 } remove_ideas = sn_law_soc_1 } if = { limit = { has_idea = sn_law_soc_2 } remove_ideas = sn_law_soc_2 } if = { limit = { has_idea = sn_law_soc_3 } remove_ideas = sn_law_soc_3 } if = { limit = { has_idea = sn_law_soc_4 } remove_ideas = sn_law_soc_4 } add_ideas = sn_law_soc_5 }
+	if = { limit = { check_variable = { sn_lvl_pol > -0.5 } check_variable = { sn_lvl_pol < 0.5 } NOT = { has_idea = sn_law_pol_0 } } if = { limit = { has_idea = sn_law_pol_1 } remove_ideas = sn_law_pol_1 } if = { limit = { has_idea = sn_law_pol_2 } remove_ideas = sn_law_pol_2 } if = { limit = { has_idea = sn_law_pol_3 } remove_ideas = sn_law_pol_3 } if = { limit = { has_idea = sn_law_pol_4 } remove_ideas = sn_law_pol_4 } add_ideas = sn_law_pol_0 }
+	if = { limit = { check_variable = { sn_lvl_pol > 0.5 } check_variable = { sn_lvl_pol < 1.5 } NOT = { has_idea = sn_law_pol_1 } } if = { limit = { has_idea = sn_law_pol_0 } remove_ideas = sn_law_pol_0 } if = { limit = { has_idea = sn_law_pol_2 } remove_ideas = sn_law_pol_2 } if = { limit = { has_idea = sn_law_pol_3 } remove_ideas = sn_law_pol_3 } if = { limit = { has_idea = sn_law_pol_4 } remove_ideas = sn_law_pol_4 } add_ideas = sn_law_pol_1 }
+	if = { limit = { check_variable = { sn_lvl_pol > 1.5 } check_variable = { sn_lvl_pol < 2.5 } NOT = { has_idea = sn_law_pol_2 } } if = { limit = { has_idea = sn_law_pol_0 } remove_ideas = sn_law_pol_0 } if = { limit = { has_idea = sn_law_pol_1 } remove_ideas = sn_law_pol_1 } if = { limit = { has_idea = sn_law_pol_3 } remove_ideas = sn_law_pol_3 } if = { limit = { has_idea = sn_law_pol_4 } remove_ideas = sn_law_pol_4 } add_ideas = sn_law_pol_2 }
+	if = { limit = { check_variable = { sn_lvl_pol > 2.5 } check_variable = { sn_lvl_pol < 3.5 } NOT = { has_idea = sn_law_pol_3 } } if = { limit = { has_idea = sn_law_pol_0 } remove_ideas = sn_law_pol_0 } if = { limit = { has_idea = sn_law_pol_1 } remove_ideas = sn_law_pol_1 } if = { limit = { has_idea = sn_law_pol_2 } remove_ideas = sn_law_pol_2 } if = { limit = { has_idea = sn_law_pol_4 } remove_ideas = sn_law_pol_4 } add_ideas = sn_law_pol_3 }
+	if = { limit = { check_variable = { sn_lvl_pol > 3.5 } check_variable = { sn_lvl_pol < 4.5 } NOT = { has_idea = sn_law_pol_4 } } if = { limit = { has_idea = sn_law_pol_0 } remove_ideas = sn_law_pol_0 } if = { limit = { has_idea = sn_law_pol_1 } remove_ideas = sn_law_pol_1 } if = { limit = { has_idea = sn_law_pol_2 } remove_ideas = sn_law_pol_2 } if = { limit = { has_idea = sn_law_pol_3 } remove_ideas = sn_law_pol_3 } add_ideas = sn_law_pol_4 }
+	if = { limit = { check_variable = { sn_lvl_hpriv > -0.5 } check_variable = { sn_lvl_hpriv < 0.5 } NOT = { has_idea = sn_law_hpriv_0 } } if = { limit = { has_idea = sn_law_hpriv_1 } remove_ideas = sn_law_hpriv_1 } if = { limit = { has_idea = sn_law_hpriv_2 } remove_ideas = sn_law_hpriv_2 } if = { limit = { has_idea = sn_law_hpriv_3 } remove_ideas = sn_law_hpriv_3 } if = { limit = { has_idea = sn_law_hpriv_4 } remove_ideas = sn_law_hpriv_4 } add_ideas = sn_law_hpriv_0 }
+	if = { limit = { check_variable = { sn_lvl_hpriv > 0.5 } check_variable = { sn_lvl_hpriv < 1.5 } NOT = { has_idea = sn_law_hpriv_1 } } if = { limit = { has_idea = sn_law_hpriv_0 } remove_ideas = sn_law_hpriv_0 } if = { limit = { has_idea = sn_law_hpriv_2 } remove_ideas = sn_law_hpriv_2 } if = { limit = { has_idea = sn_law_hpriv_3 } remove_ideas = sn_law_hpriv_3 } if = { limit = { has_idea = sn_law_hpriv_4 } remove_ideas = sn_law_hpriv_4 } add_ideas = sn_law_hpriv_1 }
+	if = { limit = { check_variable = { sn_lvl_hpriv > 1.5 } check_variable = { sn_lvl_hpriv < 2.5 } NOT = { has_idea = sn_law_hpriv_2 } } if = { limit = { has_idea = sn_law_hpriv_0 } remove_ideas = sn_law_hpriv_0 } if = { limit = { has_idea = sn_law_hpriv_1 } remove_ideas = sn_law_hpriv_1 } if = { limit = { has_idea = sn_law_hpriv_3 } remove_ideas = sn_law_hpriv_3 } if = { limit = { has_idea = sn_law_hpriv_4 } remove_ideas = sn_law_hpriv_4 } add_ideas = sn_law_hpriv_2 }
+	if = { limit = { check_variable = { sn_lvl_hpriv > 2.5 } check_variable = { sn_lvl_hpriv < 3.5 } NOT = { has_idea = sn_law_hpriv_3 } } if = { limit = { has_idea = sn_law_hpriv_0 } remove_ideas = sn_law_hpriv_0 } if = { limit = { has_idea = sn_law_hpriv_1 } remove_ideas = sn_law_hpriv_1 } if = { limit = { has_idea = sn_law_hpriv_2 } remove_ideas = sn_law_hpriv_2 } if = { limit = { has_idea = sn_law_hpriv_4 } remove_ideas = sn_law_hpriv_4 } add_ideas = sn_law_hpriv_3 }
+	if = { limit = { check_variable = { sn_lvl_hpriv > 3.5 } check_variable = { sn_lvl_hpriv < 4.5 } NOT = { has_idea = sn_law_hpriv_4 } } if = { limit = { has_idea = sn_law_hpriv_0 } remove_ideas = sn_law_hpriv_0 } if = { limit = { has_idea = sn_law_hpriv_1 } remove_ideas = sn_law_hpriv_1 } if = { limit = { has_idea = sn_law_hpriv_2 } remove_ideas = sn_law_hpriv_2 } if = { limit = { has_idea = sn_law_hpriv_3 } remove_ideas = sn_law_hpriv_3 } add_ideas = sn_law_hpriv_4 }
+	if = { limit = { check_variable = { sn_cycle > -0.5 } check_variable = { sn_cycle < 0.5 } NOT = { has_idea = sn_law_cycle_0 } } if = { limit = { has_idea = sn_law_cycle_1 } remove_ideas = sn_law_cycle_1 } if = { limit = { has_idea = sn_law_cycle_2 } remove_ideas = sn_law_cycle_2 } if = { limit = { has_idea = sn_law_cycle_3 } remove_ideas = sn_law_cycle_3 } if = { limit = { has_idea = sn_law_cycle_4 } remove_ideas = sn_law_cycle_4 } if = { limit = { has_idea = sn_law_cycle_5 } remove_ideas = sn_law_cycle_5 } add_ideas = sn_law_cycle_0 }
+	if = { limit = { check_variable = { sn_cycle > 0.5 } check_variable = { sn_cycle < 1.5 } NOT = { has_idea = sn_law_cycle_1 } } if = { limit = { has_idea = sn_law_cycle_0 } remove_ideas = sn_law_cycle_0 } if = { limit = { has_idea = sn_law_cycle_2 } remove_ideas = sn_law_cycle_2 } if = { limit = { has_idea = sn_law_cycle_3 } remove_ideas = sn_law_cycle_3 } if = { limit = { has_idea = sn_law_cycle_4 } remove_ideas = sn_law_cycle_4 } if = { limit = { has_idea = sn_law_cycle_5 } remove_ideas = sn_law_cycle_5 } add_ideas = sn_law_cycle_1 }
+	if = { limit = { check_variable = { sn_cycle > 1.5 } check_variable = { sn_cycle < 2.5 } NOT = { has_idea = sn_law_cycle_2 } } if = { limit = { has_idea = sn_law_cycle_0 } remove_ideas = sn_law_cycle_0 } if = { limit = { has_idea = sn_law_cycle_1 } remove_ideas = sn_law_cycle_1 } if = { limit = { has_idea = sn_law_cycle_3 } remove_ideas = sn_law_cycle_3 } if = { limit = { has_idea = sn_law_cycle_4 } remove_ideas = sn_law_cycle_4 } if = { limit = { has_idea = sn_law_cycle_5 } remove_ideas = sn_law_cycle_5 } add_ideas = sn_law_cycle_2 }
+	if = { limit = { check_variable = { sn_cycle > 2.5 } check_variable = { sn_cycle < 3.5 } NOT = { has_idea = sn_law_cycle_3 } } if = { limit = { has_idea = sn_law_cycle_0 } remove_ideas = sn_law_cycle_0 } if = { limit = { has_idea = sn_law_cycle_1 } remove_ideas = sn_law_cycle_1 } if = { limit = { has_idea = sn_law_cycle_2 } remove_ideas = sn_law_cycle_2 } if = { limit = { has_idea = sn_law_cycle_4 } remove_ideas = sn_law_cycle_4 } if = { limit = { has_idea = sn_law_cycle_5 } remove_ideas = sn_law_cycle_5 } add_ideas = sn_law_cycle_3 }
+	if = { limit = { check_variable = { sn_cycle > 3.5 } check_variable = { sn_cycle < 4.5 } NOT = { has_idea = sn_law_cycle_4 } } if = { limit = { has_idea = sn_law_cycle_0 } remove_ideas = sn_law_cycle_0 } if = { limit = { has_idea = sn_law_cycle_1 } remove_ideas = sn_law_cycle_1 } if = { limit = { has_idea = sn_law_cycle_2 } remove_ideas = sn_law_cycle_2 } if = { limit = { has_idea = sn_law_cycle_3 } remove_ideas = sn_law_cycle_3 } if = { limit = { has_idea = sn_law_cycle_5 } remove_ideas = sn_law_cycle_5 } add_ideas = sn_law_cycle_4 }
+	if = { limit = { check_variable = { sn_cycle > 4.5 } check_variable = { sn_cycle < 5.5 } NOT = { has_idea = sn_law_cycle_5 } } if = { limit = { has_idea = sn_law_cycle_0 } remove_ideas = sn_law_cycle_0 } if = { limit = { has_idea = sn_law_cycle_1 } remove_ideas = sn_law_cycle_1 } if = { limit = { has_idea = sn_law_cycle_2 } remove_ideas = sn_law_cycle_2 } if = { limit = { has_idea = sn_law_cycle_3 } remove_ideas = sn_law_cycle_3 } if = { limit = { has_idea = sn_law_cycle_4 } remove_ideas = sn_law_cycle_4 } add_ideas = sn_law_cycle_5 }
+	if = { limit = { check_variable = { sn_corr_lvl > -0.5 } check_variable = { sn_corr_lvl < 0.5 } NOT = { has_idea = sn_law_corr_0 } } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_0 }
+	if = { limit = { check_variable = { sn_corr_lvl > 0.5 } check_variable = { sn_corr_lvl < 1.5 } NOT = { has_idea = sn_law_corr_1 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_1 }
+	if = { limit = { check_variable = { sn_corr_lvl > 1.5 } check_variable = { sn_corr_lvl < 2.5 } NOT = { has_idea = sn_law_corr_2 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_2 }
+	if = { limit = { check_variable = { sn_corr_lvl > 2.5 } check_variable = { sn_corr_lvl < 3.5 } NOT = { has_idea = sn_law_corr_3 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_3 }
+	if = { limit = { check_variable = { sn_corr_lvl > 3.5 } check_variable = { sn_corr_lvl < 4.5 } NOT = { has_idea = sn_law_corr_4 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_4 }
+	if = { limit = { check_variable = { sn_corr_lvl > 4.5 } check_variable = { sn_corr_lvl < 5.5 } NOT = { has_idea = sn_law_corr_5 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_5 }
+	if = { limit = { check_variable = { sn_corr_lvl > 5.5 } check_variable = { sn_corr_lvl < 6.5 } NOT = { has_idea = sn_law_corr_6 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_6 }
+	if = { limit = { check_variable = { sn_corr_lvl > 6.5 } check_variable = { sn_corr_lvl < 7.5 } NOT = { has_idea = sn_law_corr_7 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_7 }
+	if = { limit = { check_variable = { sn_corr_lvl > 7.5 } check_variable = { sn_corr_lvl < 8.5 } NOT = { has_idea = sn_law_corr_8 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_9 } remove_ideas = sn_law_corr_9 } add_ideas = sn_law_corr_8 }
+	if = { limit = { check_variable = { sn_corr_lvl > 8.5 } check_variable = { sn_corr_lvl < 9.5 } NOT = { has_idea = sn_law_corr_9 } } if = { limit = { has_idea = sn_law_corr_0 } remove_ideas = sn_law_corr_0 } if = { limit = { has_idea = sn_law_corr_1 } remove_ideas = sn_law_corr_1 } if = { limit = { has_idea = sn_law_corr_2 } remove_ideas = sn_law_corr_2 } if = { limit = { has_idea = sn_law_corr_3 } remove_ideas = sn_law_corr_3 } if = { limit = { has_idea = sn_law_corr_4 } remove_ideas = sn_law_corr_4 } if = { limit = { has_idea = sn_law_corr_5 } remove_ideas = sn_law_corr_5 } if = { limit = { has_idea = sn_law_corr_6 } remove_ideas = sn_law_corr_6 } if = { limit = { has_idea = sn_law_corr_7 } remove_ideas = sn_law_corr_7 } if = { limit = { has_idea = sn_law_corr_8 } remove_ideas = sn_law_corr_8 } add_ideas = sn_law_corr_9 }
+	if = { limit = { check_variable = { sn_tier_corp > -0.5 } check_variable = { sn_tier_corp < 0.5 } NOT = { has_idea = sn_law_corp_0 } } if = { limit = { has_idea = sn_law_corp_1 } remove_ideas = sn_law_corp_1 } if = { limit = { has_idea = sn_law_corp_2 } remove_ideas = sn_law_corp_2 } if = { limit = { has_idea = sn_law_corp_3 } remove_ideas = sn_law_corp_3 } if = { limit = { has_idea = sn_law_corp_4 } remove_ideas = sn_law_corp_4 } add_ideas = sn_law_corp_0 }
+	if = { limit = { check_variable = { sn_tier_corp > 0.5 } check_variable = { sn_tier_corp < 1.5 } NOT = { has_idea = sn_law_corp_1 } } if = { limit = { has_idea = sn_law_corp_0 } remove_ideas = sn_law_corp_0 } if = { limit = { has_idea = sn_law_corp_2 } remove_ideas = sn_law_corp_2 } if = { limit = { has_idea = sn_law_corp_3 } remove_ideas = sn_law_corp_3 } if = { limit = { has_idea = sn_law_corp_4 } remove_ideas = sn_law_corp_4 } add_ideas = sn_law_corp_1 }
+	if = { limit = { check_variable = { sn_tier_corp > 1.5 } check_variable = { sn_tier_corp < 2.5 } NOT = { has_idea = sn_law_corp_2 } } if = { limit = { has_idea = sn_law_corp_0 } remove_ideas = sn_law_corp_0 } if = { limit = { has_idea = sn_law_corp_1 } remove_ideas = sn_law_corp_1 } if = { limit = { has_idea = sn_law_corp_3 } remove_ideas = sn_law_corp_3 } if = { limit = { has_idea = sn_law_corp_4 } remove_ideas = sn_law_corp_4 } add_ideas = sn_law_corp_2 }
+	if = { limit = { check_variable = { sn_tier_corp > 2.5 } check_variable = { sn_tier_corp < 3.5 } NOT = { has_idea = sn_law_corp_3 } } if = { limit = { has_idea = sn_law_corp_0 } remove_ideas = sn_law_corp_0 } if = { limit = { has_idea = sn_law_corp_1 } remove_ideas = sn_law_corp_1 } if = { limit = { has_idea = sn_law_corp_2 } remove_ideas = sn_law_corp_2 } if = { limit = { has_idea = sn_law_corp_4 } remove_ideas = sn_law_corp_4 } add_ideas = sn_law_corp_3 }
+	if = { limit = { check_variable = { sn_tier_corp > 3.5 } check_variable = { sn_tier_corp < 4.5 } NOT = { has_idea = sn_law_corp_4 } } if = { limit = { has_idea = sn_law_corp_0 } remove_ideas = sn_law_corp_0 } if = { limit = { has_idea = sn_law_corp_1 } remove_ideas = sn_law_corp_1 } if = { limit = { has_idea = sn_law_corp_2 } remove_ideas = sn_law_corp_2 } if = { limit = { has_idea = sn_law_corp_3 } remove_ideas = sn_law_corp_3 } add_ideas = sn_law_corp_4 }
+	if = { limit = { check_variable = { sn_tier_popr > -0.5 } check_variable = { sn_tier_popr < 0.5 } NOT = { has_idea = sn_law_popr_0 } } if = { limit = { has_idea = sn_law_popr_1 } remove_ideas = sn_law_popr_1 } if = { limit = { has_idea = sn_law_popr_2 } remove_ideas = sn_law_popr_2 } if = { limit = { has_idea = sn_law_popr_3 } remove_ideas = sn_law_popr_3 } if = { limit = { has_idea = sn_law_popr_4 } remove_ideas = sn_law_popr_4 } add_ideas = sn_law_popr_0 }
+	if = { limit = { check_variable = { sn_tier_popr > 0.5 } check_variable = { sn_tier_popr < 1.5 } NOT = { has_idea = sn_law_popr_1 } } if = { limit = { has_idea = sn_law_popr_0 } remove_ideas = sn_law_popr_0 } if = { limit = { has_idea = sn_law_popr_2 } remove_ideas = sn_law_popr_2 } if = { limit = { has_idea = sn_law_popr_3 } remove_ideas = sn_law_popr_3 } if = { limit = { has_idea = sn_law_popr_4 } remove_ideas = sn_law_popr_4 } add_ideas = sn_law_popr_1 }
+	if = { limit = { check_variable = { sn_tier_popr > 1.5 } check_variable = { sn_tier_popr < 2.5 } NOT = { has_idea = sn_law_popr_2 } } if = { limit = { has_idea = sn_law_popr_0 } remove_ideas = sn_law_popr_0 } if = { limit = { has_idea = sn_law_popr_1 } remove_ideas = sn_law_popr_1 } if = { limit = { has_idea = sn_law_popr_3 } remove_ideas = sn_law_popr_3 } if = { limit = { has_idea = sn_law_popr_4 } remove_ideas = sn_law_popr_4 } add_ideas = sn_law_popr_2 }
+	if = { limit = { check_variable = { sn_tier_popr > 2.5 } check_variable = { sn_tier_popr < 3.5 } NOT = { has_idea = sn_law_popr_3 } } if = { limit = { has_idea = sn_law_popr_0 } remove_ideas = sn_law_popr_0 } if = { limit = { has_idea = sn_law_popr_1 } remove_ideas = sn_law_popr_1 } if = { limit = { has_idea = sn_law_popr_2 } remove_ideas = sn_law_popr_2 } if = { limit = { has_idea = sn_law_popr_4 } remove_ideas = sn_law_popr_4 } add_ideas = sn_law_popr_3 }
+	if = { limit = { check_variable = { sn_tier_popr > 3.5 } check_variable = { sn_tier_popr < 4.5 } NOT = { has_idea = sn_law_popr_4 } } if = { limit = { has_idea = sn_law_popr_0 } remove_ideas = sn_law_popr_0 } if = { limit = { has_idea = sn_law_popr_1 } remove_ideas = sn_law_popr_1 } if = { limit = { has_idea = sn_law_popr_2 } remove_ideas = sn_law_popr_2 } if = { limit = { has_idea = sn_law_popr_3 } remove_ideas = sn_law_popr_3 } add_ideas = sn_law_popr_4 }
+	if = { limit = { check_variable = { sn_tier_nbu > -0.5 } check_variable = { sn_tier_nbu < 0.5 } NOT = { has_idea = sn_law_nbu_0 } } if = { limit = { has_idea = sn_law_nbu_1 } remove_ideas = sn_law_nbu_1 } if = { limit = { has_idea = sn_law_nbu_2 } remove_ideas = sn_law_nbu_2 } if = { limit = { has_idea = sn_law_nbu_3 } remove_ideas = sn_law_nbu_3 } add_ideas = sn_law_nbu_0 }
+	if = { limit = { check_variable = { sn_tier_nbu > 0.5 } check_variable = { sn_tier_nbu < 1.5 } NOT = { has_idea = sn_law_nbu_1 } } if = { limit = { has_idea = sn_law_nbu_0 } remove_ideas = sn_law_nbu_0 } if = { limit = { has_idea = sn_law_nbu_2 } remove_ideas = sn_law_nbu_2 } if = { limit = { has_idea = sn_law_nbu_3 } remove_ideas = sn_law_nbu_3 } add_ideas = sn_law_nbu_1 }
+	if = { limit = { check_variable = { sn_tier_nbu > 1.5 } check_variable = { sn_tier_nbu < 2.5 } NOT = { has_idea = sn_law_nbu_2 } } if = { limit = { has_idea = sn_law_nbu_0 } remove_ideas = sn_law_nbu_0 } if = { limit = { has_idea = sn_law_nbu_1 } remove_ideas = sn_law_nbu_1 } if = { limit = { has_idea = sn_law_nbu_3 } remove_ideas = sn_law_nbu_3 } add_ideas = sn_law_nbu_2 }
+	if = { limit = { check_variable = { sn_tier_nbu > 2.5 } check_variable = { sn_tier_nbu < 3.5 } NOT = { has_idea = sn_law_nbu_3 } } if = { limit = { has_idea = sn_law_nbu_0 } remove_ideas = sn_law_nbu_0 } if = { limit = { has_idea = sn_law_nbu_1 } remove_ideas = sn_law_nbu_1 } if = { limit = { has_idea = sn_law_nbu_2 } remove_ideas = sn_law_nbu_2 } add_ideas = sn_law_nbu_3 }
+	if = { limit = { check_variable = { sn_tier_infl > -0.5 } check_variable = { sn_tier_infl < 0.5 } NOT = { has_idea = sn_law_infl_0 } } if = { limit = { has_idea = sn_law_infl_1 } remove_ideas = sn_law_infl_1 } if = { limit = { has_idea = sn_law_infl_2 } remove_ideas = sn_law_infl_2 } if = { limit = { has_idea = sn_law_infl_3 } remove_ideas = sn_law_infl_3 } if = { limit = { has_idea = sn_law_infl_4 } remove_ideas = sn_law_infl_4 } if = { limit = { has_idea = sn_law_infl_5 } remove_ideas = sn_law_infl_5 } add_ideas = sn_law_infl_0 }
+	if = { limit = { check_variable = { sn_tier_infl > 0.5 } check_variable = { sn_tier_infl < 1.5 } NOT = { has_idea = sn_law_infl_1 } } if = { limit = { has_idea = sn_law_infl_0 } remove_ideas = sn_law_infl_0 } if = { limit = { has_idea = sn_law_infl_2 } remove_ideas = sn_law_infl_2 } if = { limit = { has_idea = sn_law_infl_3 } remove_ideas = sn_law_infl_3 } if = { limit = { has_idea = sn_law_infl_4 } remove_ideas = sn_law_infl_4 } if = { limit = { has_idea = sn_law_infl_5 } remove_ideas = sn_law_infl_5 } add_ideas = sn_law_infl_1 }
+	if = { limit = { check_variable = { sn_tier_infl > 1.5 } check_variable = { sn_tier_infl < 2.5 } NOT = { has_idea = sn_law_infl_2 } } if = { limit = { has_idea = sn_law_infl_0 } remove_ideas = sn_law_infl_0 } if = { limit = { has_idea = sn_law_infl_1 } remove_ideas = sn_law_infl_1 } if = { limit = { has_idea = sn_law_infl_3 } remove_ideas = sn_law_infl_3 } if = { limit = { has_idea = sn_law_infl_4 } remove_ideas = sn_law_infl_4 } if = { limit = { has_idea = sn_law_infl_5 } remove_ideas = sn_law_infl_5 } add_ideas = sn_law_infl_2 }
+	if = { limit = { check_variable = { sn_tier_infl > 2.5 } check_variable = { sn_tier_infl < 3.5 } NOT = { has_idea = sn_law_infl_3 } } if = { limit = { has_idea = sn_law_infl_0 } remove_ideas = sn_law_infl_0 } if = { limit = { has_idea = sn_law_infl_1 } remove_ideas = sn_law_infl_1 } if = { limit = { has_idea = sn_law_infl_2 } remove_ideas = sn_law_infl_2 } if = { limit = { has_idea = sn_law_infl_4 } remove_ideas = sn_law_infl_4 } if = { limit = { has_idea = sn_law_infl_5 } remove_ideas = sn_law_infl_5 } add_ideas = sn_law_infl_3 }
+	if = { limit = { check_variable = { sn_tier_infl > 3.5 } check_variable = { sn_tier_infl < 4.5 } NOT = { has_idea = sn_law_infl_4 } } if = { limit = { has_idea = sn_law_infl_0 } remove_ideas = sn_law_infl_0 } if = { limit = { has_idea = sn_law_infl_1 } remove_ideas = sn_law_infl_1 } if = { limit = { has_idea = sn_law_infl_2 } remove_ideas = sn_law_infl_2 } if = { limit = { has_idea = sn_law_infl_3 } remove_ideas = sn_law_infl_3 } if = { limit = { has_idea = sn_law_infl_5 } remove_ideas = sn_law_infl_5 } add_ideas = sn_law_infl_4 }
+	if = { limit = { check_variable = { sn_tier_infl > 4.5 } check_variable = { sn_tier_infl < 5.5 } NOT = { has_idea = sn_law_infl_5 } } if = { limit = { has_idea = sn_law_infl_0 } remove_ideas = sn_law_infl_0 } if = { limit = { has_idea = sn_law_infl_1 } remove_ideas = sn_law_infl_1 } if = { limit = { has_idea = sn_law_infl_2 } remove_ideas = sn_law_infl_2 } if = { limit = { has_idea = sn_law_infl_3 } remove_ideas = sn_law_infl_3 } if = { limit = { has_idea = sn_law_infl_4 } remove_ideas = sn_law_infl_4 } add_ideas = sn_law_infl_5 }
+	if = { limit = { check_variable = { sn_tier_uah > -0.5 } check_variable = { sn_tier_uah < 0.5 } NOT = { has_idea = sn_law_uah_0 } } if = { limit = { has_idea = sn_law_uah_1 } remove_ideas = sn_law_uah_1 } if = { limit = { has_idea = sn_law_uah_2 } remove_ideas = sn_law_uah_2 } if = { limit = { has_idea = sn_law_uah_3 } remove_ideas = sn_law_uah_3 } add_ideas = sn_law_uah_0 }
+	if = { limit = { check_variable = { sn_tier_uah > 0.5 } check_variable = { sn_tier_uah < 1.5 } NOT = { has_idea = sn_law_uah_1 } } if = { limit = { has_idea = sn_law_uah_0 } remove_ideas = sn_law_uah_0 } if = { limit = { has_idea = sn_law_uah_2 } remove_ideas = sn_law_uah_2 } if = { limit = { has_idea = sn_law_uah_3 } remove_ideas = sn_law_uah_3 } add_ideas = sn_law_uah_1 }
+	if = { limit = { check_variable = { sn_tier_uah > 1.5 } check_variable = { sn_tier_uah < 2.5 } NOT = { has_idea = sn_law_uah_2 } } if = { limit = { has_idea = sn_law_uah_0 } remove_ideas = sn_law_uah_0 } if = { limit = { has_idea = sn_law_uah_1 } remove_ideas = sn_law_uah_1 } if = { limit = { has_idea = sn_law_uah_3 } remove_ideas = sn_law_uah_3 } add_ideas = sn_law_uah_2 }
+	if = { limit = { check_variable = { sn_tier_uah > 2.5 } check_variable = { sn_tier_uah < 3.5 } NOT = { has_idea = sn_law_uah_3 } } if = { limit = { has_idea = sn_law_uah_0 } remove_ideas = sn_law_uah_0 } if = { limit = { has_idea = sn_law_uah_1 } remove_ideas = sn_law_uah_1 } if = { limit = { has_idea = sn_law_uah_2 } remove_ideas = sn_law_uah_2 } add_ideas = sn_law_uah_3 }
+	if = { limit = { check_variable = { sn_tier_debt > -0.5 } check_variable = { sn_tier_debt < 0.5 } NOT = { has_idea = sn_law_debt_0 } } if = { limit = { has_idea = sn_law_debt_1 } remove_ideas = sn_law_debt_1 } if = { limit = { has_idea = sn_law_debt_2 } remove_ideas = sn_law_debt_2 } if = { limit = { has_idea = sn_law_debt_3 } remove_ideas = sn_law_debt_3 } add_ideas = sn_law_debt_0 }
+	if = { limit = { check_variable = { sn_tier_debt > 0.5 } check_variable = { sn_tier_debt < 1.5 } NOT = { has_idea = sn_law_debt_1 } } if = { limit = { has_idea = sn_law_debt_0 } remove_ideas = sn_law_debt_0 } if = { limit = { has_idea = sn_law_debt_2 } remove_ideas = sn_law_debt_2 } if = { limit = { has_idea = sn_law_debt_3 } remove_ideas = sn_law_debt_3 } add_ideas = sn_law_debt_1 }
+	if = { limit = { check_variable = { sn_tier_debt > 1.5 } check_variable = { sn_tier_debt < 2.5 } NOT = { has_idea = sn_law_debt_2 } } if = { limit = { has_idea = sn_law_debt_0 } remove_ideas = sn_law_debt_0 } if = { limit = { has_idea = sn_law_debt_1 } remove_ideas = sn_law_debt_1 } if = { limit = { has_idea = sn_law_debt_3 } remove_ideas = sn_law_debt_3 } add_ideas = sn_law_debt_2 }
+	if = { limit = { check_variable = { sn_tier_debt > 2.5 } check_variable = { sn_tier_debt < 3.5 } NOT = { has_idea = sn_law_debt_3 } } if = { limit = { has_idea = sn_law_debt_0 } remove_ideas = sn_law_debt_0 } if = { limit = { has_idea = sn_law_debt_1 } remove_ideas = sn_law_debt_1 } if = { limit = { has_idea = sn_law_debt_2 } remove_ideas = sn_law_debt_2 } add_ideas = sn_law_debt_3 }
+	if = { limit = { check_variable = { sn_tier_dev > -0.5 } check_variable = { sn_tier_dev < 0.5 } NOT = { has_idea = sn_law_dev_0 } } if = { limit = { has_idea = sn_law_dev_1 } remove_ideas = sn_law_dev_1 } if = { limit = { has_idea = sn_law_dev_2 } remove_ideas = sn_law_dev_2 } if = { limit = { has_idea = sn_law_dev_3 } remove_ideas = sn_law_dev_3 } if = { limit = { has_idea = sn_law_dev_4 } remove_ideas = sn_law_dev_4 } if = { limit = { has_idea = sn_law_dev_5 } remove_ideas = sn_law_dev_5 } add_ideas = sn_law_dev_0 }
+	if = { limit = { check_variable = { sn_tier_dev > 0.5 } check_variable = { sn_tier_dev < 1.5 } NOT = { has_idea = sn_law_dev_1 } } if = { limit = { has_idea = sn_law_dev_0 } remove_ideas = sn_law_dev_0 } if = { limit = { has_idea = sn_law_dev_2 } remove_ideas = sn_law_dev_2 } if = { limit = { has_idea = sn_law_dev_3 } remove_ideas = sn_law_dev_3 } if = { limit = { has_idea = sn_law_dev_4 } remove_ideas = sn_law_dev_4 } if = { limit = { has_idea = sn_law_dev_5 } remove_ideas = sn_law_dev_5 } add_ideas = sn_law_dev_1 }
+	if = { limit = { check_variable = { sn_tier_dev > 1.5 } check_variable = { sn_tier_dev < 2.5 } NOT = { has_idea = sn_law_dev_2 } } if = { limit = { has_idea = sn_law_dev_0 } remove_ideas = sn_law_dev_0 } if = { limit = { has_idea = sn_law_dev_1 } remove_ideas = sn_law_dev_1 } if = { limit = { has_idea = sn_law_dev_3 } remove_ideas = sn_law_dev_3 } if = { limit = { has_idea = sn_law_dev_4 } remove_ideas = sn_law_dev_4 } if = { limit = { has_idea = sn_law_dev_5 } remove_ideas = sn_law_dev_5 } add_ideas = sn_law_dev_2 }
+	if = { limit = { check_variable = { sn_tier_dev > 2.5 } check_variable = { sn_tier_dev < 3.5 } NOT = { has_idea = sn_law_dev_3 } } if = { limit = { has_idea = sn_law_dev_0 } remove_ideas = sn_law_dev_0 } if = { limit = { has_idea = sn_law_dev_1 } remove_ideas = sn_law_dev_1 } if = { limit = { has_idea = sn_law_dev_2 } remove_ideas = sn_law_dev_2 } if = { limit = { has_idea = sn_law_dev_4 } remove_ideas = sn_law_dev_4 } if = { limit = { has_idea = sn_law_dev_5 } remove_ideas = sn_law_dev_5 } add_ideas = sn_law_dev_3 }
+	if = { limit = { check_variable = { sn_tier_dev > 3.5 } check_variable = { sn_tier_dev < 4.5 } NOT = { has_idea = sn_law_dev_4 } } if = { limit = { has_idea = sn_law_dev_0 } remove_ideas = sn_law_dev_0 } if = { limit = { has_idea = sn_law_dev_1 } remove_ideas = sn_law_dev_1 } if = { limit = { has_idea = sn_law_dev_2 } remove_ideas = sn_law_dev_2 } if = { limit = { has_idea = sn_law_dev_3 } remove_ideas = sn_law_dev_3 } if = { limit = { has_idea = sn_law_dev_5 } remove_ideas = sn_law_dev_5 } add_ideas = sn_law_dev_4 }
+	if = { limit = { check_variable = { sn_tier_dev > 4.5 } check_variable = { sn_tier_dev < 5.5 } NOT = { has_idea = sn_law_dev_5 } } if = { limit = { has_idea = sn_law_dev_0 } remove_ideas = sn_law_dev_0 } if = { limit = { has_idea = sn_law_dev_1 } remove_ideas = sn_law_dev_1 } if = { limit = { has_idea = sn_law_dev_2 } remove_ideas = sn_law_dev_2 } if = { limit = { has_idea = sn_law_dev_3 } remove_ideas = sn_law_dev_3 } if = { limit = { has_idea = sn_law_dev_4 } remove_ideas = sn_law_dev_4 } add_ideas = sn_law_dev_5 }
+	if = { limit = { check_variable = { sn_tier_unemp > -0.5 } check_variable = { sn_tier_unemp < 0.5 } NOT = { has_idea = sn_law_unemp_0 } } if = { limit = { has_idea = sn_law_unemp_1 } remove_ideas = sn_law_unemp_1 } if = { limit = { has_idea = sn_law_unemp_2 } remove_ideas = sn_law_unemp_2 } if = { limit = { has_idea = sn_law_unemp_3 } remove_ideas = sn_law_unemp_3 } if = { limit = { has_idea = sn_law_unemp_4 } remove_ideas = sn_law_unemp_4 } if = { limit = { has_idea = sn_law_unemp_5 } remove_ideas = sn_law_unemp_5 } add_ideas = sn_law_unemp_0 }
+	if = { limit = { check_variable = { sn_tier_unemp > 0.5 } check_variable = { sn_tier_unemp < 1.5 } NOT = { has_idea = sn_law_unemp_1 } } if = { limit = { has_idea = sn_law_unemp_0 } remove_ideas = sn_law_unemp_0 } if = { limit = { has_idea = sn_law_unemp_2 } remove_ideas = sn_law_unemp_2 } if = { limit = { has_idea = sn_law_unemp_3 } remove_ideas = sn_law_unemp_3 } if = { limit = { has_idea = sn_law_unemp_4 } remove_ideas = sn_law_unemp_4 } if = { limit = { has_idea = sn_law_unemp_5 } remove_ideas = sn_law_unemp_5 } add_ideas = sn_law_unemp_1 }
+	if = { limit = { check_variable = { sn_tier_unemp > 1.5 } check_variable = { sn_tier_unemp < 2.5 } NOT = { has_idea = sn_law_unemp_2 } } if = { limit = { has_idea = sn_law_unemp_0 } remove_ideas = sn_law_unemp_0 } if = { limit = { has_idea = sn_law_unemp_1 } remove_ideas = sn_law_unemp_1 } if = { limit = { has_idea = sn_law_unemp_3 } remove_ideas = sn_law_unemp_3 } if = { limit = { has_idea = sn_law_unemp_4 } remove_ideas = sn_law_unemp_4 } if = { limit = { has_idea = sn_law_unemp_5 } remove_ideas = sn_law_unemp_5 } add_ideas = sn_law_unemp_2 }
+	if = { limit = { check_variable = { sn_tier_unemp > 2.5 } check_variable = { sn_tier_unemp < 3.5 } NOT = { has_idea = sn_law_unemp_3 } } if = { limit = { has_idea = sn_law_unemp_0 } remove_ideas = sn_law_unemp_0 } if = { limit = { has_idea = sn_law_unemp_1 } remove_ideas = sn_law_unemp_1 } if = { limit = { has_idea = sn_law_unemp_2 } remove_ideas = sn_law_unemp_2 } if = { limit = { has_idea = sn_law_unemp_4 } remove_ideas = sn_law_unemp_4 } if = { limit = { has_idea = sn_law_unemp_5 } remove_ideas = sn_law_unemp_5 } add_ideas = sn_law_unemp_3 }
+	if = { limit = { check_variable = { sn_tier_unemp > 3.5 } check_variable = { sn_tier_unemp < 4.5 } NOT = { has_idea = sn_law_unemp_4 } } if = { limit = { has_idea = sn_law_unemp_0 } remove_ideas = sn_law_unemp_0 } if = { limit = { has_idea = sn_law_unemp_1 } remove_ideas = sn_law_unemp_1 } if = { limit = { has_idea = sn_law_unemp_2 } remove_ideas = sn_law_unemp_2 } if = { limit = { has_idea = sn_law_unemp_3 } remove_ideas = sn_law_unemp_3 } if = { limit = { has_idea = sn_law_unemp_5 } remove_ideas = sn_law_unemp_5 } add_ideas = sn_law_unemp_4 }
+	if = { limit = { check_variable = { sn_tier_unemp > 4.5 } check_variable = { sn_tier_unemp < 5.5 } NOT = { has_idea = sn_law_unemp_5 } } if = { limit = { has_idea = sn_law_unemp_0 } remove_ideas = sn_law_unemp_0 } if = { limit = { has_idea = sn_law_unemp_1 } remove_ideas = sn_law_unemp_1 } if = { limit = { has_idea = sn_law_unemp_2 } remove_ideas = sn_law_unemp_2 } if = { limit = { has_idea = sn_law_unemp_3 } remove_ideas = sn_law_unemp_3 } if = { limit = { has_idea = sn_law_unemp_4 } remove_ideas = sn_law_unemp_4 } add_ideas = sn_law_unemp_5 }
+	if = { limit = { check_variable = { sn_tier_energy > -0.5 } check_variable = { sn_tier_energy < 0.5 } NOT = { has_idea = sn_law_energy_0 } } if = { limit = { has_idea = sn_law_energy_1 } remove_ideas = sn_law_energy_1 } if = { limit = { has_idea = sn_law_energy_2 } remove_ideas = sn_law_energy_2 } if = { limit = { has_idea = sn_law_energy_3 } remove_ideas = sn_law_energy_3 } if = { limit = { has_idea = sn_law_energy_4 } remove_ideas = sn_law_energy_4 } add_ideas = sn_law_energy_0 }
+	if = { limit = { check_variable = { sn_tier_energy > 0.5 } check_variable = { sn_tier_energy < 1.5 } NOT = { has_idea = sn_law_energy_1 } } if = { limit = { has_idea = sn_law_energy_0 } remove_ideas = sn_law_energy_0 } if = { limit = { has_idea = sn_law_energy_2 } remove_ideas = sn_law_energy_2 } if = { limit = { has_idea = sn_law_energy_3 } remove_ideas = sn_law_energy_3 } if = { limit = { has_idea = sn_law_energy_4 } remove_ideas = sn_law_energy_4 } add_ideas = sn_law_energy_1 }
+	if = { limit = { check_variable = { sn_tier_energy > 1.5 } check_variable = { sn_tier_energy < 2.5 } NOT = { has_idea = sn_law_energy_2 } } if = { limit = { has_idea = sn_law_energy_0 } remove_ideas = sn_law_energy_0 } if = { limit = { has_idea = sn_law_energy_1 } remove_ideas = sn_law_energy_1 } if = { limit = { has_idea = sn_law_energy_3 } remove_ideas = sn_law_energy_3 } if = { limit = { has_idea = sn_law_energy_4 } remove_ideas = sn_law_energy_4 } add_ideas = sn_law_energy_2 }
+	if = { limit = { check_variable = { sn_tier_energy > 2.5 } check_variable = { sn_tier_energy < 3.5 } NOT = { has_idea = sn_law_energy_3 } } if = { limit = { has_idea = sn_law_energy_0 } remove_ideas = sn_law_energy_0 } if = { limit = { has_idea = sn_law_energy_1 } remove_ideas = sn_law_energy_1 } if = { limit = { has_idea = sn_law_energy_2 } remove_ideas = sn_law_energy_2 } if = { limit = { has_idea = sn_law_energy_4 } remove_ideas = sn_law_energy_4 } add_ideas = sn_law_energy_3 }
+	if = { limit = { check_variable = { sn_tier_energy > 3.5 } check_variable = { sn_tier_energy < 4.5 } NOT = { has_idea = sn_law_energy_4 } } if = { limit = { has_idea = sn_law_energy_0 } remove_ideas = sn_law_energy_0 } if = { limit = { has_idea = sn_law_energy_1 } remove_ideas = sn_law_energy_1 } if = { limit = { has_idea = sn_law_energy_2 } remove_ideas = sn_law_energy_2 } if = { limit = { has_idea = sn_law_energy_3 } remove_ideas = sn_law_energy_3 } add_ideas = sn_law_energy_4 }
+	if = { limit = { check_variable = { sn_tier_migr > -0.5 } check_variable = { sn_tier_migr < 0.5 } NOT = { has_idea = sn_law_migr_0 } } if = { limit = { has_idea = sn_law_migr_1 } remove_ideas = sn_law_migr_1 } if = { limit = { has_idea = sn_law_migr_2 } remove_ideas = sn_law_migr_2 } if = { limit = { has_idea = sn_law_migr_3 } remove_ideas = sn_law_migr_3 } if = { limit = { has_idea = sn_law_migr_4 } remove_ideas = sn_law_migr_4 } add_ideas = sn_law_migr_0 }
+	if = { limit = { check_variable = { sn_tier_migr > 0.5 } check_variable = { sn_tier_migr < 1.5 } NOT = { has_idea = sn_law_migr_1 } } if = { limit = { has_idea = sn_law_migr_0 } remove_ideas = sn_law_migr_0 } if = { limit = { has_idea = sn_law_migr_2 } remove_ideas = sn_law_migr_2 } if = { limit = { has_idea = sn_law_migr_3 } remove_ideas = sn_law_migr_3 } if = { limit = { has_idea = sn_law_migr_4 } remove_ideas = sn_law_migr_4 } add_ideas = sn_law_migr_1 }
+	if = { limit = { check_variable = { sn_tier_migr > 1.5 } check_variable = { sn_tier_migr < 2.5 } NOT = { has_idea = sn_law_migr_2 } } if = { limit = { has_idea = sn_law_migr_0 } remove_ideas = sn_law_migr_0 } if = { limit = { has_idea = sn_law_migr_1 } remove_ideas = sn_law_migr_1 } if = { limit = { has_idea = sn_law_migr_3 } remove_ideas = sn_law_migr_3 } if = { limit = { has_idea = sn_law_migr_4 } remove_ideas = sn_law_migr_4 } add_ideas = sn_law_migr_2 }
+	if = { limit = { check_variable = { sn_tier_migr > 2.5 } check_variable = { sn_tier_migr < 3.5 } NOT = { has_idea = sn_law_migr_3 } } if = { limit = { has_idea = sn_law_migr_0 } remove_ideas = sn_law_migr_0 } if = { limit = { has_idea = sn_law_migr_1 } remove_ideas = sn_law_migr_1 } if = { limit = { has_idea = sn_law_migr_2 } remove_ideas = sn_law_migr_2 } if = { limit = { has_idea = sn_law_migr_4 } remove_ideas = sn_law_migr_4 } add_ideas = sn_law_migr_3 }
+	if = { limit = { check_variable = { sn_tier_migr > 3.5 } check_variable = { sn_tier_migr < 4.5 } NOT = { has_idea = sn_law_migr_4 } } if = { limit = { has_idea = sn_law_migr_0 } remove_ideas = sn_law_migr_0 } if = { limit = { has_idea = sn_law_migr_1 } remove_ideas = sn_law_migr_1 } if = { limit = { has_idea = sn_law_migr_2 } remove_ideas = sn_law_migr_2 } if = { limit = { has_idea = sn_law_migr_3 } remove_ideas = sn_law_migr_3 } add_ideas = sn_law_migr_4 }
+	if = { limit = { check_variable = { sn_tier_liter > -0.5 } check_variable = { sn_tier_liter < 0.5 } NOT = { has_idea = sn_law_liter_0 } } if = { limit = { has_idea = sn_law_liter_1 } remove_ideas = sn_law_liter_1 } if = { limit = { has_idea = sn_law_liter_2 } remove_ideas = sn_law_liter_2 } if = { limit = { has_idea = sn_law_liter_3 } remove_ideas = sn_law_liter_3 } if = { limit = { has_idea = sn_law_liter_4 } remove_ideas = sn_law_liter_4 } add_ideas = sn_law_liter_0 }
+	if = { limit = { check_variable = { sn_tier_liter > 0.5 } check_variable = { sn_tier_liter < 1.5 } NOT = { has_idea = sn_law_liter_1 } } if = { limit = { has_idea = sn_law_liter_0 } remove_ideas = sn_law_liter_0 } if = { limit = { has_idea = sn_law_liter_2 } remove_ideas = sn_law_liter_2 } if = { limit = { has_idea = sn_law_liter_3 } remove_ideas = sn_law_liter_3 } if = { limit = { has_idea = sn_law_liter_4 } remove_ideas = sn_law_liter_4 } add_ideas = sn_law_liter_1 }
+	if = { limit = { check_variable = { sn_tier_liter > 1.5 } check_variable = { sn_tier_liter < 2.5 } NOT = { has_idea = sn_law_liter_2 } } if = { limit = { has_idea = sn_law_liter_0 } remove_ideas = sn_law_liter_0 } if = { limit = { has_idea = sn_law_liter_1 } remove_ideas = sn_law_liter_1 } if = { limit = { has_idea = sn_law_liter_3 } remove_ideas = sn_law_liter_3 } if = { limit = { has_idea = sn_law_liter_4 } remove_ideas = sn_law_liter_4 } add_ideas = sn_law_liter_2 }
+	if = { limit = { check_variable = { sn_tier_liter > 2.5 } check_variable = { sn_tier_liter < 3.5 } NOT = { has_idea = sn_law_liter_3 } } if = { limit = { has_idea = sn_law_liter_0 } remove_ideas = sn_law_liter_0 } if = { limit = { has_idea = sn_law_liter_1 } remove_ideas = sn_law_liter_1 } if = { limit = { has_idea = sn_law_liter_2 } remove_ideas = sn_law_liter_2 } if = { limit = { has_idea = sn_law_liter_4 } remove_ideas = sn_law_liter_4 } add_ideas = sn_law_liter_3 }
+	if = { limit = { check_variable = { sn_tier_liter > 3.5 } check_variable = { sn_tier_liter < 4.5 } NOT = { has_idea = sn_law_liter_4 } } if = { limit = { has_idea = sn_law_liter_0 } remove_ideas = sn_law_liter_0 } if = { limit = { has_idea = sn_law_liter_1 } remove_ideas = sn_law_liter_1 } if = { limit = { has_idea = sn_law_liter_2 } remove_ideas = sn_law_liter_2 } if = { limit = { has_idea = sn_law_liter_3 } remove_ideas = sn_law_liter_3 } add_ideas = sn_law_liter_4 }
+}
+
+# щотижня (on_weekly_UKR): баланс у скарбницю, автоматичні позики, слідство в Антикорупційному штабі
+sn_economy_weekly = {
+	sn_economy_calc = yes
+	add_to_variable = { sn_treasury = sn_balance_week }
+	if = {
+		limit = { check_variable = { sn_treasury < 0 } }
+		# позика: 1.25 × нестача + 1% ВВП; борг росте на позику + 1% комісії
+		set_temp_variable = { sn_t = sn_treasury }
+		multiply_temp_variable = { sn_t = -1.25 }
+		set_temp_variable = { sn_p = sn_gdp }
+		multiply_temp_variable = { sn_p = 0.01 }
+		add_to_temp_variable = { sn_t = sn_p }
+		add_to_variable = { sn_treasury = sn_t }
+		multiply_temp_variable = { sn_t = 1.01 }
+		add_to_variable = { sn_debt = sn_t }
+		add_to_variable = { sn_borrowed = sn_t }
+	}
+	sn_corruption_weekly = yes
+	sn_economy_calc = yes
+}
+
+# щомісяця (on_monthly_UKR)
+sn_economy_monthly = {
+	# продуктивність росте на sn_growth % на рік
+	set_temp_variable = { sn_t = sn_ppu }
+	multiply_temp_variable = { sn_t = sn_growth }
+	divide_temp_variable = { sn_t = 1200 }
+	add_to_variable = { sn_ppu = sn_t }
+	# корупція: дрейф рахує sn_corruption_calc (тиск олігархів, держапарат, правоохоронці, реформи), не швидше -5 на місяць
+	set_temp_variable = { sn_t = sn_corr_drift }
+	clamp_temp_variable = { var = sn_t min = -5 }
+	add_to_variable = { sn_corruption = sn_t }
+	clamp_variable = { var = sn_corruption min = 0 max = 100 }
+	sn_economy_calc = yes
+	# інфляція тягнеться до мети: 8% + дефіцит понад 5% ВВП × 1.5 + цикл - ефект облікової ставки; висока ставка НБУ робить її гнучкішою
+	set_temp_variable = { sn_def = sn_balance_pct }
+	multiply_temp_variable = { sn_def = -1 }
+	subtract_from_temp_variable = { sn_def = 5 }
+	clamp_temp_variable = { var = sn_def min = 0 }
+	multiply_temp_variable = { sn_def = 1.5 }
+	set_temp_variable = { sn_e = 8 }
+	add_to_temp_variable = { sn_e = sn_def }
+	add_to_temp_variable = { sn_e = sn_e_cyc_infl }
+	set_temp_variable = { sn_t = sn_nbu }
+	subtract_from_temp_variable = { sn_t = 12 }
+	multiply_temp_variable = { sn_t = 0.3 }
+	clamp_temp_variable = { var = sn_t min = -5 max = 5 }
+	subtract_from_temp_variable = { sn_e = sn_t }
+	clamp_temp_variable = { var = sn_e min = -3 max = 60 }
+	set_variable = { sn_infl_target = sn_e }
+	# частка, що лишається: p = 1 - (1 - carry) / 3, carry = 0.95 - 0.02 × ставка НБУ (від 0.4 до 0.95)
+	set_temp_variable = { sn_c = sn_nbu }
+	multiply_temp_variable = { sn_c = -0.02 }
+	add_to_temp_variable = { sn_c = 0.95 }
+	clamp_temp_variable = { var = sn_c min = 0.4 max = 0.95 }
+	set_temp_variable = { sn_p = 1 }
+	subtract_from_temp_variable = { sn_p = sn_c }
+	divide_temp_variable = { sn_p = 3 }
+	multiply_temp_variable = { sn_p = -1 }
+	add_to_temp_variable = { sn_p = 1 }
+	set_temp_variable = { sn_t = sn_infl }
+	subtract_from_temp_variable = { sn_t = sn_e }
+	multiply_temp_variable = { sn_t = sn_p }
+	add_to_temp_variable = { sn_t = sn_e }
+	# не більше ніж на 4 пункти за місяць
+	set_temp_variable = { sn_lo = sn_infl }
+	subtract_from_temp_variable = { sn_lo = 4 }
+	set_temp_variable = { sn_hi = sn_infl }
+	add_to_temp_variable = { sn_hi = 4 }
+	if = { limit = { check_variable = { sn_t < sn_lo } } set_temp_variable = { sn_t = sn_lo } }
+	if = { limit = { check_variable = { sn_t > sn_hi } } set_temp_variable = { sn_t = sn_hi } }
+	set_variable = { sn_infl = sn_t }
+	clamp_variable = { var = sn_infl min = -20 max = 200 }
+	# безробіття тягнеться до 7 - зростання + цикл (від 2 до 30), на 1/6 за місяць
+	set_temp_variable = { sn_t = 7 }
+	subtract_from_temp_variable = { sn_t = sn_growth }
+	if = { limit = { check_variable = { sn_cycle > -0.5 } check_variable = { sn_cycle < 0.5 } } add_to_temp_variable = { sn_t = 4 } }
+	if = { limit = { check_variable = { sn_cycle > 0.5 } check_variable = { sn_cycle < 1.5 } } add_to_temp_variable = { sn_t = 2 } }
+	if = { limit = { check_variable = { sn_cycle > 1.5 } check_variable = { sn_cycle < 2.5 } } add_to_temp_variable = { sn_t = 1 } }
+	if = { limit = { check_variable = { sn_cycle > 2.5 } check_variable = { sn_cycle < 3.5 } } add_to_temp_variable = { sn_t = 0 } }
+	if = { limit = { check_variable = { sn_cycle > 3.5 } check_variable = { sn_cycle < 4.5 } } add_to_temp_variable = { sn_t = -1 } }
+	if = { limit = { check_variable = { sn_cycle > 4.5 } check_variable = { sn_cycle < 5.5 } } add_to_temp_variable = { sn_t = -2 } }
+	clamp_temp_variable = { var = sn_t min = 2 max = 30 }
+	subtract_from_temp_variable = { sn_t = sn_unemp }
+	divide_temp_variable = { sn_t = 6 }
+	add_to_variable = { sn_unemp = sn_t }
+	# освіченість тягнеться до рівня освіти на 1/60 за місяць
+	set_temp_variable = { sn_t = 70 }
+	if = { limit = { check_variable = { sn_lvl_edu > -0.5 } check_variable = { sn_lvl_edu < 0.5 } } set_temp_variable = { sn_t = 55 } }
+	if = { limit = { check_variable = { sn_lvl_edu > 0.5 } check_variable = { sn_lvl_edu < 1.5 } } set_temp_variable = { sn_t = 62 } }
+	if = { limit = { check_variable = { sn_lvl_edu > 1.5 } check_variable = { sn_lvl_edu < 2.5 } } set_temp_variable = { sn_t = 70 } }
+	if = { limit = { check_variable = { sn_lvl_edu > 2.5 } check_variable = { sn_lvl_edu < 3.5 } } set_temp_variable = { sn_t = 78 } }
+	if = { limit = { check_variable = { sn_lvl_edu > 3.5 } check_variable = { sn_lvl_edu < 4.5 } } set_temp_variable = { sn_t = 86 } }
+	subtract_from_temp_variable = { sn_t = sn_liter }
+	divide_temp_variable = { sn_t = 60 }
+	add_to_variable = { sn_liter = sn_t }
+	# курс гривні падає на темп девальвації
+	set_temp_variable = { sn_t = sn_uah_pace }
+	divide_temp_variable = { sn_t = 1200 }
+	add_to_temp_variable = { sn_t = 1 }
+	multiply_variable = { sn_uah = sn_t }
+	sn_economy_cycle_roll = yes
+	# дефолт і рейтинги
+	if = {
+		limit = { check_variable = { sn_rate > 24.999 } NOT = { has_country_flag = sn_default } NOT = { has_country_flag = sn_default_cd } }
+		set_country_flag = { flag = sn_default_cd days = 90 value = 1 } # поки подія чекає відповіді, не слати ще раз
+		country_event = { id = sn_econ.1 days = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_rate > 15 } NOT = { has_country_flag = sn_downgrade } NOT = { has_country_flag = sn_downgrade_cd } }
+		set_country_flag = { flag = sn_downgrade_cd days = 545 value = 1 }
+		country_event = { id = sn_econ.2 days = 2 }
+	}
+	if = { limit = { is_ai = yes } sn_economy_ai = yes }
+	sn_economy_calc = yes
+	sn_corruption_monthly = yes # схеми міцніють, гнів олігархів, їхні удари
+}
+
+# економічний цикл: щомісячний шанс піти вгору чи вниз; з піднесення й буму — ризик кризи
+sn_economy_cycle_roll = {
+	set_temp_variable = { sn_up = 0 }
+	set_temp_variable = { sn_dn = 0 }
+	if = { limit = { check_variable = { sn_cycle < 0.5 } } set_temp_variable = { sn_up = 8 } }
+	else_if = {
+		limit = { check_variable = { sn_cycle < 3.5 } }
+		set_temp_variable = { sn_up = 3 }
+		set_temp_variable = { sn_dn = 2 }
+		if = { limit = { check_variable = { sn_growth > 2 } } add_to_temp_variable = { sn_up = 2 } }
+		if = { limit = { check_variable = { sn_rate < 10 } } add_to_temp_variable = { sn_up = 2 } }
+		if = { limit = { has_stability > 0.6 } add_to_temp_variable = { sn_up = 1 } }
+		if = { limit = { check_variable = { sn_rate > 15 } } add_to_temp_variable = { sn_dn = 3 } }
+		if = { limit = { check_variable = { sn_infl > 30 } } add_to_temp_variable = { sn_dn = 3 } }
+		if = { limit = { has_war = yes } add_to_temp_variable = { sn_dn = 2 } }
+		if = { limit = { check_variable = { sn_balance_pct < -5 } } add_to_temp_variable = { sn_dn = 2 } }
+	}
+	else_if = { limit = { check_variable = { sn_cycle < 4.5 } } set_temp_variable = { sn_up = 1.5 } set_temp_variable = { sn_dn = 3 } }
+	else = { set_temp_variable = { sn_dn = 6 } }
+	set_variable = { sn_cyc_up_p = sn_up }
+	set_variable = { sn_cyc_dn_p = sn_dn }
+	set_temp_variable = { sn_th = 100 }
+	subtract_from_temp_variable = { sn_th = sn_dn }
+	set_temp_variable_to_random = { var = sn_r min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { sn_r < sn_up } }
+		add_to_variable = { sn_cycle = 1 }
+		country_event = { id = sn_econ.10 days = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_r > sn_th } check_variable = { sn_cycle > 3.5 } }
+		set_variable = { sn_cycle = 1 }
+		country_event = { id = sn_econ.12 days = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_r > sn_th } check_variable = { sn_cycle > 0.5 } }
+		subtract_from_variable = { sn_cycle = 1 }
+		country_event = { id = sn_econ.11 days = 1 }
+	}
+	clamp_variable = { var = sn_cycle min = 0 max = 5 }
+}
+
+# якщо Україною грає ШІ: найпростіший автопілот, щоб не збанкрутувала
+sn_economy_ai = {
+	if = { limit = { check_variable = { sn_nbu > 8 } } subtract_from_variable = { sn_nbu = 1 } }
+	if = {
+		limit = { check_variable = { sn_balance_pct < 0 } }
+		if = { limit = { check_variable = { sn_popr < 25 } } add_to_variable = { sn_popr = 1 } }
+		else_if = { limit = { check_variable = { sn_corp < 30 } } add_to_variable = { sn_corp = 1 } }
+		else_if = { limit = { check_variable = { sn_lvl_bur > 1 } } subtract_from_variable = { sn_lvl_bur = 1 } }
+	}
+}
+
+# стимул економіки: політвлада + гроші (можна в борг), цикл +1, інфляція +2
+sn_economy_stimulus = {
+	if = { limit = { check_variable = { sn_cycle < 0.5 } } add_political_power = -100 }
+	else_if = { limit = { check_variable = { sn_cycle < 1.5 } } add_political_power = -125 }
+	else_if = { limit = { check_variable = { sn_cycle < 2.5 } } add_political_power = -150 }
+	else_if = { limit = { check_variable = { sn_cycle < 3.5 } } add_political_power = -175 }
+	else_if = { limit = { check_variable = { sn_cycle < 4.5 } } add_political_power = -200 }
+	subtract_from_variable = { sn_treasury = sn_stim_cost }
+	add_to_variable = { sn_cycle = 1 }
+	clamp_variable = { var = sn_cycle max = 5 }
+	add_to_variable = { sn_infl = 2 }
+	sn_economy_calc = yes
+}
+
+sn_economy_imf = {
+	add_political_power = -50
+	add_to_variable = { sn_treasury = 3 }
+	add_to_variable = { sn_debt = 3 }
+	set_country_flag = { flag = sn_imf_cd days = 365 value = 1 }
+	set_country_flag = { flag = sn_imf_program days = 365 value = 1 }
+	sn_economy_calc = yes
+}
+
+# дефолт: варіант А — списати 30% боргу ціною двох років штрафів
+sn_economy_default = {
+	multiply_variable = { sn_debt = 0.7 }
+	set_country_flag = { flag = sn_default days = 730 value = 1 }
+	set_country_flag = { flag = sn_default_cd days = 1095 value = 1 }
+	add_stability = -0.05
+	sn_economy_calc = yes
+}
+
+# дефолт: варіант Б — платити будь-якою ціною: усі цивільні статті -1, податки вгору
+sn_economy_austerity = {
+	if = { limit = { check_variable = { sn_lvl_bur > 0 } } subtract_from_variable = { sn_lvl_bur = 1 } }
+	if = { limit = { check_variable = { sn_lvl_edu > 0 } } subtract_from_variable = { sn_lvl_edu = 1 } }
+	if = { limit = { check_variable = { sn_lvl_health > 0 } } subtract_from_variable = { sn_lvl_health = 1 } }
+	if = { limit = { check_variable = { sn_lvl_soc > 0 } } subtract_from_variable = { sn_lvl_soc = 1 } }
+	if = { limit = { check_variable = { sn_lvl_pol > 0 } } subtract_from_variable = { sn_lvl_pol = 1 } }
+	add_to_variable = { sn_popr = 3 } clamp_variable = { var = sn_popr max = 35 }
+	add_to_variable = { sn_corp = 2 } clamp_variable = { var = sn_corp max = 40 }
+	add_stability = -0.10
+	set_country_flag = { flag = sn_default_cd days = 365 value = 1 }
+	sn_economy_calc = yes
+}
+
+# відкрити/закрити вікно бюджету (клік по верхній панелі)
+sn_econ_toggle_window = {
+	if = { limit = { has_variable = sn_show_budget } clear_variable = sn_show_budget }
+	else = { set_variable = { sn_show_budget = 1 } }
+	add_to_variable = { sn_econ_dirty = 1 }
+}

@@ -1,0 +1,154 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_cyber_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+calculate_cyber_capability = {
+	set_variable = { cyber_capability = modifier@cyber_capability_modifier }
+	set_variable = { cyber_offense_power = modifier@cyber_offense_power_modifier }
+	set_variable = { cyber_defense_rating = modifier@cyber_defense_rating_modifier }
+	set_variable = { cyber_attribution = modifier@cyber_attribution_bonus_modifier }
+
+	add_to_variable = { cyber_offense_power = cyber_offense_investment }
+	add_to_variable = { cyber_defense_rating = cyber_defense_investment }
+
+	set_temp_variable = { cyber_targets_num = cyber_capability }
+
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { cyber_targets_num = 0 }
+			}
+		}
+		multiply_temp_variable = { cyber_targets_num = 0.5 }
+		round_temp_variable = cyber_targets_num
+		add_to_temp_variable = { cyber_targets_num = 1 }
+	}
+
+	clamp_variable = {
+		var = cyber_capability
+		max = 5
+	}
+
+	clamp_temp_variable = {
+		var = cyber_targets_num
+		max = 10
+	}
+
+	for_loop_effect = {
+		end = cyber_targets_num
+
+		if = {
+			limit = {
+				check_variable = { ROOT.cyber_op_target_nation^num < cyber_targets_num }
+			}
+			add_to_array = { ROOT.cyber_op_target_nation = 0 }
+		}
+
+		if = {
+			limit = {
+				check_variable = { ROOT.cyber_op_running^num < cyber_targets_num }
+			}
+			add_to_array = { ROOT.cyber_op_running = 0 }
+		}
+
+		if = {
+			limit = {
+				check_variable = { ROOT.cyber_op_type_arr^num < cyber_targets_num }
+			}
+			add_to_array = { ROOT.cyber_op_type_arr = 0 }
+		}
+	}
+
+	set_variable = { cyber_max_targets = cyber_capability }
+	set_variable = { cyber_op_max_targets = cyber_targets_num }
+	set_variable = { cyber_capability = modifier@cyber_capability_modifier }
+
+	international_systems_update = yes
+}
+
+cyber_nation_startup = {
+	calculate_cyber_capability = yes
+	cyber_rebuild_potential_targets = yes
+}
+
+cyber_rebuild_potential_targets = {
+	clear_array = cyber_potential_targets
+
+	if = {
+		limit = { check_variable = { region_swap = 0 } }
+		for_each_loop = {
+			array = global.asian_nations
+			value = v
+
+			var:v = {
+				if = {
+					limit = {
+						is_valid_cyber_target = yes
+					}
+					add_to_array = { ROOT.cyber_potential_targets = THIS }
+				}
+			}
+		}
+	} else_if = {
+		limit = { check_variable = { region_swap = 1 } }
+		for_each_loop = {
+			array = global.middle_eastern_nations
+			value = v
+
+			var:v = {
+				if = {
+					limit = {
+						is_valid_cyber_target = yes
+					}
+					add_to_array = { ROOT.cyber_potential_targets = THIS }
+				}
+			}
+		}
+	} else_if = {
+		limit = { check_variable = { region_swap = 2 } }
+		for_each_loop = {
+			array = global.sub_saharan_nations
+			value = v
+
+			var:v = {
+				if = {
+					limit = {
+						is_valid_cyber_target = yes
+					}
+					add_to_array = { ROOT.cyber_potential_targets = THIS }
+				}
+			}
+		}
+	} else_if = {
+		limit = { check_variable = { region_swap = 3 } }
+		for_each_loop = {
+			array = global.european_nations
+			value = v
+
+			var:v = {
+				if = {
+					limit = {
+						is_valid_cyber_target = yes
+					}
+					add_to_array = { ROOT.cyber_potential_targets = THIS }
+				}
+			}
+		}
+	} else_if = {
+		limit = { check_variable = { region_swap = 4 } }
+		for_each_loop = {
+			array = global.american_nations
+			value = v
+
+			var:v = {
+				if = {
+					limit = {
+						is_valid_cyber_target = yes
+					}
+					add_to_array = { ROOT.cyber_potential_targets = THIS }
+				}
+			}
+		}
+	}
+
+	international_systems_update = yes
+}

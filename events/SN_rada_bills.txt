@@ -1,0 +1,20 @@
+# «Слуга народу»: результат голосування за законопроєкт. Згенеровано bills_gen.py.
+add_namespace = sn_rada_bill
+
+country_event = {
+	id = sn_rada_bill.1
+	title = sn_rada_bill.1.t
+	desc = sn_rada_bill.1.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = { name = sn_rada_bill.1.a }
+}
+
+country_event = {
+	id = sn_rada_bill.2
+	title = sn_rada_bill.2.t
+	desc = sn_rada_bill.2.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = { name = sn_rada_bill.2.a }
+}

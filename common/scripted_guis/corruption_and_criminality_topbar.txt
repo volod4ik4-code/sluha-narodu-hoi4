@@ -1,0 +1,20 @@
+scripted_gui = {
+
+	corruption_and_criminality_topbar = {
+		context_type = player_context
+
+		window_name = "corruption_and_criminality_topbar"
+		# «Слуга народу»: панель сховано до власної системи економіки (користувач, 2026-12-03); механіка DF працює
+		visible = { always = no }
+
+
+		triggers = {
+			
+		}
+
+		properties = {
+
+		}
+
+	}
+}

@@ -1,0 +1,30 @@
+state = { 
+	id = 419 
+	name = "STATE_419" 
+	manpower = 1333534 
+	
+	state_category = slot_19 
+	buildings_max_level_factor = 1 
+	
+	resources = { oil = 1 } 
+	history = { 
+		owner = HUN 
+		set_variable = { productivity_state_var = 689.196 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.591 } # MD
+		
+		buildings = {
+			arms_factory = 1
+			fossil_powerplant = 1
+			fuel_silo = 1
+			industrial_complex = 1
+			offices = 1
+			rail_terminal = 1
+			synthetic_refinery = 1
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = HUN 
+	}
+	provinces = { 122 409 827 1551 2559 2908 5425 5428 5913 6128 9680 15704 15984 16121 18116 }
+}

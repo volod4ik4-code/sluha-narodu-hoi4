@@ -1,0 +1,21 @@
+state = { 
+	id = 563 
+	name = "STATE_563" 
+	manpower = 91200 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = MOL 
+		set_variable = { productivity_state_var = 336.257 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.921 } # MD
+		
+		buildings = {
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = MOL 
+	}
+	provinces = { 192 225 959 1738 3638 3793 3888 4036 8097 8567 8737 10039 10524 11175 16714 16735 16809 16813 16845 }
+}

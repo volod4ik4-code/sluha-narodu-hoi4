@@ -1,0 +1,855 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_MD_politicsview_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+IP_idea_configuration = {
+	build_ip_active_policy_groups = yes
+	resize_temp_array = { ip_all_policy_ideas = 0 }
+	resize_temp_array = { ip_desired_policy_ideas = 0 }
+
+	for_each_loop = {
+		array = global.ip_policy_idea_tokens
+		value = ip_policy_token
+		index = ip_policy_token_index
+
+		if = {
+			limit = { NOT = { is_in_array = { ip_all_policy_ideas = ip_policy_token } } }
+			add_to_temp_array = { ip_all_policy_ideas = ip_policy_token }
+		}
+		if = {
+			limit = {
+				is_in_array = {
+					ip_active_policy_groups = global.ip_policy_idea_groups^ip_policy_token_index
+				}
+				NOT = { is_in_array = { ip_desired_policy_ideas = ip_policy_token } }
+			}
+			add_to_temp_array = { ip_desired_policy_ideas = ip_policy_token }
+		}
+	}
+
+	for_each_loop = {
+		array = ip_all_policy_ideas
+		value = ip_policy_token
+
+		if = {
+			limit = { is_in_array = { ip_desired_policy_ideas = ip_policy_token } }
+			add_ideas = var:ip_policy_token
+		}
+		else = {
+			remove_ideas = var:ip_policy_token
+		}
+	}
+
+	IP_idea_construction_update = yes
+	IP_idea_corruption_update = yes
+}
+
+IP_idea_construction_update = {
+	hidden_effect = {
+		if = {
+			limit = { has_ip_socialist_policy = yes }
+			update_construction_bonus_from_interventionism_green = yes
+		}
+	}
+}
+
+IP_idea_corruption_update = {
+	hidden_effect = {
+		if = {
+			limit = { has_ip_autocrat_policy = yes }
+			update_pp_bonus_from_corruption = yes
+		}
+		else = {
+			remove_current_corruption_pp_bonus = yes
+		}
+	}
+}
+
+add_ruling_outlook_popularity = {
+	add_popularity = {
+		ideology = ROOT
+		popularity = arg_popularity
+	}
+	recalculate_party = yes
+}
+
+add_up_party_totals = {
+
+	clear_temp_array = pop_total_temp
+	resize_temp_array = { array = pop_total_temp size = 5 }
+
+	
+	for_loop_effect = {
+		end = party_pop_array^num
+		value = current_id
+		set_temp_variable = { outlook_party_index = current_id }
+		set_outlook_from_party_index = yes
+		add_to_temp_variable = { pop_total_temp^outlook_id = party_pop_array^current_id }
+	}
+	set_outlook_popularity_array = yes
+
+	
+	for_loop_effect = {
+		end = party_pop_array^num
+		value = current_id
+		multiply_variable = { party_pop_array^current_id = 1000 }
+		set_temp_variable = { outlook_party_index = current_id }
+		set_outlook_from_party_index = yes
+		if = {
+			limit = { check_variable = { pop_total_temp^outlook_id > 0 } }
+			divide_variable = { party_pop_array^current_id = pop_total_temp^outlook_id }
+			multiply_variable = { party_pop_array^current_id = outlook_popularity_by_id^outlook_id }
+		}
+		else = {
+			set_variable = { party_pop_array^current_id = 0 }
+		}
+		multiply_variable = { party_pop_array^current_id = 0.001 }
+		clamp_variable = { var = party_pop_array^current_id min = 0 max = 1 }
+	}
+
+	
+	
+	if = {
+		limit = {
+			liberal_democracy > 0.01
+			check_variable = { pop_total_temp^0 < 0.01 }
+		}
+		random_list = {
+			10 = { add_to_variable = { party_pop_array^0 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^1 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^2 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^3 = 0.01 } }
+		}
+	}
+	if = {
+		limit = {
+			communism > 0.01
+			check_variable = { pop_total_temp^1 < 0.01 }
+		}
+		random_list = {
+			10 = { add_to_variable = { party_pop_array^4 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^5 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^6 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^7 = 0.01 } }
+			10 = { modifier = { factor = 0 NOT = { has_idea = shia } } add_to_variable = { party_pop_array^8 = 0.01 } }
+			10 = { modifier = { factor = 0 NOT = { has_idea = shia } } add_to_variable = { party_pop_array^9 = 0.01 } }
+		}
+	}
+	if = {
+		limit = {
+			fascism > 0.01
+			check_variable = { pop_total_temp^2 < 0.01 }
+		}
+		if = {
+			limit = { Is_Muslim_Country = yes }
+			random_list = {
+				10 = { add_to_variable = { party_pop_array^10 = 0.01 } }
+				10 = { add_to_variable = { party_pop_array^11 = 0.01 } }
+			}
+		}
+	}
+	if = {
+		limit = {
+			autoritarian_democracy > 0.01
+			check_variable = { pop_total_temp^3 < 0.01 }
+		}
+		random_list = {
+			10 = { add_to_variable = { party_pop_array^12 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^13 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^14 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^15 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^16 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^17 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^18 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^19 = 0.01 } }
+		}
+	}
+	if = {
+		limit = {
+			nationalism > 0.01
+			check_variable = { pop_total_temp^4 < 0.01 }
+		}
+		random_list = {
+			10 = { add_to_variable = { party_pop_array^20 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^21 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^22 = 0.01 } }
+			10 = { add_to_variable = { party_pop_array^23 = 0.01 } }
+		}
+	}
+
+}
+
+build_ip_active_policy_groups = {
+	resize_temp_array = { ip_active_policy_groups = 0 }
+
+	if = {
+		limit = { check_variable = { ruling_party = 0 } }
+		if = {
+			limit = {
+				NOT = { has_country_leader_with_trait = western_technocrat }
+				NOT = { original_tag = MDX }
+			}
+			add_to_temp_array = { ip_active_policy_groups = 7 }
+		}
+	}
+	else = {
+		add_to_temp_array = {
+			ip_active_policy_groups = global.ip_party_policy_group^ruling_party
+		}
+	}
+
+	if = {
+		limit = {
+			has_country_leader_with_trait = western_technocrat
+			NOT = { is_in_array = { ip_active_policy_groups = 6 } }
+		}
+		add_to_temp_array = { ip_active_policy_groups = 6 }
+	}
+	if = {
+		limit = {
+			check_variable = { ruling_party = 0 }
+			original_tag = MDX
+		}
+		add_to_temp_array = { ip_active_policy_groups = 10 }
+	}
+	if = {
+		limit = {
+			has_country_flag = PER_backbone_front
+			NOT = { is_in_array = { ip_active_policy_groups = 2 } }
+		}
+		add_to_temp_array = { ip_active_policy_groups = 2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = PER_access_to_this
+			NOT = { is_in_array = { ip_active_policy_groups = 7 } }
+		}
+		add_to_temp_array = { ip_active_policy_groups = 7 }
+	}
+}
+
+calculate_all_propaganda_costs = {
+	calculate_prowestern_propaganda_cost = yes
+	calculate_emerging_propaganda_cost = yes
+	calculate_nonaligned_propaganda_cost = yes
+	calculate_nationalist_propaganda_cost = yes
+	calculate_salafist_propaganda_cost = yes
+}
+
+calculate_banned_parties = {
+	for_loop_effect = {
+		start = 0
+		end = 24
+		value = v
+		if = {
+			limit = { check_variable = { party_banned_array^v = 1 } }
+			set_variable = { party_pop_elect_array^v = 0 }
+		}
+	}
+}
+
+calculate_emerging_propaganda_cost = {
+	set_temp_variable = { propaganda_cost_mult = 1 }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@propaganda_campaign_cost_modifier }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@emerging_outlook_campaign_cost_modifier }
+	set_variable = {
+		promote_outlook_emerging_costs = {
+			value = gdp_total
+			multiply = 0.001
+			multiply = propaganda_cost_mult
+		}
+	}
+}
+
+calculate_nationalist_propaganda_cost = {
+	set_temp_variable = { propaganda_cost_mult = 1 }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@propaganda_campaign_cost_modifier }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@nationalist_outlook_campaign_cost_modifier }
+	set_variable = {
+		promote_outlook_nationalist_costs = {
+			value = gdp_total
+			multiply = 0.001
+			multiply = propaganda_cost_mult
+		}
+	}
+}
+
+calculate_nonaligned_propaganda_cost = {
+	set_temp_variable = { propaganda_cost_mult = 1 }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@propaganda_campaign_cost_modifier }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@nonaligned_outlook_campaign_cost_modifier }
+	set_variable = {
+		promote_outlook_nonaligned_costs = {
+			value = gdp_total
+			multiply = 0.001
+			multiply = propaganda_cost_mult
+		}
+	}
+}
+
+calculate_prowestern_propaganda_cost = {
+	set_temp_variable = { propaganda_cost_mult = 1 }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@propaganda_campaign_cost_modifier }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@western_outlook_campaign_cost_modifier }
+	set_variable = {
+		promote_outlook_western_costs = {
+			value = gdp_total
+			multiply = 0.001
+			multiply = propaganda_cost_mult
+		}
+	}
+}
+
+calculate_salafist_propaganda_cost = {
+	set_temp_variable = { propaganda_cost_mult = 1 }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@propaganda_campaign_cost_modifier }
+	add_to_temp_variable = { propaganda_cost_mult = modifier@salafist_outlook_campaign_cost_modifier }
+	set_variable = {
+		promote_outlook_salafist_costs = {
+			value = gdp_total
+			multiply = 0.001
+			multiply = propaganda_cost_mult
+		}
+	}
+}
+
+change_outlook_popularity = {
+	if = {
+		limit = { check_variable = { outlook_id = 0 } }
+		add_popularity = { ideology = liberal_democracy popularity = outlook_popularity_change }
+	}
+	else_if = {
+		limit = { check_variable = { outlook_id = 1 } }
+		add_popularity = { ideology = communism popularity = outlook_popularity_change }
+	}
+	else_if = {
+		limit = { check_variable = { outlook_id = 2 } }
+		add_popularity = { ideology = fascism popularity = outlook_popularity_change }
+	}
+	else_if = {
+		limit = { check_variable = { outlook_id = 3 } }
+		add_popularity = { ideology = autoritarian_democracy popularity = outlook_popularity_change }
+	}
+	else = {
+		add_popularity = { ideology = nationalism popularity = outlook_popularity_change }
+	}
+}
+
+change_relative_party_popularity = {
+	if = {
+		limit = { NOT = { has_variable = party_index } }
+		set_party_index_to_ruling_party = yes
+	}
+	custom_effect_tooltip = TT_ADD_RELATIVE_PARTY_POPULARITY
+	set_temp_variable = { outlook_party_index = party_index }
+	set_outlook_from_party_index = yes
+	
+	if = { limit = { NOT = { check_variable = { temp_outlook_increase = 0 } } }
+		set_temp_variable = { outlook_popularity_change = temp_outlook_increase }
+		hidden_effect = { change_outlook_popularity = yes }
+		add_to_variable = { party_pop_array^party_index = party_popularity_increase }
+	}
+	else = {
+		set_outlook_popularity_from_id = yes
+		
+		set_temp_variable = { old_outlook_remainder = outlook_popularity }
+		subtract_from_temp_variable = { old_outlook_remainder = party_pop_array^party_index }
+		if = {
+			limit = {
+				check_variable = { old_outlook_remainder > 0 }
+				check_variable = { party_popularity_increase > old_outlook_remainder }
+			}
+			set_temp_variable = { party_popularity_increase = old_outlook_remainder }
+		}
+		
+		add_to_variable = { party_pop_array^party_index = party_popularity_increase }
+		if = {
+			limit = { check_variable = { old_outlook_remainder > 0 } }
+			
+			set_temp_variable = { outlook_remainder = outlook_popularity }
+			subtract_from_temp_variable = { outlook_remainder = party_pop_array^party_index }
+			
+			divide_temp_variable = { outlook_remainder = old_outlook_remainder }
+			set_temp_variable = {
+				outlook_start = {
+					value = { value = outlook_party_index greater_than = 3 multiply = 4 }
+					add = { value = outlook_party_index greater_than = 9 multiply = 6 }
+					add = { value = outlook_party_index greater_than = 11 multiply = 2 }
+					add = { value = outlook_party_index greater_than = 19 multiply = 8 }
+				}
+			}
+			set_temp_variable = {
+				outlook_end = {
+					value = 4
+					add = { value = outlook_party_index greater_than = 3 multiply = 6 }
+					add = { value = outlook_party_index greater_than = 9 multiply = 2 }
+					add = { value = outlook_party_index greater_than = 11 multiply = 8 }
+					add = { value = outlook_party_index greater_than = 19 multiply = 4 }
+				}
+			}
+			for_loop_effect = {
+				start = outlook_start
+				end = outlook_end
+				value = i
+				if = {
+					limit = { NOT = { check_variable = { i = party_index } } }
+					multiply_variable = { party_pop_array^i = outlook_remainder }
+				}
+			}
+		}
+	}
+	recalculate_party = yes
+}
+
+change_ruling_party_effect = {
+	
+	if = { limit = { check_variable = { change_leader_temp = 1 } }
+		set_country_flag = do_not_retire
+	}
+
+	
+	clear_array = gov_coalition_array
+
+	
+	custom_effect_tooltip = ruling_party_changed_tt
+	set_variable = { ruling_party = rul_party_temp }
+
+	
+	if = { limit = { has_variable = col_one }
+		set_temp_variable = { add_col_one = col_one }
+		custom_effect_tooltip = add_coalition_members_effect_TT
+		add_to_array = { gov_coalition_array = add_col_one }
+	}
+	if = { limit = { has_variable = col_two }
+		set_temp_variable = { add_col_one = col_two }
+		custom_effect_tooltip = add_coalition_members_effect_TT
+		add_to_array = { gov_coalition_array = add_col_one }
+	}
+	if = { limit = { has_variable = col_three }
+		set_temp_variable = { add_col_one = col_three }
+		custom_effect_tooltip = add_coalition_members_effect_TT
+		add_to_array = { gov_coalition_array = add_col_one }
+	}
+	if = { limit = { has_variable = col_four }
+		set_temp_variable = { add_col_one = col_four }
+		custom_effect_tooltip = add_coalition_members_effect_TT
+		add_to_array = { gov_coalition_array = add_col_one }
+	}
+	if = { limit = { has_variable = col_five }
+		set_temp_variable = { add_col_one = col_five }
+		custom_effect_tooltip = add_coalition_members_effect_TT
+		add_to_array = { gov_coalition_array = add_col_one }
+	}
+
+	
+	if = { limit = { check_variable = { disable_elections = 0 } }
+		custom_effect_tooltip = ruling_party_changed_elections_tt
+	}
+	else = {
+		custom_effect_tooltip = ruling_party_changed_no_elections_tt
+	}
+	hidden_effect = {
+		update_government_coalition_strength = yes
+		
+		IP_idea_configuration = yes
+		mb_refresh_relations_effect = yes
+		
+		if = { limit = { original_tag = MDX } FRA_update_party_programmes = yes }
+		if = { limit = { original_tag = MDX } HOL_update_party_programmes = yes }
+		if = { limit = { original_tag = MDX } TAT_update_party_modifiers = yes }
+		if = { limit = { original_tag = MDX } BSH_update_party_modifiers = yes }
+		if = { limit = { original_tag = RUS } SOV_update_political_modifiers = yes }
+	}
+	if = { limit = { check_variable = { change_leader_temp = 1 } }
+		clr_country_flag = do_not_retire
+	}
+}
+
+find_two_highest_parties = {
+	find_highest_in_array = {
+		array = party_pop_elect_array
+		value = max_1_tmp
+		index = max_index_1_tmp
+	}
+	set_variable = { max_index_1 = max_index_1_tmp }
+	set_variable = { party_pop_elect_array^max_index_1 = -1 }
+	find_highest_in_array = {
+		array = party_pop_elect_array
+		value = max_2_tmp
+		index = max_index_2_tmp
+	}
+	set_variable = { max_index_2 = max_index_2_tmp }
+	set_variable = { party_pop_elect_array^max_index_1 = max_1_tmp }
+}
+
+generete_politics_pie_chart = {
+	set_temp_variable = { popularity = 1000 }
+	set_variable = { politics_pie_chart^0 = 1000 }
+	set_temp_variable = { chart_idx = 1 }
+	for_loop_effect = {
+		start = 0
+		end = 24
+		value = v
+		set_temp_variable = { party_popularity = party_pop_array^v }
+		multiply_temp_variable = { party_popularity = 1000 }
+		clamp_temp_variable = { var = party_popularity min = 0 max = 1000 }
+		subtract_from_temp_variable = { popularity = party_popularity }
+		set_variable = { politics_pie_chart^chart_idx = popularity }
+		add_to_temp_variable = { chart_idx = 1 }
+	}
+}
+
+gov_pop_calculation = {
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = government_popularity_modifier } } }
+		add_dynamic_modifier = { modifier = government_popularity_modifier }
+	}
+	set_variable = {
+		gov_pop_stability_factor = {
+			value = government_coalition_differential
+			multiply = 100
+			clamp = { min = -100 max = 100 }
+			multiply = 0.002
+		}
+	}
+
+	set_variable = {
+		gov_pop_political_power_factor = {
+			value = government_coalition_differential
+			multiply = 100
+			clamp = { min = -100 max = 100 }
+			multiply = 0.002
+		}
+	}
+
+	set_variable = {
+		gov_pop_drift_defence_factor = {
+			value = government_coalition_differential
+			multiply = 100
+			clamp = { min = -100 max = 100 }
+			multiply = 0.002
+		}
+	}
+}
+
+recalculate_party = {
+	hidden_effect = {
+		add_up_party_totals = yes
+		if = { limit = { is_ai = no }
+			set_party_positions = yes
+		}
+		update_government_coalition_strength = yes
+		update_dirty_politicsview_expanded = yes
+	}
+}
+
+seed_ruling_party_if_unset = {
+	if = { limit = { NOT = { has_variable = ruling_party } }
+		set_temp_variable = { rp_lo = 0 }
+		set_temp_variable = { rp_hi = 4 }
+		if = { limit = { has_government = communism }
+			set_temp_variable = { rp_lo = 4 }
+			set_temp_variable = { rp_hi = 10 }
+		}
+		else_if = { limit = { has_government = fascism }
+			set_temp_variable = { rp_lo = 10 }
+			set_temp_variable = { rp_hi = 12 }
+		}
+		else_if = { limit = { has_government = autoritarian_democracy }
+			set_temp_variable = { rp_lo = 12 }
+			set_temp_variable = { rp_hi = 20 }
+		}
+		else_if = { limit = { has_government = nationalism }
+			set_temp_variable = { rp_lo = 20 }
+			set_temp_variable = { rp_hi = 24 }
+		}
+		set_temp_variable = { rp_best = -1 }
+		set_temp_variable = { rp_best_i = rp_lo }
+		for_loop_effect = {
+			start = rp_lo
+			end = rp_hi
+			value = rp_i
+			if = {
+				limit = { check_variable = { party_pop_array^rp_i > rp_best } }
+				set_temp_variable = { rp_best = party_pop_array^rp_i }
+				set_temp_variable = { rp_best_i = rp_i }
+			}
+		}
+		set_variable = { ruling_party = rp_best_i }
+	}
+}
+
+set_coalition_drift = {
+	
+	clear_temp_array = coalition_count_temp
+	resize_temp_array = { array = coalition_count_temp size = 5 }
+	for_each_loop = {
+		array = gov_coalition_array
+		value = v
+		set_temp_variable = { outlook_party_index = v }
+		set_outlook_from_party_index = yes
+		add_to_temp_variable = { coalition_count_temp^outlook_id = party_pop_elect_array^v }
+	}
+
+	
+	set_current_outlook_id = yes
+	if = {
+		limit = { check_variable = { current_outlook_id > -1 } }
+		set_temp_variable = { coalition_count_temp^current_outlook_id = 0 }
+	}
+
+	set_variable = { coalition_democratic = coalition_count_temp^0 }
+	set_variable = { coalition_communism = coalition_count_temp^1 }
+	set_variable = { coalition_fascism = coalition_count_temp^2 }
+	set_variable = { coalition_neutrality = coalition_count_temp^3 }
+	set_variable = { coalition_nationalist = coalition_count_temp^4 }
+
+	reset_coalition_ideas = yes
+}
+
+set_current_outlook_id = {
+	set_temp_variable = { current_outlook_id = -1 }
+	if = {
+		limit = { has_government = liberal_democracy }
+		set_temp_variable = { current_outlook_id = 0 }
+	}
+	else_if = {
+		limit = { has_government = communism }
+		set_temp_variable = { current_outlook_id = 1 }
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		set_temp_variable = { current_outlook_id = 2 }
+	}
+	else_if = {
+		limit = { has_government = autoritarian_democracy }
+		set_temp_variable = { current_outlook_id = 3 }
+	}
+	else_if = {
+		limit = { has_government = nationalism }
+		set_temp_variable = { current_outlook_id = 4 }
+	}
+}
+
+set_elections_48_months = {
+	set_temp_variable = { election_year_param = global.year }
+	set_temp_variable = { election_month_param = global.month }
+	set_temp_variable = { election_freq = 48 }
+	set_elections_with_frequency = yes
+}
+
+set_elections_with_frequency = {
+	set_country_flag = no_leader_change
+	meta_effect = {
+		text = {
+			set_politics = {
+				ruling_party = ROOT
+				elections_allowed = yes
+				last_election = "[YEAR].[MONTH].1"
+				election_frequency = [FREQ]
+			}
+		}
+		YEAR = "[?election_year_param]"
+		MONTH = "[?election_month_param|0]"
+		FREQ = "[?election_freq|.0]"
+	}
+	clr_country_flag = no_leader_change
+}
+
+set_outlook_from_party_index = {
+	set_temp_variable = {
+		outlook_id = {
+			value = { value = outlook_party_index greater_than = 3 }
+			add = { value = outlook_party_index greater_than = 9 }
+			add = { value = outlook_party_index greater_than = 11 }
+			add = { value = outlook_party_index greater_than = 19 }
+		}
+	}
+}
+
+set_outlook_popularity_array = {
+	resize_temp_array = { array = outlook_popularity_by_id size = 5 }
+	set_temp_variable = { outlook_popularity_by_id^0 = party_popularity@liberal_democracy }
+	set_temp_variable = { outlook_popularity_by_id^1 = party_popularity@communism }
+	set_temp_variable = { outlook_popularity_by_id^2 = party_popularity@fascism }
+	set_temp_variable = { outlook_popularity_by_id^3 = party_popularity@autoritarian_democracy }
+	set_temp_variable = { outlook_popularity_by_id^4 = party_popularity@nationalism }
+}
+
+set_outlook_popularity_from_id = {
+	set_outlook_popularity_array = yes
+	set_temp_variable = { outlook_popularity = outlook_popularity_by_id^outlook_id }
+}
+
+set_party_index_to_ruling_party = {
+	if = {
+		limit = {
+			western_autocrats_are_in_power = yes
+			has_country_leader_with_trait = western_technocrat
+		}
+		for_each_loop = {
+			array = gov_coalition_array
+			if = {
+				limit = {
+					check_variable = { party_pop_array^v > biggest_party_in_coalition_popularity }
+				}
+				set_temp_variable = { biggest_party_in_coalition_popularity = party_pop_array^v }
+				set_temp_variable = { biggest_party_in_coalition = v }
+			}
+		}
+		set_temp_variable = { party_index = biggest_party_in_coalition }
+	}
+	else = {
+		set_temp_variable = { party_index = ruling_party }
+	}
+}
+
+set_party_positions = {
+	resize_temp_array = {
+		array = party_pop_array_temp
+		size = 24
+	}
+	for_loop_effect = {
+		end = pos_array^num
+		find_highest_in_array = {
+			array = party_pop_array
+			value = max
+			index = max_index
+		}
+		set_variable = { pos_array^v = max_index }
+		set_variable = { party_pop_array^max_index = -1 }
+		set_temp_variable = { party_pop_array_temp^max_index = max }
+	}
+	clear_array = party_pop_array
+	for_each_loop = {
+		array = party_pop_array_temp
+		add_to_array = { party_pop_array = v }
+	}
+	clear_temp_array = party_pop_array_temp
+}
+
+startup_politics = {
+	set_failsafe_values = yes 
+	seed_ruling_party_if_unset = yes
+	add_up_party_totals = yes
+	set_party_positions = yes
+
+	if = { limit = { NOT = { has_variable = election_threshold } }
+		set_variable = { election_threshold = 0.05 } 
+	}
+
+	store_election_values = yes 
+	update_majority_threshold = yes
+	update_government_coalition_strength = yes
+	gov_pop_calculation = yes
+	update_party_name = yes
+	reset_coalition_ideas = yes
+	find_two_highest_parties = yes
+	if = { limit = { is_debug = yes }
+		log = "[GetDateText]: [This.GetName]: startup_politics executed"
+	}
+}
+
+store_election_values = {
+	for_loop_effect = {
+		end = party_pop_array^num
+		value = v
+		if = {
+			limit = {
+				check_variable = { party_pop_elect_array^v = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { party_pop_array^v > election_threshold }
+				}
+				set_variable = { party_pop_elect_array^v = party_pop_array^v }
+			}
+			else_if = {
+				limit = {
+					check_variable = { party_pop_elect_array^v = -1 }
+				}
+				set_variable = { party_pop_elect_array^v = 0 }
+			}
+		}
+	}
+	calculate_banned_parties = yes
+}
+
+update_dirty_politicsview_expanded = {
+	if = {
+		limit = {
+			has_country_flag = MD_politicsview_expanded_open
+			is_ai = no
+		}
+
+		generete_politics_pie_chart = yes
+		calculate_all_propaganda_costs = yes
+		if = { limit = { check_variable = { THIS.politicsview_expanded_dirty < 100000 } }
+			add_to_variable = { THIS.politicsview_expanded_dirty = 1 }
+		}
+		else = {
+			set_variable = { THIS.politicsview_expanded_dirty = 0 }
+		}
+	}
+}
+
+update_government_coalition_strength = {
+	if = {
+		limit = { is_debug = yes }
+		log = "[GetDateText]: [THIS.GetName]: DEBUG: update_government_coalition_strength has triggered for [THIS.GetName]."
+	}
+	set_temp_variable = { sum = 0 }
+	set_temp_variable = { sum_elect = 0 }
+	for_each_loop = {
+		array = gov_coalition_array
+		value = v
+		add_to_temp_variable = { sum = party_pop_array^v }
+		add_to_temp_variable = { sum_elect = party_pop_elect_array^v }
+	}
+	set_variable = { government_coalition_strength = sum }
+	set_variable = { government_coalition_strength_elect = sum_elect }
+
+	
+	set_temp_variable = { sum = 0 }
+	set_temp_variable = { sum_elect = 0 }
+	if = { limit = { has_variable = ruling_party }
+		add_to_temp_variable = { sum = party_pop_array^ruling_party }
+		add_to_temp_variable = { sum_elect = party_pop_elect_array^ruling_party }
+	}
+	add_to_variable = { government_coalition_strength = sum }
+	add_to_variable = { government_coalition_strength_elect = sum_elect }
+
+	
+	set_variable = { government_coalition_differential = government_coalition_strength }
+	subtract_from_variable = { government_coalition_differential = government_coalition_strength_elect }
+	set_coalition_drift = yes
+
+	
+	set_variable = { opposition_strength = 1 }
+	subtract_from_variable = { opposition_strength = government_coalition_strength }
+
+	if = { limit = { original_tag = MDX } HOL_evaluate_coalition_focus_loops = yes }
+}
+
+update_majority_threshold = {
+	set_temp_variable = { sum = 0 }
+	for_each_loop = {
+		array = party_pop_elect_array
+		add_to_temp_variable = { sum = v }
+	}
+	set_variable = { majority_threshold = sum }
+	multiply_variable = { majority_threshold = 0.5 }
+}
+
+update_party_name = {
+	if = { limit = { has_variable = ruling_party }
+		meta_effect = {
+			text = {
+				set_party_name = {
+					ideology = THIS
+					name = "[SUBIDEOLOGY_NAME]"
+					long_name = "[SUBIDEOLOGY_NAME]"
+				}
+			}
+			SUBIDEOLOGY_NAME = "[show_ruling_party]"
+		}
+	}
+}

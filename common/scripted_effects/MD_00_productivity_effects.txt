@@ -1,0 +1,253 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_productivity_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+calculate_average_world_productivity = {
+	clamp_variable = { var = global.world_population min = 0.001 }
+
+	set_variable = {
+		global.average_world_productivity = {
+			value = global.cumulative_world_productivity
+			divide = { value = global.world_population add = { value = global.world_population equals = 0 } }
+			multiply = 1000
+		}
+	}
+
+	
+	set_variable = {
+		global.productivity_center = {
+			value = global.average_world_productivity
+			clamp = { min = 1000 max = 100000000 }
+		}
+	}
+
+	set_variable = { global.cumulative_world_productivity = 0 }
+	set_variable = { global.world_population = 0 }
+}
+
+productivity_growth_controlled_display_effect = {
+	set_variable = {
+		state_productivity_growth_scaled = {
+			value = PREV.productivity_growth_scaled
+			if = {
+				limit = { value = PREV.productivity_growth_scaled greater_than = 0 }
+				
+				multiply = {
+					value = global.average_world_productivity
+					divide = { value = 0 add = {
+						value = productivity_state_var
+						clamp = { min = 100 max = 100000 }
+					} add = { value = 0 add = {
+						value = productivity_state_var
+						clamp = { min = 100 max = 100000 }
+					} equals = 0 } }
+					add = -1
+					multiply = 0.5 
+					add = 1
+					clamp = { min = 0 max = 2 } 
+				}
+				multiply = {
+					value = 1
+					add = modifier@state_productivity_growth_modifier
+				}
+			}
+			else = {
+				multiply = productivity_state_var
+				divide = { value = 0 add = {
+					value = global.average_world_productivity
+					clamp = { min = 100 max = 10000 }
+				} add = { value = 0 add = {
+					value = global.average_world_productivity
+					clamp = { min = 100 max = 10000 }
+				} equals = 0 } }
+			}
+		}
+	}
+}
+
+productivity_growth_country_display_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = { modifier = productivity_and_employment_modifier }
+			}
+		}
+		add_dynamic_modifier = { modifier = productivity_and_employment_modifier }
+	}
+	set_variable = {
+		productivity_growth_scaled = {
+			value = modifier@productivity_growth_modifier
+			multiply = 0.5
+			multiply = {
+				value = 1
+				add = modifier@country_productivity_growth_modifier
+				clamp = { min = 0 max = 100 } 
+			}
+		}
+	}
+}
+
+productivity_growth_effect = {
+	productivity_growth_country_display_effect = yes
+
+	
+	every_controlled_state = {
+		productivity_growth_controlled_display_effect = yes
+		add_to_variable = { productivity_state_var = state_productivity_growth_scaled }
+		clamp_variable = { var = productivity_state_var min = 10 max = 100000 } 
+	}
+	update_employment_productivity_output_dynamic_modifier = yes
+
+	
+	add_to_variable = {
+		var = global.cumulative_world_productivity
+		value = {
+			value = overall_productivity
+			multiply = 0.001
+			multiply = population_total_m
+		}
+	}
+	add_to_variable = { global.world_population = population_total_m }
+}
+
+update_employment_productivity_output_dynamic_modifier = {
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	if = {
+		limit = {
+			OR = {
+				NOT = { check_variable = { overall_productivity = last_productivity_check } }
+				NOT = { check_variable = { industrial_complex_total = last_industrial_complex_total } }
+			}
+		}
+
+		set_variable = { last_productivity_check = overall_productivity }
+		set_variable = { last_industrial_complex_total = industrial_complex_total }
+
+		
+		if = {
+			limit = { num_of_civilian_factories > 0 }
+			set_variable = {
+				construction_speed_output_var = {
+					value = overall_productivity
+					divide = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } add = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } equals = 0 } }
+					multiply = {
+						value = industrial_complex_total
+						multiply = civilian_factories_manpower_fulfillment
+						add = {
+							value = num_of_civilian_factories
+							subtract = industrial_complex_total
+						}
+						divide = { value = num_of_civilian_factories add = { value = num_of_civilian_factories equals = 0 } }
+					}
+					add = -1
+					multiply = {
+						value = modifier@production_speed_buildings_factor
+						subtract = construction_speed_output_var
+						add = 1
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { construction_speed_output_var = 0 }
+		}
+
+		if = {
+			limit = { num_of_military_factories > 0 }
+			
+			set_variable = {
+				military_factories_output_var = {
+					value = overall_productivity
+					divide = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } add = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } equals = 0 } }
+					multiply = {
+						value = military_factory_total
+						multiply = military_factories_manpower_fulfillment
+						add = {
+							value = num_of_military_factories
+							subtract = military_factory_total
+						}
+						divide = { value = num_of_military_factories add = { value = num_of_military_factories equals = 0 } }
+					}
+					add = -1
+					multiply = {
+						value = modifier@industrial_capacity_factory
+						subtract = military_factories_output_var
+						add = 1
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { military_factories_output_var = 0 }
+		}
+
+		if = {
+			limit = { num_of_naval_factories > 0 }
+			
+			set_variable = {
+				dockyards_output_var = {
+					value = overall_productivity
+					divide = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } add = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } equals = 0 } }
+					multiply = {
+						value = naval_factory_total
+						multiply = naval_factories_manpower_fulfillment
+						add = {
+							value = num_of_naval_factories
+							subtract = naval_factory_total
+						}
+						divide = { value = num_of_naval_factories add = { value = num_of_naval_factories equals = 0 } }
+					}
+					add = -1
+					multiply = {
+						value = modifier@industrial_capacity_dockyard
+						subtract = dockyards_output_var
+						add = 1
+					}
+				}
+			}
+		}
+		else = {
+			set_variable = { dockyards_output_var = 0 }
+		}
+
+		
+		set_variable = {
+			agriculture_district_output_var = {
+				value = overall_productivity
+				divide = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } add = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } equals = 0 } }
+				add = -1
+				multiply = {
+					value = modifier@production_speed_agriculture_district_factor
+					subtract = agriculture_district_output_var
+					add = -2
+				}
+			}
+		}
+
+
+		
+		if = { limit = { has_country_flag = disabled_economic_system }
+			set_variable = { military_factories_output_var = 0 }
+			set_variable = { agriculture_district_output_var = 0 }
+			set_variable = { dockyards_output_var = 0 }
+		}
+		set_variable = {
+			productivity_tax_effect_display = {
+				value = overall_productivity
+				divide = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } add = { value = 0 add = { value = global.productivity_center clamp = { min = 1000 max = 100000000 } } equals = 0 } }
+				add = -1
+			}
+		}
+	}
+}

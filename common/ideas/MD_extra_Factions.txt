@@ -1,0 +1,120 @@
+# Ідеї MD, на які посилається економіка (з ideas/Factions.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CSTO_member = {
+			picture = CSTO_member
+			allowed_civil_war = { has_government = communism }
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea CSTO_member"
+				if = {
+					limit = { NOT = { is_in_array = { global.CSTO_member = THIS } } }
+					add_to_array = { global.CSTO_member = THIS }
+				}
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea CSTO_member"
+				if = {
+					limit = { is_in_array = { global.CSTO_member = THIS } }
+					remove_from_array = { global.CSTO_member = THIS }
+				}
+			}
+
+			cancel = {
+				OR = {
+					
+					RUS = { is_subject = yes }
+					
+					AND = {
+						NOT = { is_in_faction_with = RUS }
+						NOT = { is_subject_of = RUS }
+					}
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = CSTO_member_tooltip
+			}
+		}
+		NATO_member = {
+			picture = NATO_member
+			allowed_civil_war = { has_government = liberal_democracy }
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea NATO_member"
+				if = {
+					limit = { NOT = { is_in_array = { global.nato_members = THIS } } }
+					add_to_array = { global.nato_members = THIS }
+				}
+				update_nato_dirty_variable = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea NATO_member"
+				if = {
+					limit = { is_in_array = { global.nato_members = THIS } }
+					remove_from_array = { global.nato_members = THIS }
+				}
+				update_nato_dirty_variable = yes
+			}
+
+			cancel = {
+				OR = {
+					is_in_faction = no
+					is_subject = yes 
+				}
+			}
+
+			modifier = {
+				custom_modifier_tooltip = NATO_member_tooltip
+				liberal_democracy_drift = 0.02
+				defensive_war_stability_factor = 0.03
+				war_support_factor = 0.02
+			}
+		}
+		idea_gcc_member_state = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea idea_gcc_member_state"
+				if = {
+					limit = { NOT = { is_in_array = { global.gcc_member_state = THIS } } }
+					add_to_array = { global.gcc_member_state = THIS }
+				}
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea idea_gcc_member_state"
+				if = {
+					limit = { is_in_array = { global.gcc_member_state = THIS } }
+					remove_from_array = { global.gcc_member_state = THIS }
+				}
+			}
+
+			picture = gcc_member
+
+			allowed_civil_war = { no_jihadist_government = yes }
+			cancel = { jihadist_government = yes }
+
+			modifier = {
+				political_power_factor = 0.10
+				trade_opinion_factor = 0.10
+				local_resources_oil_factor = 0.10
+				local_resources_aluminium_factor = 0.10
+				local_resources_rubber_factor = 0.10
+				local_resources_tungsten_factor = 0.10
+				local_resources_steel_factor = 0.10
+				local_resources_chromium_factor = 0.10
+				ai_get_ally_desire_factor = -1000
+				custom_modifier_tooltip = idea_gcc_member_state_TT
+			}
+		}
+		muslim_brotherhood_faction_member = {
+
+			picture = ummah_focus 
+
+			modifier = {
+				autoritarian_democracy_drift = 0.10
+				fascism_drift = 0.05
+				custom_modifier_tooltip = muslim_brotherhood_faction_member_tt
+				custom_modifier_tooltip = muslim_brotherhood_faction_member_tt2
+				education_cost_multiplier_modifier = -0.05
+				social_cost_multiplier_modifier = -0.05
+			}
+		}
+	}
+}

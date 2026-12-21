@@ -1,0 +1,13 @@
+# «Слуга народу»: такти власної економіки (common/scripted_effects/SN_economy.txt). Згенеровано economy_gen.py.
+on_actions = {
+	on_weekly_UKR = {
+		effect = {
+			if = { limit = { has_variable = sn_ppu0 } sn_economy_weekly = yes }
+		}
+	}
+	on_monthly_UKR = {
+		effect = {
+			if = { limit = { has_variable = sn_ppu0 } sn_economy_monthly = yes }
+		}
+	}
+}

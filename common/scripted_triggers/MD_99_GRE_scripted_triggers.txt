@@ -1,0 +1,6 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_GRE_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+GRE_has_creditors = {
+	check_variable = { GRE_creditors^num > 0 }
+}

@@ -1,0 +1,9 @@
+# Як у TNO: трек суперівенту зареєстрований у станції з шансом 0 — гра його знає, але не ставить випадково.
+music_station = "sn_superevents"
+
+music = {
+	song = "sn_ya_lyublyu"
+	chance = {
+		modifier = { factor = 0 }
+	}
+}

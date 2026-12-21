@@ -1,0 +1,55 @@
+# Ідеї MD, на які посилається економіка (з ideas/czech_republic.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CZE_HUN_manipulating_our_commerce = {
+			picture = christian_idea
+
+			modifier = {
+				stability_factor = -0.2
+				consumer_goods_factor = 0.1
+				custom_modifier_tooltip = CZE_HUN_manipulating_our_commerce_tt
+			}
+		}
+		CZE_HUN_receive_additional_income_from_hungary_1 = {
+			picture = christian_idea
+
+			modifier = {
+				custom_modifier_tooltip = CZE_HUN_receive_additional_income_from_hungary_1_tt
+			}
+		}
+		CZE_HUN_receive_additional_income_from_hungary_2 = {
+			picture = christian_idea
+			name = CZE_HUN_receive_additional_income_from_hungary_1
+
+			modifier = {
+				custom_modifier_tooltip = CZE_HUN_receive_additional_income_from_hungary_2_tt
+			}
+		}
+		CZE_HUN_receive_additional_income_from_hungary_3 = {
+			picture = christian_idea
+			name = CZE_HUN_receive_additional_income_from_hungary_1
+
+			modifier = {
+				custom_modifier_tooltip = CZE_HUN_receive_additional_income_from_hungary_3_tt
+			}
+		}
+		CZE_HUN_receive_additional_income_from_hungary_5 = {
+			picture = christian_idea
+			name = CZE_HUN_receive_additional_income_from_hungary_1
+
+			modifier = {
+				custom_modifier_tooltip = CZE_HUN_receive_additional_income_from_hungary_5_tt
+			}
+		}
+		CZE_foreign_monarchy_intromision = {
+			picture = foreign_capital
+
+			modifier = {
+				nationalism_drift = 0.035
+				political_power_gain = -0.1
+				custom_modifier_tooltip = additional_expense_CZE_monarchy_intromision_TT
+			}
+
+		}
+	}
+}

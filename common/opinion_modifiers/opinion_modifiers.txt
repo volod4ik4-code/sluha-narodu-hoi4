@@ -1,0 +1,37 @@
+opinion_modifiers = {
+
+	drove_out_the_russians = {
+		value = -50
+	}
+
+	opinion_15 = {
+		value = 15
+	}
+
+	opinion_anti_15 = {
+		value = -15
+	}
+
+	threat_of_war = {
+		value = -90
+		months = 12
+	}
+
+	opinion_50 = {
+		value = 50
+	}
+
+	kharkiv_pact = {
+		value = 30
+	}
+
+	kharkov_accords = {
+		value = 30
+	}
+	green_people = {
+		value = -30
+	}
+	invasion_crimea = {
+		value = -90
+	}
+}

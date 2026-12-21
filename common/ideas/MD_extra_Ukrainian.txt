@@ -1,0 +1,44 @@
+# Ідеї MD, на які посилається економіка (з ideas/Ukrainian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		UKR_russian_gas = {
+			picture = ukrainian_gas_dependence_sov
+			cancel = {
+				OR = {
+					NOT = { country_exists = RUS }
+					has_war_with = RUS
+				}
+			}
+			modifier = {
+				country_resource_oil = 12
+				custom_modifier_tooltip = UKR_gas_tt
+			}
+		}
+		UKR_russian_gas_cheap = {
+			picture = ukrainian_gas_dependence_sov
+			cancel = {
+				OR = {
+					NOT = { country_exists = RUS }
+					has_war_with = RUS
+				}
+			}
+			modifier = {
+				country_resource_oil = 12
+				custom_modifier_tooltip = UKR_gas_cheap_tt
+			}
+		}
+		UKR_russian_gas_cheaper = {
+			picture = ukrainian_gas_dependence_sov
+			cancel = {
+				OR = {
+					NOT = { country_exists = RUS }
+					has_war_with = RUS
+				}
+			}
+			modifier = {
+				country_resource_oil = 16
+				custom_modifier_tooltip = UKR_gas_cheaper_tt
+			}
+		}
+	}
+}

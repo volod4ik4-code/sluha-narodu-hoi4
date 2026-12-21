@@ -1,0 +1,60 @@
+guiTypes = {
+	# Суперівент «Голобородько — президент» у стилі суперівентів DF (рамка з їхнього малюнка, кнопка — їхній спрайт).
+	containerWindowType = {
+		name = "sn_superevent_window"
+		position = { x = 0 y = 0 }
+		size = { width = 605 height = 615 }
+		orientation = center
+		origo = center
+		moveable = yes
+		fade_time = 150
+		fade_type = linear
+		clipping = no
+
+		iconType = {
+			name = "sn_superevent_picture"
+			spriteType = "GFX_SN_superevent_holoborodko"
+			position = { x = 1 y = 40 }
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "sn_superevent_title"
+			position = { x = 0 y = 80 }
+			font = "hoi_30header"
+			format = centre
+			text = "SN_SUPEREVENT_TITLE"
+			maxWidth = 605
+			maxHeight = 30
+			fixedsize = yes
+		}
+		instantTextboxType = {
+			name = "sn_superevent_quote"
+			position = { x = 22 y = 356 }
+			font = "hoi_18mbs"
+			format = left
+			text = "SN_SUPEREVENT_QUOTE"
+			maxWidth = 212
+			maxHeight = 128
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "sn_superevent_close_button"
+			spriteType = "GFX_Super_Event_button"
+			position = { x = 140 y = 496 }
+			Orientation = "UPPER_LEFT"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+		}
+		instantTextboxType = {
+			name = "sn_superevent_button_text"
+			position = { x = 51 y = 503 }
+			font = "hoi_20b"
+			format = centre
+			text = "SN_SUPEREVENT_BUTTON"
+			maxWidth = 500
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

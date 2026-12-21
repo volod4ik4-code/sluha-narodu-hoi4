@@ -1,0 +1,12 @@
+﻿l_russian:
+ FE_DIFFICULTY_CUSTOM_BTN:0 "Розширені налаштування"
+ FE_DIFFICULTY_VERY_EASY:0 "Волонтер"
+ FE_DIFFICULTY_VERY_EASY_TOOLTIP:0 "§L«Кожна велика справа починається з малого. Сміливість — у першій спробі»§!"
+ FE_DIFFICULTY_EASY:0 "Новобранець"
+ FE_DIFFICULTY_EASY_TOOLTIP:0 "§L«Ви тільки вступаєте до лав захисників, але вже зробили перший крок до перемоги»§!"
+ FE_DIFFICULTY_NORMAL:0 "Солдат"
+ FE_DIFFICULTY_NORMAL_TOOLTIP:0 "§L«Війна не прощає слабкості. Лише стійкість і вміння діяти в бою приносять перемогу»§!"
+ FE_DIFFICULTY_HARD:0 "Командир"
+ FE_DIFFICULTY_HARD_TOOLTIP:0 "§L«Рішення командира визначають долю багатьох. Кожен наказ важить більше за будь-яку зброю»§!"
+ FE_DIFFICULTY_VERY_HARD:0 "Кіборг"
+ FE_DIFFICULTY_VERY_HARD_TOOLTIP:0 "§L«Ви стали легендою на полі бою. Кров, піт і безмежна рішучість — ваша ціна перемоги»§!"

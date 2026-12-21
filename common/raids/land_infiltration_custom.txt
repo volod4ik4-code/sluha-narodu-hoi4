@@ -1,0 +1,22 @@
+types = {
+
+
+
+	#PREPARATION FOR BORDER RAIDS to help out in the Border Wars
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

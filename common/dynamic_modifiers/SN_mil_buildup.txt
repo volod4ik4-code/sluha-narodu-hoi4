@@ -1,0 +1,6 @@
+# «Слуга народу»: початковий бонус будівництва військових заводів (+50% при 10 -> 0% при 25).
+sn_mil_buildup_spirit = {
+	icon = GFX_idea_defense_industry
+	remove_trigger = { num_of_military_factories > 24 }
+	production_speed_arms_factory_factor = sn_mil_build_bonus
+}

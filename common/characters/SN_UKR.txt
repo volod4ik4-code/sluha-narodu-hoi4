@@ -1,0 +1,258 @@
+characters = {
+	SN_sergiy_pavlovych = {
+		name = SN_sergiy_pavlovych
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_sergiy_pavlovych"
+			}
+		}
+		country_leader = {
+			desc = "SN_sergiy_pavlovych_desc"
+			ideology = conservatism
+			traits = { df_oligarch }
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_vasyl_holoborodko = {
+		name = SN_vasyl_holoborodko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_vasyl_holoborodko"
+			}
+		}
+		country_leader = {
+			desc = "SN_vasyl_holoborodko_desc"
+			ideology = liberalism
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	# Уряд Голобородька з серіалу (посади — за uk.wikipedia, «Слуга народу (телесеріал)», розділ «Актори»)
+	SN_yuriy_chuiko = {
+		name = SN_yuriy_chuiko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_chuiko"
+				small = "GFX_portrait_SN_chuiko_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_prime_minister
+			idea_token = SN_yuriy_chuiko
+			cost = 150
+			traits = { sn_trait_corrupt_premier }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SN_sergiy_mukhin = {
+		name = SN_sergiy_mukhin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_mukhin"
+				small = "GFX_portrait_SN_mukhin_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_foreign_minister
+			idea_token = SN_sergiy_mukhin
+			cost = 150
+			traits = { sn_trait_foreign_minister }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SN_olga_mishchenko = {
+		name = SN_olga_mishchenko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_mishchenko"
+				small = "GFX_portrait_SN_mishchenko_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_nbu_head
+			idea_token = SN_olga_mishchenko
+			cost = 150
+			traits = { sn_trait_nbu_head }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SN_mykhailo_sanin = {
+		name = SN_mykhailo_sanin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_sanin"
+				small = "GFX_portrait_SN_sanin_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_fiscal_head # голова Фіскальної служби (користувач)
+			idea_token = SN_mykhailo_sanin
+			cost = 150
+			traits = { sn_trait_fiscal_head }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SN_mikael_tasunian = {
+		name = SN_mikael_tasunian
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_tasunian"
+				small = "GFX_portrait_SN_tasunian_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_sbu_head
+			idea_token = SN_mikael_tasunian
+			cost = 150
+			traits = { sn_trait_sbu_head }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	SN_ivan_skoryk = {
+		name = SN_ivan_skoryk
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_skoryk"
+				small = "GFX_portrait_SN_skoryk_small"
+			}
+			army = {
+				large = "GFX_portrait_SN_skoryk"
+				small = "GFX_portrait_SN_skoryk_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_defence_minister
+			idea_token = SN_ivan_skoryk
+			cost = 150
+			traits = { sn_trait_defence_minister }
+			ai_will_do = { factor = 1 }
+		}
+		field_marshal = { # міністр оборони й єдиний фельдмаршал України: група до 10 армій (FIELD_MARSHAL_ARMIES_CAP = 10 у common/defines/zz_sn_defines.lua)
+			traits = { organizer logistics_wizard offensive_doctrine defensive_doctrine inspirational_leader thorough_planner }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	SN_nina_tretiak = { # голова СБУ в 1-му сезоні, колишня вчителька Голобородька (ru.wikipedia)
+		name = SN_nina_tretiak
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SN_tretiak"
+				small = "GFX_portrait_SN_tretiak_small"
+			}
+		}
+		advisor = {
+			slot = sn_slot_sbu_head
+			idea_token = SN_nina_tretiak
+			cost = 150
+			traits = { sn_trait_sbu_head }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	# Лідери партій із серіалу; портретів поки нема (потрібні кадри)
+	SN_vitaliy_romanchenko = { # голова фракції «Добробут», людина Ройзмана (у 3-му сезоні глава Уманської автономної республіки) — ru.wikipedia
+		name = SN_vitaliy_romanchenko
+		country_leader = {
+			ideology = autoritarian_democracy
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_sergiy_karasiuk = { # лідер фракції «Визволителі», у 3-му сезоні генсек СРСР (Союзу Свободних Самодостатніх Республік) — ru.wikipedia, «В ролях»
+		name = SN_sergiy_karasiuk
+		country_leader = {
+			ideology = communism
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_yaroslav_khudobiak = { # спікер Верховної Ради, людина Немчука, прототип — Олег Тягнибок (ru.wikipedia)
+		name = SN_yaroslav_khudobiak
+		country_leader = {
+			ideology = nationalism
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_zhanna_borysenko = { # депутатка, людина Маматова, у 3-му сезоні глава Слобожанщини, прототип — Юлія Тимошенко (ru.wikipedia)
+		name = SN_zhanna_borysenko
+		country_leader = {
+			ideology = social_democracy
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_boryslav_kostiuk = { # депутат «Добробуту», у 3-му сезоні лідер «Військово-національної дружини» й король Галицького королівства, прототип — Дмитро Ярош (ru.wikipedia)
+		name = SN_boryslav_kostiuk
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	SN_nazar_dobryvechir = { # мер, у 3-му сезоні гетьман Запоріжжя, прототип — Олег Ляшко (ru/uk.wikipedia)
+		name = SN_nazar_dobryvechir
+		country_leader = {
+			ideology = socialism
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	# Генерали 2015 року (рік зйомок 1-го сезону), яких нема в DF; посади — uk.wikipedia
+	SN_anatoliy_pushnyakov = { # командувач Сухопутних військ 06.05.2014—13.01.2016
+		name = SN_anatoliy_pushnyakov
+		portraits = {
+			army = {
+				large = "GFX_portrait_SN_gen_pushnyakov"
+			}
+		}
+		field_marshal = {
+			traits = {}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	SN_mykola_balan = { # в.о. командувача Національної гвардії до 30.12.2015, генерал-лейтенант
+		name = SN_mykola_balan
+		portraits = {
+			army = {
+				large = "GFX_portrait_SN_gen_balan"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	SN_serhiy_haiduk = { # командувач ВМС 03.2014—04.2016, віце-адмірал
+		name = SN_serhiy_haiduk
+		portraits = {
+			navy = {
+				large = "GFX_portrait_SN_gen_haiduk"
+			}
+		}
+		navy_leader = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 3
+			legacy_id = -1
+		}
+	}
+}

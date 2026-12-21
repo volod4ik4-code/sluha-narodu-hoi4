@@ -1,0 +1,553 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_focus_UKR_The_regime_is_under_threat"
+        texturefile = "gfx/interface/goals/UKR/UKR_The_regime_is_under_threat.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_hold_the_center_line"
+        texturefile = "gfx/interface/goals/UKR/UKR_hold_the_center_line.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_next_steps"
+        texturefile = "gfx/interface/goals/UKR/UKR_next_steps.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_cooperation_with_russia"
+        texturefile = "gfx/interface/goals/UKR/UKR_cooperation_with_russia.dds"
+    }
+	
+    spriteType = {
+        name = "GFX_focus_UKR_countering_international_pressure"
+        texturefile = "gfx/interface/goals/UKR/UKR_countering_international_pressure.png"
+    }	
+
+    spriteType = {
+        name = "GFX_focus_UKR_activation_of_security_forces"
+        texturefile = "gfx/interface/goals/UKR/UKR_activation_of_security_forces.png"
+    }	
+
+    spriteType = {
+        name = "GFX_focus_UKR_joint_flight_exercises_with_the_west"
+        texturefile = "gfx/interface/goals/UKR/UKR_joint_flight_exercises_with_the_west.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_marine_infantry_reform"
+        texturefile = "gfx/interface/goals/UKR/UKR_marine_infantry_reform.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_cast_aside_luxury"
+        texturefile = "gfx/interface/goals/UKR/UKR_cast_aside_luxury.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_unrest_in_the_east"
+        texturefile = "gfx/interface/goals/UKR/UKR_unrest_in_the_east.dds"
+    }
+	
+    spriteType = {
+        name = "GFX_focus_UKR_escaped_president"
+        texturefile = "gfx/interface/goals/UKR/UKR_escaped_president.dds"
+    }	
+
+    spriteType = {
+        name = "GFX_focus_UKR_liquidation_of_the_paper_army"
+        texturefile = "gfx/interface/goals/UKR/UKR_liquidation_of_the_paper_army.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_focus_UKR_receiving_russian_aid"
+        texturefile = "gfx/interface/goals/UKR/UKR_receiving_russian_aid.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_focus_UKR_arrest_yanukovich"
+        texturefile = "gfx/interface/goals/UKR/UKR_arrest_yanukovich.dds"
+    }	
+	
+	spriteType = {
+        name = "GFX_focus_UKR_legitimization_of_security_measures"
+        texturefile = "gfx/interface/goals/UKR/UKR_legitimization_of_security_measures.dds"
+    }
+	
+	spriteType = {
+        name = "GFX_focus_UKR_violent_suppression_of_protests"
+        texturefile = "gfx/interface/goals/UKR/UKR_violent_suppression_of_protests.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_government_in_anarchy"
+        texturefile = "gfx/interface/goals/UKR/UKR_government_in_anarchy.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_business_recovery_program"
+        texturefile = "gfx/interface/goals/UKR/UKR_business_recovery_program.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_release_political_prisoners_from_prisons"
+        texturefile = "gfx/interface/goals/UKR/UKR_release_political_prisoners_from_prisons.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_cooperation_with_russian_specialops"
+        texturefile = "gfx/interface/goals/UKR/UKR_cooperation_with_russian_specialops.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_unrest_in_crimea"
+        texturefile = "gfx/interface/goals/UKR/UKR_unrest_in_crimea.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_appeal_to_the_oligarchs"
+        texturefile = "gfx/interface/goals/UKR/UKR_appeal_to_the_oligarchs.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_form_national_guardia"
+        texturefile = "gfx/interface/goals/UKR/UKR_form_national_guardia.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_form_nabu"
+        texturefile = "gfx/interface/goals/UKR/UKR_form_nabu.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_army_review"
+        texturefile = "gfx/interface/goals/UKR/UKR_army_review.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_support_of_the_volunteer_battalion"
+        texturefile = "gfx/interface/goals/UKR/UKR_support_of_the_volunteer_battalion.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_highlighting_the_situation_in_the_media"
+        texturefile = "gfx/interface/goals/UKR/UKR_highlighting_the_situation_in_the_media.dds"
+    }   
+
+    spriteType = {
+        name = "GFX_focus_UKR_adoption_of_new_laws"
+        texturefile = "gfx/interface/goals/UKR/UKR_adoption_of_new_laws.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_preparation_for_elections"
+        texturefile = "gfx/interface/goals/UKR/UKR_preparation_for_elections.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_coalition_in_parilamient"
+        texturefile = "gfx/interface/goals/UKR/UKR_coalition_in_parilamient.dds"
+    }   
+
+    spriteType = {
+        name = "GFX_focus_UKR_start_of_ato"
+        texturefile = "gfx/interface/goals/UKR/UKR_start_of_ato.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_emergency_redeployment_of_troops"
+        texturefile = "gfx/interface/goals/UKR/UKR_emergency_redeployment_of_troops.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_decommissioning_of_stocks"
+        texturefile = "gfx/interface/goals/UKR/UKR_decommissioning_of_stocks.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_victory_over_separatism"
+        texturefile = "gfx/interface/goals/UKR/UKR_victory_over_separatism.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_volunteer_help"
+        texturefile = "gfx/interface/goals/UKR/UKR_volunteer_help.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_volunteer_battalions"
+        texturefile = "gfx/interface/goals/UKR/UKR_volunteer_battalions.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_volunteer_mvd_battalions"
+        texturefile = "gfx/interface/goals/UKR/UKR_volunteer_mvd_battalions.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_volunteer_azov_battalions"
+        texturefile = "gfx/interface/goals/UKR/UKR_volunteer_azov_battalions.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_prepare_defense"
+        texturefile = "gfx/interface/goals/UKR/UKR_prepare_defense.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_organization_of_defense"
+        texturefile = "gfx/interface/goals/UKR/UKR_organization_of_defense.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_launch_counterattacks"
+        texturefile = "gfx/interface/goals/UKR/UKR_launch_counterattacks.dds"
+    }  
+    
+    spriteType = {
+        name = "GFX_focus_UKR_general_stuff"
+        texturefile = "gfx/interface/goals/UKR/UKR_general_stuff.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_modernization_of_airfields"
+        texturefile = "gfx/interface/goals/UKR/UKR_modernization_of_airfields.png"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_police_reform"
+        texturefile = "gfx/interface/goals/UKR/UKR_police_reform.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_pick_up_weapons_from_warehouses"
+        texturefile = "gfx/interface/goals/UKR/UKR_pick_up_weapons_from_warehouses.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_leave_the_peninsula"
+        texturefile = "gfx/interface/goals/UKR/UKR_leave_the_peninsula.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_under_the_pretext_of_a_christmas_tree"
+        texturefile = "gfx/interface/goals/UKR/UKR_under_the_pretext_of_a_christmas_tree.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_ato_in_kiyv"
+        texturefile = "gfx/interface/goals/UKR/UKR_ato_in_kiyv.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_researching_for_compromise"
+        texturefile = "gfx/interface/goals/UKR/UKR_researching_for_compromise.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_creation_of_tro"
+        texturefile = "gfx/interface/goals/UKR/UKR_creation_of_tro.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_concessions_to_the_oligarchs"
+        texturefile = "gfx/interface/goals/UKR/UKR_concessions_to_the_oligarchs.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_humanitarion_help_to_people"
+        texturefile = "gfx/interface/goals/UKR/UKR_humanitarion_help_to_people.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_turn_to_the_west_for_help"
+        texturefile = "gfx/interface/goals/UKR/UKR_turn_to_the_west_for_help.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_organize_frontline"
+        texturefile = "gfx/interface/goals/UKR/UKR_organize_frontline.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_ban_russian_social_networks"
+        texturefile = "gfx/interface/goals/UKR/UKR_ban_russian_social_networks.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_army_language_faith"
+        texturefile = "gfx/interface/goals/UKR/UKR_army_language_faith.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_form_kordh"
+        texturefile = "gfx/interface/goals/UKR/UKR_form_kord.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_groysman_govenrement"
+        texturefile = "gfx/interface/goals/UKR/UKR_groysman_govenrement.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_anti_raider_law"
+        texturefile = "gfx/interface/goals/UKR/UKR_anti_raider_law.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_support_ukranian_language"
+        texturefile = "gfx/interface/goals/UKR/UKR_support_ukranian_language.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_healthcare_reform"
+        texturefile = "gfx/interface/goals/UKR/UKR_healthcare_reform.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_independent_church"
+        texturefile = "gfx/interface/goals/UKR/UKR_independent_church.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_reformation_of_tro_to_motoinfanry"
+        texturefile = "gfx/interface/goals/UKR/UKR_reformation_of_tro_to_motoinfanry.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_reserve_corp"
+        texturefile = "gfx/interface/goals/UKR/UKR_reserve_corp.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_hur_operations"
+        texturefile = "gfx/interface/goals/UKR/UKR_hur_operations.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_reforms_of_dshv"
+        texturefile = "gfx/interface/goals/UKR/UKR_reforms_of_dshv.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_tro_reforms"
+        texturefile = "gfx/interface/goals/UKR/UKR_tro_reforms.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_logistic_reforms"
+        texturefile = "gfx/interface/goals/UKR/UKR_logistic_reforms.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_sergeant_corp"
+        texturefile = "gfx/interface/goals/UKR/UKR_sergeant_corp.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_reliance_on_decentralized_command"
+        texturefile = "gfx/interface/goals/UKR/UKR_reliance_on_decentralized_command.dds"
+    }
+
+
+    spriteType = {
+        name = "GFX_focus_UKR_poroshenko_victory"
+        texturefile = "gfx/interface/goals/UKR/UKR_poroshenko_victory.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_afu_reforms"
+        texturefile = "gfx/interface/goals/UKR/UKR_afu_reforms.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_UKR_expand_of_sso_centers"
+        texturefile = "gfx/interface/goals/UKR/UKR_expand_of_sso_centers.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_decomunization_of_army"
+        texturefile = "gfx/interface/goals/UKR/UKR_decomunization_of_army.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_creation_of_sso"
+        texturefile = "gfx/interface/goals/UKR/UKR_creation_of_sso.dds"
+    }     
+
+    spriteType = {
+        name = "GFX_focus_UKR_partial_mobilization"
+        texturefile = "gfx/interface/goals/UKR/UKR_partial_mobilization.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_focus_UKR_ministry_of_information_policy_of_ukraine"
+        texturefile = "gfx/interface/goals/UKR/UKR_ministry_of_information_policy_of_ukraine.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_education_reform"
+        texturefile = "gfx/interface/goals/UKR/UKR_education_reform.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_take_tomos"
+        texturefile = "gfx/interface/goals/UKR/UKR_take_tomos.dds"
+    }    
+    
+    spriteType = {
+        name = "GFX_focus_UKR_sign_an_association_agreement_with_the_eu"
+        texturefile = "gfx/interface/goals/UKR/UKR_sign_an_association_agreement_with_the_eu.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_use_of_special_means"
+        texturefile = "gfx/interface/goals/UKR/UKR_use_of_special_means.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_return_to_the_2004_constitution"
+        texturefile = "gfx/interface/goals/UKR/UKR_return_to_the_2004_constitution.dds"
+    }     
+
+    spriteType = {
+        name = "GFX_focus_UKR_restoring_the_image_in_the_west"
+        texturefile = "gfx/interface/goals/UKR/UKR_restoring_the_image_in_the_west.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_liqudation_of_opposition"
+        texturefile = "gfx/interface/goals/UKR/UKR_liqudation_of_opposition.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_emergency_measures"
+        texturefile = "gfx/interface/goals/UKR/UKR_emergency_measures.dds"
+    }  
+    
+    spriteType = {
+        name = "GFX_focus_UKR_deligitization_of_opposition"
+        texturefile = "gfx/interface/goals/UKR/UKR_deligitization_of_opposition.dds"
+    }  
+    
+    
+    spriteType = {
+        name = "GFX_focus_UKR_negotiations_have_reached_an_impasse"
+        texturefile = "gfx/interface/goals/UKR/UKR_negotiations_have_reached_an_impasse.dds"
+    }  
+    
+    spriteType = {
+        name = "GFX_focus_UKR_deal_with_opposition"
+        texturefile = "gfx/interface/goals/UKR/UKR_deal_with_opposition.dds"
+    }  
+    
+    
+    spriteType = {
+        name = "GFX_focus_UKR_a_step_towards_the_protesters"
+        texturefile = "gfx/interface/goals/UKR/UKR_a_step_towards_the_protesters.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_appeal_to_russia_for_support"
+        texturefile = "gfx/interface/goals/UKR/UKR_appeal_to_russia_for_support.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_course_on_the_east"
+        texturefile = "gfx/interface/goals/UKR/UKR_course_on_the_east.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_expansion_of_police_powers"
+        texturefile = "gfx/interface/goals/UKR/UKR_expansion_of_police_powers.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_mobilization_of_titushek"
+        texturefile = "gfx/interface/goals/UKR/UKR_mobilization_of_titushek.dds"
+    }
+
+    spriteType = {
+        name = "GFX_focus_UKR_reform_of_berkut"
+        texturefile = "gfx/interface/goals/UKR/UKR_reform_of_berkut.dds"
+    }
+    
+    spriteType = {
+        name = "GFX_focus_UKR_expand_millitary_factories"
+        texturefile = "gfx/interface/goals/UKR/UKR_expand_millitary_factories.dds"
+    }   
+
+    spriteType = {
+        name = "GFX_focus_UKR_maidan_is_suppressed"
+        texturefile = "gfx/interface/goals/UKR/UKR_maidan_is_suppressed.dds"
+    }
+
+    #########################
+    ### KOLOMOYSKY DNEPR ####
+    #########################
+
+
+    spriteType = {
+        name = "GFX_focus_DRP_barricades"
+        texturefile = "gfx/interface/goals/DRP/DRP_barricades.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_expand_the_company_10000"
+        texturefile = "gfx/interface/goals/DRP/DRP_expand_the_company_10000.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_introduce_martial_law"
+        texturefile = "gfx/interface/goals/DRP/DRP_introduce_martial_law.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_mobilization_of_activists"
+        texturefile = "gfx/interface/goals/DRP/DRP_mobilization_of_activists.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_mobilization_of_mvd"
+        texturefile = "gfx/interface/goals/DRP/DRP_mobilization_of_mvd.png"
+    }    
+
+    spriteType = {
+        name = "GFX_focus_DRP_liberate_the_dnieper_from_the_separatists"
+        texturefile = "gfx/interface/goals/DRP/DRP_liberate_the_dnieper_from_the_separatists.png"
+    } 
+    
+    spriteType = {
+        name = "GFX_focus_DRP_future_of_dnieper"
+        texturefile = "gfx/interface/goals/DRP/DRP_future_of_dnieper.png"
+    } 
+    
+    
+    spriteType = {
+        name = "GFX_focus_DRP_forge_of_volunteer_battalions"
+        texturefile = "gfx/interface/goals/DRP/DRP_forge_of_volunteer_battalions.png"
+    }   
+
+    spriteType = {
+        name = "GFX_focus_DRP_radical_pragmatism"
+        texturefile = "gfx/interface/goals/DRP/DRP_radical_pragmatism.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_build_an_empire"
+        texturefile = "gfx/interface/goals/DRP/DRP_build_an_empire.png"
+    }  
+
+    spriteType = {
+        name = "GFX_focus_DRP_call_the_president"
+        texturefile = "gfx/interface/goals/DRP/DRP_call_the_president.png"
+    }
+
+    spriteType = {
+        name = "GFX_focus_DRP_invite_oligarhs"
+        texturefile = "gfx/interface/goals/DRP/DRP_invite_oligarhs.png"
+    }
+
+
+
+}

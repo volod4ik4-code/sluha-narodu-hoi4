@@ -1,0 +1,29 @@
+state = { 
+	id = 524 
+	name = "STATE_524" 
+	manpower = 254878 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.039 } # MD
+		
+		victory_points = { 2862 35 }
+		
+		buildings = {
+			dockyard = 1
+			internet_station = 1
+			offices = 1
+ 
+			infrastructure = 4 
+			1838 = { naval_base = 2 }
+			16403 = { naval_base = 3 }
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 1838 2862 16403 }
+}

@@ -1,0 +1,28 @@
+state = { 
+	id = 584 
+	name = "STATE_584" 
+	manpower = 161131 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = MOL 
+		set_variable = { productivity_state_var = 336.257 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.921 } # MD
+		
+		victory_points = { 3682 10 }
+		victory_points = { 4248 20 }
+		victory_points = { 7459 7 }
+		victory_points = { 16947 5 }
+		victory_points = { 16965 15 }
+		
+		buildings = {
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = MOL 
+		add_core_of = GAG 
+	}
+	provinces = { 1668 3682 3877 4177 4248 5357 7459 9181 16879 16909 16947 16965 }
+}

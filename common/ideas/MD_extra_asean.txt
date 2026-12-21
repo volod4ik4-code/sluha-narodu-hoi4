@@ -1,0 +1,31 @@
+# Ідеї MD, на які посилається економіка (з ideas/asean.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		ASEAN_Member = {
+			picture = ASEAN_Member
+			on_add = {
+				if = {
+					limit = { NOT = { is_in_array = { global.ASEAN_Member = THIS } } }
+					add_to_array = { global.ASEAN_Member = THIS }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { is_in_array = { global.ASEAN_Member = THIS } }
+					remove_from_array = { global.ASEAN_Member = THIS }
+				}
+			}
+			modifier = {
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.08
+				interest_rate_multiplier_modifier = -0.75
+				stability_factor = 0.05
+				war_support_factor = -0.05
+				trade_opinion_factor = 0.10
+				hidden_modifier = {
+					ai_get_ally_desire_factor = -1000
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,11 @@
+# Скопійовано з Millennium Dawn (scripted_effects/01_NATO_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+update_nato_dirty_variable = {
+	if = { limit = { check_variable = { global.NATO_dirty_update_var < 10000 } }
+		add_to_variable = { global.NATO_dirty_update_var = 1 }
+	}
+	else = {
+		set_variable = { global.NATO_dirty_update_var = 1 }
+	}
+}

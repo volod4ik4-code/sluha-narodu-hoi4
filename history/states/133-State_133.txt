@@ -1,0 +1,35 @@
+state = { 
+	id = 133 
+	name = "STATE_133" 
+	manpower = 4599793 
+	
+	state_category = slot_46 
+	buildings_max_level_factor = 1 
+	
+	resources = { 
+		steel = 45 
+		coal = 88 
+	} 
+	history = { 
+		owner = POL 
+		set_variable = { productivity_state_var = 666.217 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.708 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.214 } # MD
+		
+		buildings = {
+			arms_factory = 1
+			fossil_powerplant = 2
+			fuel_silo = 1
+			industrial_complex = 2
+			internet_station = 1
+			offices = 1
+			rail_terminal = 1
+			renewable_energy_infra = 1
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = POL 
+	}
+	provinces = { 599 3382 5372 10726 11009 }
+}

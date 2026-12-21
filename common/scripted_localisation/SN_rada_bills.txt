@@ -1,0 +1,88 @@
+# «Слуга народу»: назви законопроєктів і поточних законів MD. Згенеровано bills_gen.py.
+defined_text = {
+	name = sn_bill_name
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 1 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 1 } } } } localization_key = SN_BILL_NAME_1 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 11 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 11 } } } } localization_key = SN_BILL_NAME_CUT_1 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 2 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 2 } } } } localization_key = SN_BILL_NAME_2 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 12 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 12 } } } } localization_key = SN_BILL_NAME_CUT_2 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 3 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 3 } } } } localization_key = SN_BILL_NAME_3 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 13 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 13 } } } } localization_key = SN_BILL_NAME_CUT_3 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 4 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 4 } } } } localization_key = SN_BILL_NAME_4 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 14 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 14 } } } } localization_key = SN_BILL_NAME_CUT_4 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 5 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 5 } } } } localization_key = SN_BILL_NAME_5 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 15 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 15 } } } } localization_key = SN_BILL_NAME_CUT_5 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 6 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 6 } } } } localization_key = SN_BILL_NAME_6 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 16 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 16 } } } } localization_key = SN_BILL_NAME_CUT_6 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 7 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 7 } } } } localization_key = SN_BILL_NAME_7 }
+	text = { trigger = { OR = { check_variable = { sn_bill_cat = 17 } AND = { check_variable = { sn_bill_cat = 0 } check_variable = { sn_bill_last = 17 } } } } localization_key = SN_BILL_NAME_CUT_7 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_mil_name
+	text = { trigger = { has_idea = defence_00 } localization_key = defence_00 }
+	text = { trigger = { has_idea = defence_01 } localization_key = defence_01 }
+	text = { trigger = { has_idea = defence_02 } localization_key = defence_02 }
+	text = { trigger = { has_idea = defence_03 } localization_key = defence_03 }
+	text = { trigger = { has_idea = defence_04 } localization_key = defence_04 }
+	text = { trigger = { has_idea = defence_05 } localization_key = defence_05 }
+	text = { trigger = { has_idea = defence_06 } localization_key = defence_06 }
+	text = { trigger = { has_idea = defence_07 } localization_key = defence_07 }
+	text = { trigger = { has_idea = defence_08 } localization_key = defence_08 }
+	text = { trigger = { has_idea = defence_09 } localization_key = defence_09 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_bur_name
+	text = { trigger = { has_idea = bureau_01 } localization_key = bureau_01 }
+	text = { trigger = { has_idea = bureau_02 } localization_key = bureau_02 }
+	text = { trigger = { has_idea = bureau_03 } localization_key = bureau_03 }
+	text = { trigger = { has_idea = bureau_04 } localization_key = bureau_04 }
+	text = { trigger = { has_idea = bureau_05 } localization_key = bureau_05 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_edu_name
+	text = { trigger = { has_idea = edu_01 } localization_key = edu_01 }
+	text = { trigger = { has_idea = edu_02 } localization_key = edu_02 }
+	text = { trigger = { has_idea = edu_03 } localization_key = edu_03 }
+	text = { trigger = { has_idea = edu_04 } localization_key = edu_04 }
+	text = { trigger = { has_idea = edu_05 } localization_key = edu_05 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_health_name
+	text = { trigger = { has_idea = health_01 } localization_key = health_01 }
+	text = { trigger = { has_idea = health_02 } localization_key = health_02 }
+	text = { trigger = { has_idea = health_03 } localization_key = health_03 }
+	text = { trigger = { has_idea = health_04 } localization_key = health_04 }
+	text = { trigger = { has_idea = health_05 } localization_key = health_05 }
+	text = { trigger = { has_idea = health_06 } localization_key = health_06 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_soc_name
+	text = { trigger = { has_idea = social_01 } localization_key = social_01 }
+	text = { trigger = { has_idea = social_02 } localization_key = social_02 }
+	text = { trigger = { has_idea = social_03 } localization_key = social_03 }
+	text = { trigger = { has_idea = social_04 } localization_key = social_04 }
+	text = { trigger = { has_idea = social_05 } localization_key = social_05 }
+	text = { trigger = { has_idea = social_06 } localization_key = social_06 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_pol_name
+	text = { trigger = { has_idea = police_01 } localization_key = police_01 }
+	text = { trigger = { has_idea = police_02 } localization_key = police_02 }
+	text = { trigger = { has_idea = police_03 } localization_key = police_03 }
+	text = { trigger = { has_idea = police_04 } localization_key = police_04 }
+	text = { trigger = { has_idea = police_05 } localization_key = police_05 }
+	text = { localization_key = SN_BILL_NAME_0 }
+}
+defined_text = {
+	name = sn_md_lvl_hpriv_name
+	text = { trigger = { has_idea = fully_privatized_healthcare } localization_key = fully_privatized_healthcare }
+	text = { trigger = { has_idea = partially_privatized_healthcare } localization_key = partially_privatized_healthcare }
+	text = { trigger = { has_idea = partially_nationalized_healthcare } localization_key = partially_nationalized_healthcare }
+	text = { trigger = { has_idea = fully_nationalized_healthcare } localization_key = fully_nationalized_healthcare }
+	text = { localization_key = SN_BILL_NAME_0 }
+}

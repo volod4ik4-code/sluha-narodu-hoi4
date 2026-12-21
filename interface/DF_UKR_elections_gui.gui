@@ -1,0 +1,685 @@
+guiTypes = {
+	containerWindowType = {
+		name = "UKR_elections_gui"
+		size = { width = 142 height = 220 }
+		position = { x = 0 y = 0 }
+
+		
+		iconType = {
+		    name = "UKR_elections_background"
+			spriteType = "GFX_ukraine_background_elections"
+			position = { x = -4 y = -18 }
+		}
+	   
+		buttonType = {
+			name = "UKR_elections_button"
+			spriteType = "GFX_ukraine_elections_btn"
+			position = { x = 127 y = 20 }
+			shortcut = "shift+b"
+			buttonText = ""
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "[CAT_OPENING]"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+    }
+
+	containerWindowType = {
+		name = "UKR_elections_map"
+		position = { x = 0 y = -10 }
+		size = { width = 1378 height = 695 }
+		orientation = center
+		origo = center
+		fade_time = 100
+		moveable = no
+		fade_type = linear
+		click_to_front = no
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_ukraine_elections_big_background"
+			position = { x = 27 y = 27 }
+		}
+
+		iconType = {
+            name = "separatism_gui_background"
+            position = { x = 882 y = 101 }
+            quadTextureSprite = "GFX_separatismgui_bgempty"
+        }
+		
+		buttonType = {
+			name = "close_map_button"
+			position = { x = 1366 y = 34 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+			shortcut = "ESCAPE"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_stamina_elections_text"
+			maxWidth = 450
+			position = { x = 926 y = 248 }
+			font = "hoi_36header"
+			text = "UKR_stamina_elections_text"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_voter_turnout_elections_text"
+			maxWidth = 450
+			position = { x = 926 y = 288 }
+			font = "hoi_36header"
+			text = "UKR_voter_turnout_elections_text"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_favourite_candidate_elections_text"
+			maxWidth = 450
+			position = { x = 926 y = 178 }
+			font = "hoi_36header"
+			text = "UKR_favourite_candidate_elections"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_election_population_text"
+			maxWidth = 420
+			maxHeight = 155
+			position = { x = 926 y = 338 }
+			font = "hoi_24header"
+			text = "UKR_election_population_text"
+			scrollbarType = standardtext_slider
+		}	
+		
+		instantTextBoxType = {
+			name = "UKR_local_population_text"
+			maxWidth = 450
+			position = { x = 926 y = 492 }
+			font = "hoi_24header"
+			text = "UKR_local_population_text"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_separatismgui_region_name"
+			maxWidth = 300
+			position = { x = 986 y = 78 }
+			font = "hoi_36header"
+			text = "[get_region_name_separatism]"
+		}
+
+		buttonType = {
+			name = "elections_increase_button"
+			position = { x = 1015 y = 642 }
+			quadTextureSprite = "GFX_separatism_increase_button"
+			clicksound = click_close
+			font = "hoi_36header"			
+			text = "elections_increase_button_text"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_separatismgui_name"
+			text = "UKR_elections_gui_text"
+			font = "hoi_36header"
+			maxWidth = 270
+			position = { x = 584 y = 35 }
+		}
+
+
+        #######################################
+		######### ELECTIONS REIGONS ###########
+		#######################################
+
+		iconType = {
+			name = "elections_luck_icon"
+			position = { x = 500 y = 531 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_lvov_icon"
+			position = { x = 92 y = 256 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_ivano_frankivsk_icon"
+			position = { x = 129 y = 330 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_ternopl_icon"
+			position = { x = 178 y = 282 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_rivne_icon"
+			position = { x = 195 y = 169 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_khmelnitsky_icon"
+			position = { x = 239 y = 262 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_chernovtsy_icon"
+			position = { x = 185 y = 382 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_zhitomir_icon"
+			position = { x = 283 y = 187 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_vinitsya_icon"
+			position = { x = 290 y = 307 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_odessa_icon"
+			position = { x = 325 y = 413 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}		
+
+		iconType = {
+			name = "elections_nikolayev_icon"
+			position = { x = 409 y = 413 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_kirovgrad_icon"
+			position = { x = 389 y = 352 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_cherkasi_icon"
+			position = { x = 386 y = 284 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_kiyv_icon"
+			position = { x = 369 y = 197 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}		
+
+		iconType = {
+			name = "elections_chernigiv_icon"
+			position = { x = 421 y = 140 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_sumy_icon"
+			position = { x = 525 y = 140  }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_kherson_icon"
+			position = { x = 463 y = 452 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_dnepropetrovsk_icon"
+			position = { x = 525 y = 352 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		} 
+
+		iconType = {
+			name = "elections_zaporzhie_icon"
+			position = { x = 572 y = 418 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}	
+		
+		iconType = {
+			name = "elections_donetsk_icon"
+			position = { x = 674 y = 344 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_lugansk_icon"
+			position = { x = 729 y = 293 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_kharkov_icon"
+			position = { x = 604 y = 269 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_poltava_icon"
+			position = { x = 487 y = 263 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_zakarpatie_icon"
+			position = { x = 71 y = 357 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "elections_volyn_icon"
+			position = { x = 132 y = 168 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+		## GLOW ICONS ##
+				
+		iconType = {
+			name = "donetsk_icon"
+			position = { x = 670 y = 344 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "luhansk_icon"
+			position = { x = 724 y = 288 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "odessa_icon"
+			position = { x = 320 y = 408 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "kharkov_icon"
+			position = { x = 600 y = 265 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "crimea_icon"
+			position = { x = 500 y = 531 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+        iconType = {
+	        name = "mykolaiv_icon"
+			position = { x = 405 y = 409 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "kherson_icon"
+			position = { x = 458 y = 447 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "zaporizhzhia_icon"
+			position = { x = 569 y = 414 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "dnipro_icon"
+			position = { x = 522 y = 348 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "poltava_icon"
+			position = { x = 485 y = 260 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "sumy_icon"
+			position = { x = 520 y = 137 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "chernihiv_icon"
+			position = { x = 418 y = 136 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "kyiv_icon"
+			position = { x = 365 y = 192 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "zhytomyr_icon"
+			position = { x = 279 y = 184 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "rivnenska_icon"
+			position = { x = 192 y = 165 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "volyn_icon"
+			position = { x = 129 y = 164 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "lviv_icon"
+			position = { x = 88 y = 253 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "ternopil_icon"
+			position = { x = 175 y = 278 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "ivanofrankivsk_icon"
+			position = { x = 126 y = 326 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "chernivtsi_icon"
+			position = { x = 181 y = 379 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "khmelnytskyi_icon"
+			position = { x = 234 y = 259 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "vinnytsia_icon"
+			position = { x = 286 y = 302 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "cherkasy_icon"
+			position = { x = 382 y = 281 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "kirovohrad_icon"
+			position = { x = 388 y = 347 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}
+
+		iconType = {
+			name = "zakarpattya_icon"
+			position = { x = 65 y = 352 }
+			quadTextureSprite = "GFX_placeholder_nothing"
+		}		
+		#################
+		
+		buttonType = {
+            name = "coat_cherkasy_button"
+            position = { x = 440 y = 320 }
+            quadTextureSprite = "GFX_ukraine_cherkasy_coat_of_arms"
+            clicksound = click_close
+        }
+		
+		buttonType = {
+            name = "coat_chernihiv_button"
+            position = { x = 460 y = 190 }
+            quadTextureSprite = "GFX_ukraine_chernihiv_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_chernivtsi_button"
+            position = { x = 210 y = 381 }
+            quadTextureSprite = "GFX_ukraine_chernivtsi_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_dnipro_button"
+            position = { x = 577 y = 369 }
+            quadTextureSprite = "GFX_ukraine_dnipro_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_donetsk_button"
+            position = { x = 699 y = 400 }
+            quadTextureSprite = "GFX_ukraine_donetsk_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_ivanofrankivsk_button"
+            position = { x = 155 y = 361 }
+            quadTextureSprite = "GFX_ukraine_ivanofrankivsk_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_kharkiv_button"
+            position = { x = 653 y = 297 }
+            quadTextureSprite = "GFX_ukraine_kharkiv_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_kherson_button"
+            position = { x = 527 y = 478 }
+            quadTextureSprite = "GFX_ukraine_kherson_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }		
+		
+		buttonType = {
+            name = "coat_khmelnytskyi_button"
+            position = { x = 253 y = 305 }
+            quadTextureSprite = "GFX_ukraine_khmelnytskyi_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_krym_button"
+            position = { x = 552 y = 567 }
+            quadTextureSprite = "GFX_ukraine_krym_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_kyiv_button"
+            position = { x = 400 y = 253 }
+            quadTextureSprite = "GFX_ukraine_kyiv_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_kyrovohrad_button"
+            position = { x = 470 y = 372 }
+            quadTextureSprite = "GFX_ukraine_kyrovohrad_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_luhansk_button"
+            position = { x = 750 y = 348 }
+            quadTextureSprite = "GFX_ukraine_luhansk_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_lviv_button"
+            position = { x = 125 y = 290 }
+            quadTextureSprite = "GFX_ukraine_lviv_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_mykolaiv_button"
+            position = { x = 462 y = 444 }
+            quadTextureSprite = "GFX_ukraine_mykolaiv_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_odesa_button"
+            position = { x = 389 y = 474 }
+            quadTextureSprite = "GFX_ukraine_odesa_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_poltava_button"
+            position = { x = 543 y = 294 }
+            quadTextureSprite = "GFX_ukraine_poltava_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_sumy_button"
+            position = { x = 556 y = 204 }
+            quadTextureSprite = "GFX_ukraine_sumy_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_ternopil_button"
+            position = { x = 193 y = 315 }
+            quadTextureSprite = "GFX_ukraine_ternopil_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_vinnytsia_button"
+            position = { x = 323 y = 345 }
+            quadTextureSprite = "GFX_ukraine_vinnytsia_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_volyn_button"
+            position = { x = 168 y = 206 }
+            quadTextureSprite = "GFX_ukraine_volyn_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_zakarpattya_button"
+            position = { x = 103 y = 382 }
+            quadTextureSprite = "GFX_ukraine_zakarpattya_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_zaporizhzhia_button"
+            position = { x = 617 y = 447 }
+            quadTextureSprite = "GFX_ukraine_zaporizhzhia_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		
+		buttonType = {
+            name = "coat_zhytomyr_button"
+            position = { x = 311 y = 227 }
+            quadTextureSprite = "GFX_ukraine_zhytomyr_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+		buttonType = {
+            name = "coat_rivne_button"
+            position = { x = 237 y = 205 }
+            quadTextureSprite = "GFX_ukraine_rivne_coat_of_arms"
+            clicksound = click_close
+			oversound = ui_menu_over
+        }
+	}
+
+    containerWindowType = {
+		name = "UKR_elections_results"
+		position = { x = -70 y = -10 }
+		size = { width = 536 height = 695 }
+		orientation = center
+		origo = center
+		fade_time = 100
+		moveable = no
+		fade_type = linear
+		click_to_front = no
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_ukraine_elections_results_background"
+			position = { x = 27 y = 27 }
+		}
+
+		buttonType = {
+			name = "close_map_button"
+			position = { x = 524 y = 34 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+			shortcut = "ESCAPE"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_elections_results_text"
+			maxWidth = 450
+			position = { x = 200 y = 78 }
+			font = "hoi_36header"
+			text = "UKR_elections_results_text"
+		}
+
+		
+		iconType = {
+			name = "winner_on_elections_icon"
+			position = { x = 222 y = 191 }
+			quadTextureSprite = "GFX_separatismgui_ukraine_noleader"
+		}
+
+		instantTextBoxType = {
+			name = "UKR_winner_results_text"
+			maxWidth = 450
+			position = { x = 107 y = 440 }
+			font = "hoi_36header"
+			text = "UKR_winner_results_text"
+		}
+
+
+	}
+}

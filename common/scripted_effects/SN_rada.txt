@@ -1,0 +1,34 @@
+# Верховна Рада (вікно з кнопкою в панелі політики). Використовує масиви й ефекти DF з UKR_parliament_scripted_effects.txt:
+# parliament_seat_array — місця фракції, parliament_member_array — id фракції (= кадр точки в GFX_sn_rada_dots).
+# Рада в 1-му сезоні під олігархами й блокує закони Голобородька (ru.wikipedia), у «Слуги народу» там місць нема.
+# Числа місць підібрані (у Вікіпедії їх нема), разом 450.
+sn_rada_init = {
+	clear_array = parliament_seat_array
+	clear_array = parliament_member_array
+	clear_array = parliament_x_array
+	clear_array = parliament_y_array
+	add_to_array = { parliament_seat_array = 150 } # 1 Партія влади (Сергій Павлович)
+	add_to_array = { parliament_seat_array = 110 } # 2 Добробут (Романченко)
+	add_to_array = { parliament_seat_array = 80 } # 3 Визволителі (Карасюк)
+	add_to_array = { parliament_seat_array = 60 } # 4 Воля Нації (Худоб'як)
+	add_to_array = { parliament_seat_array = 50 } # 5 Народна Довіра (Борисенко)
+	add_to_array = { parliament_member_array = 1 }
+	add_to_array = { parliament_member_array = 2 }
+	add_to_array = { parliament_member_array = 3 }
+	add_to_array = { parliament_member_array = 4 }
+	add_to_array = { parliament_member_array = 5 }
+	parliament_gui_positions = yes
+	reload_parliament_gui = yes
+	sn_rada_percents = yes
+}
+# частка місць кожної фракції у відсотках (для вікна)
+sn_rada_percents = {
+	clear_array = sn_rada_pct
+	for_each_loop = {
+		array = parliament_seat_array
+		set_temp_variable = { t = v }
+		multiply_temp_variable = { t = 100 }
+		divide_temp_variable = { t = 450 }
+		add_to_array = { sn_rada_pct = t }
+	}
+}

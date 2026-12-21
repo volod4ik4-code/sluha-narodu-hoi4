@@ -1,0 +1,78 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_SN_vasyl_holoborodko"
+		texturefile = "gfx/leaders/UKR/SN_vasyl_holoborodko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_sergiy_pavlovych"
+		texturefile = "gfx/leaders/UKR/SN_sergiy_pavlovych.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_chuiko"
+		texturefile = "gfx/leaders/UKR/SN_chuiko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_mukhin"
+		texturefile = "gfx/leaders/UKR/SN_mukhin.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_mishchenko"
+		texturefile = "gfx/leaders/UKR/SN_mishchenko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_sanin"
+		texturefile = "gfx/leaders/UKR/SN_sanin.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_tasunian"
+		texturefile = "gfx/leaders/UKR/SN_tasunian.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_skoryk"
+		texturefile = "gfx/leaders/UKR/SN_skoryk.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_chuiko_small"
+		texturefile = "gfx/leaders/UKR/small/SN_chuiko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_mukhin_small"
+		texturefile = "gfx/leaders/UKR/small/SN_mukhin.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_mishchenko_small"
+		texturefile = "gfx/leaders/UKR/small/SN_mishchenko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_sanin_small"
+		texturefile = "gfx/leaders/UKR/small/SN_sanin.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_tasunian_small"
+		texturefile = "gfx/leaders/UKR/small/SN_tasunian.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_skoryk_small"
+		texturefile = "gfx/leaders/UKR/small/SN_skoryk.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_tretiak"
+		texturefile = "gfx/leaders/UKR/SN_tretiak.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_tretiak_small"
+		texturefile = "gfx/leaders/UKR/small/SN_tretiak.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_gen_pushnyakov"
+		texturefile = "gfx/leaders/UKR/SN_gen_pushnyakov.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_gen_balan"
+		texturefile = "gfx/leaders/UKR/SN_gen_balan.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_gen_haiduk"
+		texturefile = "gfx/leaders/UKR/SN_gen_haiduk.png"
+	}
+}

@@ -1,0 +1,11 @@
+# Гра падає без хоча б одного дерева з default = yes.
+focus_tree = {
+	id = generic_focus
+
+	country = {
+		factor = 1
+	}
+
+	default = yes
+	reset_on_civilwar = no
+}

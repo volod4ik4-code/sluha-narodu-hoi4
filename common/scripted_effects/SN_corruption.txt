@@ -1,0 +1,700 @@
+# «Слуга народу»: меню корупції — схеми, розслідування, олігархи, реформи. Згенеровано sluha_narodu_tools/corruption_gen.py.
+# Схеми: sn_schN_str (сила 0..100, 0 = зламано), sn_schN_ev (докази 0..100), sn_schN_inv (1 = йде слідство).
+# Олігархи (серіал): 1 Маматов, 2 Немчук, 3 Ройзман — sn_oligK_anger (гнів 0..100).
+sn_corruption_init = {
+	set_variable = { sn_sch1_str = 70 } set_variable = { sn_sch1_ev = 0 } set_variable = { sn_sch1_inv = 0 }
+	set_variable = { sn_sch2_str = 80 } set_variable = { sn_sch2_ev = 0 } set_variable = { sn_sch2_inv = 0 }
+	set_variable = { sn_sch3_str = 60 } set_variable = { sn_sch3_ev = 0 } set_variable = { sn_sch3_inv = 0 }
+	set_variable = { sn_sch4_str = 55 } set_variable = { sn_sch4_ev = 0 } set_variable = { sn_sch4_inv = 0 }
+	set_variable = { sn_sch5_str = 50 } set_variable = { sn_sch5_ev = 0 } set_variable = { sn_sch5_inv = 0 }
+	set_variable = { sn_sch6_str = 65 } set_variable = { sn_sch6_ev = 0 } set_variable = { sn_sch6_inv = 0 }
+	set_variable = { sn_sch7_str = 60 } set_variable = { sn_sch7_ev = 0 } set_variable = { sn_sch7_inv = 0 }
+	set_variable = { sn_sch8_str = 60 } set_variable = { sn_sch8_ev = 0 } set_variable = { sn_sch8_inv = 0 }
+	set_variable = { sn_olig1_anger = 20 }
+	set_variable = { sn_olig2_anger = 20 }
+	set_variable = { sn_olig3_anger = 20 }
+	set_variable = { sn_pressure_relief = 0 }
+	set_variable = { sn_inv_bonus = 0 }
+}
+sn_corruption_calc = {
+	set_variable = { sn_sch_sum = 0 }
+	set_variable = { sn_olig1_str_sum = 0 }
+	set_variable = { sn_olig2_str_sum = 0 }
+	set_variable = { sn_olig3_str_sum = 0 }
+	add_to_variable = { sn_sch_sum = sn_sch1_str }
+	add_to_variable = { sn_olig1_str_sum = sn_sch1_str }
+	add_to_variable = { sn_sch_sum = sn_sch2_str }
+	add_to_variable = { sn_olig2_str_sum = sn_sch2_str }
+	add_to_variable = { sn_sch_sum = sn_sch3_str }
+	add_to_variable = { sn_olig3_str_sum = sn_sch3_str }
+	add_to_variable = { sn_sch_sum = sn_sch4_str }
+	add_to_variable = { sn_olig1_str_sum = sn_sch4_str }
+	add_to_variable = { sn_sch_sum = sn_sch5_str }
+	add_to_variable = { sn_olig3_str_sum = sn_sch5_str }
+	add_to_variable = { sn_sch_sum = sn_sch6_str }
+	add_to_variable = { sn_olig2_str_sum = sn_sch6_str }
+	add_to_variable = { sn_sch_sum = sn_sch7_str }
+	add_to_variable = { sn_olig1_str_sum = sn_sch7_str }
+	add_to_variable = { sn_sch_sum = sn_sch8_str }
+	add_to_variable = { sn_olig2_str_sum = sn_sch8_str }
+	# тиск олігархів: 0.0006 за кожен пункт сили схем мінус послаблення (фокуси, реформи) + тимчасові поступки в Раді
+	set_variable = { sn_oligarch_pressure = sn_sch_sum }
+	multiply_variable = { sn_oligarch_pressure = 0.06 }
+	divide_variable = { sn_oligarch_pressure = 100 }
+	subtract_from_variable = { sn_oligarch_pressure = sn_pressure_relief }
+	if = { limit = { has_country_flag = sn_oligarch_concession } add_to_variable = { sn_oligarch_pressure = 0.25 } }
+	clamp_variable = { var = sn_oligarch_pressure min = 0 }
+	set_variable = { sn_corr_drift = sn_oligarch_pressure }
+	subtract_from_variable = { sn_corr_drift = sn_police_anticorr }
+	subtract_from_variable = { sn_corr_drift = sn_anticorruption }
+	add_to_variable = { sn_corr_drift = sn_e_bur_corr } # злиденний держапарат бере хабарі
+	# слідчі: 1 + рівень правоохоронців/2, +1 з НАБУ
+	set_variable = { sn_inv_max = 1 }
+	if = { limit = { check_variable = { sn_lvl_pol > 1 } } add_to_variable = { sn_inv_max = 1 } }
+	if = { limit = { check_variable = { sn_lvl_pol > 3 } } add_to_variable = { sn_inv_max = 1 } }
+	if = { limit = { has_country_flag = sn_ref_nabu } add_to_variable = { sn_inv_max = 1 } }
+	set_variable = { sn_inv_busy = 0 }
+	# швидкість слідства за тиждень: 6 + 1.5 × рівень правоохоронців + бонуси реформ
+	set_variable = { sn_inv_speed = sn_lvl_pol }
+	multiply_variable = { sn_inv_speed = 1.5 }
+	add_to_variable = { sn_inv_speed = 6 }
+	add_to_variable = { sn_inv_speed = sn_inv_bonus }
+	# крадіжка: база (sn_rev_base_loss із sn_economy_calc) ділиться за силою схем; поки сума сил < 500, зламані схеми нічого не крадуть
+	# кожні повні 10% доказів зменшують крадіжку схеми на 5% (на 100% — удвічі)
+	set_temp_variable = { sn_tot = sn_sch_sum }
+	clamp_temp_variable = { var = sn_tot min = 500 }
+	set_variable = { sn_rev_lost = 0 }
+	add_to_variable = { sn_inv_busy = sn_sch1_inv }
+	set_variable = { sn_sch1_take = 0 }
+	set_variable = { sn_sch1_cut = sn_sch1_ev } divide_variable = { sn_sch1_cut = 10 } subtract_from_variable = { sn_sch1_cut = 0.499 } round_variable = sn_sch1_cut clamp_variable = { var = sn_sch1_cut min = 0 max = 10 } multiply_variable = { sn_sch1_cut = 5 }
+	set_variable = { sn_sch1_take = sn_rev_base_loss } multiply_variable = { sn_sch1_take = sn_sch1_str } divide_variable = { sn_sch1_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch1_cut } multiply_variable = { sn_sch1_take = sn_t } divide_variable = { sn_sch1_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch1_take }
+	set_variable = { sn_sch1_evf = sn_sch1_cut } divide_variable = { sn_sch1_evf = 5 } add_to_variable = { sn_sch1_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch2_inv }
+	set_variable = { sn_sch2_take = 0 }
+	set_variable = { sn_sch2_cut = sn_sch2_ev } divide_variable = { sn_sch2_cut = 10 } subtract_from_variable = { sn_sch2_cut = 0.499 } round_variable = sn_sch2_cut clamp_variable = { var = sn_sch2_cut min = 0 max = 10 } multiply_variable = { sn_sch2_cut = 5 }
+	set_variable = { sn_sch2_take = sn_rev_base_loss } multiply_variable = { sn_sch2_take = sn_sch2_str } divide_variable = { sn_sch2_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch2_cut } multiply_variable = { sn_sch2_take = sn_t } divide_variable = { sn_sch2_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch2_take }
+	set_variable = { sn_sch2_evf = sn_sch2_cut } divide_variable = { sn_sch2_evf = 5 } add_to_variable = { sn_sch2_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch3_inv }
+	set_variable = { sn_sch3_take = 0 }
+	set_variable = { sn_sch3_cut = sn_sch3_ev } divide_variable = { sn_sch3_cut = 10 } subtract_from_variable = { sn_sch3_cut = 0.499 } round_variable = sn_sch3_cut clamp_variable = { var = sn_sch3_cut min = 0 max = 10 } multiply_variable = { sn_sch3_cut = 5 }
+	set_variable = { sn_sch3_take = sn_rev_base_loss } multiply_variable = { sn_sch3_take = sn_sch3_str } divide_variable = { sn_sch3_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch3_cut } multiply_variable = { sn_sch3_take = sn_t } divide_variable = { sn_sch3_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch3_take }
+	set_variable = { sn_sch3_evf = sn_sch3_cut } divide_variable = { sn_sch3_evf = 5 } add_to_variable = { sn_sch3_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch4_inv }
+	set_variable = { sn_sch4_take = 0 }
+	set_variable = { sn_sch4_cut = sn_sch4_ev } divide_variable = { sn_sch4_cut = 10 } subtract_from_variable = { sn_sch4_cut = 0.499 } round_variable = sn_sch4_cut clamp_variable = { var = sn_sch4_cut min = 0 max = 10 } multiply_variable = { sn_sch4_cut = 5 }
+	set_variable = { sn_sch4_take = sn_rev_base_loss } multiply_variable = { sn_sch4_take = sn_sch4_str } divide_variable = { sn_sch4_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch4_cut } multiply_variable = { sn_sch4_take = sn_t } divide_variable = { sn_sch4_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch4_take }
+	set_variable = { sn_sch4_evf = sn_sch4_cut } divide_variable = { sn_sch4_evf = 5 } add_to_variable = { sn_sch4_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch5_inv }
+	set_variable = { sn_sch5_take = 0 }
+	set_variable = { sn_sch5_cut = sn_sch5_ev } divide_variable = { sn_sch5_cut = 10 } subtract_from_variable = { sn_sch5_cut = 0.499 } round_variable = sn_sch5_cut clamp_variable = { var = sn_sch5_cut min = 0 max = 10 } multiply_variable = { sn_sch5_cut = 5 }
+	set_variable = { sn_sch5_take = sn_rev_base_loss } multiply_variable = { sn_sch5_take = sn_sch5_str } divide_variable = { sn_sch5_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch5_cut } multiply_variable = { sn_sch5_take = sn_t } divide_variable = { sn_sch5_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch5_take }
+	set_variable = { sn_sch5_evf = sn_sch5_cut } divide_variable = { sn_sch5_evf = 5 } add_to_variable = { sn_sch5_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch6_inv }
+	set_variable = { sn_sch6_take = 0 }
+	set_variable = { sn_sch6_cut = sn_sch6_ev } divide_variable = { sn_sch6_cut = 10 } subtract_from_variable = { sn_sch6_cut = 0.499 } round_variable = sn_sch6_cut clamp_variable = { var = sn_sch6_cut min = 0 max = 10 } multiply_variable = { sn_sch6_cut = 5 }
+	set_variable = { sn_sch6_take = sn_rev_base_loss } multiply_variable = { sn_sch6_take = sn_sch6_str } divide_variable = { sn_sch6_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch6_cut } multiply_variable = { sn_sch6_take = sn_t } divide_variable = { sn_sch6_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch6_take }
+	set_variable = { sn_sch6_evf = sn_sch6_cut } divide_variable = { sn_sch6_evf = 5 } add_to_variable = { sn_sch6_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch7_inv }
+	set_variable = { sn_sch7_take = 0 }
+	set_variable = { sn_sch7_cut = sn_sch7_ev } divide_variable = { sn_sch7_cut = 10 } subtract_from_variable = { sn_sch7_cut = 0.499 } round_variable = sn_sch7_cut clamp_variable = { var = sn_sch7_cut min = 0 max = 10 } multiply_variable = { sn_sch7_cut = 5 }
+	set_variable = { sn_sch7_take = sn_rev_base_loss } multiply_variable = { sn_sch7_take = sn_sch7_str } divide_variable = { sn_sch7_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch7_cut } multiply_variable = { sn_sch7_take = sn_t } divide_variable = { sn_sch7_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch7_take }
+	set_variable = { sn_sch7_evf = sn_sch7_cut } divide_variable = { sn_sch7_evf = 5 } add_to_variable = { sn_sch7_evf = 1 }
+	add_to_variable = { sn_inv_busy = sn_sch8_inv }
+	set_variable = { sn_sch8_take = 0 }
+	set_variable = { sn_sch8_cut = sn_sch8_ev } divide_variable = { sn_sch8_cut = 10 } subtract_from_variable = { sn_sch8_cut = 0.499 } round_variable = sn_sch8_cut clamp_variable = { var = sn_sch8_cut min = 0 max = 10 } multiply_variable = { sn_sch8_cut = 5 }
+	set_variable = { sn_sch8_take = sn_rev_base_loss } multiply_variable = { sn_sch8_take = sn_sch8_str } divide_variable = { sn_sch8_take = sn_tot }
+	set_temp_variable = { sn_t = 100 } subtract_from_temp_variable = { sn_t = sn_sch8_cut } multiply_variable = { sn_sch8_take = sn_t } divide_variable = { sn_sch8_take = 100 }
+	add_to_variable = { sn_rev_lost = sn_sch8_take }
+	set_variable = { sn_sch8_evf = sn_sch8_cut } divide_variable = { sn_sch8_evf = 5 } add_to_variable = { sn_sch8_evf = 1 }
+	if = { limit = { check_variable = { sn_olig1_str_sum < 0.001 } NOT = { has_country_flag = sn_olig1_jailed } } set_country_flag = sn_olig1_jailed set_variable = { sn_olig1_anger = 0 } country_event = { id = sn_corr.21 days = 1 } }
+	if = { limit = { has_country_flag = sn_olig1_jailed } set_variable = { sn_olig1_anger = 0 } }
+	clamp_variable = { var = sn_olig1_anger min = 0 max = 100 }
+	set_variable = { sn_olig1_angf = sn_olig1_anger } divide_variable = { sn_olig1_angf = 10 } round_variable = sn_olig1_angf add_to_variable = { sn_olig1_angf = 1 }
+	if = { limit = { check_variable = { sn_olig2_str_sum < 0.001 } NOT = { has_country_flag = sn_olig2_jailed } } set_country_flag = sn_olig2_jailed set_variable = { sn_olig2_anger = 0 } country_event = { id = sn_corr.22 days = 1 } }
+	if = { limit = { has_country_flag = sn_olig2_jailed } set_variable = { sn_olig2_anger = 0 } }
+	clamp_variable = { var = sn_olig2_anger min = 0 max = 100 }
+	set_variable = { sn_olig2_angf = sn_olig2_anger } divide_variable = { sn_olig2_angf = 10 } round_variable = sn_olig2_angf add_to_variable = { sn_olig2_angf = 1 }
+	if = { limit = { check_variable = { sn_olig3_str_sum < 0.001 } NOT = { has_country_flag = sn_olig3_jailed } } set_country_flag = sn_olig3_jailed set_variable = { sn_olig3_anger = 0 } country_event = { id = sn_corr.23 days = 1 } }
+	if = { limit = { has_country_flag = sn_olig3_jailed } set_variable = { sn_olig3_anger = 0 } }
+	clamp_variable = { var = sn_olig3_anger min = 0 max = 100 }
+	set_variable = { sn_olig3_angf = sn_olig3_anger } divide_variable = { sn_olig3_angf = 10 } round_variable = sn_olig3_angf add_to_variable = { sn_olig3_angf = 1 }
+	# найзліший олігарх (для подій)
+	set_variable = { sn_angry = 1 }
+	set_variable = { sn_angry_val = sn_olig1_anger }
+	if = { limit = { check_variable = { sn_olig2_anger > sn_angry_val } } set_variable = { sn_angry = 2 } set_variable = { sn_angry_val = sn_olig2_anger } }
+	if = { limit = { check_variable = { sn_olig3_anger > sn_angry_val } } set_variable = { sn_angry = 3 } set_variable = { sn_angry_val = sn_olig3_anger } }
+}
+sn_corruption_weekly = { # викликає sn_economy_weekly, він і перераховує бюджет
+	if = {
+		limit = { check_variable = { sn_sch1_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch1_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch1_ev = sn_p }
+		add_to_variable = { sn_olig1_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch1_ev > 99.999 } }
+			set_variable = { sn_sch1_ev = 100 }
+			set_variable = { sn_sch1_inv = 0 }
+			set_variable = { sn_ready = 1 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch2_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch2_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch2_ev = sn_p }
+		add_to_variable = { sn_olig2_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch2_ev > 99.999 } }
+			set_variable = { sn_sch2_ev = 100 }
+			set_variable = { sn_sch2_inv = 0 }
+			set_variable = { sn_ready = 2 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch3_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch3_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch3_ev = sn_p }
+		add_to_variable = { sn_olig3_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch3_ev > 99.999 } }
+			set_variable = { sn_sch3_ev = 100 }
+			set_variable = { sn_sch3_inv = 0 }
+			set_variable = { sn_ready = 3 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch4_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch4_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch4_ev = sn_p }
+		add_to_variable = { sn_olig1_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch4_ev > 99.999 } }
+			set_variable = { sn_sch4_ev = 100 }
+			set_variable = { sn_sch4_inv = 0 }
+			set_variable = { sn_ready = 4 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch5_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch5_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch5_ev = sn_p }
+		add_to_variable = { sn_olig3_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch5_ev > 99.999 } }
+			set_variable = { sn_sch5_ev = 100 }
+			set_variable = { sn_sch5_inv = 0 }
+			set_variable = { sn_ready = 5 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch6_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch6_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch6_ev = sn_p }
+		add_to_variable = { sn_olig2_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch6_ev > 99.999 } }
+			set_variable = { sn_sch6_ev = 100 }
+			set_variable = { sn_sch6_inv = 0 }
+			set_variable = { sn_ready = 6 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch7_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch7_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch7_ev = sn_p }
+		add_to_variable = { sn_olig1_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch7_ev > 99.999 } }
+			set_variable = { sn_sch7_ev = 100 }
+			set_variable = { sn_sch7_inv = 0 }
+			set_variable = { sn_ready = 7 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+	if = {
+		limit = { check_variable = { sn_sch8_inv = 1 } }
+		set_temp_variable = { sn_t = sn_sch8_str }
+		divide_temp_variable = { sn_t = 25 }
+		set_temp_variable = { sn_p = sn_inv_speed }
+		subtract_from_temp_variable = { sn_p = sn_t }
+		clamp_temp_variable = { var = sn_p min = 1 }
+		add_to_variable = { sn_sch8_ev = sn_p }
+		add_to_variable = { sn_olig2_anger = 1.3 }
+		if = {
+			limit = { check_variable = { sn_sch8_ev > 99.999 } }
+			set_variable = { sn_sch8_ev = 100 }
+			set_variable = { sn_sch8_inv = 0 }
+			set_variable = { sn_ready = 8 }
+			country_event = { id = sn_corr.10 }
+		}
+	}
+}
+sn_corruption_monthly = {
+	if = { limit = { check_variable = { sn_sch1_str > 0 } check_variable = { sn_sch1_inv = 0 } check_variable = { sn_sch1_ev < 100 } } add_to_variable = { sn_sch1_str = 1 } clamp_variable = { var = sn_sch1_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch2_str > 0 } check_variable = { sn_sch2_inv = 0 } check_variable = { sn_sch2_ev < 100 } } add_to_variable = { sn_sch2_str = 1 } clamp_variable = { var = sn_sch2_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch3_str > 0 } check_variable = { sn_sch3_inv = 0 } check_variable = { sn_sch3_ev < 100 } } add_to_variable = { sn_sch3_str = 1 } clamp_variable = { var = sn_sch3_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch4_str > 0 } check_variable = { sn_sch4_inv = 0 } check_variable = { sn_sch4_ev < 100 } } add_to_variable = { sn_sch4_str = 1 } clamp_variable = { var = sn_sch4_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch5_str > 0 } check_variable = { sn_sch5_inv = 0 } check_variable = { sn_sch5_ev < 100 } } add_to_variable = { sn_sch5_str = 1 } clamp_variable = { var = sn_sch5_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch6_str > 0 } check_variable = { sn_sch6_inv = 0 } check_variable = { sn_sch6_ev < 100 } } add_to_variable = { sn_sch6_str = 1 } clamp_variable = { var = sn_sch6_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch7_str > 0 } check_variable = { sn_sch7_inv = 0 } check_variable = { sn_sch7_ev < 100 } } add_to_variable = { sn_sch7_str = 1 } clamp_variable = { var = sn_sch7_str max = 100 } }
+	if = { limit = { check_variable = { sn_sch8_str > 0 } check_variable = { sn_sch8_inv = 0 } check_variable = { sn_sch8_ev < 100 } } add_to_variable = { sn_sch8_str = 1 } clamp_variable = { var = sn_sch8_str max = 100 } }
+	subtract_from_variable = { sn_olig1_anger = 2 }
+	subtract_from_variable = { sn_olig2_anger = 2 }
+	subtract_from_variable = { sn_olig3_anger = 2 }
+	sn_corr_recalc = yes
+	if = {
+		limit = { check_variable = { sn_angry_val > 99 } NOT = { has_country_flag = sn_olig_crisis_cd } }
+		country_event = { id = sn_corr.4 days = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_angry_val > 49 } }
+		random_list = {
+			60 = { }
+			15 = { country_event = { id = sn_corr.1 days = 3 } }
+			15 = { country_event = { id = sn_corr.2 days = 3 } }
+			10 = { if = { limit = { check_variable = { sn_angry_val > 69 } } country_event = { id = sn_corr.3 days = 3 } } }
+		}
+	}
+}
+sn_sch1_investigate = { add_political_power = -125 set_variable = { sn_sch1_inv = 1 } add_to_variable = { sn_olig1_anger = 3 } sn_corr_recalc = yes }
+sn_sch1_arrest = {
+	set_variable = { sn_sch1_str = 0 } set_variable = { sn_sch1_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch1_deal = {
+	set_temp_variable = { sn_t = sn_sch1_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch1_str = 0.5 } round_variable = sn_sch1_str set_variable = { sn_sch1_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch1_tv = {
+	subtract_from_variable = { sn_sch1_str = 30 } clamp_variable = { var = sn_sch1_str min = 0 } set_variable = { sn_sch1_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig1_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch2_investigate = { add_political_power = -125 set_variable = { sn_sch2_inv = 1 } add_to_variable = { sn_olig2_anger = 3 } sn_corr_recalc = yes }
+sn_sch2_arrest = {
+	set_variable = { sn_sch2_str = 0 } set_variable = { sn_sch2_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch2_deal = {
+	set_temp_variable = { sn_t = sn_sch2_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch2_str = 0.5 } round_variable = sn_sch2_str set_variable = { sn_sch2_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch2_tv = {
+	subtract_from_variable = { sn_sch2_str = 30 } clamp_variable = { var = sn_sch2_str min = 0 } set_variable = { sn_sch2_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig2_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch3_investigate = { add_political_power = -125 set_variable = { sn_sch3_inv = 1 } add_to_variable = { sn_olig3_anger = 3 } sn_corr_recalc = yes }
+sn_sch3_arrest = {
+	set_variable = { sn_sch3_str = 0 } set_variable = { sn_sch3_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig3_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch3_deal = {
+	set_temp_variable = { sn_t = sn_sch3_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch3_str = 0.5 } round_variable = sn_sch3_str set_variable = { sn_sch3_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig3_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch3_tv = {
+	subtract_from_variable = { sn_sch3_str = 30 } clamp_variable = { var = sn_sch3_str min = 0 } set_variable = { sn_sch3_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig3_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch4_investigate = { add_political_power = -125 set_variable = { sn_sch4_inv = 1 } add_to_variable = { sn_olig1_anger = 3 } sn_corr_recalc = yes }
+sn_sch4_arrest = {
+	set_variable = { sn_sch4_str = 0 } set_variable = { sn_sch4_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch4_deal = {
+	set_temp_variable = { sn_t = sn_sch4_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch4_str = 0.5 } round_variable = sn_sch4_str set_variable = { sn_sch4_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch4_tv = {
+	subtract_from_variable = { sn_sch4_str = 30 } clamp_variable = { var = sn_sch4_str min = 0 } set_variable = { sn_sch4_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig1_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch5_investigate = { add_political_power = -125 set_variable = { sn_sch5_inv = 1 } add_to_variable = { sn_olig3_anger = 3 } sn_corr_recalc = yes }
+sn_sch5_arrest = {
+	set_variable = { sn_sch5_str = 0 } set_variable = { sn_sch5_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig3_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch5_deal = {
+	set_temp_variable = { sn_t = sn_sch5_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch5_str = 0.5 } round_variable = sn_sch5_str set_variable = { sn_sch5_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig3_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch5_tv = {
+	subtract_from_variable = { sn_sch5_str = 30 } clamp_variable = { var = sn_sch5_str min = 0 } set_variable = { sn_sch5_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig3_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch6_investigate = { add_political_power = -125 set_variable = { sn_sch6_inv = 1 } add_to_variable = { sn_olig2_anger = 3 } sn_corr_recalc = yes }
+sn_sch6_arrest = {
+	set_variable = { sn_sch6_str = 0 } set_variable = { sn_sch6_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch6_deal = {
+	set_temp_variable = { sn_t = sn_sch6_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch6_str = 0.5 } round_variable = sn_sch6_str set_variable = { sn_sch6_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch6_tv = {
+	subtract_from_variable = { sn_sch6_str = 30 } clamp_variable = { var = sn_sch6_str min = 0 } set_variable = { sn_sch6_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig2_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch7_investigate = { add_political_power = -125 set_variable = { sn_sch7_inv = 1 } add_to_variable = { sn_olig1_anger = 3 } sn_corr_recalc = yes }
+sn_sch7_arrest = {
+	set_variable = { sn_sch7_str = 0 } set_variable = { sn_sch7_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch7_deal = {
+	set_temp_variable = { sn_t = sn_sch7_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch7_str = 0.5 } round_variable = sn_sch7_str set_variable = { sn_sch7_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig1_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch7_tv = {
+	subtract_from_variable = { sn_sch7_str = 30 } clamp_variable = { var = sn_sch7_str min = 0 } set_variable = { sn_sch7_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig1_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_sch8_investigate = { add_political_power = -125 set_variable = { sn_sch8_inv = 1 } add_to_variable = { sn_olig2_anger = 3 } sn_corr_recalc = yes }
+sn_sch8_arrest = {
+	set_variable = { sn_sch8_str = 0 } set_variable = { sn_sch8_ev = 0 }
+	subtract_from_variable = { sn_corruption = 6 }
+	if = { limit = { has_country_flag = sn_ref_court } subtract_from_variable = { sn_corruption = 3 } }
+	clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 17 }
+	add_stability = 0.03
+	add_to_variable = { treasury = 0.5 }
+	sn_corr_recalc = yes
+}
+sn_sch8_deal = {
+	set_temp_variable = { sn_t = sn_sch8_str } multiply_temp_variable = { sn_t = 0.03 } add_to_variable = { treasury = sn_t }
+	multiply_variable = { sn_sch8_str = 0.5 } round_variable = sn_sch8_str set_variable = { sn_sch8_ev = 50 }
+	subtract_from_variable = { sn_corruption = 2 } clamp_variable = { var = sn_corruption min = 0 }
+	add_to_variable = { sn_olig2_anger = 3 }
+	sn_corr_recalc = yes
+}
+sn_sch8_tv = {
+	subtract_from_variable = { sn_sch8_str = 30 } clamp_variable = { var = sn_sch8_str min = 0 } set_variable = { sn_sch8_ev = 60 }
+	subtract_from_variable = { sn_corruption = 3 } clamp_variable = { var = sn_corruption min = 0 }
+	add_stability = 0.05 add_political_power = 50
+	add_to_variable = { sn_olig2_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_ready_arrest = {
+	if = { limit = { check_variable = { sn_ready = 1 } check_variable = { sn_sch1_ev > 99.999 } } sn_sch1_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 2 } check_variable = { sn_sch2_ev > 99.999 } } sn_sch2_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 3 } check_variable = { sn_sch3_ev > 99.999 } } sn_sch3_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 4 } check_variable = { sn_sch4_ev > 99.999 } } sn_sch4_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 5 } check_variable = { sn_sch5_ev > 99.999 } } sn_sch5_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 6 } check_variable = { sn_sch6_ev > 99.999 } } sn_sch6_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 7 } check_variable = { sn_sch7_ev > 99.999 } } sn_sch7_arrest = yes }
+	if = { limit = { check_variable = { sn_ready = 8 } check_variable = { sn_sch8_ev > 99.999 } } sn_sch8_arrest = yes }
+}
+sn_ready_deal = {
+	if = { limit = { check_variable = { sn_ready = 1 } check_variable = { sn_sch1_ev > 99.999 } } sn_sch1_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 2 } check_variable = { sn_sch2_ev > 99.999 } } sn_sch2_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 3 } check_variable = { sn_sch3_ev > 99.999 } } sn_sch3_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 4 } check_variable = { sn_sch4_ev > 99.999 } } sn_sch4_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 5 } check_variable = { sn_sch5_ev > 99.999 } } sn_sch5_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 6 } check_variable = { sn_sch6_ev > 99.999 } } sn_sch6_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 7 } check_variable = { sn_sch7_ev > 99.999 } } sn_sch7_deal = yes }
+	if = { limit = { check_variable = { sn_ready = 8 } check_variable = { sn_sch8_ev > 99.999 } } sn_sch8_deal = yes }
+}
+sn_ready_tv = {
+	if = { limit = { check_variable = { sn_ready = 1 } check_variable = { sn_sch1_ev > 99.999 } } sn_sch1_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 2 } check_variable = { sn_sch2_ev > 99.999 } } sn_sch2_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 3 } check_variable = { sn_sch3_ev > 99.999 } } sn_sch3_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 4 } check_variable = { sn_sch4_ev > 99.999 } } sn_sch4_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 5 } check_variable = { sn_sch5_ev > 99.999 } } sn_sch5_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 6 } check_variable = { sn_sch6_ev > 99.999 } } sn_sch6_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 7 } check_variable = { sn_sch7_ev > 99.999 } } sn_sch7_tv = yes }
+	if = { limit = { check_variable = { sn_ready = 8 } check_variable = { sn_sch8_ev > 99.999 } } sn_sch8_tv = yes }
+}
+sn_angry_add_m10 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } add_to_variable = { sn_olig1_anger = -10 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } add_to_variable = { sn_olig2_anger = -10 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } add_to_variable = { sn_olig3_anger = -10 } }
+	sn_corr_recalc = yes
+}
+sn_angry_add_m15 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } add_to_variable = { sn_olig1_anger = -15 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } add_to_variable = { sn_olig2_anger = -15 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } add_to_variable = { sn_olig3_anger = -15 } }
+	sn_corr_recalc = yes
+}
+sn_angry_add_m25 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } add_to_variable = { sn_olig1_anger = -25 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } add_to_variable = { sn_olig2_anger = -25 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } add_to_variable = { sn_olig3_anger = -25 } }
+	sn_corr_recalc = yes
+}
+sn_angry_add_p5 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } add_to_variable = { sn_olig1_anger = 5 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } add_to_variable = { sn_olig2_anger = 5 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } add_to_variable = { sn_olig3_anger = 5 } }
+	sn_corr_recalc = yes
+}
+sn_angry_set_60 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } set_variable = { sn_olig1_anger = 60 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } set_variable = { sn_olig2_anger = 60 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } set_variable = { sn_olig3_anger = 60 } }
+	sn_corr_recalc = yes
+}
+sn_angry_set_30 = {
+	if = { limit = { check_variable = { sn_angry = 1 } } set_variable = { sn_olig1_anger = 30 } }
+	if = { limit = { check_variable = { sn_angry = 2 } } set_variable = { sn_olig2_anger = 30 } }
+	if = { limit = { check_variable = { sn_angry = 3 } } set_variable = { sn_olig3_anger = 30 } }
+	sn_corr_recalc = yes
+}
+sn_ref_nabu_do = {
+	add_political_power = -50
+	subtract_from_variable = { treasury = 0.1 }
+	set_country_flag = sn_ref_nabu
+	add_to_variable = { sn_inv_bonus = 3 }
+	sn_corr_recalc = yes
+}
+sn_ref_decl_do = {
+	add_political_power = -75
+	set_country_flag = sn_ref_decl
+	add_to_variable = { sn_anticorruption = 0.1 } add_to_variable = { sn_olig1_anger = 7 } add_to_variable = { sn_olig2_anger = 7 } add_to_variable = { sn_olig3_anger = 7 }
+	sn_corr_recalc = yes
+}
+sn_ref_prozorro_do = {
+	add_political_power = -50
+	subtract_from_variable = { treasury = 0.05 }
+	set_country_flag = sn_ref_prozorro
+	subtract_from_variable = { sn_sch5_str = 40 } clamp_variable = { var = sn_sch5_str min = 0 } subtract_from_variable = { sn_sch3_str = 20 } clamp_variable = { var = sn_sch3_str min = 0 } add_to_variable = { sn_pressure_relief = 0.03 } add_to_variable = { sn_olig3_anger = 7 }
+	sn_corr_recalc = yes
+}
+sn_ref_customs_do = {
+	add_political_power = -75
+	subtract_from_variable = { treasury = 0.2 }
+	set_country_flag = sn_ref_customs
+	subtract_from_variable = { sn_sch1_str = 40 } clamp_variable = { var = sn_sch1_str min = 0 } subtract_from_variable = { sn_sch7_str = 20 } clamp_variable = { var = sn_sch7_str min = 0 } add_to_variable = { sn_olig1_anger = 10 }
+	sn_corr_recalc = yes
+}
+sn_ref_police_do = {
+	add_political_power = -100
+	subtract_from_variable = { treasury = 0.3 }
+	set_country_flag = sn_ref_police
+	add_stability = 0.03 add_to_variable = { sn_inv_bonus = 2 } add_to_variable = { sn_anticorruption = 0.05 }
+	sn_corr_recalc = yes
+}
+sn_ref_court_do = {
+	add_political_power = -150
+	subtract_from_variable = { treasury = 0.2 }
+	set_country_flag = sn_ref_court
+	subtract_from_variable = { sn_sch8_str = 40 } clamp_variable = { var = sn_sch8_str min = 0 } add_to_variable = { sn_olig2_anger = 13 }
+	sn_corr_recalc = yes
+}
+sn_corr_toggle_window = {
+	if = { limit = { has_variable = sn_show_corr } clear_variable = sn_show_corr }
+	else = { set_variable = { sn_show_corr = 1 } }
+	add_to_variable = { sn_econ_dirty = 1 }
+}
+sn_corr_recalc = {
+	if = { limit = { has_variable = sn_ppu0 } sn_economy_calc = yes } # стара економіка SN
+	else = { sn_corr_md_calc = yes }
+}
+sn_corr_md_init = { # on_startup, після економіки MD; Україна кінця 2015 року
+	set_variable = { sn_corruption = 78 }
+	set_variable = { sn_anticorruption = 0 }
+	sn_corruption_init = yes
+	sn_corr_md_calc = yes
+}
+sn_corr_md_levels = { # закони бюджету MD police_01..05 / bureau_01..05 -> рівні SN 0..4
+	if = { limit = { has_idea = police_01 } set_variable = { sn_lvl_pol = 0 } set_variable = { sn_police_anticorr = 0 } }
+	if = { limit = { has_idea = bureau_01 } set_variable = { sn_e_bur_corr = 0.15 } }
+	if = { limit = { has_idea = police_02 } set_variable = { sn_lvl_pol = 1 } set_variable = { sn_police_anticorr = 0.05 } }
+	if = { limit = { has_idea = bureau_02 } set_variable = { sn_e_bur_corr = 0.05 } }
+	if = { limit = { has_idea = police_03 } set_variable = { sn_lvl_pol = 2 } set_variable = { sn_police_anticorr = 0.1 } }
+	if = { limit = { has_idea = bureau_03 } set_variable = { sn_e_bur_corr = 0 } }
+	if = { limit = { has_idea = police_04 } set_variable = { sn_lvl_pol = 3 } set_variable = { sn_police_anticorr = 0.2 } }
+	if = { limit = { has_idea = bureau_04 } set_variable = { sn_e_bur_corr = -0.03 } }
+	if = { limit = { has_idea = police_05 } set_variable = { sn_lvl_pol = 4 } set_variable = { sn_police_anticorr = 0.35 } }
+	if = { limit = { has_idea = bureau_05 } set_variable = { sn_e_bur_corr = -0.06 } }
+}
+sn_corr_md_calc = {
+	sn_corr_md_levels = yes
+	# база розкрадання: 0.55% доходів бюджету MD (display_income) за пункт корупції (~43% доходів на старті при індексі 78)
+	set_temp_variable = { sn_t = display_income }
+	if = { limit = { NOT = { check_variable = { sn_t > 0 } } } set_temp_variable = { sn_t = tax_gain } }
+	multiply_temp_variable = { sn_t = 52 }
+	set_variable = { sn_rev_base_loss = sn_t }
+	multiply_variable = { sn_rev_base_loss = sn_corruption }
+	multiply_variable = { sn_rev_base_loss = 0.55 }
+	divide_variable = { sn_rev_base_loss = 100 }
+	sn_corruption_calc = yes
+	set_variable = { sn_corr_weekly_loss = sn_rev_lost }
+	divide_variable = { sn_corr_weekly_loss = 52 }
+	clamp_variable = { var = sn_corr_weekly_loss min = 0 }
+	set_variable = { sn_corr_loss_pct = 0 }
+	if = { limit = { check_variable = { sn_t > 0 } } set_variable = { sn_corr_loss_pct = sn_rev_lost } multiply_variable = { sn_corr_loss_pct = 100 } divide_variable = { sn_corr_loss_pct = sn_t } }
+	sn_corr_md_sync = yes
+	update_display = yes
+	update_money_dirty_variable = yes
+	add_to_variable = { sn_econ_dirty = 1 }
+}
+sn_corr_md_monthly = { # дрейф індексу, як у старій економіці SN: не швидше -5 на місяць
+	sn_corr_md_calc = yes
+	set_temp_variable = { sn_t = sn_corr_drift }
+	clamp_temp_variable = { var = sn_t min = -5 }
+	add_to_variable = { sn_corruption = sn_t }
+	clamp_variable = { var = sn_corruption min = 0 max = 100 }
+	sn_corruption_monthly = yes
+}
+sn_corr_md_sync = { # індекс -> закон MD
+	if = { limit = { check_variable = { sn_corruption > 90 } }
+		if = { limit = { NOT = { has_idea = corruption_level_10 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } add_ideas = corruption_level_10 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 80 } }
+		if = { limit = { NOT = { has_idea = corruption_level_09 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_09 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 70 } }
+		if = { limit = { NOT = { has_idea = corruption_level_08 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_08 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 60 } }
+		if = { limit = { NOT = { has_idea = corruption_level_07 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_07 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 50 } }
+		if = { limit = { NOT = { has_idea = corruption_level_06 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_06 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 40 } }
+		if = { limit = { NOT = { has_idea = corruption_level_05 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_05 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 30 } }
+		if = { limit = { NOT = { has_idea = corruption_level_04 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_04 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 20 } }
+		if = { limit = { NOT = { has_idea = corruption_level_03 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_03 }
+	}
+	else_if = { limit = { check_variable = { sn_corruption > 10 } }
+		if = { limit = { NOT = { has_idea = corruption_level_02 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_02 }
+	}
+	else_if = { limit = { always = yes }
+		if = { limit = { NOT = { has_idea = corruption_level_01 } } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_01 }
+	}
+}

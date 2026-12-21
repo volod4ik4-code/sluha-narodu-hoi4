@@ -1,0 +1,100 @@
+# Дерево Голобородька. Відкривається після івенту sluha.3 (прапорець sn_holoborodko_president).
+# Корупція — власна економіка мода (common/scripted_effects/SN_economy.txt): щомісяця sn_corruption += sn_oligarch_pressure - sn_anticorruption - внесок правоохоронців.
+focus_tree = {
+	id = sn_ukraine_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 30
+			tag = UKR
+		}
+	}
+	default = no
+
+	focus = {
+		id = SN_president_of_the_people
+		icon = GFX_focus_UKR_preparation_for_elections
+		cost = 5
+		x = 3
+		y = 0
+		available = { has_country_flag = sn_holoborodko_president }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SN_team_of_classmates
+		icon = GFX_focus_UKR_adoption_of_new_laws
+		cost = 10
+		x = 1
+		y = 1
+		prerequisite = { focus = SN_president_of_the_people }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SN_no_motorcades
+		icon = GFX_focus_UKR_humanitarion_help_to_people
+		cost = 10
+		x = 5
+		y = 1
+		prerequisite = { focus = SN_president_of_the_people }
+		completion_reward = {
+			add_political_power = 75
+			subtract_from_variable = { sn_corruption = 3 }
+			sn_corr_recalc = yes
+		}
+	}
+
+	focus = {
+		id = SN_fiscal_purge
+		icon = GFX_focus_UKR_police_reform
+		cost = 10
+		x = 1
+		y = 2
+		prerequisite = { focus = SN_team_of_classmates }
+		completion_reward = {
+			subtract_from_variable = { sn_corruption = 10 }
+			add_to_variable = { sn_anticorruption = 0.3 }
+			sn_corr_recalc = yes
+		}
+	}
+
+	focus = {
+		id = SN_against_three_whales
+		icon = GFX_focus_UKR_appeal_to_the_oligarchs
+		cost = 10
+		x = 5
+		y = 2
+		prerequisite = { focus = SN_no_motorcades }
+		completion_reward = {
+			add_stability = -0.05
+			# тиск олігархів рахується зі схем (SN_corruption.txt): фокус дає постійне послаблення, усі «кити» злі
+			add_to_variable = { sn_pressure_relief = 0.15 }
+			add_to_variable = { sn_olig1_anger = 15 }
+			add_to_variable = { sn_olig2_anger = 15 }
+			add_to_variable = { sn_olig3_anger = 15 }
+			sn_corr_recalc = yes
+			subtract_from_variable = { var = UKR_Oligarchs_political_power_gain value = 0.1 }
+		}
+	}
+
+	focus = {
+		id = SN_new_laws
+		icon = GFX_focus_UKR_anti_raider_law
+		cost = 10
+		x = 3
+		y = 3
+		prerequisite = { focus = SN_fiscal_purge }
+		prerequisite = { focus = SN_against_three_whales }
+		completion_reward = {
+			subtract_from_variable = { sn_corruption = 5 }
+			add_to_variable = { sn_anticorruption = 0.4 }
+			sn_corr_recalc = yes
+		}
+	}
+}

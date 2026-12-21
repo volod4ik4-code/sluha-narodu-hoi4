@@ -1,0 +1,38 @@
+# «Слуга народу»: постійні бонуси за ув'язнення олігархів («трьох китів») після ліквідації всіх їхніх схем.
+ideas = {
+	country = {
+		sn_mamatov_jailed = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = sn_taxes
+			modifier = {
+				tax_gain_multiplier_modifier = 0.08
+				production_speed_infrastructure_factor = 0.15
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		sn_nemchuk_jailed = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = sn_energy
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				energy_gain_multiplier = 0.10
+				political_power_factor = 0.10
+			}
+		}
+
+		sn_roizman_jailed = {
+			allowed = { always = yes }
+			removal_cost = -1
+			picture = sn_army
+			modifier = {
+				industrial_capacity_factory = 0.10
+				equipment_cost_multiplier_modifier = -0.10
+				health_cost_multiplier_modifier = -0.10
+				monthly_population = 0.10
+			}
+		}
+	}
+}

@@ -1,0 +1,7 @@
+# «Слуга народу»: таймер активного голосування у Верховній Раді (усе керування — у вікні Верховної Ради). Згенеровано bills_gen.py.
+SN_rada_bills = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { original_tag = UKR }
+	visible = { original_tag = UKR check_variable = { sn_bill_cat > 0.5 } }
+	priority = 110
+}

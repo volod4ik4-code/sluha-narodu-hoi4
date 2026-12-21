@@ -1,0 +1,35 @@
+state = { 
+	id = 438 
+	name = "STATE_438" 
+	manpower = 44039 
+	
+	state_category = slot_3 
+	buildings_max_level_factor = 2 
+	history = { 
+		victory_points = { 18993 3 }
+		victory_points = { 19002 3 }
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.005 } # MD
+
+		add_dynamic_modifier = { modifier = donbass_state_idea }
+		
+		victory_points = { 10894 5 }
+		victory_points = { 18463 3 }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = UKR 
+
+		strategic_province_location = {
+			defensive_chokepoint = 10894
+		}
+		
+		
+	}
+	provinces = { 3162 4582 6603 9482 10894 11706 15785 15795 15834 15857 18460 18461 18462 18463 18993 18994 18995 18996 18997 18998 18999 19000 19001 19002 19003 19004 }
+}

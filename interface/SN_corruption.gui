@@ -1,0 +1,185 @@
+guiTypes = {
+	# вікно «Боротьба з корупцією». Згенеровано corruption_gen.py.
+	containerWindowType = {
+		name = "sn_corr_window"
+		position = { x = -485 y = -325 }
+		orientation = center
+		size = { width = 970 height = 650 }
+		moveable = yes
+		click_to_front = yes
+		iconType = { name = "sn_corr_bg" spriteType = "GFX_sn_corr_bg" position = { x = 0 y = 0 } }
+		instantTextboxType = { name = "sn_corr_title" position = { x = 0 y = 9 } font = "hoi_24header" text = "SN_CORR_TITLE" maxWidth = 970 maxHeight = 30 format = centre fixedsize = yes }
+		buttonType = { name = "sn_corr_close" position = { x = 930 y = 6 } quadTextureSprite = "GFX_closebutton" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "sn_corr_box0" spriteType = "GFX_sn_econ_box" position = { x = 20 y = 48 } pdx_tooltip = "SN_CORR_BOX0_TT" }
+		instantTextboxType = { name = "sn_corr_box0_l" position = { x = 20 y = 54 } font = "hoi_16mbs" text = "SN_CORR_BOX0" maxWidth = 180 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX0_TT" }
+		instantTextboxType = { name = "sn_corr_box0_v" position = { x = 20 y = 74 } font = "hoi_24header" text = "SN_CORR_BOX0_V" maxWidth = 180 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX0_TT" }
+		iconType = { name = "sn_corr_box1" spriteType = "GFX_sn_econ_box" position = { x = 208 y = 48 } pdx_tooltip = "SN_CORR_BOX1_TT" }
+		instantTextboxType = { name = "sn_corr_box1_l" position = { x = 208 y = 54 } font = "hoi_16mbs" text = "SN_CORR_BOX1" maxWidth = 180 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX1_TT" }
+		instantTextboxType = { name = "sn_corr_box1_v" position = { x = 208 y = 74 } font = "hoi_24header" text = "SN_CORR_BOX1_V" maxWidth = 180 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX1_TT" }
+		iconType = { name = "sn_corr_box2" spriteType = "GFX_sn_econ_box" position = { x = 396 y = 48 } pdx_tooltip = "SN_CORR_BOX2_TT" }
+		instantTextboxType = { name = "sn_corr_box2_l" position = { x = 396 y = 54 } font = "hoi_16mbs" text = "SN_CORR_BOX2" maxWidth = 180 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX2_TT" }
+		instantTextboxType = { name = "sn_corr_box2_v" position = { x = 396 y = 74 } font = "hoi_24header" text = "SN_CORR_BOX2_V" maxWidth = 180 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX2_TT" }
+		iconType = { name = "sn_corr_box3" spriteType = "GFX_sn_econ_box" position = { x = 584 y = 48 } pdx_tooltip = "SN_CORR_BOX3_TT" }
+		instantTextboxType = { name = "sn_corr_box3_l" position = { x = 584 y = 54 } font = "hoi_16mbs" text = "SN_CORR_BOX3" maxWidth = 180 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX3_TT" }
+		instantTextboxType = { name = "sn_corr_box3_v" position = { x = 584 y = 74 } font = "hoi_24header" text = "SN_CORR_BOX3_V" maxWidth = 180 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX3_TT" }
+		iconType = { name = "sn_corr_box4" spriteType = "GFX_sn_econ_box" position = { x = 772 y = 48 } pdx_tooltip = "SN_CORR_BOX4_TT" }
+		instantTextboxType = { name = "sn_corr_box4_l" position = { x = 772 y = 54 } font = "hoi_16mbs" text = "SN_CORR_BOX4" maxWidth = 180 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX4_TT" }
+		instantTextboxType = { name = "sn_corr_box4_v" position = { x = 772 y = 74 } font = "hoi_24header" text = "SN_CORR_BOX4_V" maxWidth = 180 maxHeight = 26 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BOX4_TT" }
+		instantTextboxType = { name = "sn_corr_h_sch" position = { x = 24 y = 116 } font = "hoi_18mbs" text = "SN_CORR_H_SCHEMES" maxWidth = 600 maxHeight = 20 fixedsize = yes }
+		instantTextboxType = { name = "sn_corr_h_olig" position = { x = 668 y = 116 } font = "hoi_18mbs" text = "SN_CORR_H_OLIG" maxWidth = 280 maxHeight = 20 fixedsize = yes }
+		iconType = { name = "sn_sch1_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 140 } pdx_tooltip = "SN_SCH1_TT" }
+		instantTextboxType = { name = "sn_sch1_name" position = { x = 30 y = 143 } font = "hoi_18mbs" text = "SN_SCH1_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH1_TT" }
+		instantTextboxType = { name = "sn_sch1_pat" position = { x = 30 y = 162 } font = "hoi_16mbs" text = "SN_SCH1_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH1_TT" }
+		instantTextboxType = { name = "sn_sch1_str" position = { x = 236 y = 143 } font = "hoi_18mbs" text = "SN_SCH1_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH1_TT" }
+		instantTextboxType = { name = "sn_sch1_take" position = { x = 236 y = 162 } font = "hoi_16mbs" text = "SN_SCH1_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH1_TT" }
+		iconType = { name = "sn_sch1_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 147 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch1_ev" position = { x = 362 y = 162 } font = "hoi_16mbs" text = "SN_SCH1_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch1_inv_btn" position = { x = 494 y = 147 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch1_running" position = { x = 494 y = 152 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch1_broken" position = { x = 494 y = 152 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch1_arrest" position = { x = 494 y = 147 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch1_deal" position = { x = 546 y = 147 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch1_tv" position = { x = 598 y = 147 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch2_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 186 } pdx_tooltip = "SN_SCH2_TT" }
+		instantTextboxType = { name = "sn_sch2_name" position = { x = 30 y = 189 } font = "hoi_18mbs" text = "SN_SCH2_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH2_TT" }
+		instantTextboxType = { name = "sn_sch2_pat" position = { x = 30 y = 208 } font = "hoi_16mbs" text = "SN_SCH2_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH2_TT" }
+		instantTextboxType = { name = "sn_sch2_str" position = { x = 236 y = 189 } font = "hoi_18mbs" text = "SN_SCH2_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH2_TT" }
+		instantTextboxType = { name = "sn_sch2_take" position = { x = 236 y = 208 } font = "hoi_16mbs" text = "SN_SCH2_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH2_TT" }
+		iconType = { name = "sn_sch2_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 193 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch2_ev" position = { x = 362 y = 208 } font = "hoi_16mbs" text = "SN_SCH2_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch2_inv_btn" position = { x = 494 y = 193 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch2_running" position = { x = 494 y = 198 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch2_broken" position = { x = 494 y = 198 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch2_arrest" position = { x = 494 y = 193 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch2_deal" position = { x = 546 y = 193 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch2_tv" position = { x = 598 y = 193 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch3_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 232 } pdx_tooltip = "SN_SCH3_TT" }
+		instantTextboxType = { name = "sn_sch3_name" position = { x = 30 y = 235 } font = "hoi_18mbs" text = "SN_SCH3_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH3_TT" }
+		instantTextboxType = { name = "sn_sch3_pat" position = { x = 30 y = 254 } font = "hoi_16mbs" text = "SN_SCH3_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH3_TT" }
+		instantTextboxType = { name = "sn_sch3_str" position = { x = 236 y = 235 } font = "hoi_18mbs" text = "SN_SCH3_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH3_TT" }
+		instantTextboxType = { name = "sn_sch3_take" position = { x = 236 y = 254 } font = "hoi_16mbs" text = "SN_SCH3_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH3_TT" }
+		iconType = { name = "sn_sch3_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 239 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch3_ev" position = { x = 362 y = 254 } font = "hoi_16mbs" text = "SN_SCH3_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch3_inv_btn" position = { x = 494 y = 239 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch3_running" position = { x = 494 y = 244 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch3_broken" position = { x = 494 y = 244 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch3_arrest" position = { x = 494 y = 239 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch3_deal" position = { x = 546 y = 239 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch3_tv" position = { x = 598 y = 239 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch4_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 278 } pdx_tooltip = "SN_SCH4_TT" }
+		instantTextboxType = { name = "sn_sch4_name" position = { x = 30 y = 281 } font = "hoi_18mbs" text = "SN_SCH4_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH4_TT" }
+		instantTextboxType = { name = "sn_sch4_pat" position = { x = 30 y = 300 } font = "hoi_16mbs" text = "SN_SCH4_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH4_TT" }
+		instantTextboxType = { name = "sn_sch4_str" position = { x = 236 y = 281 } font = "hoi_18mbs" text = "SN_SCH4_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH4_TT" }
+		instantTextboxType = { name = "sn_sch4_take" position = { x = 236 y = 300 } font = "hoi_16mbs" text = "SN_SCH4_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH4_TT" }
+		iconType = { name = "sn_sch4_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 285 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch4_ev" position = { x = 362 y = 300 } font = "hoi_16mbs" text = "SN_SCH4_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch4_inv_btn" position = { x = 494 y = 285 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch4_running" position = { x = 494 y = 290 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch4_broken" position = { x = 494 y = 290 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch4_arrest" position = { x = 494 y = 285 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch4_deal" position = { x = 546 y = 285 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch4_tv" position = { x = 598 y = 285 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch5_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 324 } pdx_tooltip = "SN_SCH5_TT" }
+		instantTextboxType = { name = "sn_sch5_name" position = { x = 30 y = 327 } font = "hoi_18mbs" text = "SN_SCH5_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH5_TT" }
+		instantTextboxType = { name = "sn_sch5_pat" position = { x = 30 y = 346 } font = "hoi_16mbs" text = "SN_SCH5_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH5_TT" }
+		instantTextboxType = { name = "sn_sch5_str" position = { x = 236 y = 327 } font = "hoi_18mbs" text = "SN_SCH5_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH5_TT" }
+		instantTextboxType = { name = "sn_sch5_take" position = { x = 236 y = 346 } font = "hoi_16mbs" text = "SN_SCH5_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH5_TT" }
+		iconType = { name = "sn_sch5_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 331 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch5_ev" position = { x = 362 y = 346 } font = "hoi_16mbs" text = "SN_SCH5_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch5_inv_btn" position = { x = 494 y = 331 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch5_running" position = { x = 494 y = 336 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch5_broken" position = { x = 494 y = 336 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch5_arrest" position = { x = 494 y = 331 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch5_deal" position = { x = 546 y = 331 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch5_tv" position = { x = 598 y = 331 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch6_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 370 } pdx_tooltip = "SN_SCH6_TT" }
+		instantTextboxType = { name = "sn_sch6_name" position = { x = 30 y = 373 } font = "hoi_18mbs" text = "SN_SCH6_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH6_TT" }
+		instantTextboxType = { name = "sn_sch6_pat" position = { x = 30 y = 392 } font = "hoi_16mbs" text = "SN_SCH6_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH6_TT" }
+		instantTextboxType = { name = "sn_sch6_str" position = { x = 236 y = 373 } font = "hoi_18mbs" text = "SN_SCH6_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH6_TT" }
+		instantTextboxType = { name = "sn_sch6_take" position = { x = 236 y = 392 } font = "hoi_16mbs" text = "SN_SCH6_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH6_TT" }
+		iconType = { name = "sn_sch6_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 377 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch6_ev" position = { x = 362 y = 392 } font = "hoi_16mbs" text = "SN_SCH6_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch6_inv_btn" position = { x = 494 y = 377 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch6_running" position = { x = 494 y = 382 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch6_broken" position = { x = 494 y = 382 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch6_arrest" position = { x = 494 y = 377 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch6_deal" position = { x = 546 y = 377 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch6_tv" position = { x = 598 y = 377 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch7_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 416 } pdx_tooltip = "SN_SCH7_TT" }
+		instantTextboxType = { name = "sn_sch7_name" position = { x = 30 y = 419 } font = "hoi_18mbs" text = "SN_SCH7_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH7_TT" }
+		instantTextboxType = { name = "sn_sch7_pat" position = { x = 30 y = 438 } font = "hoi_16mbs" text = "SN_SCH7_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH7_TT" }
+		instantTextboxType = { name = "sn_sch7_str" position = { x = 236 y = 419 } font = "hoi_18mbs" text = "SN_SCH7_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH7_TT" }
+		instantTextboxType = { name = "sn_sch7_take" position = { x = 236 y = 438 } font = "hoi_16mbs" text = "SN_SCH7_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH7_TT" }
+		iconType = { name = "sn_sch7_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 423 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch7_ev" position = { x = 362 y = 438 } font = "hoi_16mbs" text = "SN_SCH7_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch7_inv_btn" position = { x = 494 y = 423 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch7_running" position = { x = 494 y = 428 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch7_broken" position = { x = 494 y = 428 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch7_arrest" position = { x = 494 y = 423 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch7_deal" position = { x = 546 y = 423 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch7_tv" position = { x = 598 y = 423 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		iconType = { name = "sn_sch8_row" spriteType = "GFX_sn_corr_row" position = { x = 20 y = 462 } pdx_tooltip = "SN_SCH8_TT" }
+		instantTextboxType = { name = "sn_sch8_name" position = { x = 30 y = 465 } font = "hoi_18mbs" text = "SN_SCH8_NAME" maxWidth = 200 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH8_TT" }
+		instantTextboxType = { name = "sn_sch8_pat" position = { x = 30 y = 484 } font = "hoi_16mbs" text = "SN_SCH8_PATRON" maxWidth = 200 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH8_TT" }
+		instantTextboxType = { name = "sn_sch8_str" position = { x = 236 y = 465 } font = "hoi_18mbs" text = "SN_SCH8_STR" maxWidth = 120 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_SCH8_TT" }
+		instantTextboxType = { name = "sn_sch8_take" position = { x = 236 y = 484 } font = "hoi_16mbs" text = "SN_SCH8_TAKE" maxWidth = 120 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_SCH8_TT" }
+		iconType = { name = "sn_sch8_evbar" spriteType = "GFX_sn_corr_evbar" position = { x = 362 y = 469 } pdx_tooltip = "SN_CORR_EV_TT" }
+		instantTextboxType = { name = "sn_sch8_ev" position = { x = 362 y = 484 } font = "hoi_16mbs" text = "SN_SCH8_EV" maxWidth = 130 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_CORR_EV_TT" }
+		buttonType = { name = "sn_sch8_inv_btn" position = { x = 494 y = 469 } spriteType = "GFX_sn_corr_btn" buttonText = "SN_CORR_INVESTIGATE" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_CORR_INVESTIGATE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_sch8_running" position = { x = 494 y = 474 } font = "hoi_16mbs" text = "SN_CORR_RUNNING" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_RUNNING_TT" }
+		instantTextboxType = { name = "sn_sch8_broken" position = { x = 494 y = 474 } font = "hoi_16mbs" text = "SN_CORR_BROKEN" maxWidth = 150 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_CORR_BROKEN_TT" }
+		buttonType = { name = "sn_sch8_arrest" position = { x = 494 y = 469 } spriteType = "GFX_sn_corr_arrest" pdx_tooltip = "SN_CORR_ARREST_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch8_deal" position = { x = 546 y = 469 } spriteType = "GFX_sn_corr_deal" pdx_tooltip = "SN_CORR_DEAL_TT" clicksound = click_default }
+		buttonType = { name = "sn_sch8_tv" position = { x = 598 y = 469 } spriteType = "GFX_sn_corr_tv" pdx_tooltip = "SN_CORR_TV_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_corr_help" position = { x = 24 y = 516 } font = "hoi_16mbs" text = "SN_CORR_HELP" maxWidth = 620 maxHeight = 120 fixedsize = yes }
+		iconType = { name = "sn_olig1_card" spriteType = "GFX_sn_corr_card" position = { x = 660 y = 140 } pdx_tooltip = "SN_OLIG1_TT" }
+		instantTextboxType = { name = "sn_olig1_name" position = { x = 672 y = 146 } font = "hoi_18mbs" text = "SN_OLIG1_NAME" maxWidth = 270 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_OLIG1_TT" }
+		instantTextboxType = { name = "sn_olig1_desc" position = { x = 672 y = 166 } font = "hoi_16mbs" text = "SN_OLIG1_DESC" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG1_TT" }
+		iconType = { name = "sn_olig1_bar" spriteType = "GFX_sn_corr_anger" position = { x = 672 y = 190 } pdx_tooltip = "SN_OLIG1_TT" }
+		instantTextboxType = { name = "sn_olig1_val" position = { x = 840 y = 186 } font = "hoi_16mbs" text = "SN_OLIG1_VAL" maxWidth = 104 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG1_TT" }
+		iconType = { name = "sn_olig2_card" spriteType = "GFX_sn_corr_card" position = { x = 660 y = 216 } pdx_tooltip = "SN_OLIG2_TT" }
+		instantTextboxType = { name = "sn_olig2_name" position = { x = 672 y = 222 } font = "hoi_18mbs" text = "SN_OLIG2_NAME" maxWidth = 270 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_OLIG2_TT" }
+		instantTextboxType = { name = "sn_olig2_desc" position = { x = 672 y = 242 } font = "hoi_16mbs" text = "SN_OLIG2_DESC" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG2_TT" }
+		iconType = { name = "sn_olig2_bar" spriteType = "GFX_sn_corr_anger" position = { x = 672 y = 266 } pdx_tooltip = "SN_OLIG2_TT" }
+		instantTextboxType = { name = "sn_olig2_val" position = { x = 840 y = 262 } font = "hoi_16mbs" text = "SN_OLIG2_VAL" maxWidth = 104 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG2_TT" }
+		iconType = { name = "sn_olig3_card" spriteType = "GFX_sn_corr_card" position = { x = 660 y = 292 } pdx_tooltip = "SN_OLIG3_TT" }
+		instantTextboxType = { name = "sn_olig3_name" position = { x = 672 y = 298 } font = "hoi_18mbs" text = "SN_OLIG3_NAME" maxWidth = 270 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_OLIG3_TT" }
+		instantTextboxType = { name = "sn_olig3_desc" position = { x = 672 y = 318 } font = "hoi_16mbs" text = "SN_OLIG3_DESC" maxWidth = 270 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG3_TT" }
+		iconType = { name = "sn_olig3_bar" spriteType = "GFX_sn_corr_anger" position = { x = 672 y = 342 } pdx_tooltip = "SN_OLIG3_TT" }
+		instantTextboxType = { name = "sn_olig3_val" position = { x = 840 y = 338 } font = "hoi_16mbs" text = "SN_OLIG3_VAL" maxWidth = 104 maxHeight = 18 fixedsize = yes pdx_tooltip = "SN_OLIG3_TT" }
+		instantTextboxType = { name = "sn_corr_h_ref" position = { x = 668 y = 372 } font = "hoi_18mbs" text = "SN_CORR_H_REF" maxWidth = 280 maxHeight = 20 fixedsize = yes }
+		iconType = { name = "sn_ref_nabu_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 396 } pdx_tooltip = "SN_REF_NABU_TT" }
+		instantTextboxType = { name = "sn_ref_nabu_name" position = { x = 672 y = 405 } font = "hoi_18mbs" text = "SN_REF_NABU" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_NABU_TT" }
+		buttonType = { name = "sn_ref_nabu_btn" position = { x = 836 y = 400 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_NABU_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_nabu_done" position = { x = 836 y = 405 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_NABU_TT" }
+		iconType = { name = "sn_ref_decl_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 436 } pdx_tooltip = "SN_REF_DECL_TT" }
+		instantTextboxType = { name = "sn_ref_decl_name" position = { x = 672 y = 445 } font = "hoi_18mbs" text = "SN_REF_DECL" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_DECL_TT" }
+		buttonType = { name = "sn_ref_decl_btn" position = { x = 836 y = 440 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_DECL_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_decl_done" position = { x = 836 y = 445 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_DECL_TT" }
+		iconType = { name = "sn_ref_prozorro_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 476 } pdx_tooltip = "SN_REF_PROZORRO_TT" }
+		instantTextboxType = { name = "sn_ref_prozorro_name" position = { x = 672 y = 485 } font = "hoi_18mbs" text = "SN_REF_PROZORRO" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_PROZORRO_TT" }
+		buttonType = { name = "sn_ref_prozorro_btn" position = { x = 836 y = 480 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_PROZORRO_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_prozorro_done" position = { x = 836 y = 485 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_PROZORRO_TT" }
+		iconType = { name = "sn_ref_customs_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 516 } pdx_tooltip = "SN_REF_CUSTOMS_TT" }
+		instantTextboxType = { name = "sn_ref_customs_name" position = { x = 672 y = 525 } font = "hoi_18mbs" text = "SN_REF_CUSTOMS" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_CUSTOMS_TT" }
+		buttonType = { name = "sn_ref_customs_btn" position = { x = 836 y = 520 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_CUSTOMS_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_customs_done" position = { x = 836 y = 525 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_CUSTOMS_TT" }
+		iconType = { name = "sn_ref_police_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 556 } pdx_tooltip = "SN_REF_POLICE_TT" }
+		instantTextboxType = { name = "sn_ref_police_name" position = { x = 672 y = 565 } font = "hoi_18mbs" text = "SN_REF_POLICE" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_POLICE_TT" }
+		buttonType = { name = "sn_ref_police_btn" position = { x = 836 y = 560 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_POLICE_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_police_done" position = { x = 836 y = 565 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_POLICE_TT" }
+		iconType = { name = "sn_ref_court_row" spriteType = "GFX_sn_corr_card2" position = { x = 660 y = 596 } pdx_tooltip = "SN_REF_COURT_TT" }
+		instantTextboxType = { name = "sn_ref_court_name" position = { x = 672 y = 605 } font = "hoi_18mbs" text = "SN_REF_COURT" maxWidth = 160 maxHeight = 20 fixedsize = yes pdx_tooltip = "SN_REF_COURT_TT" }
+		buttonType = { name = "sn_ref_court_btn" position = { x = 836 y = 600 } spriteType = "GFX_sn_corr_btn_m" buttonText = "SN_CORR_DO_REFORM" buttonFont = "hoi_16mbs" pdx_tooltip = "SN_REF_COURT_TT" clicksound = click_default }
+		instantTextboxType = { name = "sn_ref_court_done" position = { x = 836 y = 605 } font = "hoi_16mbs" text = "SN_CORR_REFORM_DONE" maxWidth = 106 maxHeight = 18 format = centre fixedsize = yes pdx_tooltip = "SN_REF_COURT_TT" }
+	}
+	# кнопка штабу у верхній панелі — правіше від блоку енергії MD (після прибирання міжнародних інвестицій енергія закінчується на ~1310)
+	containerWindowType = {
+		name = "sn_corr_topbar"
+		position = { x = 1314 y = 4 }
+		size = { width = 84 height = 30 }
+		buttonType = { name = "sn_corr_tb" position = { x = 0 y = 0 } spriteType = "GFX_sn_econ_tb_84" pdx_tooltip = "SN_CORR_TB_TT" clicksound = click_default }
+		iconType = { name = "sn_corr_tb_ico" spriteType = "GFX_sn_econ_ico_corruption" position = { x = 5 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "sn_corr_tb_txt" position = { x = 26 y = 6 } font = "hoi_18mbs" text = "SN_CORR_TB" maxWidth = 54 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+	}
+}

@@ -1,0 +1,314 @@
+# «Слуга народу»: економіка Millennium Dawn — виклики з on_actions MD (00_on_actions.txt, MD_on_actions.txt),
+# лише економічна частина. Скопійовано з MD для ПРИВАТНОЇ гри; md_port.py кладе цей файл у common/on_actions/MD_economy_on_actions.txt.
+on_actions = {
+	on_startup = {
+		effect = {
+			set_variable = { global.month = 1 }
+			set_variable = { global.update_monie_ui = 1 }
+			set_variable = { global.storage_scripted_gui_var = 1 }
+			set_variable = { global.general_operating_budget_contribute_percent = 0.0001 }
+			UKR = {
+				log = "SNDBG start recount_global_reserve_currency"
+				recount_global_reserve_currency = yes
+				log = "SNDBG start setup_spending_ladders"
+				setup_spending_ladders = yes
+				log = "SNDBG start market_set_starting_values"
+				market_set_starting_values = yes
+				log = "SNDBG start setup_initial_expected_spending_by_party"
+				setup_initial_expected_spending_by_party = yes
+				log = "SNDBG start setup_global_arrays"
+				setup_global_arrays = yes
+				log = "SNDBG start set_initial_cost_resources"
+				set_initial_cost_resources = yes
+				log = "SNDBG start random_renewable_variable_calculation"
+				random_renewable_variable_calculation = yes
+				set_variable = { global.next_year = global.year }
+				add_to_variable = { global.next_year = 1 }
+			}
+			set_variable = { global.average_world_productivity = 650 }
+			set_variable = { global.productivity_center = 1000 }
+			every_country = {
+				log = "SNDBG start setup_employment_variables"
+				setup_employment_variables = yes
+				log = "SNDBG start setup_starting_world_productivity"
+				setup_starting_world_productivity = yes
+				set_variable = { gdpc_converging_var = overall_productivity }
+				multiply_variable = { gdpc_converging_var = 0.05 }
+				clamp_variable = { var = gdpc_converging_var min = 2 }
+				log = "SNDBG start calculate_influence_percentage"
+				calculate_influence_percentage = yes
+				log = "SNDBG start set_law_vars"
+				set_law_vars = yes
+				log = "SNDBG start currency_startup"
+				currency_startup = yes
+				resize_array = { array = year_quarter_inflation_tracker value = inflation_rate_var size = 4 }
+				log = "SNDBG start calculate_inflation_effects"
+				calculate_inflation_effects = yes
+				log = "SNDBG start ingame_update_setup"
+				ingame_update_setup = yes
+				set_variable = { gdpc_converging_var = gdp_per_capita }
+				set_variable = { last_quarter_gdp_total = gdp_total }
+				log = "SNDBG start productivity_growth_effect"
+				productivity_growth_effect = yes
+				log = "SNDBG start force_update_dynamic_modifier"
+				force_update_dynamic_modifier = yes
+				log = "SNDBG start setup_init_factions"
+				setup_init_factions = yes
+				log = "SNDBG start economic_cycle_drift_popularity"
+				economic_cycle_drift_popularity = yes
+				log = "SNDBG start calculate_expected_spending"
+				calculate_expected_spending = yes
+				log = "SNDBG start recalculate_law_desires"
+				recalculate_law_desires = yes
+				log = "SNDBG start set_static_state_modifier_on_game_start"
+				set_static_state_modifier_on_game_start = yes
+				log = "SNDBG start microchip_startup"
+				microchip_startup = yes
+				# СН: аграрна система вимкнена (Україна не має ідеї agrarian_economy)
+				# AGRI_plant_the_seeds = yes
+				log = "SNDBG start set_country_group_flags"
+				set_country_group_flags = yes
+				log = "SNDBG start calculate_starting_utility_stockpile"
+				calculate_starting_utility_stockpile = yes
+				log = "SNDBG start graph_initial_setup"
+				graph_initial_setup = yes
+				# СН: міжнародні інвестиції вимкнено
+				# if = { limit = { is_ai = yes }
+				# 	log = "SNDBG start yearly_investment_targets_routine"
+				# 	yearly_investment_targets_routine = yes
+				# }
+			}
+			random_country = {
+				log = "SNDBG start update_global_energy_ui"
+				update_global_energy_ui = yes
+				log = "SNDBG start calculate_reserve_projections"
+				calculate_reserve_projections = yes
+				log = "SNDBG start rebuild_country_classification_arrays"
+				rebuild_country_classification_arrays = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			energy_on_daily = yes
+			resource_storage_system = yes
+			if = { limit = { is_ai = no }
+				add_to_variable = { BI_topbar_update = 1 }
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = { limit = { NOT = { has_variable = last_quarter_gdp_total } }
+				set_variable = { last_quarter_gdp_total = gdp_total }
+			}
+			worker_requirements_variable_gdpc_converging = yes
+			# СН: microchips/composites ресурсів немає в common/resources/, тому вимкнено (інакше краш на першому on_weekly)
+			# microchip_update = yes
+			# composite_update = yes
+			if = { limit = { NOT = { has_country_flag = economic_project_flags_migrated } }
+				resync_economic_project_flag = yes
+				set_country_flag = economic_project_flags_migrated
+			}
+			update_tension_premium = yes
+			ingame_update_setup = yes
+			if = {
+				limit = {
+					is_ai = no
+					has_country_flag = automation_energy_consumption_policy
+					has_country_flag = energy_state_bases_initialized
+				}
+				calculate_energy_use = yes
+				automation_energy_consumption_policy_weekly = yes
+			}
+			nuclear_reactor_fuel_consumption = yes
+			if = {
+				limit = {
+					is_ai = no
+					OR = {
+						has_country_flag = automation_population_tax
+						has_country_flag = automation_corporate_tax
+						has_country_flag = automation_budget_bureaucracy
+						has_country_flag = automation_budget_crime_fighting
+						has_country_flag = automation_budget_education_budget
+						has_country_flag = automation_budget_health_budget
+						has_country_flag = automation_budget_social_budget
+						has_country_flag = automation_budget_military_spending
+					}
+				}
+				automation_economy_weekly = yes
+			}
+			# add_to_variable = { int_investments = int_investments_reinvest_rate } # СН: міжнародні інвестиції вимкнено
+			if = { limit = { NOT = { has_country_flag = disabled_economic_system } }
+				set_temp_variable = { treasury_rate_gain = treasury_rate }
+				if = {
+					limit = {
+						has_country_flag = automatically_pay_off_debt_enabled
+						check_variable = { treasury_rate > 0 }
+						check_variable = { debt > 0 }
+					}
+					set_temp_variable = { treasury_rate_debt_payment = { value = treasury_rate multiply = 0.25 } }
+					if = { limit = { check_variable = { treasury_rate_debt_payment > debt } }
+						set_temp_variable = { treasury_rate_debt_payment = debt }
+					}
+					subtract_from_variable = { debt = treasury_rate_debt_payment }
+					subtract_from_temp_variable = { treasury_rate_gain = treasury_rate_debt_payment }
+					if = {
+						limit = { check_variable = { debt < 0.001 } }
+						set_variable = { debt = 0 }
+						clr_country_flag = automatically_pay_off_debt_enabled
+					}
+				}
+				add_to_variable = { treasury = treasury_rate_gain }
+				if = { limit = { is_ai = yes } ai_repay_debt = yes }
+				automated_debt_taker = yes
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = { limit = { NOT = { has_global_flag = md_econ_monthly_done } }
+				if = { limit = { check_variable = { global.month < 12 } }
+					add_to_variable = { global.month = 1 }
+				}
+				else = {
+					set_variable = { global.month = 1 }
+				}
+				calculate_average_world_productivity = yes
+				if = {
+					limit = {
+						OR = {
+							check_variable = { global.month = 1 }
+							check_variable = { global.month = 4 }
+							check_variable = { global.month = 7 }
+							check_variable = { global.month = 10 }
+						}
+					}
+					calculate_power_ranking_contributions = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { global.month = 2 }
+							check_variable = { global.month = 5 }
+							check_variable = { global.month = 8 }
+							check_variable = { global.month = 11 }
+						}
+					}
+					sort_and_assign_power_rankings = yes
+				}
+				if = { limit = { check_variable = { global.month = 1 } }
+					state_init_setup = yes
+					# СН: міжнародні інвестиції вимкнено
+					# for_each_loop = {
+					# 	array = global.PR_regional_or_greater_powers
+					# 	value = v
+					# 	var:v = {
+					# 		if = {
+					# 			limit = { is_ai = yes }
+					# 			yearly_investment_targets_routine = yes
+					# 		}
+					# 	}
+					# }
+					set_variable = { global.next_year = global.year }
+					add_to_variable = { global.next_year = 1 }
+				}
+				random_renewable_variable_calculation = yes
+				every_country = {
+					update_neighbors_effects = yes
+					# СН: microchips ресурсу немає в common/resources/
+					# civilian_microchip_consumption = yes
+					# СН: аграрна система вимкнена
+					# AGRI_plow_the_fields = yes
+					monthly_tick_internal_factions_opinion = yes
+					calculate_expected_spending = yes
+					recalculate_law_desires = yes
+					if = { limit = { NOT = { has_game_rule = { rule = disable_gdp_graph option = yes } } }
+						gdp_graph_on_monthly = yes
+						if = {
+							limit = {
+								check_variable = { current_gdp_graph_end > 2 }
+							}
+							set_temp_variable = { temp_index = current_gdp_graph_end }
+							subtract_from_temp_variable = { temp_index = 1 }
+							set_temp_variable = {
+								old_gdp = {
+									value = gdp_array^temp_index
+									divide = { value = gdp_total add = { value = gdp_total equals = 0 } }
+								}
+							}
+							if = {
+								limit = {
+									OR = {
+										check_variable = { old_gdp < 0.95 }
+										check_variable = { old_gdp > 1.05 }
+									}
+								}
+								correct_gdp_graph = yes
+							}
+						}
+					}
+					if = { limit = { is_ai = yes } calculate_ai_taxes_desire = yes }
+					productivity_growth_effect = yes
+				}
+				recalculate_resources_price = yes
+				recount_global_reserve_currency = yes
+				calculate_reserve_projections = yes
+				set_global_flag = { flag = md_econ_monthly_done value = 1 days = 27 }
+			}
+			calculate_currency_strength = yes
+			# Вимоги зниження податків: нижче 20% ніколи не прилітають, вище — чим більший податок, тим частіше
+			if = {
+				limit = {
+					has_idea = farmers
+					check_variable = { var = corporate_tax_rate value = 20 compare = greater_than_or_equals }
+					NOT = { has_country_flag = FARM_recently_requested_tax_cuts }
+					NOT = { has_active_mission = reduce_taxes_farmer_mission }
+					check_variable = { farmers_opinion < 75 }
+				}
+				random_list = {
+					100 = { }
+					3 = {
+						modifier = { factor = 2.0 check_variable = { var = corporate_tax_rate value = 25 compare = greater_than_or_equals } }
+						modifier = { factor = 2.0 check_variable = { var = corporate_tax_rate value = 30 compare = greater_than_or_equals } }
+						modifier = { factor = 1.75 check_variable = { var = corporate_tax_rate value = 35 compare = greater_than_or_equals } }
+						modifier = { factor = 1.75 check_variable = { var = corporate_tax_rate value = 40 compare = greater_than_or_equals } }
+						modifier = { factor = 1.5 check_variable = { var = corporate_tax_rate value = 45 compare = greater_than_or_equals } }
+						country_event = { id = internal_factions_events.29 days = 1 random_days = 20 }
+					}
+				}
+			}
+			set_temp_variable = { sn_max_tax = corporate_tax_rate }
+			if = {
+				limit = { check_variable = { population_tax_rate > sn_max_tax } }
+				set_temp_variable = { sn_max_tax = population_tax_rate }
+			}
+			if = {
+				limit = {
+					has_idea = oligarchs
+					has_idea = farmers
+					check_variable = { var = sn_max_tax value = 20 compare = greater_than_or_equals }
+					NOT = { has_country_flag = SN_olig_farm_tax_recent }
+				}
+				random_list = {
+					100 = { }
+					2 = {
+						modifier = { factor = 2.0 check_variable = { var = sn_max_tax value = 25 compare = greater_than_or_equals } }
+						modifier = { factor = 2.0 check_variable = { var = sn_max_tax value = 30 compare = greater_than_or_equals } }
+						modifier = { factor = 1.75 check_variable = { var = sn_max_tax value = 35 compare = greater_than_or_equals } }
+						modifier = { factor = 1.75 check_variable = { var = sn_max_tax value = 40 compare = greater_than_or_equals } }
+						modifier = { factor = 1.5 check_variable = { var = sn_max_tax value = 45 compare = greater_than_or_equals } }
+						country_event = { id = internal_factions_events.24 days = 1 random_days = 20 }
+					}
+				}
+			}
+		}
+		random_events = {
+			400 = 0
+			15 = internal_factions_events.18
+		}
+	}
+}

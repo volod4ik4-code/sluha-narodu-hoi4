@@ -1,0 +1,27 @@
+state = { 
+	id = 104 
+	name = "STATE_104" 
+	manpower = 349502 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 1 
+	
+	resources = { coal = 8 } 
+	history = { 
+		owner = POL 
+		set_variable = { productivity_state_var = 666.217 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.708 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.016 } # MD
+		
+		victory_points = { 7207 30 }
+		
+		buildings = {
+			internet_station = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = POL 
+	}
+	provinces = { 7207 }
+}

@@ -1,0 +1,18 @@
+# Ідеї MD, на які посилається економіка (з ideas/Venezuelan.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		VEN_iron_control_vdp = {
+
+			allowed_civil_war = { always = yes }
+
+
+			picture = gold
+
+			modifier = {
+				min_export = 0.05
+				oil_export_multiplier_modifier = 0.10
+				custom_modifier_tooltip = VEN_iron_control_vdp_TT
+			}
+		}
+	}
+}

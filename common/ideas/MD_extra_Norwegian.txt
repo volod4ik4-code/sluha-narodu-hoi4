@@ -1,0 +1,12 @@
+# Ідеї MD, на які посилається економіка (з ideas/Norwegian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		NRY_bergen_engines = {
+
+			picture = sustainable_development
+			modifier = {
+				custom_modifier_tooltip = NRY_bergen_engines_TT
+			}
+		}
+	}
+}

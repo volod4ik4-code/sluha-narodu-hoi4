@@ -1,0 +1,13 @@
+# Ідеї MD, на які посилається економіка (з ideas/Azerbaijan.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		AZE_indian_ports_idea = {
+
+			picture = india1
+
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+	}
+}

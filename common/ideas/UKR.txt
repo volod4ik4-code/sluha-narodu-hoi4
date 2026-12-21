@@ -1,0 +1,346 @@
+ideas = {
+
+	country = {
+
+		UKR_protests = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = -0.25
+				political_power_gain = -0.1
+				stability_weekly = -0.005
+			}
+		}
+
+		UKR_protests_in_the_east = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.05
+				stability_weekly = -0.001
+			}
+		}
+
+		UKR_helpless_government = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = -0.25
+				political_power_gain = -0.2
+				consumer_goods_factor = 0.25
+			}
+		}
+		
+		UKR_disorderly_government = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.4
+			}
+		}
+
+		UKR_separatism = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.05
+				war_support_factor = -0.15
+			}
+		}
+
+		UKR_ukraine_army = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_attack_factor = -0.25
+				army_speed_factor = -0.15
+				army_org_factor = -0.10
+				army_morale_factor = -0.15
+				breakthrough_factor = -0.25
+				initiative_factor = -0.075
+				planning_speed = -0.2
+				war_support_factor = -0.15
+			}
+		}
+
+		UKR_dependence_on_russia = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.25
+				political_power_gain = -0.1
+				stability_factor = -0.15
+				war_support_factor = -0.1
+			}
+		}
+
+		UKR_ukrainian_mic = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				production_factory_max_efficiency_factor = -0.35
+			}
+
+			equipment_bonus = {
+				infantry_weapons = {
+					build_cost_ic = 0.25
+					instant = yes
+				}
+				
+			}
+
+		}
+
+		UKR_emergency_redeployment_of_troops_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_speed_factor = 0.35
+			}
+		}
+		
+		UKR_organize_defence_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_defence_factor = 0.35
+			}
+		}
+
+		UKR_defence_of_cities_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_bunker_factor = 0.25
+			}
+		}
+
+		UKR_the_breadbasket_of_europe_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.035			
+				consumer_goods_factor = -0.075
+			}
+		}
+		
+		ceasefire_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				enemy_army_speed_factor = -5
+				army_speed_factor = -1
+				army_attack_speed_factor = -1
+				army_speed_factor_for_controller = -0.5
+				army_attack_factor = -0.25
+			}
+		}
+
+		AI_buff_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_defence_factor = 0.15
+				supply_consumption_factor = -0.15
+				attrition = -0.10
+			}
+		}
+		UKR_church_1_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+		UKR_church_2_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.15
+				political_power_gain = 0.20
+			}
+		}
+		UKR_reformed_healthcare_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				monthly_population = 0.1
+			}
+		}
+		UKR_reformed_education_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+		UKR_army_language_faith_idea  = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+				war_support_factor = 0.15
+			}
+		}
+
+	}
+
+}

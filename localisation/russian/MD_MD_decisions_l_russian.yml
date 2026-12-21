@@ -1,0 +1,12 @@
+﻿l_russian:
+ coalition_forming:0 "Формується коаліційний уряд"
+ corruption_reform_challenge:0 "Знизити корупцію протягом року"
+ corruption_reform_challenge_category:0 "Антикорупційна реформа"
+ corruption_reform_challenge_category_desc:0 "Уряд має рік, щоб знизити корупцію. Успіх дає випадковий бонус із набору антикорупційних пропозицій. Провал підвищує корупцію та посилює спротив майбутнім реформам."
+ corruption_reform_challenge_desc:0 "Знизьте рівень корупції в країні до завершення строку. Успіх дає випадковий антикорупційний модифікатор на 200 днів. Провал підвищує корупцію та збільшує вартість реформ на рік."
+ elections_in_progress:0 "Тривають вибори"
+ promote_outlook_decision_support_emerging_parties:0 "§YРеакційна§! пропагандистська кампанія"
+ promote_outlook_decision_support_pro_western_parties:0 "§YПрозахідна§! пропагандистська кампанія"
+ promote_outlook_decision_support_the_nationalists:0 "§YНаціоналістична§! пропагандистська кампанія"
+ promote_outlook_decision_support_the_non_aligned_parties:0 "Пропагандистська кампанія §Yнейтралів§!"
+ promote_outlook_decision_support_the_salafists:0 "§YСалафітська§! кампанія з ідеологічного виховання"

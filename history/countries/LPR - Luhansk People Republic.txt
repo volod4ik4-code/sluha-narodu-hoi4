@@ -1,0 +1,142 @@
+capital = 340
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+set_variable = { percentage_shadow_economy = 40 }
+set_variable = { income_tax_rate = 17 }
+set_variable = { corporate_tax_rate = 18 }
+set_variable = { key_rate = 6.5 }
+set_variable = { sales_tax_rate = 20 }
+set_variable = { small_businesses = 3900 }
+set_variable = { individual_enterprises = 12000 } 
+set_variable = { consumer_activity = 38 } 
+
+set_variable = { corruption_value = 80 } 
+set_variable = { criminality_value = 50 }
+
+
+recruit_character = aleksandr_kharitonov
+recruit_character = gennady_tsipkalov
+recruit_character = valeryy_bolotov
+recruit_character = igor_polotnicky
+recruit_character = Oleg_Bugrov
+recruit_character = Alexandr_Bednov
+recruit_character = Sergey_Grachev
+recruit_character = Aleksey_Pavlov
+recruit_character = Oleg_Anashenko
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело LPR; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.65 }
+set_variable = { gdp_per_capita = 3.922 }
+set_variable = { treasury = 5 }
+set_variable = { corporate_tax_rate = 20 }
+set_variable = { population_tax_rate = 20 }
+set_variable = { domestic_influence_amount = 40 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	balanced_protections
+	standard_maintenance
+	us_dollar
+	light_regulations
+	corruption_level_07
+	orthodox_christian
+	stable_growth
+	defence_06
+	edu_01
+	health_01
+	social_01
+	bureau_02
+	police_03
+	volunteer_army
+	volunteer_women
+	the_military
+	intelligence_community
+	oligarchs
+	officer_advanced_training
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_cosmetic_tag = LPR_early
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+		infantry_weapons4 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+		manpads_weapons3 = 1
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+		mortar_weapons3 = 1
+		basic_train = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+		tech_trucks_2 = 1
+
+		tech_support = 1
+
+		toward_artilery = 1
+		spau_artillery = 1
+		multiple_launch_rocket_system = 1
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+	}
+
+	set_power_balance = {
+		id = LPR_centralization_bop
+		left_side = LPR_cossack_autonomy_bop_fully
+		right_side = LPR_vertical_power_bop
+		set_value = 0.1
+	}
+
+	add_equipment_to_stockpile = {
+		type = train_equipment_1
+		amount = 36
+		producer = LPR
+	}	
+
+	add_ideas = {
+		service_by_requirement
+		# closed_economy # торгівля — закон MD
+		war_economy
+		LPR_ruined_factories
+		LPR_dependent_electric_power
+		militarized_police
+		free_elementary_and_middle_schools
+		private_healthcare
+		no_social_security
+                DPR_power_of_bandits
+	}
+
+	set_politics = {
+		ruling_party = autoritarian_democracy
+		last_election = "2014.02.07"
+		election_frequency = 48
+		elections_allowed = no
+	}
+
+	set_popularities = {
+		communism = 42
+		nationalism = 32
+		autoritarian_democracy = 18
+		conservatism_democracy = 6
+		liberal_democracy = 2
+		social_democracy = 0
+	}
+
+}

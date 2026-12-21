@@ -1,0 +1,2725 @@
+# Спрайти Millennium Dawn для економіки. Згенеровано md_port.py.
+spriteTypes = {
+	spriteType = {
+		name = "Alexander Zakharchenko"
+		texturefile = "gfx/leaders/DPR/Alexander_Zakharchenko.dds"
+	}
+	spriteType = {
+		name = "EU_GDPR"
+		texturefile = "gfx/interface/goals/european_union/EU_GDPR.dds"
+	}
+	spriteType = {
+		name = "G"
+		texturefile = "gfx/interface/goals/egypt/G.dds"
+	}
+	spriteType = {
+		name = "GFX_UN_event_global_2"
+		texturefile = "gfx/event_pictures/united_nations/UN_event_global_2.dds"
+	}
+	spriteType = {
+		name = "GFX_air_navy_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/air_navy_page.dds"
+	}
+	spriteType = {
+		name = "GFX_airforce_personnel_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/airforce_personnel_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_arm_opposition_protests"
+		texturefile = "gfx/event_pictures/europe/armenia - ARM/arm_opposition_protests.dds"
+	}
+	spriteType = {
+		name = "GFX_army_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/army_page.dds"
+	}
+	spriteType = {
+		name = "GFX_army_personnel_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/army_personnel_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_banking_crisis"
+		texturefile = "gfx/event_pictures/generic/events/banking_crisis.dds"
+	}
+	spriteType = {
+		name = "GFX_basic_crops"
+		texturefile = "gfx/interface/agriculture/basic_crops.dds"
+	}
+	spriteType = {
+		name = "GFX_battery_park_build"
+		texturefile = "gfx/interface/scripted_gui/economy/battery_park_build.dds"
+	}
+	spriteType = {
+		name = "GFX_bice_button_24"
+		texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_blank.dds"
+	}
+	spriteType = {
+		name = "GFX_broken_infrastructure"
+		texturefile = "gfx/event_pictures/generic/events/broken_infrastructure.dds"
+	}
+	spriteType = {
+		name = "GFX_build_fob"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/build_fob.dds"
+	}
+	spriteType = {
+		name = "GFX_bureaucracy_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/bureaucracy_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bureaucracy_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/bureaucracy_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_cargo_ship"
+		texturefile = "gfx/event_pictures/generic/events/cargo_ship.dds"
+	}
+	spriteType = {
+		name = "GFX_cash_crops"
+		texturefile = "gfx/interface/agriculture/cash_crops.dds"
+	}
+	spriteType = {
+		name = "GFX_computer"
+		texturefile = "gfx/event_pictures/generic/events/computer.dds"
+	}
+	spriteType = {
+		name = "GFX_construction_modifier_bg"
+		textureFile = "gfx/interface/buildings/construction_modifier_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_corporate_tax_income_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/corporate_tax_income_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_corruption_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/corruption_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_crime_fighting"
+		texturefile = "gfx/event_pictures/generic/events/crime_fighting.dds"
+	}
+	spriteType = {
+		name = "GFX_crime_fighting_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/crime_fighting_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_cyber_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/cyber_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_daily_expense"
+		texturefile = "gfx/interface/economyview/daily_expense.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_daily_income"
+		texturefile = "gfx/interface/economyview/daily_income.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_debt"
+		texturefile = "gfx/interface/economyview/debt.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_ask_button"
+		texturefile = "gfx/interface/decisions/main/bancru_ask_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_ask_overlord_button"
+		texturefile = "gfx/interface/decisions/main/bancru_ask_overlord_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_ass_imf_button"
+		texturefile = "gfx/interface/decisions/main/bancru_ass_imf_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_collapse_button"
+		texturefile = "gfx/interface/decisions/main/bancru_collapse_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_depts_button"
+		texturefile = "gfx/interface/decisions/main/bancru_depts_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_bancru_imf_button"
+		texturefile = "gfx/interface/decisions/main/bancru_imf_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_energy_build_button"
+		texturefile = "gfx/interface/decisions/main/energy_build_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_category_dept"
+		texturefile = "gfx/interface/decisions/main/decisions_category_dept.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_category_energy"
+		texturefile = "gfx/interface/decisions/main/decisions_category_energy.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_category_internal_factions"
+		texturefile = "gfx/interface/decisions/main/decisions_category_internal_factions.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_foreign_military_button"
+		texturefile = "gfx/interface/decisions/main/decisions_foreign_military_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_religion_government_button"
+		texturefile = "gfx/interface/decisions/main/decisions_religion_government_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_tax_down_button"
+		texturefile = "gfx/interface/decisions/main/decisions_tax_down_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_tax_up_button"
+		texturefile = "gfx/interface/decisions/main/decisions_tax_up_button.dds"
+	}
+	spriteType = {
+		name = "GFX_decisions_wages_up_button"
+		texturefile = "gfx/interface/decisions/main/decisions_wages_up_button.dds"
+	}
+	spriteType = {
+		name = "GFX_default_neutral_ON"
+		texturefile = "gfx/interface/scripted_gui/economy/default_neutral_ON.dds"
+	}
+	spriteType = {
+		name = "GFX_double_negative_ON"
+		texturefile = "gfx/interface/scripted_gui/economy/double_negative_ON.dds"
+	}
+	spriteType = {
+		name = "GFX_double_negative_power"
+		texturefile = "gfx/interface/scripted_gui/economy/double_negative_power.dds"
+	}
+	spriteType = {
+		name = "GFX_double_positive_ON"
+		texturefile = "gfx/interface/scripted_gui/economy/double_positive_ON.dds"
+	}
+	spriteType = {
+		name = "GFX_double_positive_power"
+		texturefile = "gfx/interface/scripted_gui/economy/double_positive_power.dds"
+	}
+	spriteType = {
+		name = "GFX_econ_cycle_upg_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/econ_cycle_upg_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_economic_cycles_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/economic_cycles_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_economy_button"
+		texturefile = "gfx/interface/economyview/economy_button.dds"
+	}
+	spriteType = {
+		name = "GFX_economy_crisis"
+		texturefile = "gfx/event_pictures/generic/events/economy_crisis.dds"
+	}
+	spriteType = {
+		name = "GFX_economy_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/economy_page.dds"
+	}
+	spriteType = {
+		name = "GFX_education_budget_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/education_budget_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_education_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/education_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_election_rally"
+		texturefile = "gfx/event_pictures/generic/elections/GFX_election_rally.dds"
+	}
+	spriteType = {
+		name = "GFX_emerging_outlook_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/emerging_outlook_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_encourage_investments"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/encourage_investments.dds"
+	}
+	spriteType = {
+		name = "GFX_encourage_productivity"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/encourage_productivity.dds"
+	}
+	spriteType = {
+		name = "GFX_energy_button"
+		texturefile = "gfx/interface/scripted_gui/economy/energy_button.dds"
+	}
+	spriteType = {
+		name = "GFX_energy_icon_green"
+		texturefile = "gfx/interface/energy_gui/energy_icon_green.dds"
+	}
+	spriteType = {
+		name = "GFX_energy_icon_red"
+		texturefile = "gfx/interface/energy_gui/energy_icon_red.dds"
+	}
+	spriteType = {
+		name = "GFX_energy_ui"
+		texturefile = "gfx/interface/scripted_gui/energy_ui.dds"
+	}
+	spriteType = {
+		name = "GFX_equipment_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/equipment_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_european_union_flag"
+		texturefile = "gfx/event_pictures/europe/european_union - EUU/european_union_flag.dds"
+	}
+	spriteType = {
+		name = "GFX_european_union_texticon"
+		texturefile = "gfx/texticons/decision_europe.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_expand_energy_infrastructure"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_energy_infrastructure.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_lcoal_coastal_infrastructure"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_lcoal_coastal_infrastructure.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_local_building_capacity"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_local_building_capacity.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_local_fortifications"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_local_fortifications.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_local_infrastructure"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_local_infrastructure.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_local_military_infrastructure"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_local_military_infrastructure.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_renewable_capacity"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/expand_renewable_capacity.dds"
+	}
+	spriteType = {
+		name = "GFX_faction_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/faction_page.dds"
+	}
+	spriteType = {
+		name = "GFX_foreign_influence_auto_influence_cap_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/foreign_influence_auto_influence_cap_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_foreign_influence_defense_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/foreign_influence_defense_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_foreign_influence_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/foreign_influence_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_fossil_plants_off"
+		texturefile = "gfx/interface/fossil_plants_off.dds"
+	}
+	spriteType = {
+		name = "GFX_fossil_plants_on"
+		texturefile = "gfx/interface/fossil_plants_on.dds"
+	}
+	spriteType = {
+		name = "GFX_fuel_from_market"
+		texturefile = "gfx/interface/scripted_gui/economy/fuel_from_market.dds"
+	}
+	spriteType = {
+		name = "GFX_gdp_capita_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/gdp_capita_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_generic_box_narrow"
+		texturefile = "gfx/interface/generic_box_narrow.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_box_smallest_100"
+		texturefile = "gfx/interface/generic_box_smallest_100px.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_box_wider"
+		texturefile = "gfx/interface/generic_box_wider.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_button_wide"
+		texturefile = "gfx/interface/generic_button_wide.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_checkbox_checked"
+		textureFile = "gfx/interface/generic_checkbox_checked.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_checkbox_open"
+		textureFile = "gfx/interface/generic_checkbox_open.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_education_event_picture"
+		texturefile = "gfx/event_pictures/generic/politics/generic_education_event_picture.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_factory"
+		texturefile = "gfx/event_pictures/generic/economy/generic_factory.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_grain_silo"
+		texturefile = "gfx/event_pictures/generic/economy/generic_grain_silo.dds"
+	}
+	spriteType = {
+		name = "GFX_generic_tractor_manufacturer"
+		texturefile = "gfx/event_pictures/generic/economy/generic_tractor_manufacturer.dds"
+	}
+	spriteType = {
+		name = "GFX_graphdot"
+		texturefile = "gfx/interface/graphmarker.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_header_bg_construction"
+		textureFile = "gfx/interface/header_bg_construction.dds"
+	}
+	spriteType = {
+		name = "GFX_health_budget_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/health_budget_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_health_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/health_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_hire_extra_primary_sector_workers"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/hire_extra_primary_sector_workers.dds"
+	}
+	spriteType = {
+		name = "GFX_house"
+		texturefile = "gfx/event_pictures/generic/economy/house.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ASEAN_Member"
+		texturefile = "gfx/interface/ideas/asean/ASEAN_Member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_AU_member"
+		texturefile = "gfx/interface/ideas/organizations/AU_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_African_union2"
+		texturefile = "gfx/interface/ideas/africa/African_union2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_BOT_army_against_poaching"
+		texturefile = "gfx/interface/ideas/botswana/BOT_army_against_poaching.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_BOT_kalahari_expansion"
+		texturefile = "gfx/interface/ideas/botswana/BOT_kalahari_expansion.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_BRA_plano_real"
+		texturefile = "gfx/interface/ideas/brazil/BRA_idea_plano_real.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_CSTO_member"
+		texturefile = "gfx/interface/ideas/factions/idea_CSTO_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_Disorganization_Military_3"
+		texturefile = "gfx/interface/ideas/army/Disorganization_Military_3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ECB_President"
+		texturefile = "gfx/interface/ideas/european_union/ECB_President.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ECOWAS"
+		texturefile = "gfx/interface/ideas/organizations/ECOWAS.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_EU_GDPR"
+		texturefile = "gfx/interface/ideas/european_union/EU_GDPR.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_EU_Roundel"
+		texturefile = "gfx/interface/ideas/european_union/EU_Roundel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_EU_Turkey"
+		texturefile = "gfx/interface/ideas/european_union/EU_Turkey.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_EU_copyright"
+		texturefile = "gfx/interface/ideas/european_union/EU_copyright.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_Asylum_Agency"
+		texturefile = "gfx/interface/ideas/european_union/European_Asylum_Agency.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_Commission"
+		texturefile = "gfx/interface/ideas/european_union/European_Commission.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_Council"
+		texturefile = "gfx/interface/ideas/european_union/European_Council.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_External_Action_Service"
+		texturefile = "gfx/interface/ideas/european_union/European_External_Action_Service.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_Parliament"
+		texturefile = "gfx/interface/ideas/european_union/European_Parliament.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_European_Union_Military_Staff"
+		texturefile = "gfx/interface/ideas/european_union/European_Union_Military_Staff.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_commune_flag"
+		texturefile = "gfx/interface/ideas/France/FRA_commune_flag.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_lys_flower"
+		texturefile = "gfx/interface/ideas/France/FRA_lys_flower.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_sixth_republic"
+		texturefile = "gfx/interface/ideas/France/FRA_sixth_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_FRA_social_flag"
+		texturefile = "gfx/interface/ideas/France/FRA_social_flag.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_Frontex"
+		texturefile = "gfx/interface/ideas/european_union/Frontex.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_GENERIC_public_works"
+		texturefile = "gfx/interface/ideas/economy/GENERIC_public_works.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_GER_war_debt_eagle"
+		texturefile = "gfx/interface/ideas/germany/GER_war_debt_eagle.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_GNSS_system"
+		texturefile = "gfx/interface/ideas/missiles/GNSS_system.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_GUAM"
+		texturefile = "gfx/interface/ideas/organizations/GUAM.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ISR_allqsa"
+		texturefile = "gfx/interface/ideas/israel/ISR_allqsa.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_MNNA"
+		texturefile = "gfx/interface/ideas/organizations/MNNA.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NATO_member"
+		texturefile = "gfx/interface/ideas/factions/idea_NATO_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_NRY_printing_money"
+		texturefile = "gfx/interface/ideas/economy/idea_NRY_printing_money.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_PER_redirecting_money_from_proxies"
+		texturefile = "gfx/interface/ideas/WIP_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_Provisional_Council_of_the_Russian_Republic"
+		texturefile = "gfx/interface/ideas/russia/Provisional_Council_of_the_Russian_Republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_5500_days"
+		texturefile = "gfx/interface/ideas/russia/SOV_5500_days.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_SOV_russian_legacy"
+		texturefile = "gfx/interface/ideas/russia/SOV_idea_russian_legacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_UNGA_spirit"
+		texturefile = "gfx/interface/ideas/politics/UNGA_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_UNSC_spirit"
+		texturefile = "gfx/interface/ideas/politics/UNSC_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_USA_USAID"
+		texturefile = "gfx/interface/ideas/USA/USA_USAID.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_Windturbine_State_Modifier"
+		texturefile = "gfx/interface/ideas/economy/Windturbine_State_Modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_agrarian_economy_idea"
+		texturefile = "gfx/interface/ideas/africa/agrarian_economy_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_agricultural_reforms"
+		texturefile = "gfx/interface/ideas/economy/agricultural_reforms.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_agriculture"
+		texturefile = "gfx/interface/ideas/economy/agriculture.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_al_jazeera"
+		texturefile = "gfx/interface/ideas/middle_east/al_jazeera.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_amazon_rainforest_idea2"
+		texturefile = "gfx/interface/ideas/brazil/amazon_rainforest_idea2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_antarctic_research"
+		texturefile = "gfx/interface/ideas/research/antarctic_research.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_anti_fascist_crusade"
+		texturefile = "gfx/interface/ideas/ideology/anti_fascist_crusade.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_all_army_idea"
+		texturefile = "gfx/interface/ideas/armenia/arm_all_army_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_armenian_influency_idea"
+		texturefile = "gfx/interface/ideas/armenia/arm_armenian_influency_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_jirair_idea"
+		texturefile = "gfx/interface/ideas/armenia/arm_jirair_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_nkr_puppet"
+		texturefile = "gfx/interface/ideas/armenia/arm_nkr_puppet.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_no_beznal_idea"
+		texturefile = "gfx/interface/ideas/armenia/arm_no_beznal_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_old_doctrine"
+		texturefile = "gfx/interface/ideas/armenia/arm_old_doctrine.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_opposition_protest_idea"
+		texturefile = "gfx/interface/ideas/armenia/arm_opposition_protest_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_usa_embaracy"
+		texturefile = "gfx/interface/ideas/armenia/arm_usa_embaracy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_arm_usa_no_embaracy"
+		texturefile = "gfx/interface/ideas/armenia/arm_usa_no_embaracy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_army_cons"
+		texturefile = "gfx/interface/ideas/army/army_cons.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_army_corruption"
+		texturefile = "gfx/interface/ideas/army/army_corruption.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_army_corruptions"
+		texturefile = "gfx/interface/ideas/army/army_corruptions.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_army_good_officer"
+		texturefile = "gfx/interface/ideas/army/army_good_officer.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_army_tank_good"
+		texturefile = "gfx/interface/ideas/army/army_tank_good.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_asylum_shopping"
+		texturefile = "gfx/interface/ideas/european_union/asylum_shopping.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_at_member"
+		texturefile = "gfx/interface/ideas/organizations/idea_at_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_balanced_protections"
+		texturefile = "gfx/interface/ideas/laws/balanced_protections.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bi_metal_standard"
+		texturefile = "gfx/interface/ideas/laws/bi_metal_standard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bitcoin"
+		texturefile = "gfx/interface/ideas/economy/bitcoin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blood_diamond_trade"
+		texturefile = "gfx/interface/ideas/economy/blood_diamond_trade.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_agro_culture_idea"
+		texturefile = "gfx/interface/ideas/belarus/blr_agro_culture_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_contract_good_sov_idea"
+		texturefile = "gfx/interface/ideas/belarus/blr_contract_good_sov_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_kal"
+		texturefile = "gfx/interface/ideas/belarus/blr_kal.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_kommunarka_industry"
+		texturefile = "gfx/interface/ideas/belarus/blr_kommunarka_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_minotorservis_idea"
+		texturefile = "gfx/interface/ideas/belarus/blr_minotorservis_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_mzkt_idea"
+		texturefile = "gfx/interface/ideas/belarus/blr_mzkt_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_blr_union_state_integration"
+		texturefile = "gfx/interface/ideas/belarus/blr_union_state_integration.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brain_negative"
+		texturefile = "gfx/interface/ideas/economy/brain_negative.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brasilian_real_broken"
+		texturefile = "gfx/interface/ideas/brazil/brasilian_real_broken.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brasilian_real_crack"
+		texturefile = "gfx/interface/ideas/brazil/brasilian_real_crack.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_british_pound"
+		texturefile = "gfx/interface/ideas/laws/british_pound.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bsh_commiesrule"
+		texturefile = "gfx/interface/ideas/russia/bashkiria/bsh_commiesrule.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bsh_indep"
+		texturefile = "gfx/interface/ideas/russia/bashkiria/bsh_indep.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_budapest_memorandum"
+		texturefile = "gfx/interface/ideas/ukraine/idea_budapest_memorandum.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_buddism_idea"
+		texturefile = "gfx/interface/ideas/religion/buddism_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bureau_01"
+		texturefile = "gfx/interface/ideas/laws/bureau_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bureau_02"
+		texturefile = "gfx/interface/ideas/laws/bureau_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bureau_03"
+		texturefile = "gfx/interface/ideas/laws/bureau_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bureau_04"
+		texturefile = "gfx/interface/ideas/laws/bureau_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_bureau_05"
+		texturefile = "gfx/interface/ideas/laws/bureau_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cartels"
+		texturefile = "gfx/interface/ideas/economy/cartels.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_central_management"
+		texturefile = "gfx/interface/ideas/economy/central_management.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cfa_franc_custodian"
+		texturefile = "gfx/interface/ideas/France/cfa_franc_custodian.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cfa_franc_icon"
+		texturefile = "gfx/interface/ideas/France/cfa_franc_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cfr_eu"
+		texturefile = "gfx/interface/ideas/european_union/cfr_eu.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_chaebols"
+		texturefile = "gfx/interface/ideas/internal_factions/chaebols.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_che_arrows"
+		texturefile = "gfx/interface/ideas/russia/chechnya/che_arrows.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cheondo_idea"
+		texturefile = "gfx/interface/ideas/religion/cheondo_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_chinese_yuan"
+		texturefile = "gfx/interface/ideas/laws/chinese_yuan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/christian_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_coal"
+		texturefile = "gfx/interface/ideas/economy/coal.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_coastal_defense_ships"
+		texturefile = "gfx/interface/ideas/navy/coastal_defense_ships.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_commonwealth_member"
+		texturefile = "gfx/interface/ideas/organizations/commonwealth_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_communist_cadres"
+		texturefile = "gfx/interface/ideas/internal_factions/communist_cadres.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_composit_production_spirit"
+		texturefile = "gfx/interface/ideas/economy/composit_production_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_comprehensive_regulations"
+		texturefile = "gfx/interface/ideas/laws/comprehensive_regulations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_consumer_goods"
+		texturefile = "gfx/interface/ideas/economy/consumer_goods.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_consumption_economy"
+		texturefile = "gfx/interface/ideas/laws/consumption_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_1"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_1.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_10"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_10.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_2"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_3"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_4"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_4.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_5"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_5.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_6"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_6.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_7"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_7.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_8"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_8.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_corruption_9"
+		texturefile = "gfx/interface/ideas/laws/idea_corruption_9.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_crm_shipment_idea"
+		texturefile = "gfx/interface/ideas/russia/crimea/crm_shipment_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_currency_bitcoin"
+		texturefile = "gfx/interface/ideas/laws/currency_bitcoin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_currency_brazilian_real"
+		texturefile = "gfx/interface/ideas/laws/currency_brazilian_real.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_data_kraken"
+		texturefile = "gfx/interface/ideas/european_union/data_kraken.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_debt"
+		texturefile = "gfx/interface/economyview/debt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_00"
+		texturefile = "gfx/interface/ideas/laws/defence_00.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_01"
+		texturefile = "gfx/interface/ideas/laws/defence_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_02"
+		texturefile = "gfx/interface/ideas/laws/defence_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_03"
+		texturefile = "gfx/interface/ideas/laws/defence_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_04"
+		texturefile = "gfx/interface/ideas/laws/defence_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_05"
+		texturefile = "gfx/interface/ideas/laws/defence_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_06"
+		texturefile = "gfx/interface/ideas/laws/defence_06.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_07"
+		texturefile = "gfx/interface/ideas/laws/defence_07.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_08"
+		texturefile = "gfx/interface/ideas/laws/defence_08.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defence_09"
+		texturefile = "gfx/interface/ideas/laws/defence_09.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_defense_industry"
+		texturefile = "gfx/interface/ideas/internal_factions/defense_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_democracy"
+		texturefile = "gfx/interface/ideas/ideology/democracy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_democratic_socialism"
+		texturefile = "gfx/interface/ideas/ideology/democratic_socialism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_depression"
+		texturefile = "gfx/interface/ideas/laws/idea_depression.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_destroy_capitalism"
+		texturefile = "gfx/interface/ideas/ideology/destroy_capitalism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_draft_army"
+		texturefile = "gfx/interface/ideas/laws/draft_army.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_drafted_women"
+		texturefile = "gfx/interface/ideas/laws/drafted_women.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_duplicate_research"
+		texturefile = "gfx/interface/ideas/research/duplicate_research.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dutch_aid_idea"
+		texturefile = "gfx/interface/ideas/netherlands/dutch_aid_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dutch_conservative_idea"
+		texturefile = "gfx/interface/ideas/netherlands/dutch_conservative_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dutch_liberty_idea"
+		texturefile = "gfx/interface/ideas/netherlands/dutch_liberty_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dutch_populist_idea"
+		texturefile = "gfx/interface/ideas/netherlands/dutch_populist_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_dutch_social_democrats_idea"
+		texturefile = "gfx/interface/ideas/netherlands/dutch_social_democrats_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_eastern_church_arm"
+		texturefile = "gfx/interface/ideas/religion/eastern_church_arm.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_eastern_church_eth"
+		texturefile = "gfx/interface/ideas/religion/eastern_church_eth.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_eco_currency_icon"
+		texturefile = "gfx/interface/ideas/France/eco_currency_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_eco_factories"
+		texturefile = "gfx/interface/ideas/economy/eco_factories.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_economic_boom"
+		texturefile = "gfx/interface/ideas/laws/idea_economic_boom.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_economic_increase"
+		texturefile = "gfx/interface/ideas/economy/economic_increase.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_economic_motivated_mining"
+		texturefile = "gfx/interface/ideas/laws/economic_motivated_mining.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_economic_prosperity"
+		texturefile = "gfx/interface/goals/00_economy/economic_prosperity.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_edu_01"
+		texturefile = "gfx/interface/ideas/laws/edu_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_edu_02"
+		texturefile = "gfx/interface/ideas/laws/edu_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_edu_03"
+		texturefile = "gfx/interface/ideas/laws/edu_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_edu_04"
+		texturefile = "gfx/interface/ideas/laws/edu_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_edu_05"
+		texturefile = "gfx/interface/ideas/laws/edu_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_egy_broken_economy_idea"
+		texturefile = "gfx/interface/ideas/egypt/egy_broken_economy_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_electric_grid"
+		texturefile = "gfx/interface/ideas/economy/electric_grid.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_energy_preferred_fossils_idea"
+		texturefile = "gfx/interface/ideas/economy/energy_preferred_fossils_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_energy_preferred_renewable_idea"
+		texturefile = "gfx/interface/ideas/economy/energy_preferred_renewable_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_escort_effort"
+		texturefile = "gfx/interface/ideas/navy/escort_effort.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_euro"
+		texturefile = "gfx/interface/ideas/laws/euro.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_european_union_member"
+		texturefile = "gfx/interface/ideas/european_union/idea_european_union_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_export_bakdash"
+		texturefile = "gfx/interface/ideas/syria/export_bakdash.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_export_economy"
+		texturefile = "gfx/interface/ideas/laws/export_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_extensive_maintenance"
+		texturefile = "gfx/interface/ideas/laws/extensive_maintenance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_family_supports"
+		texturefile = "gfx/interface/ideas/economy/family_supports.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_farmers"
+		texturefile = "gfx/interface/ideas/internal_factions/farmers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fast_growth"
+		texturefile = "gfx/interface/ideas/laws/idea_fast_growth.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_financial_crisis"
+		texturefile = "gfx/interface/ideas/economy/financial_crisis.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_financial_sector_idea"
+		texturefile = "gfx/interface/ideas/economy/financial_sector_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fire"
+		texturefile = "gfx/interface/ideas/slovakia/fire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_firearm_wall_sheep"
+		texturefile = "gfx/interface/ideas/sheeps_wip/firearm_wall_sheep.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_foreign_capital"
+		texturefile = "gfx/interface/ideas/economy/foreign_capital.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_foreign_jihadis"
+		texturefile = "gfx/interface/ideas/internal_factions/foreign_jihadis.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fossil_fuel_industry"
+		texturefile = "gfx/interface/ideas/internal_factions/fossil_fuel_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fra_liberte_egalite_solidarite"
+		texturefile = "gfx/interface/ideas/France/fra_liberte_egalite_solidarite.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fra_market_dynamism"
+		texturefile = "gfx/interface/ideas/France/fra_market_dynamism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fra_national_resistance_council"
+		texturefile = "gfx/interface/ideas/France/fra_national_resistance_council.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fra_undividable"
+		texturefile = "gfx/interface/ideas/France/fra_undividable.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_french_foreign_legion"
+		texturefile = "gfx/interface/ideas/France/french_foreign_legion.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_full_control_of_panama"
+		texturefile = "gfx/interface/ideas/egypt/full_control_of_panama.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_full_control_of_suez"
+		texturefile = "gfx/interface/ideas/egypt/full_control_of_suez.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_full_environmental_protections"
+		texturefile = "gfx/interface/ideas/laws/full_environmental_protections.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fully_nationalized_healthcare"
+		texturefile = "gfx/interface/ideas/laws/fully_nationalized_healthcare.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_fully_privatized_healthcare"
+		texturefile = "gfx/interface/ideas/laws/fully_privatized_healthcare.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gatchina_spirit"
+		texturefile = "gfx/interface/ideas/tajikistan/gatchina_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gateway_to_asia"
+		texturefile = "gfx/interface/ideas/singapore/gateway_to_asia.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gcc_member"
+		texturefile = "gfx/interface/ideas/factions/gcc_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_german_legacy"
+		texturefile = "gfx/interface/ideas/germany/german_legacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_german_legacy_2"
+		texturefile = "gfx/interface/ideas/germany/german_legacy_2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_globalized_trade_economy"
+		texturefile = "gfx/interface/ideas/laws/globalized_trade_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gold"
+		texturefile = "gfx/interface/ideas/economy/gold.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gold_standard_back"
+		texturefile = "gfx/interface/ideas/laws/gold_standard_back.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_great_depression2"
+		texturefile = "gfx/interface/ideas/economy/great_depression2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_great_depression3"
+		texturefile = "gfx/interface/ideas/economy/great_depression3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_great_power"
+		texturefile = "gfx/interface/ideas/politics/great_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_gulden"
+		texturefile = "gfx/interface/ideas/laws/gulden.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_01"
+		texturefile = "gfx/interface/ideas/laws/health_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_02"
+		texturefile = "gfx/interface/ideas/laws/health_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_03"
+		texturefile = "gfx/interface/ideas/laws/health_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_04"
+		texturefile = "gfx/interface/ideas/laws/health_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_05"
+		texturefile = "gfx/interface/ideas/laws/health_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_06"
+		texturefile = "gfx/interface/ideas/laws/health_06.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_care"
+		texturefile = "gfx/interface/ideas/economy/health_care.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_health_care2"
+		texturefile = "gfx/interface/ideas/economy/health_care2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_helmet_iran_red"
+		texturefile = "gfx/interface/ideas/iran/helmet_iran_red.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_high_society"
+		texturefile = "gfx/interface/ideas/diplomacy/high_society.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_hindu_idea"
+		texturefile = "gfx/interface/ideas/religion/hindu_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_hydroelectric"
+		texturefile = "gfx/interface/ideas/economy/hydroelectric.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_hyper_inflation"
+		texturefile = "gfx/interface/ideas/economy/hyper_inflation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_hyper_inflation3"
+		texturefile = "gfx/interface/ideas/economy/hyper_inflation3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ibadi_idea"
+		texturefile = "gfx/interface/ideas/religion/ibadi_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_improved_per_capita_productivity_idea"
+		texturefile = "gfx/interface/ideas/economy/improved_per_capita_productivity_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_incompetent_officiers"
+		texturefile = "gfx/interface/ideas/army/incompetent_officiers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_india1"
+		texturefile = "gfx/interface/ideas/india/india1.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_industrial_conglomerates"
+		texturefile = "gfx/interface/ideas/internal_factions/industrial_conglomerates.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_inflation"
+		texturefile = "gfx/interface/ideas/economy/inflation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_inflation3"
+		texturefile = "gfx/interface/ideas/economy/inflation3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_inflation4"
+		texturefile = "gfx/interface/ideas/economy/inflation4.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_inflation5"
+		texturefile = "gfx/interface/ideas/economy/inflation5.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_inflation_spirit"
+		texturefile = "gfx/interface/ideas/economy/inflation_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intelligence_community"
+		texturefile = "gfx/interface/ideas/internal_factions/intelligence_community.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_international_bankers"
+		texturefile = "gfx/interface/ideas/internal_factions/international_bankers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_international_treaty"
+		texturefile = "gfx/interface/ideas/diplomacy/international_treaty.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_international_treaty2"
+		texturefile = "gfx/interface/ideas/diplomacy/international_treaty2.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_global_interventionism"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_global_interventionism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_isolation"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_isolation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_limited_interventionism"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_limited_interventionism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_local_security"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_local_security.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_neo_imperialism"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_neo_imperialism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_intervention_regional_interventionism"
+		texturefile = "gfx/interface/ideas/laws/idea_intervention_regional_interventionism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_iran_rial"
+		texturefile = "gfx/interface/ideas/iran/iran_rial.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_iranian_aid"
+		texturefile = "gfx/interface/ideas/iran/iranian_aid.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_iranian_flag"
+		texturefile = "gfx/interface/ideas/iran/iranian_flag.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_iranian_quds_force"
+		texturefile = "gfx/interface/ideas/internal_factions/iranian_quds_force.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_isr_embargo"
+		texturefile = "gfx/interface/ideas/israel/isr_embargo.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_japanese_yen"
+		texturefile = "gfx/interface/ideas/laws/japanese_yen.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_kos_un_mission_idea"
+		texturefile = "gfx/interface/ideas/kosovo/kos_un_mission_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_labour_unions"
+		texturefile = "gfx/interface/ideas/internal_factions/labour_unions.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_lack_of_fuel"
+		texturefile = "gfx/interface/ideas/economy/lack_of_fuel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_lacks_international_recognition"
+		texturefile = "gfx/interface/ideas/diplomacy/lacks_international_recognition.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_landowners"
+		texturefile = "gfx/interface/ideas/internal_factions/landowners.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_large_power"
+		texturefile = "gfx/interface/ideas/politics/large_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_lgbt"
+		texturefile = "gfx/interface/ideas/politics/lgbt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_license_production"
+		texturefile = "gfx/interface/ideas/economy/license_production.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_light_regulations"
+		texturefile = "gfx/interface/ideas/laws/light_regulations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_local_self_management"
+		texturefile = "gfx/interface/ideas/economy/local_self_management.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_looming_famine"
+		texturefile = "gfx/interface/ideas/ethiopia/looming_famine.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_low_popular_support"
+		texturefile = "gfx/interface/ideas/politics/low_popular_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_low_popular_support3"
+		texturefile = "gfx/interface/ideas/politics/low_popular_support3.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_marijuana"
+		texturefile = "gfx/interface/ideas/economy/marijuana.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_maritime_industry"
+		texturefile = "gfx/interface/ideas/internal_factions/maritime_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_market_dynamics"
+		texturefile = "gfx/interface/ideas/economy/market_dynamics.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_md_closed_economy"
+		texturefile = "gfx/interface/ideas/laws/md_closed_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_microchip_spirit"
+		texturefile = "gfx/interface/ideas/economy/microchip_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migrant_crisis_europe"
+		texturefile = "gfx/interface/ideas/politics/migrant_crisis_europe.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migration_close_borders"
+		texturefile = "gfx/interface/ideas/laws/migration_close_borders.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migration_open_borders"
+		texturefile = "gfx/interface/ideas/laws/migration_open_borders.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migration_regulation_hard"
+		texturefile = "gfx/interface/ideas/laws/migration_regulation_hard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migration_regulation_light"
+		texturefile = "gfx/interface/ideas/laws/migration_regulation_light.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_migration_regulation_medium"
+		texturefile = "gfx/interface/ideas/laws/migration_regulation_medium.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_minimal_maintenance"
+		texturefile = "gfx/interface/ideas/laws/minimal_maintenance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_minimal_regulations"
+		texturefile = "gfx/interface/ideas/laws/minimal_regulations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_minor_power"
+		texturefile = "gfx/interface/ideas/politics/minor_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_mixed_economy"
+		texturefile = "gfx/interface/ideas/laws/mixed_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_mnt_yacht_idea"
+		texturefile = "gfx/interface/ideas/montenegro/mnt_yacht_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_modern_reformist"
+		texturefile = "gfx/interface/ideas/ideology/modern_reformist.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_mountain_defence_blue"
+		texturefile = "gfx/interface/ideas/sheeps_wip/mountain_defence_blue.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_narcos"
+		texturefile = "gfx/interface/ideas/russia/narcos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nationalism"
+		texturefile = "gfx/interface/ideas/ideology/nationalism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nko_china_invest_idea"
+		texturefile = "gfx/interface/ideas/north_korea/nko_china_invest_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nko_jangmadang_idea"
+		texturefile = "gfx/interface/ideas/north_korea/nko_jangmadang_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nko_russian_friendship_idea"
+		texturefile = "gfx/interface/ideas/north_korea/nko_russian_friendship_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nko_un_sanctions"
+		texturefile = "gfx/interface/ideas/north_korea/nko_un_sanctions.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_no_currency_backing"
+		texturefile = "gfx/interface/ideas/laws/no_currency_backing.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_no_foreign_reserve"
+		texturefile = "gfx/interface/ideas/laws/no_foreign_reserve.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_no_military"
+		texturefile = "gfx/interface/ideas/laws/no_military.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_no_women_in_military"
+		texturefile = "gfx/interface/ideas/laws/no_women_in_military.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_non_nuclear_power"
+		texturefile = "gfx/interface/ideas/laws/non_nuclear_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_non_power"
+		texturefile = "gfx/interface/ideas/politics/non_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_non_state_actor"
+		texturefile = "gfx/interface/ideas/diplomacy/non_state_actor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nuclear_energy"
+		texturefile = "gfx/interface/ideas/laws/nuclear_energy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nuclear_power"
+		texturefile = "gfx/interface/ideas/diplomacy/nuclear_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nuclear_power_def"
+		texturefile = "gfx/interface/ideas/laws/nuclear_power_def.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_nuclear_power_off"
+		texturefile = "gfx/interface/ideas/laws/nuclear_power_off.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_occupation_of_lebanon"
+		texturefile = "gfx/interface/ideas/syria/occupation_of_lebanon.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_advanced_training"
+		texturefile = "gfx/interface/ideas/laws/officer_advanced_training.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_baptism_by_fire"
+		texturefile = "gfx/interface/ideas/laws/officer_baptism_by_fire.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_basic_training"
+		texturefile = "gfx/interface/ideas/laws/officer_basic_training.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_international_education"
+		texturefile = "gfx/interface/ideas/laws/officer_international_education.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_military_academy"
+		texturefile = "gfx/interface/ideas/laws/officer_military_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_officer_military_school"
+		texturefile = "gfx/interface/ideas/laws/officer_military_school.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_oil_profits"
+		texturefile = "gfx/interface/ideas/economy/oil_profits.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_oligarchs"
+		texturefile = "gfx/interface/ideas/internal_factions/oligarchs.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_opium"
+		texturefile = "gfx/interface/ideas/economy/opium.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_orthodox_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/orthodox_christian_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_p5_member"
+		texturefile = "gfx/interface/ideas/organizations/idea_p5_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_papacy_logo"
+		texturefile = "gfx/interface/ideas/vatican/papacy_logo.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_partial_control_of_suez"
+		texturefile = "gfx/interface/ideas/egypt/partial_control_of_suez.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_partial_draft_army"
+		texturefile = "gfx/interface/ideas/laws/partial_draft_army.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_partial_environmental_protections"
+		texturefile = "gfx/interface/ideas/laws/partial_environmental_protections.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_partially_nationalized_healthcare"
+		texturefile = "gfx/interface/ideas/laws/partially_nationalized_healthcare.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_partially_privatized_healthcare"
+		texturefile = "gfx/interface/ideas/laws/partially_privatized_healthcare.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_petro_dollar"
+		texturefile = "gfx/interface/ideas/USA/idea_petro_dollar.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pluralist_religion_idea"
+		texturefile = "gfx/interface/ideas/religion/pluralist_religion_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pmr_14_army"
+		texturefile = "gfx/interface/ideas/transnistria/pmr_14_army.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pmr_china_economic_idea"
+		texturefile = "gfx/interface/ideas/transnistria/pmr_china_economic_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pmr_economic_integration_mlv_idea"
+		texturefile = "gfx/interface/ideas/transnistria/pmr_economic_integration_mlv_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pmr_interrao"
+		texturefile = "gfx/interface/ideas/transnistria/pmr_interrao.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_pmr_polit_integration_mlv_idea"
+		texturefile = "gfx/interface/ideas/transnistria/pmr_polit_integration_mlv_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_police_01"
+		texturefile = "gfx/interface/ideas/laws/police_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_police_02"
+		texturefile = "gfx/interface/ideas/laws/police_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_police_03"
+		texturefile = "gfx/interface/ideas/laws/police_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_police_04"
+		texturefile = "gfx/interface/ideas/laws/police_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_police_05"
+		texturefile = "gfx/interface/ideas/laws/police_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_political_censorship"
+		texturefile = "gfx/interface/ideas/politics/political_censorship.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_political_freedom"
+		texturefile = "gfx/interface/ideas/politics/political_freedom.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_political_power_bonus"
+		texturefile = "gfx/interface/ideas/diplomacy/political_power_bonus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_political_repression"
+		texturefile = "gfx/interface/ideas/politics/political_repression.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_political_support"
+		texturefile = "gfx/interface/ideas/politics/political_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_poor_economy"
+		texturefile = "gfx/interface/ideas/economy/poor_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_popular_front"
+		texturefile = "gfx/interface/ideas/ideology/popular_front.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_positive_gold"
+		texturefile = "gfx/interface/ideas/economy/positive_gold.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_power_spirit"
+		texturefile = "gfx/interface/ideas/economy/power_spirit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prisoners"
+		texturefile = "gfx/interface/ideas/diplomacy/prisoners.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_production_bonus"
+		texturefile = "gfx/interface/ideas/economy/production_bonus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_protoil"
+		texturefile = "gfx/interface/ideas/iraq/protoil.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_public_service_investment_idea"
+		texturefile = "gfx/interface/ideas/economy/public_service_investment_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_puppet_industry"
+		texturefile = "gfx/interface/ideas/economy/puppet_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_puppet_master"
+		texturefile = "gfx/interface/ideas/politics/puppet_master.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_radical_leftist"
+		texturefile = "gfx/interface/ideas/ideology/radical_leftist.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_recession"
+		texturefile = "gfx/interface/ideas/laws/idea_recession.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_refining_concern"
+		texturefile = "gfx/interface/ideas/economy/refining_concern.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_regional_power"
+		texturefile = "gfx/interface/ideas/politics/regional_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_religion_sunni"
+		texturefile = "gfx/interface/ideas/religion/religion_sunni.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_relocation_asylum_seekers"
+		texturefile = "gfx/interface/ideas/european_union/relocation_asylum_seekers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_rentier_state"
+		texturefile = "gfx/interface/ideas/economy/rentier_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_research_bonus"
+		texturefile = "gfx/interface/ideas/research/research_bonus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_reserve_divisions"
+		texturefile = "gfx/interface/ideas/army/reserve_divisions.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_revolutionary_army"
+		texturefile = "gfx/interface/ideas/army/revolutionary_army.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_russia_rouble"
+		texturefile = "gfx/interface/ideas/laws/russia_rouble.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_saudi_aid"
+		texturefile = "gfx/interface/ideas/saudi_arabia/saudi_aid.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_saudi_royal_family"
+		texturefile = "gfx/interface/ideas/internal_factions/saudi_royal_family.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_scientists_defect"
+		texturefile = "gfx/interface/ideas/research/scientists_defect.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sco_member"
+		texturefile = "gfx/interface/ideas/factions/idea_sco_member.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_semi_consumption_economy"
+		texturefile = "gfx/interface/ideas/laws/semi_consumption_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_shared_research"
+		texturefile = "gfx/interface/ideas/research/shared_research.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_shia_idea"
+		texturefile = "gfx/interface/ideas/religion/shia_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_shinto_idea"
+		texturefile = "gfx/interface/ideas/religion/shinto_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_silver_standard"
+		texturefile = "gfx/interface/ideas/laws/silver_standard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slightly_radical"
+		texturefile = "gfx/interface/ideas/ideology/slightly_radical.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slightly_reformist"
+		texturefile = "gfx/interface/ideas/ideology/slightly_reformist.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_small_medium_business_owners"
+		texturefile = "gfx/interface/ideas/internal_factions/small_medium_business_owners.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_01"
+		texturefile = "gfx/interface/ideas/laws/social_01.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_02"
+		texturefile = "gfx/interface/ideas/laws/social_02.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_03"
+		texturefile = "gfx/interface/ideas/laws/social_03.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_04"
+		texturefile = "gfx/interface/ideas/laws/social_04.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_05"
+		texturefile = "gfx/interface/ideas/laws/social_05.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_social_06"
+		texturefile = "gfx/interface/ideas/laws/social_06.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_soo_lumber"
+		texturefile = "gfx/interface/ideas/south_ossetia/soo_lumber.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_soo_rori_tunnel"
+		texturefile = "gfx/interface/ideas/south_ossetia/soo_rori_tunnel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_soo_russia_help_idea"
+		texturefile = "gfx/interface/ideas/south_ossetia/soo_russia_help_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_baikonur_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_baikonur_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_chinacars_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_chinacars_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_gas_streams_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_gas_streams_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_kob_politics"
+		texturefile = "gfx/interface/ideas/russia/sov_kob_politics.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_korean_workers_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_korean_workers_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_korean_works_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_korean_works_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_ldpr_freeparty_idea"
+		texturefile = "gfx/interface/ideas/russia/Russia -Nationalists/sov_ldpr_freeparty_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_politburo"
+		texturefile = "gfx/interface/ideas/russia/sov_politburo.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_putinism_idea"
+		texturefile = "gfx/interface/ideas/russia/sov_putinism_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_republic_rf"
+		texturefile = "gfx/interface/ideas/russia/sov_republic_rf.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sov_sr_logo"
+		texturefile = "gfx/interface/ideas/russia/sov_sr_logo.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_spr_international_brigades"
+		texturefile = "gfx/interface/ideas/politics/spr_international_brigades.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_spr_masters_of_our_own_fate"
+		texturefile = "gfx/interface/ideas/politics/spr_masters_of_our_own_fate.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_stable_growth"
+		texturefile = "gfx/interface/ideas/laws/idea_stable_growth.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_stagnation"
+		texturefile = "gfx/interface/ideas/laws/idea_stagnation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_standard_maintenance"
+		texturefile = "gfx/interface/ideas/laws/standard_maintenance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_standard_regulations"
+		texturefile = "gfx/interface/ideas/laws/standard_regulations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_strip_mining"
+		texturefile = "gfx/interface/ideas/laws/strip_mining.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_strong_regulations"
+		texturefile = "gfx/interface/ideas/laws/strong_regulations.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sub_federalism_idea"
+		texturefile = "gfx/interface/ideas/russia/sub_federalism_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sufi_islam"
+		texturefile = "gfx/interface/ideas/religion/sufi_islam.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sunni"
+		texturefile = "gfx/interface/ideas/religion/religion_sunni.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_super_power"
+		texturefile = "gfx/interface/ideas/politics/super_power.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_sustainable_development"
+		texturefile = "gfx/interface/ideas/economy/sustainable_development.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_swiss_frank"
+		texturefile = "gfx/interface/ideas/laws/swiss_frank.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tat_commiesrule"
+		texturefile = "gfx/interface/ideas/russia/tatarstan/tat_commiesrule.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tat_nationalisms"
+		texturefile = "gfx/interface/ideas/russia/tatarstan/tat_nationalisms.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tat_tourism"
+		texturefile = "gfx/interface/ideas/russia/tatarstan/tat_tourism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_temasek_holdings"
+		texturefile = "gfx/interface/ideas/singapore/temasek_holdings.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_the_clergy"
+		texturefile = "gfx/interface/ideas/internal_factions/the_clergy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_the_donju"
+		texturefile = "gfx/interface/ideas/internal_factions/the_donju.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_the_military"
+		texturefile = "gfx/interface/ideas/internal_factions/the_military.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_the_priesthood"
+		texturefile = "gfx/interface/ideas/internal_factions/the_priesthood.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_the_ulema"
+		texturefile = "gfx/interface/ideas/internal_factions/the_ulema.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tourism"
+		texturefile = "gfx/interface/ideas/economy/tourism.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_tower_investment"
+		texturefile = "gfx/interface/ideas/economy/tower_investment.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_trade"
+		texturefile = "gfx/interface/ideas/economy/trade.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_turkey_collapse_of_econ"
+		texturefile = "gfx/interface/ideas/sheeps_wip/turkey_collapse_of_econ.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ukr_vsu_idea"
+		texturefile = "gfx/interface/ideas/ukraine/ukr_vsu_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ukrainian_gas_dependence_sov"
+		texturefile = "gfx/interface/ideas/ukraine/ukrainian_gas_dependence_sov.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ukrainian_orthodox_christian_idea"
+		texturefile = "gfx/interface/ideas/religion/ukrainian_orthodox_christian_idea.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ukrainian_state"
+		texturefile = "gfx/interface/ideas/ukraine/ukrainian_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ummah_focus"
+		texturefile = "gfx/interface/ideas/religion/ummah_focus.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_us_dollar"
+		texturefile = "gfx/interface/ideas/laws/us_dollar.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_volunteer_army"
+		texturefile = "gfx/interface/ideas/laws/volunteer_army.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_volunteer_women"
+		texturefile = "gfx/interface/ideas/laws/volunteer_women.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_wahabi_ulema"
+		texturefile = "gfx/interface/ideas/internal_factions/wahabi_ulema.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_wall_street"
+		texturefile = "gfx/interface/ideas/internal_factions/wall_street.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_war"
+		texturefile = "gfx/interface/goals/00_conflict/war.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_wargaming"
+		texturefile = "gfx/interface/ideas/army/wargaming.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_well_balanced"
+		texturefile = "gfx/interface/ideas/ideology/well_balanced.dds"
+	}
+	spriteType = {
+		name = "GFX_improve_local_conservation_efforts"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/amazon_conservation_efforts.dds"
+	}
+	spriteType = {
+		name = "GFX_improve_rebuilding_efforts"
+		texturefile = "gfx/interface/scripted_gui/investments/investment/improve_rebuilding_efforts.dds"
+	}
+	spriteType = {
+		name = "GFX_industry_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/industry_page.dds"
+	}
+	spriteType = {
+		name = "GFX_influence_action_button"
+		texturefile = "gfx/interface/politicsview/influence_action_button.dds"
+	}
+	spriteType = {
+		name = "GFX_influence_action_button_inactive"
+		texturefile = "gfx/interface/politicsview/influence_action_button_inactive.dds"
+	}
+	spriteType = {
+		name = "GFX_interest_rate_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/interest_rate_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_internal_factions_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/internal_factions_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_investment_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/investment_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_investment_duration_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/investment_duration_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_iran_majles"
+		texturefile = "gfx/event_pictures/middle_east/iran - PER/iran_majles.dds"
+	}
+	spriteType = {
+		name = "GFX_ledger"
+		texturefile = "gfx/interface/ledger.dds"
+	}
+	spriteType = {
+		name = "GFX_ledger_open_button"
+		texturefile = "gfx/interface/ledger_open_button.dds"
+	}
+	spriteType = {
+		name = "GFX_mapmode_buttons_deselected_small_productivity_map_mode"
+		textureFile = "gfx/interface/mapmode/md_map_modes/productivity_map_mode_deselected.dds"
+	}
+	spriteType = {
+		name = "GFX_mapmode_buttons_deselected_small_renewable_energy_hotspot_map_mode"
+		textureFile = "gfx/interface/mapmode/md_map_modes/renewable_energy_hotspot_map_mode_deselected.dds"
+	}
+	spriteType = {
+		name = "GFX_market_prices"
+		texturefile = "gfx/interface/scripted_gui/economy/im_market_prices.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_marketplace"
+		texturefile = "gfx/event_pictures/generic/events/marketplace.dds"
+	}
+	spriteType = {
+        name = "GFX_md_collapse_button"
+        texturefile = "gfx/interface/economyview/md_collapse_buttons.dds"
+        noOfFrames = 2
+    }
+	spriteType = {
+        name = "GFX_md_generic_box_220x40"
+        texturefile = "gfx/interface/economyview/md_generic_box_220x40.dds"
+    }
+	spriteType = {
+		name = "GFX_nationalist_acceptance_texticon"
+		texturefile = "gfx/texticons/modifier_icons/nationalist_acceptance.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nationalist_outlook_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/nationalist_outlook_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_navy_personnel_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/navy_personnel_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_negative_ON"
+		texturefile = "gfx/interface/scripted_gui/economy/negative_ON.dds"
+	}
+	spriteType = {
+		name = "GFX_negative_power"
+		texturefile = "gfx/interface/scripted_gui/economy/negative_power.dds"
+	}
+	spriteType = {
+		name = "GFX_neutral_power"
+		texturefile = "gfx/interface/scripted_gui/economy/neutral_power.dds"
+	}
+	spriteType = {
+		name = "GFX_news_press_conference"
+		texturefile = "gfx/event_pictures/generic/news/news_press_conference.dds"
+	}
+	spriteType = {
+		name = "GFX_nonaligned_outlook_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/nonaligned_outlook_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nuclear_energy"
+		texturefile = "gfx/interface/scripted_gui/missiles/nuclear_energy.dds"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_nuclear_plant_turn_off"
+		texturefile = "gfx/interface/nuclear_plant_turn_off.dds"
+	}
+	spriteType = {
+		name = "GFX_nuclear_plant_turn_on"
+		texturefile = "gfx/interface/nuclear_plant_turn_on.dds"
+	}
+	spriteType = {
+		name = "GFX_party_filter_button"
+		texturefile = "gfx/interface/politicsview/party_filter_button.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_personnel_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/personnel_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_police_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/police_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_politics_negotiations"
+		texturefile = "gfx/event_pictures/generic/politics/politics_negotiations.dds"
+	}
+	spriteType = {
+		name = "GFX_politics_protest"
+		texturefile = "gfx/event_pictures/generic/politics/politics_protest.dds"
+	}
+	spriteType = {
+		name = "GFX_population_tax_income_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/population_tax_income_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_positive_ON"
+		texturefile = "gfx/interface/scripted_gui/economy/positive_ON.dds"
+	}
+	spriteType = {
+		name = "GFX_positive_power"
+		texturefile = "gfx/interface/scripted_gui/economy/positive_power.dds"
+	}
+	spriteType = {
+		name = "GFX_printer"
+		texturefile = "gfx/interface/economyview/printer.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_projects_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/projects_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_propaganda_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/propaganda_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_raid_international_sanctions"
+		texturefile = "gfx/event_pictures/generic/military/raid_international_sanctions.dds"
+	}
+	spriteType = {
+		name = "GFX_receiving_investment_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/receiving_investment_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_receiving_investment_duration_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/receiving_investment_duration_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+        name = "GFX_refresh_button"
+        texturefile = "gfx/interface/economyview/refresh_button.dds"
+    }
+	spriteType = {
+		name = "GFX_refresh_tax_rate"
+		texturefile = "gfx/interface/economyview/refresh_tax_rate.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_resource_export_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/resource_export_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_resource_storage_button"
+		textureFile = "gfx/interface/scripted_gui/resource_storage.dds"
+	}
+	spriteType = {
+		name = "GFX_return_on_investment_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/return_on_investment_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_salafist_outlook_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/salafist_outlook_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sat_target_button"
+		texturefile = "gfx/interface/scripted_gui/missiles/sat_target_button.dds"
+		noOfFrames = 1
+	}
+	spriteType = {
+		name = "GFX_selected_topbar_slot"
+		texturefile = "gfx/interface/topbar/dynamic_topbar/selected_topbar_slot_highlight.dds"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_small_minus_button"
+		texturefile = "gfx/interface/small_minus_button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_small_plus_button"
+		texturefile = "gfx/interface/small_plus_button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_social_budget_cost_factor_texticon"
+		texturefile = "gfx/texticons/modifier_icons/social_budget_cost_factor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_social_cost_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/social_cost_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_sov_gazprom_cap"
+		texturefile = "gfx/event_pictures/europe/russia - SOV/sov_gazprom_cap.dds"
+	}
+	spriteType = {
+		name = "GFX_space_debris"
+		texturefile = "gfx/event_pictures/generic/space_stuff/space_debris.dds"
+	}
+	spriteType = {
+		name = "GFX_stock_market"
+		texturefile = "gfx/event_pictures/generic/economy/stock_market.dds"
+	}
+	spriteType = {
+		name = "GFX_tax_gain_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/tax_gain_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_tax_rate"
+		texturefile = "gfx/interface/economyview/tax_rate.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_tax_rate_change_multiplier_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/tax_rate_change_multiplier_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_territory_page"
+		texturefile = "gfx/interface/scripted_gui/ledger/territory_page.dds"
+	}
+	spriteType = {
+		name = "GFX_topbar_energy_balance"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_energy_balance.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_topbar_menu_bg"
+		texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_menu_bg.dds"
+	}
+	spriteType = {
+        name = "GFX_trade_divider"
+        texturefile = "gfx/interface/tradeview/trade_divider.dds"
+    }
+	spriteType = {
+		name = "GFX_transparent_40_18"
+		texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_blank.dds"
+	}
+	spriteType = {
+		name = "GFX_treasury"
+		texturefile = "gfx/interface/economyview/reserves.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_treaty"
+		texturefile = "gfx/event_pictures/generic/events/treaty.dds"
+	}
+	spriteType = {
+		name = "GFX_treaty_rejected"
+		texturefile = "gfx/event_pictures/generic/events/treaty_rejected.dds"
+	}
+	spriteType = {
+		name = "GFX_tt_overlay_100_40"
+		texturefile = "gfx/interface/tt_overlay_100_40.dds"
+	}
+	spriteType = {
+		name = "GFX_united_states_dollar"
+		texturefile = "gfx/event_pictures/generic/economy/united_states_dollar.dds"
+	}
+	spriteType = {
+		name = "GFX_western_outlook_campaign_cost_modifier_texticon"
+		texturefile = "gfx/texticons/modifier_icons/western_outlook_campaign_cost_modifier.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_world_stockmarket"
+		texturefile = "gfx/event_pictures/generic/economy/world_stockmarket.dds"
+	}
+	spriteType = {
+		name = "Igor Plotnitsky"
+		texturefile = "gfx/leaders/LPR/Igor_Plotnitsky.dds"
+	}
+	spriteType = {
+		name = "SAM"
+		texturefile = "gfx/interface/goals/00_army/SAM.dds"
+	}
+	spriteType = {
+		name = "SNA"
+		texturefile = "gfx/interface/goals/syria/SNA.dds"
+	}
+	spriteType = {
+		name = "SOV_crush_putinism"
+		texturefile = "gfx/interface/goals/russia/SOV_crush_putinism.dds"
+	}
+	spriteType = {
+		name = "SOV_yavlinskiy"
+		texturefile = "gfx/interface/goals/russia/SOV_yavlinskiy.dds"
+	}
+	spriteType = {
+		name = "The Romanian Federation"
+		texturefile = "gfx/interface/goals/romania/The Romanian Federation.dds"
+	}
+	spriteType = {
+		name = "Viktor Zolotov"
+		texturefile = "gfx/leaders/SOV/SOV_zolotov.dds"
+	}
+	spriteType = {
+		name = "africa"
+		texturefile = "gfx/interface/goals/00_regions/africa.dds"
+	}
+	spriteType = {
+		name = "agriculture"
+		texturefile = "gfx/interface/goals/00_economy/agriculture/agriculture.dds"
+	}
+	spriteType = {
+		name = "asia"
+		texturefile = "gfx/interface/goals/00_regions/asia.dds"
+	}
+	spriteType = {
+		name = "chechnya"
+		texturefile = "gfx/interface/goals/chechnya/chechnya.dds"
+	}
+	spriteType = {
+		name = "communism"
+		texturefile = "gfx/interface/goals/00_ideology/communism/communism.dds"
+	}
+	spriteType = {
+		name = "computer"
+		texturefile = "gfx/interface/goals/00_media/computer.dds"
+	}
+	spriteType = {
+		name = "conscription"
+		texturefile = "gfx/interface/goals/00_army/soldiers/conscription.dds"
+	}
+	spriteType = {
+		name = "consumer_goods"
+		texturefile = "gfx/interface/goals/00_economy/consumer_goods.dds"
+	}
+	spriteType = {
+		name = "counter"
+		texturefile = "gfx/interface/goals/00_army/soldiers/counter.dds"
+	}
+	spriteType = {
+		name = "crimea"
+		texturefile = "gfx/interface/goals/00_regions/crimea.dds"
+	}
+	spriteType = {
+		name = "defense"
+		texturefile = "gfx/interface/goals/00_army/defense.dds"
+	}
+	spriteType = {
+		name = "democracy"
+		texturefile = "gfx/interface/goals/00_ideology/democracy/democracy.dds"
+	}
+	spriteType = {
+		name = "diplomacy"
+		texturefile = "gfx/interface/goals/00_diplomacy/diplomacy.dds"
+	}
+	spriteType = {
+		name = "economic_prosperity"
+		texturefile = "gfx/interface/goals/00_economy/economic_prosperity.dds"
+	}
+	spriteType = {
+		name = "euro"
+		texturefile = "gfx/interface/goals/00_economy/euro.dds"
+	}
+	spriteType = {
+		name = "europe"
+		texturefile = "gfx/interface/goals/00_regions/europe.dds"
+	}
+	spriteType = {
+		name = "export_bakdash"
+		texturefile = "gfx/interface/goals/syria/export_bakdash.dds"
+	}
+	spriteType = {
+		name = "export_economy"
+		texturefile = "gfx/interface/goals/00_trade/export_economy.dds"
+	}
+	spriteType = {
+		name = "fascism"
+		texturefile = "gfx/interface/goals/00_ideology/fascism/fascism.dds"
+	}
+	spriteType = {
+		name = "generic_factory"
+		texturefile = "gfx/interface/goals/00_economy/generic_factory.dds"
+	}
+	spriteType = {
+		name = "germany"
+		texturefile = "gfx/interface/goals/germany/germany.dds"
+	}
+	spriteType = {
+		name = "house"
+		texturefile = "gfx/interface/goals/00_economy/house.dds"
+	}
+	spriteType = {
+		name = "hydroelectric"
+		texturefile = "gfx/interface/goals/00_energy_resources/hydroelectric.dds"
+	}
+	spriteType = {
+		name = "india"
+		texturefile = "gfx/interface/goals/00_conflict/india.dds"
+	}
+	spriteType = {
+		name = "industry"
+		texturefile = "gfx/interface/goals/00_economy/industry.dds"
+	}
+	spriteType = {
+		name = "infrastructure"
+		texturefile = "gfx/interface/goals/00_economy/infrastructure.dds"
+	}
+	spriteType = {
+		name = "internet"
+		texturefile = "gfx/interface/goals/iran/internet.dds"
+	}
+	spriteType = {
+		name = "liberalism"
+		texturefile = "gfx/interface/goals/00_ideology/liberalism.dds"
+	}
+	spriteType = {
+		name = "license_production"
+		texturefile = "gfx/interface/goals/00_army/vehicles/license_production.dds"
+	}
+	spriteType = {
+		name = "navy"
+		texturefile = "gfx/interface/goals/00_navy/navy.dds"
+	}
+	spriteType = {
+		name = "neutrality"
+		texturefile = "gfx/interface/goals/00_ideology/neutrality.dds"
+	}
+	spriteType = {
+		name = "nis"
+		texturefile = "gfx/interface/goals/south_korea/nis.dds"
+	}
+	spriteType = {
+		name = "north_america"
+		texturefile = "gfx/interface/goals/00_regions/north_america.dds"
+	}
+	spriteType = {
+		name = "nuclear_energy"
+		texturefile = "gfx/interface/goals/00_energy_resources/nuclear_energy.dds"
+	}
+	spriteType = {
+		name = "oil"
+		texturefile = "gfx/interface/goals/00_energy_resources/oil.dds"
+	}
+	spriteType = {
+		name = "oligarchs"
+		texturefile = "gfx/interface/goals/00_economy/oligarchs.dds"
+	}
+	spriteType = {
+		name = "pmr_interrao"
+		texturefile = "gfx/interface/goals/transnistria/pmr_interrao.dds"
+	}
+	spriteType = {
+		name = "radar"
+		texturefile = "gfx/interface/goals/00_science/radar.dds"
+	}
+	spriteType = {
+		name = "research"
+		texturefile = "gfx/interface/goals/00_science/research.dds"
+	}
+	spriteType = {
+		name = "russia"
+		texturefile = "gfx/interface/goals/00_conflict/russia.dds"
+	}
+	spriteType = {
+		name = "soldiers"
+		texturefile = "gfx/interface/goals/00_army/soldiers/soldiers.dds"
+	}
+	spriteType = {
+		name = "south_america"
+		texturefile = "gfx/interface/goals/00_regions/south_america.dds"
+	}
+	spriteType = {
+		name = "stability"
+		texturefile = "gfx/interface/goals/00_politics/stability.dds"
+	}
+	spriteType = {
+		name = "sustainable_development"
+		texturefile = "gfx/interface/goals/00_economy/sustainable_development.dds"
+	}
+	spriteType = {
+		name = "trade"
+		texturefile = "gfx/interface/goals/00_trade/trade.dds"
+	}
+	spriteType = {
+		name = "treaty"
+		texturefile = "gfx/interface/goals/00_diplomacy/treaty.dds"
+	}
+	spriteType = {
+		name = "united_nations"
+		texturefile = "gfx/interface/goals/00_organizations/united_nations.dds"
+	}
+	spriteType = {
+		name = "united_states_dollar"
+		texturefile = "gfx/interface/goals/united_states/united_states_dollar.dds"
+	}
+	spriteType = {
+		name = "war"
+		texturefile = "gfx/interface/goals/00_conflict/war.dds"
+	}
+	spriteType = {
+		name = "welfare"
+		texturefile = "gfx/interface/goals/00_politics/welfare.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_MD_tiled_window1"
+		size= { x=380 y=380 }
+		textureFile = "gfx//interface/tiles/md_tiled_window1.dds"
+		borderSize = { x=32 y=32 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_MD_tiled_window1_close"
+		size= { x=380 y=380 }
+		textureFile = "gfx//interface/tiles/md_tiled_window1_close.dds"
+		borderSize = { x=48 y=48 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_MD_tiled_window1_scrollbar"
+		size= { x=380 y=380 }
+		textureFile = "gfx//interface/tiles/md_tiled_window1_scrollbar.dds"
+		borderSize = { x=48 y=48 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_building_icon_glow"
+		texturefile = "gfx/interface/investments/building_icon_glow.dds"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+	SpriteType = {
+		name = "GFX_button_148x34_left"
+		texturefile = "gfx/interface/button_148x34_left.dds"
+	}
+	SpriteType = {
+		name = "GFX_button_148x34_right"
+		texturefile = "gfx/interface/button_148x34_right.dds"
+	}
+	spritetype = {
+		name = "GFX_int_investments"
+		texturefile = "gfx/interface/investments/int_investments.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_arrow_left"
+		texturefile = "gfx/interface/investments/investments_left_arrow.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_arrow_right"
+		texturefile = "gfx/interface/investments/investments_right_arrow.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_box_2"
+		texturefile = "gfx/interface/investments/investments_box_2.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_build_amount_button"
+		texturefile = "gfx/interface/investments/investments_build_amount_button.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_clock"
+		texturefile = "gfx/interface/investments/clock.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_dolar"
+		texturefile = "gfx/interface/investments/investments_dolar.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_down_arrow"
+		texturefile = "gfx/interface/investments/investments_down_arrow.dds"
+	}
+	spritetype = {
+		name = "GFX_investments_up_arrow"
+		texturefile = "gfx/interface/investments/investments_up_arrow.dds"
+	}
+	spritetype = {
+		name = "GFX_state_investments_bg"
+		texturefile = "gfx/interface/investments/state_investments_bg.dds"
+	}
+	bitmapfont = {
+		name = "ledger"
+		path = "gfx/fonts/garamond_14"
+		color = 0xff000000
+	}
+}

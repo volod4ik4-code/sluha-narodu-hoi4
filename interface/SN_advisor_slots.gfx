@@ -1,0 +1,32 @@
+# Слуга народу: порожні слоти кабінету (картинка як у ванільного політичного радника)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_prime_minister"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_foreign_minister"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_nbu_head"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_fiscal_head"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_sbu_head"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_slot_sn_slot_defence_minister"
+		textureFile = "gfx/interface/officer_corp/select_advisor.dds"
+	}
+	spriteType = {
+		name = "GFX_sn_advisor_type_strip"
+		textureFile = "gfx/interface/officer_corp/sn_advisor_type_strip.png"
+		noOfFrames = 6
+	}
+}

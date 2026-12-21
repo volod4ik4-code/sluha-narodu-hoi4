@@ -1,0 +1,24 @@
+# підказка для точки півкола й сегмента смуги: id фракції — значення v елемента динамічного списку
+defined_text = {
+	name = sn_rada_seat_tt
+	text = {
+		trigger = { check_variable = { v = 1 } }
+		localization_key = SN_RADA_TT1
+	}
+	text = {
+		trigger = { check_variable = { v = 2 } }
+		localization_key = SN_RADA_TT2
+	}
+	text = {
+		trigger = { check_variable = { v = 3 } }
+		localization_key = SN_RADA_TT3
+	}
+	text = {
+		trigger = { check_variable = { v = 4 } }
+		localization_key = SN_RADA_TT4
+	}
+	text = {
+		trigger = { check_variable = { v = 5 } }
+		localization_key = SN_RADA_TT5
+	}
+}

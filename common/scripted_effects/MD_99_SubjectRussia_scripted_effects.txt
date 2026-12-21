@@ -1,0 +1,69 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_SubjectRussia_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+BSH_update_party_modifiers = {
+	if = { limit = { has_dynamic_modifier = { modifier = BSH_tatar_kommi_modifier } } remove_dynamic_modifier = { modifier = BSH_tatar_kommi_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = BSH_tatarin_nati_modifier } } remove_dynamic_modifier = { modifier = BSH_tatarin_nati_modifier } }
+	if = {
+		limit = {
+			always = no
+			emerging_communist_state_are_in_power = yes
+		}
+		add_dynamic_modifier = { modifier = BSH_tatar_kommi_modifier }
+	}
+	else_if = {
+		limit = {
+			always = no
+			has_government = nationalism
+		}
+		add_dynamic_modifier = { modifier = BSH_tatarin_nati_modifier }
+	}
+}
+
+TAT_update_party_modifiers = {
+	if = { limit = { has_dynamic_modifier = { modifier = TAT_liberals_modifier } } remove_dynamic_modifier = { modifier = TAT_liberals_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = TAT_tatar_kommi_modifier } } remove_dynamic_modifier = { modifier = TAT_tatar_kommi_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = TAT_tatarin_nati_modifier } } remove_dynamic_modifier = { modifier = TAT_tatarin_nati_modifier } }
+	if = {
+		limit = {
+			always = no
+			has_government = liberal_democracy
+		}
+		add_dynamic_modifier = { modifier = TAT_liberals_modifier }
+	}
+	else_if = {
+		limit = {
+			always = no
+			emerging_communist_state_are_in_power = yes
+		}
+		add_dynamic_modifier = { modifier = TAT_tatar_kommi_modifier }
+	}
+	else_if = {
+		limit = {
+			always = no
+			has_government = nationalism
+		}
+		add_dynamic_modifier = { modifier = TAT_tatarin_nati_modifier }
+	}
+}
+
+modify_subjectnalogs_support = {
+	add_to_variable = { subjectnalogs = modify_subjectnalogs }
+	custom_effect_tooltip = SOV_subjectnalogs_tt
+	clamp_variable = {
+		var = subjectnalogs
+		min = 0
+		max = 10000
+	}
+	update_sub_sovfed_dirty_variable = yes
+}
+
+update_sub_sovfed_dirty_variable = {
+	if = {
+		limit = { check_variable = { SUB_sovfed_gui_dirty_var < 10000 } }
+		add_to_variable = { SUB_sovfed_gui_dirty_var = 1 }
+	}
+	else = {
+		set_variable = { SUB_sovfed_gui_dirty_var = 1 }
+	}
+}

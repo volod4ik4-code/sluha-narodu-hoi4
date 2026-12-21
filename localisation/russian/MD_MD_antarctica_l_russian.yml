@@ -1,0 +1,6 @@
+﻿l_russian:
+ antarctica_atcp_application_pending:0 "Заявка [ROOT.GetNameWithFlag] на получение статуса Консультативной стороны находится на рассмотрении"
+ antarctica_has_active_station:0 "Имеет активную §Yисследовательскую станцию§! в §CАнтарктиде§!"
+ antarctica_lab_iteration_progress_modifier:0 "Бонус к прогрессу итераций исследовательских станций в Антарктиде"
+ antarctica_laboratory_dynamic_modifier:0 "Эффективность исследовательских станций в Антарктиде"
+ is_antarctica_atcp_consultative_member:0 "[ROOT.GetNameWithFlag] уже является Консультативной стороной"

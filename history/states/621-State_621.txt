@@ -1,0 +1,31 @@
+state = { 
+	id = 621 
+	name = "STATE_621" 
+	manpower = 152787 
+	
+	state_category = slot_7 
+	buildings_max_level_factor = 2 
+	history = { 
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.016 } # MD
+		
+		victory_points = { 17173 25 }
+		
+		buildings = {
+			dockyard = 1
+ 
+			infrastructure = 4 
+			11925 = { bunker = 1 }
+			17173 = { naval_base = 6 }
+			17189 = { naval_base = 4 bunker = 1 }
+		}
+		
+		add_core_of = CRI 
+		add_core_of = UKR
+		
+		
+	}
+	provinces = { 11925 17173 17189 17218 }
+}

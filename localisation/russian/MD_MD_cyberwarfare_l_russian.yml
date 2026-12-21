@@ -1,0 +1,6 @@
+﻿l_russian:
+ cyber_attribution_bonus_modifier:0 "Бонус за кібератрибуцію"
+ cyber_capability_modifier:0 "Можливості ведення кібервійни"
+ cyber_defense_rating_modifier:0 "Оборонна кібервійна"
+ cyber_offense_power_modifier:0 "Наступальна кібервійна"
+ cyber_offense_power_modifier_desc:0 "Показник, який визначає, наскільки сильні наші наступальні операції в кібервійні."

@@ -1,0 +1,15 @@
+spriteTypes = {
+	spriteType = { # MD (md_install.py)
+		name = "GFX_buildings_without_bg_strip"
+		textureFile = "gfx/interface/buildings/MD_building_icon_without_bg_strip.dds"
+		noOfFrames = 38
+	}
+
+#### countrystateview.gfx ####
+	spriteType = {
+		name = "GFX_buildings_strip"
+		textureFile = "gfx/interface/buildings/MD_building_icon_strip.dds"
+		noOfFrames = 38
+	}
+
+}

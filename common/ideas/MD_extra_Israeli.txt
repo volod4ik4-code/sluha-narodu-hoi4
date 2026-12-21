@@ -1,0 +1,179 @@
+# Ідеї MD, на які посилається економіка (з ideas/Israeli.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		ISR_gay_parades = {
+			picture = lgbt
+			cancel = {
+				isr_forming_government = no
+				isr_likud_policy_valid = no
+			}
+			modifier = {
+				custom_modifier_tooltip = pride_spend_tt
+				liberal_democracy_drift = 0.02
+				stability_factor = -0.04
+			}
+		}
+		civ_guns_exports = {
+			picture = army_corruption
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				custom_modifier_tooltip = civgun_income_tt
+			}
+		}
+		econ_isr_boycotte = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea econ_isr_boycotte"
+				add_opinion_modifier = {
+					target = MDX
+					modifier = part_blockades_isr
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					send_embargo = MDX
+				}
+			}
+			on_remove = {
+				remove_opinion_modifier = {
+					target = MDX
+					modifier = part_blockades_isr
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					break_embargo = MDX
+				}
+			}
+			cancel = {
+				OR = {
+					MDX = { has_cosmetic_tag = ISR_isratine }
+					is_subject_of = MDX
+					NOT = { country_exists = MDX }
+				}
+			}
+			picture = isr_embargo
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.025
+			}
+			targeted_modifier = {
+				tag = MDX
+				trade_opinion_factor = -1
+				custom_modifier_tooltip = ISR_boyc_idea_invest_tt
+			}
+		}
+		full_isr_boycotte = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea full_isr_boycotte"
+				add_opinion_modifier = {
+					target = MDX
+					modifier = full_blockades_isr
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					send_embargo = MDX
+				}
+			}
+			on_remove = {
+				remove_opinion_modifier = {
+					target = MDX
+					modifier = full_blockades_isr
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					break_embargo = MDX
+				}
+			}
+			cancel = {
+				OR = {
+					MDX = { has_cosmetic_tag = ISR_isratine }
+					is_subject_of = MDX
+					NOT = { country_exists = MDX }
+				}
+			}
+			picture = isr_embargo
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.05
+			}
+			targeted_modifier = {
+				tag = MDX
+				trade_opinion_factor = -1
+				foreign_influence_modifier = -0.5
+				improve_relations_maintain_cost_factor = 1
+				custom_modifier_tooltip = ISR_boyc_idea_1_tt
+				custom_modifier_tooltip = ISR_boyc_idea_invest_tt
+			}
+		}
+		israeli_intelligenc2_idea = {
+
+			allowed_civil_war = { always = yes }
+			picture = spr_international_brigades
+			modifier = {
+				intelligence_agency_defense = 0.5
+				intel_network_gain_factor = 0.15
+				root_out_resistance_effectiveness_factor = 0.25
+				influence_coup_modifier = 0.02
+				foreign_influence_modifier = 0.05
+				custom_modifier_tooltip = mossad_spend2_tt
+			}
+		}
+		israeli_intelligenc3_idea = {
+
+			allowed_civil_war = { always = yes }
+			picture = spr_international_brigades
+			modifier = {
+				intelligence_agency_defense = 0.5
+				intel_network_gain_factor = 0.15
+				root_out_resistance_effectiveness_factor = 0.25
+				influence_coup_modifier = 0.05
+				foreign_influence_modifier = 0.07
+				foreign_influence_auto_influence_cap_modifier = 1
+				custom_modifier_tooltip = mossad_spend3_tt
+			}
+		}
+		israeli_intelligenc_idea = {
+
+			allowed_civil_war = { always = yes }
+			picture = spr_international_brigades
+			modifier = {
+				intelligence_agency_defense = 0.5
+				intel_network_gain_factor = 0.15
+				foreign_influence_modifier = 0.02
+				custom_modifier_tooltip = mossad_spend_tt
+			}
+		}
+		pol_isr_boycotte = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea pol_isr_boycotte"
+				add_opinion_modifier = {
+					target = MDX
+					modifier = part_blockades_isr
+				}
+			}
+			on_remove = {
+				remove_opinion_modifier = {
+					target = MDX
+					modifier = part_blockades_isr
+				}
+			}
+			cancel = {
+				OR = {
+					MDX = { has_cosmetic_tag = ISR_isratine }
+					is_subject_of = MDX
+					NOT = { country_exists = MDX }
+				}
+			}
+			picture = isr_embargo
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.025
+			}
+			targeted_modifier = {
+				tag = MDX
+				foreign_influence_modifier = -0.5
+				improve_relations_maintain_cost_factor = 1
+				custom_modifier_tooltip = ISR_boyc_idea_2_tt
+			}
+		}
+	}
+}

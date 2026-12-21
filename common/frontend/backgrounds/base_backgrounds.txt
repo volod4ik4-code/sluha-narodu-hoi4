@@ -1,0 +1,3 @@
+# «Слуга народу»: у головному меню лише наш фон (Рада ввечері + Шевченко), а не випадкові екрани загрузки.
+# Малює sluha_narodu_tools/loadart.ps1; маленька іконка — GFX_mainmenuimage_small (interface/SN_mainmenu.gfx).
+mainmenuimage = {}

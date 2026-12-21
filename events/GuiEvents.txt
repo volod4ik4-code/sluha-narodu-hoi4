@@ -1,0 +1,292 @@
+﻿###########################
+# Ukranian Events
+###########################
+
+add_namespace = separatism_gui
+add_namespace = ukraine_elections_gui
+
+#ЧТОБЫ МОЖНО БЫЛО НАЖИМАТЬ НА КНОПКУ ОПЯТЬ В СЕПАРАТИЗМ ГУИ
+country_event = {
+	id = separatism_gui.1
+	title = separatism_gui.1.t
+	desc = separatism_gui.1.d
+	picture = [GetHitlerHandshakeEventPicture]
+	
+	is_triggered_only = yes
+	hidden = yes
+	
+	option = {
+		name = separatism_gui.1.a
+		clr_country_flag = SeparatismGuiActionUsed
+	}
+}
+
+
+#Выборы гуи
+
+country_event = {
+	id = ukraine_elections_gui.1
+	title = sepukraine_elections_guiaratism_gui.1.t
+	desc = ukraine_elections_gui.1.d
+	picture = [GetHitlerHandshakeEventPicture]
+	
+	is_triggered_only = yes
+	hidden = yes
+	
+	option = {
+		name = ukraine_elections_gui.1.a
+
+		### Voter turnout
+		set_variable = {
+			var = Voter_turnout_procent_ukraine_elections
+			value = Voter_turnout_ukraine_elections
+		}
+		divide_variable = {
+			var = Voter_turnout_procent_ukraine_elections
+			value = 100
+		}
+
+		### General population on elections
+		set_variable = {
+			var = General_population_on_elections
+			value = 195
+		}
+		multiply_variable = {
+			var = General_population_on_elections
+			value = 125000
+		}
+		multiply_variable = {
+			var = General_population_on_elections
+			value = Voter_turnout_procent_ukraine_elections
+		}
+		
+
+		### Stamine
+		set_variable = {
+			var = President_elections_stamina_value
+			value = 10
+		}
+		### General popultaion of candidates
+		# Timoshenko
+		set_variable = {
+			var = general_population_support_timoshenko_value
+			value = Timoshenko_general_support
+		}
+		multiply_variable = {
+			var = general_population_support_timoshenko_value
+			value = 125000
+			tooltip = multiply_var_by_100_tt
+		}
+		multiply_variable = {
+			var = general_population_support_timoshenko_value
+			value = Voter_turnout_procent_ukraine_elections
+		}
+		# Poroshenko
+		set_variable = {
+			var = general_population_support_poroshenko_value
+			value = Poroshenko_general_support
+		}
+		multiply_variable = {
+			var = general_population_support_poroshenko_value
+			value = 125000
+			tooltip = multiply_var_by_100_tt
+		}
+		multiply_variable = {
+			var = general_population_support_poroshenko_value
+			value = Voter_turnout_procent_ukraine_elections
+			tooltip = multiply_var_by_100_tt
+		}
+		# Lyashko
+		set_variable = {
+			var = general_population_support_lyashko_value
+			value = Lyashko_general_support 
+		}
+		multiply_variable = {
+			var = general_population_support_lyashko_value
+			value = 125000
+			tooltip = multiply_var_by_100_tt
+		}
+		multiply_variable = {
+			var = general_population_support_lyashko_value
+			value = Voter_turnout_procent_ukraine_elections
+		}
+		# Mihail Dobkin
+		set_variable = {
+			var = general_population_support_dobkin_value
+			value = Dobkin_general_support 
+		}
+		multiply_variable = {
+			var = general_population_support_dobkin_value
+			value = 125000
+			tooltip = multiply_var_by_100_tt
+		}
+		multiply_variable = {
+			var = general_population_support_dobkin_value
+			value = Voter_turnout_procent_ukraine_elections
+		}
+		# Darth Alekseevich Vader
+		set_variable = {
+			var = general_population_support_darth_alekseevich_value
+			value = Darth_Alekseevich_Vader_general_support 
+		}
+		multiply_variable = {
+			var = general_population_support_darth_alekseevich_value
+			value = 125000
+			tooltip = multiply_var_by_100_tt
+		}
+		multiply_variable = {
+			var = general_population_support_darth_alekseevich_value
+			value = Voter_turnout_procent_ukraine_elections
+		}
+		##################################################
+		##################################################
+		### Timoshenko precentage support on elections ###
+		##################################################
+		##################################################
+		set_variable = {
+			var = Timoshenko_percentage_result_on_elections
+			value = general_population_support_timoshenko_value
+		}
+		divide_variable = {
+			var = Timoshenko_percentage_result_on_elections
+			value = General_population_on_elections 
+		}
+		multiply_variable = {
+			var = Timoshenko_percentage_result_on_elections
+			value = 100		
+		}
+		round_variable = Timoshenko_percentage_result_on_elections
+		### Poroshenko precentage support on elections
+		set_variable = {
+			var = Poroshenko_percentage_result_on_elections
+			value = general_population_support_poroshenko_value
+		}
+		divide_variable = {
+			var = Poroshenko_percentage_result_on_elections
+			value = General_population_on_elections 
+		}
+		multiply_variable = {
+			var = Poroshenko_percentage_result_on_elections
+			value = 100		
+		}
+		round_variable = Poroshenko_percentage_result_on_elections
+		### Lyashko precentage support on elections
+		set_variable = {
+			var = Lyashko_percentage_result_on_elections
+			value = general_population_support_lyashko_value
+		}
+		divide_variable = {
+			var = Lyashko_percentage_result_on_elections
+			value = General_population_on_elections 
+		}
+		multiply_variable = {
+			var = Lyashko_percentage_result_on_elections
+			value = 100		
+		}
+		round_variable = Lyashko_percentage_result_on_elections		
+		### Dobkin precentage support on elections
+		set_variable = {
+			var = Dobkin_percentage_result_on_elections
+			value = general_population_support_dobkin_value
+		}
+		divide_variable = {
+			var = Dobkin_percentage_result_on_elections
+			value = General_population_on_elections 
+		}
+		multiply_variable = {
+			var = Dobkin_percentage_result_on_elections
+			value = 100		
+		}
+		round_variable = Dobkin_percentage_result_on_elections
+		### Darth Alekseevich Vader precentage support on elections
+		set_variable = {
+			var = Darth_alekseevich_percentage_result_on_elections
+			value = general_population_support_darth_alekseevich_value
+		}
+		divide_variable = {
+			var = Darth_alekseevich_percentage_result_on_elections
+			value = General_population_on_elections 
+		}
+		multiply_variable = {
+			var = Darth_alekseevich_percentage_result_on_elections
+			value = 100		
+		}
+		round_variable = Darth_alekseevich_percentage_result_on_elections
+
+
+		if = {
+			limit = {
+				has_country_flag = Elections2014InProgress
+			}
+			country_event = {
+				id = ukraine_elections_gui.1
+				days = 7
+			}
+		}
+
+	}
+}
+
+country_event = {
+	id = ukraine_elections_gui.2
+	title = sepukraine_elections_guiaratism_gui.2.t
+	desc = ukraine_elections_gui.2.d
+	picture = [GetHitlerHandshakeEventPicture]
+	
+	is_triggered_only = yes
+	hidden = yes
+	
+	option = {
+		name = ukraine_elections_gui.2.a
+		if = {
+			limit = {
+				check_variable = { var = Poroshenko_general_support value = Timoshenko_general_support compare = greater_than }
+				check_variable = { var = Poroshenko_general_support value = Lyashko_general_support compare = greater_than }
+				check_variable = { var = Poroshenko_general_support value = Darth_Alekseevich_Vader_general_support compare = greater_than }
+				check_variable = { var = Poroshenko_general_support value = Dobkin_general_support compare = greater_than }
+			}
+			set_country_flag = UKR_elections_results_poroshenko_winner_gui
+			country_event = ukraine.17
+		}
+		if = {
+			limit = {
+				check_variable = { var = Timoshenko_general_support value = Poroshenko_general_support compare = greater_than }
+				check_variable = { var = Timoshenko_general_support value = Lyashko_general_support compare = greater_than }
+				check_variable = { var = Timoshenko_general_support value = Darth_Alekseevich_Vader_general_support compare = greater_than }
+				check_variable = { var = Timoshenko_general_support value = Dobkin_general_support compare = greater_than }
+			}
+			set_country_flag = UKR_elections_results_timoshenko_winner_gui
+			country_event = ukraine.100
+		}
+		if = {
+			limit = {
+				check_variable = { var = Lyashko_general_support value = Poroshenko_general_support compare = greater_than }
+				check_variable = { var = Lyashko_general_support value = Timoshenko_general_support compare = greater_than }
+				check_variable = { var = Lyashko_general_support value = Darth_Alekseevich_Vader_general_support compare = greater_than }
+				check_variable = { var = Lyashko_general_support value = Dobkin_general_support compare = greater_than }
+			}
+			set_country_flag = UKR_elections_results_lyashko_winner_gui
+			country_event = ukraine.111
+		}
+		if = {
+			limit = {
+				check_variable = { var = Darth_Alekseevich_Vader_general_support value = Poroshenko_general_support compare = greater_than }
+				check_variable = { var = Darth_Alekseevich_Vader_general_support value = Timoshenko_general_support compare = greater_than }
+				check_variable = { var = Darth_Alekseevich_Vader_general_support value = Lyashko_general_support compare = greater_than }
+				check_variable = { var = Darth_Alekseevich_Vader_general_support value = Dobkin_general_support compare = greater_than }
+			}
+			set_country_flag = UKR_elections_results_darth_alekseevich_vader_winner_gui
+			country_event = ukraine.130
+		}
+		if = {
+			limit = {
+				check_variable = { var = Dobkin_general_support value = Poroshenko_general_support compare = greater_than }
+				check_variable = { var = Dobkin_general_support value = Timoshenko_general_support compare = greater_than }
+				check_variable = { var = Dobkin_general_support value = Lyashko_general_support compare = greater_than }
+				check_variable = { var = Dobkin_general_support value = Darth_Alekseevich_Vader_general_support compare = greater_than }
+			}
+			set_country_flag = UKR_elections_results_darth_alekseevich_vader_winner_gui
+			country_event = ukraine.130
+		}
+	}
+}

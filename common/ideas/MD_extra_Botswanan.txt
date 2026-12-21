@@ -1,0 +1,111 @@
+# Ідеї MD, на які посилається економіка (з ideas/Botswanan.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		BOT_coal_focused_energy = {
+
+			picture = coal
+
+			modifier = {
+				production_speed_fossil_powerplant_factor = 0.05
+				fossil_pp_energy_generation_modifier = 0.04
+				custom_modifier_tooltip = BOT_coal_focused_energy_tt
+			}
+
+		}
+		BOT_coal_focused_energy_rich = {
+
+			picture = coal
+
+			modifier = {
+				political_power_factor = 0.05
+				production_speed_fossil_powerplant_factor = 0.20
+				fossil_pp_energy_generation_modifier = 0.15
+				custom_modifier_tooltip = BOT_coal_focused_energy_rich_tt
+			}
+
+		}
+		BOT_coal_focused_energy_small_profit = {
+
+			picture = coal
+
+			modifier = {
+				production_speed_fossil_powerplant_factor = 0.15
+				fossil_pp_energy_generation_modifier = 0.12
+				custom_modifier_tooltip = BOT_coal_focused_energy_small_profit_tt
+			}
+
+		}
+		BOT_extra_security_program = {
+
+			picture = BOT_kalahari_expansion
+
+			removal_cost = -1
+
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea BOT_extra_security_program"
+				BOT_update_anti_poaching = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea BOT_extra_security_program"
+				BOT_update_anti_poaching = yes
+			}
+
+			modifier = {
+				police_cost_multiplier_modifier = 0.15
+			}
+		}
+		BOT_heavy_weapons_program = {
+
+			picture = BOT_kalahari_expansion
+
+			removal_cost = -1
+
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea BOT_heavy_weapons_program"
+				BOT_update_anti_poaching = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea BOT_heavy_weapons_program"
+				BOT_update_anti_poaching = yes
+			}
+
+			modifier = {
+				personnel_cost_multiplier_modifier = 0.10
+			}
+		}
+		BOT_renewable_focused_energy = {
+
+			picture = sustainable_development
+
+			modifier = {
+				production_speed_renewable_energy_infra_factor = 0.05
+				renewable_energy_gain_multiplier = 0.04
+				custom_modifier_tooltip = BOT_coal_focused_energy_tt
+			}
+
+		}
+		BOT_renewable_focused_energy_rich = {
+
+			picture = sustainable_development
+
+			modifier = {
+				political_power_factor = 0.05
+				production_speed_renewable_energy_infra_factor = 0.20
+				renewable_energy_gain_multiplier = 0.15
+				custom_modifier_tooltip = BOT_renewable_focused_energy_rich_tt
+			}
+
+		}
+		BOT_renewable_focused_energy_small_profit = {
+
+			picture = sustainable_development
+
+			modifier = {
+				production_speed_renewable_energy_infra_factor = 0.15
+				renewable_energy_gain_multiplier = 0.12
+				custom_modifier_tooltip = BOT_renewable_focused_energy_small_profit_tt
+			}
+
+		}
+	}
+}

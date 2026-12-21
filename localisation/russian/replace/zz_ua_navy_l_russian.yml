@@ -1,0 +1,107 @@
+﻿l_russian:
+ HOME_BASE_RIGHT_CLICK: "§GКлацніть ПКМ§!, аби переміститися до поточної бази приписки."
+ HOME_BASE_NONE: "Жодна"
+ HOME_BASE_STATE_NAME: "$STATE$ ($LEVEL|Y$)"
+ NAVAL_DOMINANCE_CURRENT_VALUE: "Співвідношення контролю: $RATIO|%2G$\nПоточне панування: £naval_dominance_texticon£$CURRENT|0Y$"
+ NAVAL_DOMINANCE_TARGET_VALUE_INCREASING: "Зросте до £naval_dominance_texticon£$TARGET|0Y$ протягом $DAYS|0Y$ дн."
+ NAVAL_DOMINANCE_TARGET_VALUE_DECREASING: "Спаде до £naval_dominance_texticon£$TARGET|0Y$ протягом $DAYS|0Y$ дн."
+ NAVAL_DOMINANCE_BASE: "- Базова величина від кораблів на §Yпатрульних завданнях§!: £naval_dominance_texticon£ $VALUE|0Y$" # (&)
+ NAVAL_DOMINANCE_STRIKEFORCE_DESC: "   §G+$PERCENT|%0$§! (£naval_dominance_texticon£ $VALUE|0G$) від §Yударних сил§! у регіоні" # (&)
+ NAVAL_DOMINANCE_CONVOY_ESCORT_DESC: "   £naval_dominance_texticon£ $VALUE|0G$ забезпечено від завдань §Yсупроводу конвоїв§!" # (&)
+ NAVAL_DOMINANCE_CONVOY_RAIDING_DESC: "   £naval_dominance_texticon£ $VALUE|0R$ від ворожих §Yрейдів на конвої§!"
+ NAVAL_DOMINANCE_AIRBASE_DESC: "   §G+$PERCENT|%2$§! (£naval_dominance_texticon£ $VALUE|0G$) від авіабаз ($AIRBASE|Y$)"
+ NAVAL_DOMINANCE_RADAR_DESC: "   §G+$PERCENT|%2$§! (£naval_dominance_texticon£ $VALUE|0G$) від радарів ($RADAR|Y$)"
+ NAVAL_DOMINANCE_NAVALBASE_DESC: "   §G+$PERCENT|%2$§! (£naval_dominance_texticon£ $VALUE|0G$) від морських баз ($NAVALBASE|Y$)"
+ NAVAL_DOMINANCE_HEADQUARTER_DESC: "   £naval_dominance_texticon£ $VALUE|0G$ від штабів ВМС:"
+ NAVAL_DOMINANCE_TASKFORCE_VALUE: "£GFX_naval_dominance_texticon£ Ця §Yоперативна група§! надає $VALUE|0G$ панування на морі" # (&)
+ SHIP_DESIGNER_NAVAL_DOMINANCE_NAME: "§YПанування на морі§!"
+ SHIP_DESIGNER_NAVAL_DOMINANCE_VALUE: "$VALUE|0G$"
+ NAVAL_DOMINANCE_TECH_TREE: "£GFX_naval_dominance_texticon£ Панування на морі: "
+ NAVAL_DOMINANCE_SHIP_VALUE: "§YПанування на морі§!\n£GFX_naval_dominance_texticon£ Цей §Yкорабель§! надає $VALUE|0G$ панування на морі" # (&)
+ NAVAL_DOMINANCE_REDUCTION_VALUE: "§YПанування на морі§!\n£GFX_naval_dominance_texticon£ Цей §Yкорабель§! скорочує $VALUE|0R$ панування на морі для ворогів" # (&)
+ NAVAL_DOMINANCE_CONTESTED: "§YОспорена зона§!"
+ NAVAL_DOMINANCE_ENEMY_CONTROLLED: "§RКонтролюється ворогом§!"
+ NAVAL_DOMINANCE_FRIENDLY_CONTROLLED: "§GКонтролюється нами§!"
+ NAVAL_DOMINANCE_RATIO_HEADER: "§YКраїни з пануванням§!" # (&)
+ NAVAL_DOMINANCE_RATIO: "$TAG|Y$ має $VALUE|Y$ панування" # (&)
+ NAVAL_DOMINANCE_SPOTTING_BASE_CHANCE: "  Панування на морі в регіоні: $VAL|1%+=$\n"
+ NAVAL_DOMINANCE_VALUE: "Панування на морі: $VAL|=+$\n"
+ NAVAL_HEADQUARTER_PLACE_VALUE: "      $PLACE|Y$: $VALUE|0G$"
+ modifier_experience_gain_support_ship_training_factor: "TODO"
+ modifier_experience_gain_support_ship_mission_factor: "TODO"
+ modifier_experience_gain_support_ship_combat_factor: "TODO"
+ modifier_experience_gain_repair_ship_training_factor: "TODO"
+ modifier_experience_gain_repair_ship_mission_factor: "TODO"
+ modifier_experience_gain_repair_ship_combat_factor: "TODO"
+ NAVAL_BLOCKADE_COST: "Базова вартість: £pol_power $COST|Y$ і £pol_power $DAILY|Y$ щодня"
+ NAVAL_BLOCKADE_COST_EXTRA: "Це буде коштувати: £pol_power $COST|Y$"
+ TASKFORCE_SUPPORT_NEED: "Величина підтримки ($SUPPORT_TYPE|Y$): $CURRENT|Y$/$TARGET|Y$" # (&)
+ naval_general_support: "Загальна морська підтримка" # (&)
+ naval_repair_support: "Морська підтримка ремонтом" # (&)
+ NAVAL_SHIP_SUPPORT: "Морська підтримка" # (&)
+ NAVAL_SHIP_SUPPORT_VALUE: "$TYPE|Y$: $VAL|Y$"
+ HAVING_NAVAL_DOMINANCE_IN_A_REGION: "§YПанування на морі§! £GFX_naval_dominance_texticon£ в регіоні надає:"
+ NAVAL_DOMINANCE_BENEFITS: "£naval_dominance_texticon£ §YВигоди:§!"
+ SPOTTING_CHANCE_FOR_NAVAL_DOMINANCE: "   Шанс помічення: $VAL|1%+=$" # (&)
+ ORG_RECOVERY_FOR_NAVAL_DOMINANCE: "   Відновлення організації: $VAL|1%+=$"
+ SHIP_RECOVERY_CHANCE_FOR_NAVAL_DOMINANCE: "   Шанс відновлення корабля: $VAL|1%+=$"
+ NAVAL_DOMINANCE_MINES_PLANTING_BONUS_DESC: "   Швидкість закладання: $VALUE|1%+=$"
+ NAVAL_DOMINANCE_MINES_SWEEPING_BONUS_DESC: "   Швидкість тралення: $VALUE|1%+=$"
+ SUBJECT_NAVAL_BASES: "§HПідлеглі§!"
+ FACTION_NAVAL_BASES: "§HЧлени альянсу§!"
+ NAVAL_HEADQUARTER: "§YШтаби ВМС§!"
+ NAVAL_HEADQIARTER_HEADER: "Штаби ВМС"
+ NAVAL_DOMINANCE_TRAINING_BONUS_DESC: "   Імовірність нещасних випадків при тренуванні: §G-$VALUE|1%$§!" # (&)
+ ASSIGN_ADMIRAL_TO_NAVAL_HEADQUARTER: "§GКлацніть§!, аби призначити адмірала до штабу ВМС."
+ CHANGE_ADMIRAL_IN_NAVAL_HEADQUARTER: "§GКлацніть§!, аби змінити адмірала у штабі ВМС."
+ REMOVE_ADMIRAL_TO_NAVAL_HEADQUARTER: "§GКлацніть§!, аби §Rзвільнити§! адмірала."
+ ADMIRAL_THRESHOLD_REACHED_NAVAL_HEADQUARTER: "§RВи досягли верхньої кількості адміралів, котрих можна призначити до штабів ВМС.§!" # (&)
+ ACCESSIBLE_NAVAL_BASES: "§HПраво на стоянку§!"
+ TRIGGER_ENEMY_DOES_DOMINATE_REGION: "Ворог має панування на морі в регіоні $REGION|H$"
+ TRIGGER_ENEMY_DOES_NOT_DOMINATE_REGION: "Ворог не має панування на морі в регіоні $REGION|H$"
+ TRIGGER_HAS_DOMINANCE_IN_REGION: "Має панування на морі в регіоні $REGION|H$"
+ TRIGGER_NOT_HAS_DOMINANCE_IN_REGION: "не має панування на морі в регіоні $REGION|H$"
+ SET_HOMEBASE_TASKFORCE_TOOLTIP: "§GКлацніть§!, аби задати як базу приписки.\n§GКлацніть ПКМ§!, аби перейти до місцезнаходження."
+ HOMEBASE_WINDOW_TITLE: "Задати базу приписки"
+ NAVAL_HEADQUARTER_IN_RANGE: "У межах досяжності §Yштабу ВМС§!"
+ NAVAL_HEADQUARTER_IN_RANGE_COMBAT: "§YШтаб ВМС у межах досяжності§!"
+ NAVAL_HEADQUARTER_NAME: " - $NAME|Y$"
+ NAVAL_MISSION_PATROL_DOMINANCE_DESC: "Патрулювання в регіоні надає §Yоперативним групам§! величину £GFX_naval_dominance_texticon£§Yпанування на морі§! рівномірний приріст до цілі панування у §Yстратегічному регіоні§!.\n\n    Обрані §Yоперативні групи§!: £GFX_naval_dominance_texticon£ $VALUE|0G$" # (&+)
+ NAVAL_MISSION_STRIKE_FORCE_DOMINANCE_DESC: "Утримання ударної сили в регіоні надає частку величини £GFX_naval_dominance_texticon£§Yпанування морі§! в §Yоперативних груп§! як кратне посилення £GFX_naval_dominance_texticon£ ефектів §Yпатрулювання§! та §Yрейдів на конвої§! у стратегічному регіоні.\n\nЦей ефект змінюється на $DECREASE|%0R$ за додатковий призначений регіон.\n\n    Обрані §Yоперативні групи§!: §G+$PERCENT|%2$§! (£GFX_naval_dominance_texticon£ $VALUE|0Y$)" # (&+)
+ NAVAL_MISSION_CONVOY_RAIDING_DOMINANCE_DESC: "Оперативна група, яка влаштовує рейди на конвої, знижує вороже панування на морі в регіоні рівно до величини £GFX_naval_dominance_texticon£§Yпанування морі§! в §Yоперативних груп§!.\n\n    Обрані §Yоперативні групи§!: £GFX_naval_dominance_texticon£ $VALUE|0G$" # (&+)
+ NAVAL_MISSION_CONVOY_ESCORT_DOMINANCE_DESC: " - §YСупровід конвоїв§! дає параметр §YРозміщення§!, пропорційний до надлишкового £GFX_naval_dominance_texticon£§Yпанування на морі§! в регіоні. (Межа: $VALUE|1%+=$)" # (&+)
+ NAVAL_MISSION_DOMINANCE_DESC: "§YПанування на морі§! £GFX_naval_dominance_texticon£ в регіоні зростає або спадає з часом, аж поки досягне цілі."
+ NAVAL_HEADQUARTER_PROVINCE: "$PROVINCE$"
+ NAVAL_HEADQUARTER_TASKFORCE_IN_RANGE_COUNT: "Оперативні групи ($COUNT|Y$) у межах досяжності"
+ NAVAL_HEADQUARTER_TASKFORCE_IN_RANGE_HEADER_TT: "Оперативні групи у межах досяжності"
+ NAVAL_HEADQUARTER_TASKFORCE_IN_RANGE_TT: " $TASKFORCE|Y$"
+ NAVAL_HEADQUARTER_TASKFORCE_IN_RANGE_BONUS_TT: "Оперативні групи у межах досяжності одержать:"
+ NAVAL_HEADQUARTER_RANGE_BONUS_TT: "Бонус буде застосовано до оперативних груп на відстані $DISTANCE|Y$ стратегічних регіонів"
+ NAVAL_HEADQUARTER_NO_ADMIRAL: "Адмірала не призначено"
+ NAVAL_HEADQUARTER_ACTIVE: "Призначено: $COUNT|Y$/$MAX|Y$"
+ NAVAL_HEADQUARTER_ACTIVE_TT: "Ви можете мати водночас до $MAX|Y$ штабів із призначеними адміралами.\n\nПризначені адмірали надають бонуси усі оперативним групам у досяжних регіонах." # (&?)
+ NAVAL_HEADQUARTER_ENTRY_TT: "§GКлацніть§!, аби побачити зачеплені регіони.\n§GShift + клацніть§!, аби вибрати декілька." # (&?)
+ NAVAL_HEADQUARTER_ON_ICON_CLICK: "§GКлацніть§!, аби переміститися до будівлі штабу."
+ NAVAL_HEADQUARTERS_COMBAT_TT: "$STATE$: $LEADER|Y$ - (навички: $SKILL|Y$)"
+ NAVAL_REGION_NAVAL_DOMINANCE: "§YПанування на морі:§!"
+ NUMBER_OF_ENEMY_CONVOYS: "Припущене число ворожих конвоїв, котрі проходять крізь регіон"
+ NUMBER_OF_ALLY_CONVOYS: "Число дружніх конвоїв, котрі проходять крізь регіон"
+ AIR_SUPERIORITY_IN_REGION_RATIO: "Дружня перевага в повітрі в регіоні"
+ ENEMY_AIR_SUPERIORITY_IN_REGION_RATIO: "Ворожа перевага в повітрі в регіоні"
+ MINES_IN_REGION_RATIO: "Наявність наших мін у регіоні"
+ ENEMY_MINES_IN_REGION_RATIO: "Наявність ворожих мін у регіоні"
+ NAVAL_EXPERIENCE_HQ_GAIN: "Здобутий досвід: $VALUE|0H$"
+ GAIN_XP_TOOLTIP: "$NAME$ здобув/-ла $VALUE|H$ од. досвіду від операцій оперативної групи, приписаної до цього штабу."
+ AUTOMATE_HOME_BASE: "Автоматизувати вибір бази приписки: $VALUE$"
+ AUTOMATE_HOME_BASE_TOGGLE: "Перемикання цього параметра змусить флот самостійно вибирати базу приписки, яка найбільше годиться для регіонів, до яких вона призначена." # (&+)
+ AUTOMATION_HOMEBASE_ON: "§Yввімкнено§!"
+ AUTOMATION_HOMEBASE_OFF: "§gвимкнено§!"
+ SEAZONE_MINIMUM_DOMINANCE: "Мінімум £naval_dominance_texticon£ для контролю над зоною: $VALUE|H0$"
+ NAVAL_CONTROL_RATIO_MARKER_TOOLTIP: "§HПанування на морі§!\nНам потрібне співвідношення контролю в розмірі §Y60%§! або більше, щоби вважати регіон справді під дружнім контролем."
+
+ NAVAL_DOMINANCE_EXPLANATION: "§YПанування на морі§!\nМіра того, як ефективне є судно у затвердженні контролю над певною морською зоною." # (&+)?
+
+ NAVY_SUPPLY_USAGE_DESC_TOTAL: "§HСпоживання припасів: $VAL$§!"
+ NAVY_SUPPLY_USAGE_DESC_BASE: "Базова величина: $VAL|H$"
+ NAVY_SUPPLY_USAGE_DESC_SUPPLY_HUB_REDUCTION: "Морський центр постачання: $VAL|%-$"
+ CONVOY_ESCORT_POSITIONING_BONUS: "§YСупровід конвоїв із £GFX_naval_dominance_texticon пануванням на морі:§! $VALUE|1%+=$"

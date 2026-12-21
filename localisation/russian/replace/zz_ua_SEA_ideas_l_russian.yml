@@ -1,0 +1,1251 @@
+﻿l_russian:
+### РІЗНЕ ###
+ TIB_tibetan_politics_idea: "Ґанден Пходранґ"
+ TIB_tibetan_politics_idea_desc: "Об'єднавши тибетські землі під контролем школи Ґелуґ після перемоги над суперником, принцом Цанґпа, у тривалій громадянській війні, 5-й Далай-лама створив уряд, за зразком якого побудовано і наш нинішній. Хоча він ізоляціоністський, це веде до стабільнішої держави."
+ TIB_tibetan_army_idea: "Маґ Пунґ Бо"
+ TIB_tibetan_army_idea_desc: "Хоча наша армія погано оснащена і сильно застаріла, вона допомогла нам придушити повстання Бай Лана і зберегти номінальний контроль над державою. Ми повинні продовжувати розширювати її, щоб убезпечити державу від вторгнень ворожих мілітаристів."
+
+ MEN_mongol_banners_idea: "Монґольські знамена"
+ MEN_pailingmiao_council_idea: "Рада Байлінмяо"
+ MEN_stretched_administration_idea: "Розтягнута адміністрація"
+ MEN_communist_revolutionaries_idea: "Комуністичні революціонери"
+ MEN_mongol_banners_idea_tt: "Дозволяє формувати §Yнерегулярні дивізії§! під час війни"
+ MEN_stretched_administration_idea_3: "Калґанська політична рада"
+ MEN_disorganized_army_idea: "Дезорганізована армія"
+ MEN_disorganized_army_idea_4: "Національна армія Менцзяна"
+
+ MON_income_from_hulunbuir_idea: "Дохід від [761.GetName]"
+
+### ЯПОНІЯ ###
+ ## Imperial Influence
+  JAP_imperial_influence_dm: "Імператорський вплив"
+  JAP_imperial_influence_dm_desc: "Різні фракції в країні змагаються за владу і вплив на [GetImperialInfluenceRulerTitle], продовжуючи традицію олігархів і військових клік, заснованих в епохи Мейджі і Тайшьо."
+
+  JAP_imperial_influence_communist_dm: "Національний вплив"
+  JAP_imperial_influence_communist_dm_desc: "Різні фракції в країні змагаються за владу і вплив на [GetImperialInfluenceRulerTitle], продовжуючи традицію олігархів і військових клік, заснованих в епохи Мейджі і Тайшьо."
+
+  JAP_imperial_influence_dm_tt: "Поточні рівні фракцій: \n[GetArmyFactionDesc] \n[GetNavalFactionDesc] \n[GetZaibatsuFactionDesc] \n[GetGovernmentFactionDesc]"
+  JAP_army_faction: "§YФракція армії§!"
+  JAP_naval_faction: "§YФракція флоту§!"
+  JAP_zaibatsu_faction: "§YФракція дзайбацу§!"
+  JAP_government_faction: "§YЦивільна фракція§!"
+  JAP_imperial_influence_tier_1: "§RПриборкана§!"
+  JAP_imperial_influence_tier_2: "§RВтручається§!"
+  JAP_imperial_influence_tier_3: "§RВпливова§!"
+  JAP_imperial_influence_tier_4: "§RДомінуюча§!"
+
+  JAP_army_faction_tier_1_equal_navy: "$JAP_imperial_influence_tier_1$ $JAP_army_faction$"
+  JAP_army_faction_tier_1_lesser_1: "$JAP_imperial_influence_tier_1$ $JAP_army_faction$"
+  JAP_army_faction_tier_1_lesser_2: "$JAP_imperial_influence_tier_1$ $JAP_army_faction$"
+  JAP_army_faction_tier_1_lesser_3: "$JAP_imperial_influence_tier_1$ $JAP_army_faction$"
+  JAP_army_faction_tier_2_equal_navy: "$JAP_imperial_influence_tier_2$ $JAP_army_faction$"
+  JAP_army_faction_tier_2_greater_1: "$JAP_imperial_influence_tier_2$ $JAP_army_faction$"
+  JAP_army_faction_tier_2_lesser_1: "$JAP_imperial_influence_tier_2$ $JAP_army_faction$"
+  JAP_army_faction_tier_2_lesser_2: "$JAP_imperial_influence_tier_2$ $JAP_army_faction$"
+  JAP_army_faction_tier_3_equal_navy: "$JAP_imperial_influence_tier_3$ $JAP_army_faction$"
+  JAP_army_faction_tier_3_greater_1: "$JAP_imperial_influence_tier_3$ $JAP_army_faction$"
+  JAP_army_faction_tier_3_greater_2: "$JAP_imperial_influence_tier_3$ $JAP_army_faction$"
+  JAP_army_faction_tier_3_lesser_1: "$JAP_imperial_influence_tier_3$ $JAP_army_faction$"
+  JAP_army_faction_tier_4_greater_1: "$JAP_imperial_influence_tier_4$ $JAP_army_faction$"
+  JAP_army_faction_tier_4_greater_2: "$JAP_imperial_influence_tier_4$ $JAP_army_faction$"
+  JAP_army_faction_tier_4_greater_3: "$JAP_imperial_influence_tier_4$ $JAP_army_faction$"
+
+  JAP_army_faction_tier_4: "$JAP_imperial_influence_tier_4$ $JAP_army_faction$"
+  JAP_army_faction_tier_3: "$JAP_imperial_influence_tier_3$ $JAP_army_faction$"
+  JAP_army_faction_tier_2: "$JAP_imperial_influence_tier_2$ $JAP_army_faction$"
+  JAP_army_faction_tier_1: "$JAP_imperial_influence_tier_1$ $JAP_army_faction$"
+
+  JAP_naval_faction_tier_1_equal_army: "$JAP_imperial_influence_tier_1$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_1_lesser_1: "$JAP_imperial_influence_tier_1$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_1_lesser_2: "$JAP_imperial_influence_tier_1$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_1_lesser_3: "$JAP_imperial_influence_tier_1$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_2_equal_army: "$JAP_imperial_influence_tier_2$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_2_greater_1: "$JAP_imperial_influence_tier_2$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_2_lesser_1: "$JAP_imperial_influence_tier_2$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_2_lesser_2: "$JAP_imperial_influence_tier_2$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_3_equal_army: "$JAP_imperial_influence_tier_3$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_3_greater_1: "$JAP_imperial_influence_tier_3$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_3_greater_2: "$JAP_imperial_influence_tier_3$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_3_lesser_1: "$JAP_imperial_influence_tier_3$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_4_greater_1: "$JAP_imperial_influence_tier_4$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_4_greater_2: "$JAP_imperial_influence_tier_4$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_4_greater_3: "$JAP_imperial_influence_tier_4$ $JAP_naval_faction$"
+
+  JAP_naval_faction_tier_4: "$JAP_imperial_influence_tier_4$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_3: "$JAP_imperial_influence_tier_3$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_2: "$JAP_imperial_influence_tier_2$ $JAP_naval_faction$"
+  JAP_naval_faction_tier_1: "$JAP_imperial_influence_tier_1$ $JAP_naval_faction$"
+
+  JAP_zaibatsu_faction_tier_1: "$JAP_imperial_influence_tier_1$ $JAP_zaibatsu_faction$"
+  JAP_zaibatsu_faction_tier_2: "$JAP_imperial_influence_tier_2$ $JAP_zaibatsu_faction$"
+  JAP_zaibatsu_faction_tier_3: "$JAP_imperial_influence_tier_3$ $JAP_zaibatsu_faction$"
+  JAP_zaibatsu_faction_tier_4: "$JAP_imperial_influence_tier_4$ $JAP_zaibatsu_faction$"
+  JAP_government_faction_tier_1: "$JAP_imperial_influence_tier_1$ $JAP_government_faction$"
+  JAP_government_faction_tier_2: "$JAP_imperial_influence_tier_2$ $JAP_government_faction$"
+  JAP_government_faction_tier_3: "$JAP_imperial_influence_tier_3$ $JAP_government_faction$"
+  JAP_government_faction_tier_4: "$JAP_imperial_influence_tier_4$ $JAP_government_faction$"
+
+  JAP_small_influence_gain: "отримує §Yневелику§! кількість §YВпливу§!"
+  JAP_big_influence_gain: "отримує §Yзначну§! кількість §YВпливу§!"
+  JAP_small_influence_loss: "втрачає §Yневелику§! кількість §YВпливу§!"
+  JAP_big_influence_loss: "втрачає §Yзначну§! кількість §YВпливу§!"
+
+  JAP_small_army_faction_gain_tt: "£imperial_influence_texticon $JAP_army_faction$ $JAP_small_influence_gain$"
+  JAP_big_army_faction_gain_tt: "£imperial_influence_texticon $JAP_army_faction$ $JAP_big_influence_gain$"
+  JAP_small_army_faction_loss_tt: "£imperial_influence_texticon $JAP_army_faction$ $JAP_small_influence_loss$"
+  JAP_big_army_faction_loss_tt: "£imperial_influence_texticon $JAP_army_faction$ $JAP_big_influence_loss$"
+  JAP_small_naval_faction_gain_tt: "£imperial_influence_texticon $JAP_naval_faction$ $JAP_small_influence_gain$"
+  JAP_big_naval_faction_gain_tt: "£imperial_influence_texticon $JAP_naval_faction$ $JAP_big_influence_gain$"
+  JAP_small_naval_faction_loss_tt: "£imperial_influence_texticon $JAP_naval_faction$ $JAP_small_influence_loss$"
+  JAP_big_naval_faction_loss_tt: "£imperial_influence_texticon $JAP_naval_faction$ $JAP_big_influence_loss$"
+  JAP_small_zaibatsu_faction_gain_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ $JAP_small_influence_gain$"
+  JAP_big_zaibatsu_faction_gain_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ $JAP_big_influence_gain$"
+  JAP_small_zaibatsu_faction_loss_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ $JAP_small_influence_loss$"
+  JAP_big_zaibatsu_faction_loss_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ $JAP_big_influence_loss$"
+  JAP_small_government_faction_gain_tt: "£imperial_influence_texticon $JAP_government_faction$ $JAP_small_influence_gain$"
+  JAP_big_government_faction_gain_tt: "£imperial_influence_texticon $JAP_government_faction$ $JAP_big_influence_gain$"
+  JAP_small_government_faction_loss_tt: "£imperial_influence_texticon $JAP_government_faction$ $JAP_small_influence_loss$"
+  JAP_big_government_faction_loss_tt: "£imperial_influence_texticon $JAP_government_faction$ $JAP_big_influence_loss$"
+  JAP_interservice_rivalry_effects: "£imperial_influence_texticon Через §Y$JAP_interservice_rivalry$§! між армією та флотом:"
+  JAP_pending_imperial_influence_decision: "НЕ: Очікується рішення щодо імператорського впливу"
+
+  #Imperial Influence Triggers
+  JAP_army_faction_is_at_least_influential_tt: "£imperial_influence_texticon $JAP_army_faction$ є щонайменше $JAP_imperial_influence_tier_3$"
+  JAP_army_faction_is_not_subdued_tt: "£imperial_influence_texticon НЕ: $JAP_army_faction$ є $JAP_imperial_influence_tier_1$"
+  JAP_army_faction_is_at_most_meddling_tt: "£imperial_influence_texticon $JAP_army_faction$ є щонайбільше $JAP_imperial_influence_tier_2$"
+  JAP_army_faction_is_greater_than_naval_tt: "£imperial_influence_texticon $JAP_army_faction$ має більше §YВпливу§!, ніж $JAP_naval_faction$"
+  JAP_army_faction_is_not_dominant_tt: "£imperial_influence_texticon НЕ: $JAP_army_faction$ є $JAP_imperial_influence_tier_4$"
+  JAP_naval_faction_is_at_least_influential_tt: "£imperial_influence_texticon $JAP_naval_faction$ є щонайменше $JAP_imperial_influence_tier_3$"
+  JAP_naval_faction_is_not_subdued_tt: "£imperial_influence_texticon НЕ: $JAP_naval_faction$ є $JAP_imperial_influence_tier_1$"
+  JAP_naval_faction_is_at_most_meddling_tt: "£imperial_influence_texticon $JAP_naval_faction$ є щонайбільше $JAP_imperial_influence_tier_2$"
+  JAP_naval_faction_is_greater_than_army_tt: "£imperial_influence_texticon $JAP_naval_faction$ має більше §YВпливу§!, ніж $JAP_army_faction$"
+  JAP_naval_faction_is_not_dominant_tt: "£imperial_influence_texticon НЕ: $JAP_naval_faction$ є $JAP_imperial_influence_tier_4$"
+  JAP_naval_faction_is_same_as_army_tt: "£imperial_influence_texticon $JAP_naval_faction$ і $JAP_army_faction$ перебувають у рівновазі"
+  JAP_zaibatsu_faction_is_at_most_meddling_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ є щонайбільше $JAP_imperial_influence_tier_2$"
+  JAP_civilian_government_faction_is_not_subdued_tt: "£imperial_influence_texticon НЕ: $JAP_government_faction$ є $JAP_imperial_influence_tier_1$"
+  JAP_zaibatsu_faction_is_at_least_influential_tt: "£imperial_influence_texticon $JAP_zaibatsu_faction$ є щонайменше $JAP_imperial_influence_tier_3$"
+  JAP_zaibatsu_faction_is_not_subdued_tt: "£imperial_influence_texticon НЕ: $JAP_zaibatsu_faction$ є $JAP_imperial_influence_tier_1$"
+  JAP_civilian_government_is_at_least_influential_tt: "£imperial_influence_texticon $JAP_government_faction$ є щонайменше $JAP_imperial_influence_tier_3$"
+
+  JAP_blocked_from_favoring_the_army_flag: " §Y$JAP_army_faction$§! §Rповністю втратила довіру§! з боку $JAP_imperial_influence_ruler_title$"
+  JAP_blocked_from_favoring_the_navy_flag: " §Y$JAP_naval_faction$§! §Rповністю втратила довіру§! з боку $JAP_imperial_influence_ruler_title$"
+  JAP_blocked_from_favoring_the_zaibatsus_flag: " §Y$JAP_zaibatsu_faction$§! §Rповністю втратила довіру§! з боку $JAP_imperial_influence_ruler_title$"
+  JAP_blocked_from_favoring_the_government_flag: " §Y$JAP_government_faction$§! §Rповністю втратила довіру§! з боку $JAP_imperial_influence_ruler_title$"
+
+
+ JAP_state_shinotism_dm: "Державний шінтоїзм"
+ JAP_state_shinotism_dm_desc: "З часів реставрації Мейджі ми прагнули використовувати поклоніння в шінтоїстських храмах для просування імперської вірності та допомоги в державному будівництві. Це дозволило нам побудувати країну, яка готова пожертвувати багатьом в ім'я держави."
+ JAP_modify_state_shinotism_modifier_tt: "Змінює §Y$JAP_state_shinotism_dm$§!:"
+ JAP_add_state_shinotism_modifier_tt: "Додає §Y$JAP_state_shinotism_dm$§!, що дає:\n"
+
+ JAP_imperial_army_dm: "Імператорська армія"
+ JAP_imperial_army_dm_desc: "Імператорська армія Японії є нашою основною наземною силою, яка відіграла центральну роль у нашій швидкій модернізації в епоху Мейджі та брала участь у численних конфліктах, включаючи японо-цінську війну, російсько-японську війну, а також Велику війну. Спочатку сформована з армій князівств після реставрації Мейджі, вона перетворилася на потужну сучасну військову силу під впливом французьких та німецьких зразків."
+ JAP_japanese_armor_doctrine_tt: "[GetJapaneseArmorDoctrineDesc]\n"
+ JAP_japanese_armor_doctrine_blankspace_tt: "[GetJapaneseArmorDoctrineBlankSpace]"
+ JAP_japanese_armor_doctrine: "Японська танкова доктрина"
+ JAP_blanskspace_tt: "\n"
+ JAP_japanese_armor_doctrine_equipment_tt: "§YУсі танки§!:\n  $production_cost_tt$ §R+10.00%§!" #WARNING! If these numbers are changed, the numbers in JAP_japanese_armor_doctrine_equipment need to change to!
+ JAP_national_army_dm: "Національна армія"
+ JAP_national_army_dm_desc: "Національні японські сили визволення є нашою основною наземною силою, яка відіграла центральну роль у нашій швидкій модернізації в епоху Мейджі та брала участь у численних конфліктах, включаючи японо-цінську війну, російсько-японську війну, а також Велику війну. Спочатку сформована з армій князівств після реставрації Мейджі, вона перетворилася на потужну сучасну військову силу під впливом французьких та німецьких зразків."
+ JAP_jungle_armor_tt: "\n§Y$category_all_armor$§!:\n§YДжунглі§!:\n Зміна ефективності атаки: §G+10%§!\n Зміна ефективності захисту: §G+10%§!"
+
+ JAP_modify_imperial_army_modifier_tt: "Змінює §Y$JAP_imperial_army_dm$§!:"
+ JAP_add_imperial_army_modifier_tt: "Додає §Y$JAP_imperial_army_dm$§!, що дає:\n"
+ JAP_modify_national_army_modifier_tt: "Змінює §Y$JAP_national_army_dm$§!:"
+
+ JAP_imperial_navy_dm: "Імператорський флот"
+ JAP_imperial_navy_dm_desc: "Імператорський флот Японії був сформований у 1868 році на початку реставрації Мейджі, і вже до 1920 року став третім за величиною флотом у світі. Тепер наш могутній флот швидко розширюється, щоб наша держава могла протистояти викликам майбутнього."
+ JAP_modify_imperial_navy_modifier_tt: "Змінює §Y$JAP_imperial_navy_dm$§!:"
+ JAP_add_imperial_navy_modifier_tt: "Додає §Y$JAP_imperial_navy_dm$§!, що дає:\n"
+ JAP_japanese_navy_dm: "Японський флот"
+ JAP_japanese_navy_dm_desc: "Імператорський флот Японії був сформований у 1868 році на початку реставрації Мейджі, і вже до 1920 року став третім за величиною флотом у світі. Тепер наш могутній флот швидко розширюється, щоб наша держава могла протистояти викликам майбутнього."
+ JAP_modify_japanese_navy_modifier_tt: "Змінює §Y$JAP_japanese_navy_dm$§!:"
+
+ JAP_army_and_naval_air_services_dm: "Повітряні сили армії та флоту"
+ JAP_army_and_naval_air_services_dm_desc: "Наші військово-повітряні сили наразі розділені між ВПС Імператорської армії та ВПС Імператорського флоту, будучи розмежованими як в операціях і виробництві, так і в дослідженнях та розробках. Через це виникають значні логістичні проблеми, деякі з яких можна подолати лише шляхом об'єднання наших повітряних сил."
+ JAP_separate_air_services_tt: "[GetSeparateAirforcesDesc]\n"
+ JAP_lightweight_fighters_tt: "[GetLighweightFightersDesc]"
+ JAP_7075_aluminium_alloy_tt: "§Y$small_plane_airframe$§! та §Y$cv_small_plane_airframe$§! $MODIFIER_AIR_AGILITY$: §G+10%§!"
+ JAP_modify_army_and_naval_air_services_modifier_tt: "Змінює §Y$JAP_army_and_naval_air_services_dm$§!:"
+ JAP_add_army_and_naval_air_services_modifier_tt: "Додає §Y$JAP_army_and_naval_air_services_dm$§!, що дає:\n"
+ JAP_modify_japanese_airforce_modifier_tt: "Змінює §Y$JAP_japanese_airforce_dm$§!:"
+ JAP_japanese_airforce_dm: "Японські ВПС"
+
+ JAP_early_industrialization_efforts_dm: "Зусилля ранньої індустріалізації"
+ JAP_early_industrialization_efforts_dm_desc: "Наша промислова революція по-справжньому розпочалася лише у 1870-х роках під час реставрації Мейджі, після того як місія Івакури привезла додому знання, необхідні для запуску наших проєктів індустріалізації. Відтоді наша економіка значно зросла, і було створено сучасні галузі промисловості. Проте, незважаючи на це, наша економіка все ще значно відстає від західних країн, значною мірою через нестачу природних ресурсів."
+ JAP_modify_early_industrialization_modifier_tt: "Змінює §Y$JAP_early_industrialization_efforts_dm$§!:"
+ JAP_add_early_industrialization_modifier_tt: "Додає §Y$JAP_early_industrialization_efforts_dm$§!, що дає:\n"
+ JAP_modify_economic_mirale_modifier_tt: "Змінює §Y$JAP_the_economic_mirale_dm$§!:"
+ JAP_the_economic_mirale_dm: "Економічне диво"
+ JAP_the_economic_mirale_dm_desc: "Легка промисловість і сільське господарство більше не є основою економіки, їх випередила важка промисловість. Крім того, бідність і безробіття були радикально скорочені в результаті блискучих економічних реформ Осаму Сімомури. Незабаром ми станемо однією з найбільших економік світу!"
+
+ JAP_showa_statism_modifier: "Етатизм Шьова"
+ JAP_modify_showa_statism_modifier_tt: "Змінює §Y$JAP_showa_statism_modifier$§!:"
+ JAP_add_showa_statism_modifier_tt: "Додає §Y$JAP_showa_statism_modifier$§!, що дає:\n"
+
+ JAP_civilian_cabinet_modifier: "Цивільний кабінет"
+ JAP_modify_civilian_cabinet_modifier_tt: "Змінює §Y$JAP_civilian_cabinet_modifier$§!:"
+ JAP_add_civilian_cabinet_modifier_tt: "Додає §Y$JAP_civilian_cabinet_modifier$§!, що дає:\n"
+
+ JAP_communist_party_modifier: "Комуністична партія Японії"
+ JAP_modify_communist_party_modifier_tt: "Змінює §Y$JAP_communist_party_modifier$§!:"
+ JAP_add_communist_party_modifier_tt: "Додає §Y$JAP_communist_party_modifier$§!, що дає:\n"
+
+ JAP_rounouha_modifier: "Уряд Роно-ха"
+ JAP_modify_rounouha_modifier_tt: "Змінює §Y$JAP_rounouha_modifier$§!:"
+ JAP_add_rounouha_modifier_tt: "Додає §Y$JAP_rounouha_modifier$§!, що дає:\n"
+
+ JAP_east_asia_co_prosperity_sphere_dm: "Дай Тоа Кьоейкен"
+ JAP_modify_east_asia_co_prosperity_sphere_modifier_tt: "Змінює §Y$JAP_east_asia_co_prosperity_sphere_dm$§!:"
+ JAP_add_east_asia_co_prosperity_sphere_modifier_tt: "Додає §Y$JAP_east_asia_co_prosperity_sphere_dm$§!, що дає:\n"
+
+ JAP_tokko_idea_lar: "Токко"
+ JAP_tokko_idea_lar_desc: "Спеціальна вища поліція — це організація, створена з метою забезпечення дотримання цивільного права, контролю за політичними групами та ідеологіями, які вважаються загрозливими для громадського порядку нашої нації. Пильно стежачи за людьми всередині нашої країни, вони діють як авангард проти іноземних агентів, а також політичних дисидентів."
+
+ JAP_revisited_21_demands_neg_op_mod: "Перегляд «Двадцяти однієї вимоги»"
+
+ JAP_operation_an_idea: "Операція «AN»"
+
+ JAP_central_economic_council_idea: "Центральна економічна рада"
+
+ JAP_german_tech_exchange: "Німецький технологічний обмін"
+ JAP_german_tech_exchange_desc: "Подальші німецькі технологічні досягнення були б надзвичайно корисними для наших військових зусиль. Ми повинні подбати про отримання цих схем, чого б це не коштувало."
+
+ JAP_air_defence_surveilance_corps_idea: "Корпус спостереження ППО"
+
+ JAP_national_defense_brotherhood_idea: "Братство національної оборони"
+
+ JAP_expel_the_barbarians: "Вигнання варварів"
+
+ JAP_utilizing_ainu_expertize: "Використання досвіду айнів"
+
+ JAP_battle_for_oceania: "Битва за Океанію"
+
+ JAP_operation_MO_military_offensive: "Операція «МО»"
+ JAP_chinese_offensive_military_offensive: "Триваючий японський наступ"
+
+ JAP_senbu_idea: "Організації Сенбу"
+
+ MEN_true_mongol_state: "Істинна монґольська держава"
+
+ JAP_press_association_idea: "Асоціація преси Великої Японії"
+
+ JAP_japanese_influence_growing_tibet: "Зростання японського впливу"
+ JAP_smaller_japanese_influence_growing_tibet: "Спроби японського проникнення"
+
+ senbu_occupation_law_fake_idea: "Сенбу"
+
+ JAP_new_order_in_east_asia_idea: "Новий порядок у Східній Азії"
+
+ JAP_distributing_rations: "Розподіл пайків"
+
+ JAP_subject_tonarigumi_idea: "Тонаріґумі"
+
+ SHX_suiyuan_campaign_idea: "Оборона проти кампанії в Суйюані"
+
+ JAP_sufu_materials: "Матеріали Суфу"
+
+ JAP_boeitai_idea: "Боейтай"
+ JAP_ketsugo_field_expedients: "Ketsu-Go Field Expedients" # (!)
+ JAP_ketsugo_field_expedients_tt: "The requisitions will be wound up once the war is over, and this spirit will be removed" # (!)
+
+ JAP_is_home_islands_state_tt: "Будь-який регіон §YЯпонського архіпелагу§!"
+ JAP_is_main_home_islands_state_tt: "Any state on the four main §YHome Islands§!" # (!)
+
+ JAP_collapsing_government_idea: "Крах кабінету"
+
+ JAP_advance_one_hundred_million_fireballs_idea: "Вперед, сто мільйонів вогняних куль!"
+
+ JAP_the_eternal_kingdom_idea: "Вічна імперія"
+
+ MAN_kyousakusha_uplifted: "Піднесення Ґассакушя"
+
+ JAP_increased_national_security_no_lar: "Посилення національної безпеки"
+
+ ENG_cox_incident_opm: "Інцидент з Коксом"
+ SOV_sorge_incident_opm: "Інцидент із Зорге"
+ CHI_rejected_our_proposal_for_cooperation_opm: "Відхилено нашу пропозицію антикомуністичної співпраці"
+ CHI_denounced_feudalism: "Засудження феодалізму"
+ CHI_nine_power_treaty_sea: "Договір дев'яти держав"
+ CHI_nine_power_treaty_modify: "Змінює $CHI_nine_power_treaty_sea$:"
+
+ JAP_anti_communist_crackdowns_idea: "Антикомуністичні репресії"
+
+ CHI_suppression_of_anti_japanese_sentiments_idea: "Придушення антияпонських настроїв"
+
+ JAP_pro_japanese_sentiments_for_usa_idea: "Прояпонські настрої серед цивільних"
+ JAP_has_recently_tried_to_block_usa_support_for_china_flag: "Японія нещодавно використала Японський комітет з торгівлі та інформації, щоб відвернути Сполучені Штати від підтримки Китаю"
+
+ JAP_supported_pro_japanese_sentiments_idea: "Зростання прояпонських настроїв"
+ JAP_growing_pro_japanese_sentiment_opm: "Зростання прояпонських настроїв"
+ JAP_cracked_down_on_growing_pro_japanese_sentiment_opm: "Розправа над зростаючими прояпонськими настроями"
+ JAP_currently_spreading_pro_japanese_sentiments_flag: " Наразі підтримує прояпонські настрої в країні"
+ JAP_currently_investing_in_states_natural_resources_flag: " Наразі інвестує в природні ресурси країни"
+
+ JAP_resource_extraction_investments_dm: "Японські інвестиції у видобуток ресурсів"
+
+ GEACPS_exploitation_occupation_law: "Східноазійська експлуатація"
+ GEACPS_prosperity_occupation_law: "Східноазійське процвітання"
+ GEACPS_exploitation_occupation_law_fake_idea: "Східноазійська експлуатація"
+ GEACPS_prosperity_occupation_law_fake_idea: "Східноазійське процвітання"
+
+ JAP_MAN_joint_economic_block_idea: "Японсько-маньчжурський економічний блок"
+
+ JAP_mongolian_independence_army_reestablished_idea: "Нова монґольська армія незалежності"
+
+ JAP_surprise_invasion_idea: "Несподіване вторгнення"
+ JAP_surprise_invasion_idea_desc: "Вторгнення, нещодавно розпочате Квантунською армією, застало зненацька не лише ворога, а й наш власний уряд та збройні сили. Знадобиться деякий час, перш ніж армія буде повністю мобілізована і готова до боротьби з новим ворогом."
+
+ JAP_japanese_chinese_friendship: "Японсько-китайський пакт про взаємну співпрацю"
+ JAP_dimantle_faction_tt: "§RКоли §Y$JAP_japanese_chinese_friendship$§! буде видалено, §Y$JAP_sino_japanese_pact$§! буде розпущено§!"
+ sino_japanese_alliance_threat: "Загроза з боку японсько-китайського альянсу"
+ signed_the_sino_japanese_pact_opm: "Підписано японсько-китайський пакт"
+
+ JAP_yen_bloc_idea: "Член єнового блоку"
+
+ JAP_invesments_into_minor_asian_states_cost: "Витрати на розвиток Східної Азії"
+ JAP_industrial_development_support: "Японська промислова підтримка"
+
+ JAP_ministry_of_greater_east_asia_idea: "Адміністрація Міністерства Великої Східної Азії"
+
+ JAP_second_russo_japanese_war_fervor_idea: "Запал Другої російсько-японської війни"
+
+ SOV_full_focus_on_the_west: "Повна увага до Заходу"
+
+ JAP_japanese_investments: "[JAP.GetAdjective]і інвестиції"
+
+ JAP_sent_back_genrikh_lyushkov_opm: "Відіслано Генріха Люшкова"
+ JAP_hosting_genrikh_lyushkov_opm: "Прихисток для Генріха Люшкова"
+
+ JAP_the_imperial_way_dm: "Імператорський шлях"
+ JAP_modify_the_imperial_way_modifier_tt: "Змінює §Y$JAP_the_imperial_way_dm$§!:"
+ JAP_add_the_imperial_way_modifier_tt: "Додає §Y$JAP_the_imperial_way_dm$§!, що дає:\n"
+
+ JAP_regional_development: "Регіональний розвиток"
+
+ JAP_first_strike_principle_dm: "Принцип першого удару"
+ JAP_first_strike_principle_dm_desc: "Переглянута Політика національної оборони, прийнята в 1936 році, окреслила доктрину, в якій ми встановлюємо принцип першого удару та короткострокову операцію як військовий метод дій у надзвичайних ситуаціях. Підготовка до застосування військової сили в мирний час стала необхідною для короткострокової операції, з огляду на затяжну і тотальну війну. Ми виграємо цю війну швидко, бо інакше можемо не виграти її зовсім!"
+ JAP_first_strike_principle_dm_tt: "[GetFirstStrikePrincipleTarget1]\n[GetFirstStrikePrincipleTarget2]\n[GetFirstStrikePrincipleTarget3]"
+ GetFirstStrikeString: "Перший удар проти"
+ JAP_first_strike_principle_1: "$GetFirstStrikeString$ [?JAP.JAP_first_strike_principle_target_1.GetNameDef] §Wпротягом [?JAP_first_strike_principle_remaining_days_1:days_left|Y0] днів§!"
+ JAP_first_strike_principle_2: "$GetFirstStrikeString$ [?JAP.JAP_first_strike_principle_target_2.GetNameDef] §Wпротягом [?JAP_first_strike_principle_remaining_days_2:days_left|Y0] днів§!"
+ JAP_first_strike_principle_3: "$GetFirstStrikeString$ [?JAP.JAP_first_strike_principle_target_3.GetNameDef] §Wпротягом [?JAP_first_strike_principle_remaining_days_3:days_left|Y0] днів§!"
+
+ JAP_kantai_kessen_dm: "Кантай Кессен"
+ JAP_kantai_kessen_dm_desc: "Після вирішальної поразки російського флоту в Цусімській битві, флот тепер повністю вірить у доктрину, згідно з якою війну можна виграти шляхом проведення однієї вирішальної морської битви. Їхні поточні плани щодо повторення такої перемоги тепер передбачають зайняття оборонної позиції та очікування наближення ворожого флоту, а потім його знищення в стрімкій битві біля берегів Японії."
+ JAP_kantai_kessen_dm_tt: "[GetKantaiKessenTarget1]\n[GetKantaiKessenTarget2]\n[GetKantaiKessenTarget3]"
+ GetKantaiKessenString: "Вирішальна битва проти"
+ JAP_kantai_kessen_1: "$GetKantaiKessenString$ [?JAP.JAP_kantai_kessen_target_1.GetNameDef] §Wпротягом [?JAP_kantai_kessen_remaining_days_1:days_left|Y0] днів§!"
+ JAP_kantai_kessen_2: "$GetKantaiKessenString$ [?JAP.JAP_kantai_kessen_target_2.GetNameDef] §Wпротягом [?JAP_kantai_kessen_remaining_days_2:days_left|Y0] днів§!"
+ JAP_kantai_kessen_3: "$GetKantaiKessenString$ [?JAP.JAP_kantai_kessen_target_3.GetNameDef] §Wпротягом [?JAP_first_strike_principle_remaining_days_3:days_left|Y0] днів§!"
+
+ JAP_strike_south_idea: "Удар на південь"
+ JAP_strike_south_idea_desc: "Тільки діючи рішуче і завдаючи швидких ударів, ми можемо сподіватися покласти всю Південно-Східну Азію до наших ніг. Наш флот повинен кинути виклик хвилям, щоб наші солдати могли штурмувати ворожі пляжі і підкорити регіон."
+
+ JAP_advanced_weapon_projects_dm: "Проєкти передового озброєння"
+ JAP_advanced_weapon_projects_dm_desv: "TODO"
+ JAP_add_advanced_weapon_projects_dm: "Додає §Y$JAP_advanced_weapon_projects_dm$§!, що дає:\n"
+ JAP_modify_advanced_weapon_projects_dm: "Змінює §Y$JAP_advanced_weapon_projects_dm$§!:"
+
+ JAP_support_ethiopia_static_modifier: "Підтримка Ефіопії"
+ JAP_aid_ETH: "Допомога Ефіопії"
+ JAP_sent_eth_aid_opm: "Надіслали нам допомогу"
+
+ JAP_kempeitai_idea_lar: "Кемпейтай"
+
+ JAP_the_great_spiritual_evil_opm: "Непохитна антикомуністична позиція"
+
+ JAP_kenkokukai: "Товариство заснування нації"
+
+ JAP_double_leaf_society_idea: "Плоди Товариства подвійного листа"
+
+ JAP_restructing_the_industrial_conglomerates: "Реструктуризація промислових конгломератів"
+
+ JAP_enemy_of_our_enemy_opm: "Ворог нашого ворога"
+
+ JAP_POL_anti_soviet_pact: "Польсько-японський анти-[SOV.GetAdjective]ий пакт"
+ JAP_POL_anti_soviet_pact_refused_call: "Відмова виконати Польсько-японський анти-[SOV.GetAdjective]ий пакт"
+ POL_JAP_pact_tt: "Якщо одна з країн з духом §Y$JAP_POL_anti_soviet_pact$§! опиниться у стані війни з §Y[SOV.GetNameDef]§!, інші будуть призвані на допомогу"
+ JAP_POL_anti_soviet_pact_2_tt: "Якщо одна з країн з духом §Y$JAP_POL_anti_soviet_pact$§! опиниться в оборонній війні з §Y[SOV.GetNameDef]§!, інші будуть призвані на допомогу"
+
+ JAP_in_the_footsteps_of_jimmu: "Слідами імператора Дзімму"
+
+ JAP_kokutai_idea: "Кокутай"
+
+ JAP_yatagarasus_guidance_idea: "Керівництво Ятагарасу"
+
+ JAP_amaterasus_weapons_idea: "Зброя Арамітами Аматерасу"
+
+ JAP_intense_anti_guerilla_operation: "Інтенсивні антипартизанські операції"
+ JAP_intense_anti_guerilla_operation_desc: "Японська армія наразі докладає значних зусиль для викорінення партизанів та диверсантів у цьому регіоні, застосовуючи нову тактику випаленої землі."
+
+ MAN_hydroelectric_power: "Гідроелектроенергія"
+ MAN_hydroelectric_power_desc: "Завдяки інвестиціям, зробленим у нашу країну, ми нарешті побудували мережу гребель, які виробляють електроенергію та регулюють річкові потоки."
+
+ JAP_the_divine_wind_idea: "Божественний вітер"
+
+ KOR_resistance_against_colonial_rule_dm: "Народний опір поточному правлінню"
+
+ JAP_metabolism_idea: "Метаболізм"
+
+ JAP_danchi_idea: "Данчі"
+
+ JAP_taiheyo_belt_modifier: "Пояс Тайхейо"
+
+ JAP_low_popular_support_idea: "Брак народної підтримки"
+
+ JAP_military_strike_idea: "Військові страйкують"
+ JAP_cannot_train_due_to_military_strike: "Неможливо тренувати нові підрозділи, поки активний §Y$JAP_military_strike_idea$§!"
+ JAP_must_take_revoke_ppl_focus_tt: "Це можна вирішити лише шляхом §Yскасування Закону про збереження миру§!"
+
+ JAP_low_on_funds_idea: "Брак коштів"
+
+ JAP_state_under_army_control: "Під контролем Імператорської армії"
+ JAP_state_under_army_control_tt: "Цей регіон приєднається до §Yфашистів§! на початку громадянської війни"
+
+ JAP_state_under_rebel_control: "Забезпечено опозицією Імператорської армії"
+ JAP_state_under_rebel_control_tt: "Цей регіон приєднається до §Yдемократів§! на початку громадянської війни, якщо він також не є §Yінфільтрованим КПЯ§!"
+
+ JAP_state_infiltrated_by_the_jcp: "Інфільтрація КПЯ"
+ JAP_state_infiltrated_by_the_jcp_tt: "Цей регіон приєднається до §Yкомуністів§! на початку громадянської війни"
+
+ JAP_royal_support_for_civilian_government_idea: "Королівська підтримка цивільного уряду"
+
+ JAP_amakudari_idea: "Амакударі"
+
+ JAP_agricultural_protectionism_idea: "Сільськогосподарський протекціонізм"
+
+ JAP_industrial_meritocracy_idea: "Промислова меритократія"
+
+ JAP_strong_unions_idea: "Сильні профспілки"
+
+ JAP_shinkansen_construction_idea: "Будівництво першої лінії Сінкансен"
+
+ JAP_shinkansen_in_operation_idea: "Сінкансен в дії"
+
+ JAP_industrial_relocation_resources: "Промислові інвестиції для ресурсів"
+
+ JAP_usa_jap_trade_agreement_idea: "Американсько-японська торговельна угода"
+
+ JAP_pacific_customs_union_member: "Член Тихоокеанського валютного союзу"
+
+ JAP_customs_union_trade_idea: "Західно-Тихоокеанська торговельна угода"
+ JAP_trading_partners: "Торгові партнери"
+ JAP_pacific_trade_offshore_tt: "([ROOT.GetFlag]§Y[ROOT.GetNameDefCap]§!) Додає §G1§! позакадровий §Y$industrial_complex$§!"
+ JAP_form_greater_east_asian_customs_union_tt: "Розблоковує рішення для §Yвстановлення дешевших торгових зв'язків§! з нашими союзниками"
+ JAP_pacific_integrated_customs_union_member_tt: "§Y[JAP.GetNameDefCap]§! зможе §Rспробувати підкорити нас дипломатичним шляхом!§!"
+
+ JAP_state_supporting_resistance_modifier: "Опір за підтримки Японії"
+ JAP_state_supporting_resistance_modifier_desc: "Японія таємно постачає зброю та спорядження, а також проводить військову підготовку для місцевих груп опору."
+
+ JAP_pro_japanese_sentiment_in_state: "Наявні прояпонські настрої"
+
+ JAP_influx_of_socialist_industrial_expertise_idea: "Приплив соціалістичного промислового досвіду"
+
+ JAP_widespread_protests_and_sabotage_idea: "Масові протести та саботаж"
+
+ JAP_stolen_equipment_idea: "Пограбовані військові склади"
+
+ JAP_army_arsenals_emptied_idea: "Армійські арсенали спорожніли"
+
+ JAP_buddhist_socialism_idea: "Буддійський соціалізм"
+
+ JAP_modern_ashigaru_idea: "Сучасні ашіґару"
+
+ JAP_modern_ikko_ikki_idea: "Сучасні ікко-іккі"
+
+ JAP_socialist_pioneers_idea: "Соціалістичні піонери"
+
+ JAP_syndicalism_idea: "Прийняття синдикалізму"
+
+ JAP_women_in_industry_idea: "Жінки в промисловості"
+ JAP_women_in_industry_idea_desc: "Оскільки жінку було обрано чинним лідером [JAP.GetNameDef], це створює прецедент, що жінки повинні мати право працювати і в інших галузях. Завдяки такому значному поповненню нашої робочої сили ми можемо очікувати значного економічного прогресу для нашої країни."
+
+ JAP_reorganization_of_society_idea: "Реорганізація суспільства"
+ JAP_reorganization_of_society_idea_desc: "Наразі ми ліквідуємо залишки феодалізму, націоналізму та консервативних традицій, просуваючи комуністичну ідеологію. Скасування ідеалів самураїв та феодальної ієрархії, вилучення бусідо з освіти та суспільства, а також просування гендерної рівності шляхом надання жінкам повних юридичних та економічних прав."
+
+ JAP_learn_from_the_nkvd_lar: "Навчання у НКВС"
+
+ JAP_ainu_revoluton_theory_implemented_dm: "Впроваджено теорію революції айнів"
+
+ JAP_war_communism_idea: "Воєнний комунізм"
+
+ JAP_the_five_year_plan_idea: "П'ятирічний план"
+
+ JAP_anti_kwantung_army_maneuvers_idea: "Військові маневри проти Квантунської армії"
+
+ JAP_anti_breakway_navy_maneuvers_idea: "Наступальні морські маневри"
+
+ JAP_mobilizing_the_proletariat: "Мобілізація пролетаріату"
+
+ JAP_the_long_march_to_victory_idea: "Довгий марш до перемоги"
+
+ JAP_fifth_international_agitation: "Агітація П'ятого Інтернаціоналу"
+
+ JAP_free_asia_pacific_idea: "Вільний Азійсько-Тихоокеанський регіон"
+
+ JAP_pan_asian_union_idea: "Пан-Азійський союз"
+
+ JAP_red_dawn_over_asia_idea: "Червоний світанок над Азією"
+
+ JAP_ministry_of_pan_asian_development_idea: "Під управлінням Міністерства пан-азійського розвитку"
+
+ JAP_educating_the_peasants_modifier: "Освіта для селян"
+
+ JAP_peoples_liberation_army_of_monglia_idea: "Монґольська народно-визвольна армія"
+
+ JAP_striking_the_sleeping_bear: "Удар по сплячому ведмедю"
+
+ JAP_day_of_infamy: "День ганьби"
+
+ JAP_temporary_factory_output_bonus_idea: "Збільшення виробничих квот"
+
+ JAP_temporary_dockyard_output_bonus_idea: "Збільшення квот морського виробництва"
+
+ JAP_temporary_manpower_growth_bonus_idea: "Швидка мобілізація"
+
+ JAP_temporary_better_supply_lines_bonus_idea: "Посилені лінії постачання"
+
+ JAP_temporary_construction_bonus_idea: "Швидке промислове розширення"
+
+ JAP_temporary_infra_construction_bonus_idea: "Швидке розширення інфраструктури"
+
+ JAP_looked_the_other_way_opm: "Закрили очі"
+
+ JAP_crumbling_military_cabinet_idea: "Кабінет розвалюється"
+ JAP_crumbling_military_cabinet_idea_2: "Поточна ситуація в Імперії"
+ JAP_crumbling_military_cabinet_idea_5: "Кецуґо Сакусен"
+
+ JAP_accepted_the_potsdam_agreement: "Прийнято Потсдамську декларацію"
+
+ JAP_the_final_war_theory_idea: "Теорія останньої війни"
+
+ USA_wounded_national_pride_idea: "Вражена національна гордість"
+
+### КИТАЙСЬКА НАРОДНА РЕСПУБЛІКА ###
+ PRC_the_chinese_red_army: "Китайська Червона армія" #No scripted loc in idea names and sadly that means no ROOT.GetAdjective in the title :(
+ PRC_the_chinese_red_army_desc: "[GetArmyRecoveryStage]"
+ PRC_the_chinese_red_army_modify_tt: "Змінює §Y$PRC_the_chinese_red_army$§!:"
+ PRC_no_army_recovery: "Все ще виснажена і ослаблена Великим походом, [ROOT.GetAdjective]а Червона армія все ще намагається стати на ноги в боротьбі проти ворогів, що здаються сильнішими."
+ PRC_some_army_recovery: "Хоча [ROOT.GetAdjective]а Червона армія все ще далека від своєї колишньої сили на піку могутності, вона трохи оговталася після Великого походу."
+ PRC_lots_of_army_recovery: "Незважаючи на труднощі, яких ми зазнали, [ROOT.GetAdjective]а Червона армія відновила свою силу майже до попереднього рівня і готова знову боротися за народ."
+ PRC_the_chinese_red_army_1936_fake: "$PRC_the_chinese_red_army$"
+ PRC_the_chinese_red_army_1936_fake_desc: "$PRC_no_army_recovery$"
+ PRC_the_chinese_red_army_1939_fake: "$PRC_the_chinese_red_army$"
+ PRC_the_chinese_red_army_1939_fake_desc: "$PRC_some_army_recovery$"
+ PRC_agrarian_society: "Аграрне суспільство"
+ PRC_agrarian_society_desc: "Складаючись переважно з сільських поселень із незначним промисловим розвитком та майже або зовсім відсутньою освітою для населення, [FROM.GetNameDef] стоїть перед викликами у багатьох площинах."
+ PRC_agrarian_society_modifiy_tt: "Змінює §Y$PRC_agrarian_society$§!:"
+ PRC_agrarian_reform: "Аграрна реформа"
+ PRC_agrarian_reform_desc: "Хоча [FROM.GetNameDef] все ще залишається переважно сільською країною, вона розпочала повільний процес індустріалізації."
+ PRC_agrarian_reform_modify_tt: "Змінює §Y$PRC_agrarian_reform$§!:"
+ PRC_urban_society: "Урбаністичне суспільство"
+ PRC_urban_society_desc: "Після великих зусиль [FROM.GetNameDef] перетворився з переважно сільського суспільства на таке, що швидко урбанізується. [FROM.GetAdjective]і міста стануть великими мегаполісами майбутнього."
+ PRC_urban_society_modify_tt: "Змінює §Y$PRC_urban_society$§!:"
+ PRC_central_committee: "Центральний комітет"
+ PRC_central_committee_desc: "Центральний комітет Комуністичної партії Китаю є вищим політичним органом партії. Заснований у 1920-х роках, Центральний комітет очолюється Генеральним секретарем. Політбюро є виконавчим комітетом і складається з вищого керівництва партії. $PRC_zhang_wentian$ перейняв посаду Генерального секретаря від $PRC_bo_gu$ у січні 1935 року."
+ PRC_modify_central_committee_modifier: "Змінює §Y$PRC_central_committee$§!:"
+ PRC_bolshevik_volunteers: "Більшовицькі добровольці"
+ PRC_bolshevik_dominance: "Більшовицьке домінування"
+ PRC_bolshevik_dominance_tt: "Змінює §Y$PRC_bolshevik_dominance$§!:"
+ PRC_maoism_dynamic_modifier: "Маоїзм"
+
+ PRC_asian_democratic_union_modifier: "$PRC_asian_democratic_union$"
+ PRC_asian_democratic_union_modifier_modify_tt: "Змінює §Y$PRC_asian_democratic_union_modifier$§!:"
+ PRC_asian_democratic_union_modifier_desc: "$PRC_asian_democratic_union_desc$"
+
+ PRC_28_bolshevik_faction_dynamic_modifier: "Дипломатичні зусилля фракції"
+ PRC_28_bolshevik_faction_dynamic_modifier_tt: "Змінює §Y$PRC_28_bolshevik_faction_dynamic_modifier$§!:"
+
+ PRC_the_great_production_movement: "Рух за велике виробництво"
+ PRC_the_great_production_movement_modify_tt: "Змінює §Y$PRC_the_great_production_movement$§!:"
+
+ PRC_pla_ground_force: "Сухопутні війська Народно-визвольної армії"
+ PRC_pla_ground_force_modify_tt: "Змінює §Y$PRC_pla_ground_force$§!:"
+ PRC_pla_navy: "Військово-морські сили Народно-визвольної армії"
+ PRC_pla_navy_modify_tt: "Змінює §Y$PRC_pla_navy$§!:"
+ PRC_pla_air_force: "Військово-повітряні сили Народно-визвольної армії"
+ PRC_pla_air_force_modify_tt: "Змінює §Y$PRC_pla_air_force$§!:"
+ PRC_rename_red_army_tt: "Перейменовує §Y$PRC_the_chinese_red_army$§! на §Y$PRC_pla_ground_force$§!"
+ PRC_pla_air_force_fake_idea: "$PRC_pla_air_force$"
+ PRC_central_military_commission_idea: "Центральна військова рада"
+ PRC_defunct_state_bank: "Недіючий державний банк"
+ PRC_defunct_state_bank_desc: "Транспортування наших старих монетних пресів під час Великого походу було неможливим, і в результаті наш державний банк зараз намагається зорієнтуватися в цій новій і складній ситуації."
+ PRC_land_revolution_expedited: "Земельну революцію прискорено"
+ PRC_land_revolution_halted: "Земельну революцію зупинено"
+ PRC_recovering_from_the_sufan: "Відновлення після Суфану"
+
+ PRC_silver_dollar_promoted: "Популяризація срібних монет"
+ PRC_paper_bills_promoted: "Популяризація паперових банкнот"
+ PRC_paper_bills_promoted_tt: "§RЗакон про торгівлю не можна підняти вище, ніж§! §YОбмежений експорт§!"
+ PRC_trade_of_special_goods_allowed: "Дозволено торгівлю спеціальними товарами"
+ PRC_trade_of_special_goods_banned_uprising: "Непопулярна заборона торгівлі спеціальними товарами"
+ PRC_trade_of_special_goods_banned_uprising_tt: "Через §Y1 рік§! люди змиряться із забороною, і Національний дух буде покращено."
+ PRC_trade_of_special_goods_banned_stabilised: "Прийнята заборона торгівлі спеціальними товарами"
+ PRC_connecting_the_country_idea: "З'єднання країни"
+ PRC_army_education_efforts: "Зусилля з армійської освіти"
+ PRC_three_rules_of_discipline_idea: "Три правила дисципліни"
+ PRC_five_year_plan: "П'ятирічний план"
+ PRC_five_year_plan_completed: "П'ятирічний план — Виконано"
+ PRC_five_year_plan_failed: "Цілі п'ятирічного плану провалено"
+ PRC_shorter_market_plan: "Короткострокові ринкові плани"
+ PRC_shorter_market_plan_completed: "Короткостроковий ринковий план — Виконано"
+ PRC_shorter_market_plan_failed: "Цілі короткострокового ринкового плану провалено"
+
+ PRC_finalize_industrial_plan_idea: "Завершений промисловий план"
+ PRC_soviet_produces_tanks_timed_idea: "Виробництво танків для [PRC.GetName]"
+
+ PRC_western_expedition_idea: "Західний похід"
+ PRC_eastern_expedition_idea: "Східний похід"
+ PRC_usurp_control_over_yanan_idea: "Південний похід"
+ PRC_mediating_general_secretary_idea: "Генеральний секретар-посередник"
+ PRC_mediating_general_secretary_idea_tt: "\n§Y$PRC_zhang_wentian$§! буде посередником між §Y$PRC_mao_zedong$§! та [GetGuotaoOrBolsheviks], щоб утримати обидві сторони від отримання занадто великої влади в рамках §Y$PRC_communist_power_struggle$§!. §RБаланс сил зміститься до центру§!"
+ PRC_mediating_general_secretary_idea_guotao_tt: "\n§Y$PRC_zhang_wentian$§! буде посередником між §Y$PRC_mao_zedong$§! та §Y$PRC_zhang_guotao$§!, щоб утримати обидві сторони від отримання занадто великої влади в рамках §Y$PRC_communist_power_struggle$§!. §RБаланс сил зміститься до центру§!"
+
+ PRC_GetGuotaoOrBolsheviks_Guotao: "§Y$PRC_zhang_guotao$§!"
+ PRC_GetGuotaoOrBolsheviks_Bolsheviks: "§Y28 ½ більшовиків§!"
+
+ PRC_central_committee_fake_idea: "$PRC_central_committee$"
+ PRC_hundred_regiments_offensive_idea: "Битва ста полків"
+ PRC_passive_revolutionaries_idea: "Пасивні революціонери"
+ PRC_passive_revolutionaries_idea_desc: "$PRC_the_peoples_doubt_desc$"
+ PRC_passive_revolutionaries_idea_tt: "\n§Y$PRC_passive_revolutionaries_idea$§! §Rбуде видалено, як тільки §Y[PRC.GetNameWithFlag]§! вступить у війну проти іноземного загарбника, або коли іноземний загарбник буде в мирі з усім §YКитаєм§!§! "
+ PRC_crossing_the_taiwanese_strait: "Перетин Тайванської протоки"
+ PRC_guerilla_warfare: "Партизанська війна"
+ #PRC_the_internal_enemy: "Внутрішній ворог"
+ PRC_the_internal_enemy_tt: "Бонус атаки проти всіх §Yкитайських країн§!: §G+5%§!\nБонус прориву проти всіх §Yкитайських країн§!: §G+5%§!"
+ PRC_the_internal_enemy_upgrade_tt: "Бонус атаки проти всіх §Yкитайських країн§!: §G+10%§!\nБонус прориву проти всіх §Yкитайських країн§!: §G+10%§!"
+ PRC_add_the_internal_enemy_idea_upgrade_tt: "Змінює §Y$PRC_the_internal_enemy$§!:\nБонус атаки проти всіх §Yкитайських країн§!: §G+5%§!\nБонус прориву проти всіх §Yкитайських країн§!: §G+5%§!"
+ PRC_spread_world_revolution: "Поширення світової революції"
+ PRC_urbanization_completed_timed_idea: "Урбанізацію завершено"
+ PRC_SOV_lend_lease_idea_1: "Допомога за ленд-лізом від [SOV.GetName]"
+ PRC_SOV_lend_lease_idea_1_tt: "Це діятиме лише доти, доки §Y[ROOT.GetNameWithFlag]§! або член альянсу має §Yсухопутний кордон§! з §Y[SOV.GetNameWithFlag]§! або членом альянсу"
+ PRC_to_supply_an_army_idea: "Забезпечення армії"
+ PRC_to_equip_an_army: "Оснащення армії"
+
+ PRC_the_party_builds_the_nation_timed_idea: "Швидкий прогрес"
+
+ ## Industiral Concerns
+ PRC_peoples_bank_of_china: "Народний банк [ROOT.GetName]"
+ PRC_publicity_department_of_central_committee: "Відділ пропаганди ЦК КПК"
+ PRC_sinochem: "Sinochem"
+ PRC_nanjing_wireless_electronics_plant: "Нанкінський завод радіоелектроніки"
+ PRC_china_state_construction_engineering_corporation: "Китайська державна будівельна інженерна корпорація"
+ PRC_china_state_construction_engineering_corporation_civ_improved: "$PRC_china_state_construction_engineering_corporation$"
+ PRC_china_state_construction_engineering_corporation_mil_improved: "$PRC_china_state_construction_engineering_corporation$"
+ PRC_china_railway_construction_corporation: "Китайська залізнично-будівельна корпорація"
+ PRC_china_national_nuclear_corporation: "Китайська національна ядерна корпорація"
+
+ ## Non AAT manufacturers
+ PRC_first_tractor_company: "Перший тракторний завод"
+ PRC_ordenance_bureau: "Бюро озброєнь"
+ PRC_huangyadong_arsenal: "Арсенал Хуан'ядун"
+ PRC_cmc_military_industry_bureau: "Бюро військової промисловості ЦВР"
+ PRC_first_automative_works: "Перший автомобільний завод"
+ PRC_factory_617: "Завод Nº 617"
+ PRC_peoples_aviation_company_of_china: "Народна авіаційна компанія Китаю"
+ PRC_shenyang_aircraft_corporation: "Шеньянська авіабудівельна корпорація"
+ PRC_harbin_aircraft: "Харбінська авіаційна промислова група"
+ PRC_shipbuilding_industry_bureau: "Бюро суднобудівної промисловості"
+ PRC_dalian_shipbuilding_company: "Далянська суднобудівна компанія"
+
+ ## State Modifiers
+ PRC_guerilla_cells_active_1: "Створено партизанські осередки"
+ PRC_guerilla_cells_active_1_desc: "Осередки ворожих партизанів закріпилися в цьому регіоні."
+ PRC_guerilla_cells_active_1_tt: "\n§Y$PRC_guerilla_cells_active_1$§! буде видалено, якщо регіон матиме понад §G60.00%§! §YРівня підкорення§!"
+ PRC_guerilla_cells_active_2: "Активність партизанських осередків"
+ PRC_guerilla_cells_active_2_desc: "Осередки ворожих партизанів закріпилися і розпочали організовані дії з дестабілізації регіону."
+ PRC_guerilla_cells_active_2_tt: "\n§Y$PRC_guerilla_cells_active_2$§! буде видалено, якщо регіон матиме понад §G60.00%§! §YРівня підкорення§!"
+ PRC_anti_japanese_base: "Кампанії саботажу"
+ PRC_anti_japanese_base_desc: "Партизанські загони згуртувалися і активно саботують інфраструктуру в регіоні."
+ PRC_infiltrated_state_1: "Спроба інфільтрації"
+ PRC_infiltrated_state_2: "Широка інфільтрація"
+ PRC_infiltrated_state_3: "Повна інфільтрація"
+ PRC_infiltrated_state_3_tt: "§RЦей регіон перейде до [PRC.GetNameWithFlag] у разі війни між нашими двома країнами§!"
+ PRC_infiltrated_state_2_tt: "§YЦей регіон стане дешевшим для [PRC.GetNameWithFlag] під час мирної конференції§!"
+ PRC_urbanization_state_modifier_bonus: "Прогрес урбанізації"
+ PRC_rural_development_state_modifier_bonus: "Сільський розвиток"
+ PRC_probed_border_defenses: "Розвідана оборона кордону"
+ PRC_probed_border_defenses_victim: "Заскочені зненацька"
+ PRC_probed_border_defenses_victim_massive: "Гарячкова реакція"
+ PRC_infiltrated_border_defenses: "Інфільтрація в оборону кордону"
+ PRC_sabotaged_border_defenses: "Саботаж оборони кордону"
+
+ #Opinion Modifiers
+ PRC_approached_the_west_opinion: "Зближення із Заходом"
+ PRC_dixie_mission_opinion: "Місія Діксі"
+ PRC_deepened_communist_ties_opinion: "Поглиблення комуністичної співпраці"
+ PRC_approached_the_soviets_opinion: "Зближення з Радами"
+ PRC_soviet_technological_cooperation_opinion: "Китайсько-радянське технічне співробітництво"
+
+### НАЦІОНАЛІСТИЧНИЙ КИТАЙ ###
+ #### TOOLTIPS ###
+ CHI_modify_corruption_in_the_administration_tt: "Змінює §Y$CHI_corruption_in_the_administration$§!:"
+ CHI_modify_reorganized_administration_tt: "Змінює §Y$CHI_reorganized_administration$§!:"
+ CHI_modify_illicit_trade_tt: "Змінює §Y$CHI_illicit_trade$§!:"
+ CHI_modify_inefficient_economy_tt: "Змінює §Y$CHI_inefficient_economy$§!:"
+ CHI_modify_neglected_countryside_tt: "Змінює §Y$CHI_neglected_countryside$§!:"
+ CHI_modify_corruption_in_the_armed_forces_tt: "Змінює §Y$CHI_corruption_in_the_armed_forces$§!:"
+ CHI_modify_ROCAF_tt: "Змінює §Y$CHI_ROCAF$§!:"
+ CHI_modify_ROCN_tt: "Змінює §Y$CHI_ROCN$§!:"
+ CHI_modify_protracted_warfare_idea_tt: "Змінює §Y$CHI_protracted_warfare_idea$§!:"
+ CHI_modify_decisive_battle_idea_tt: "Змінює §Y$CHI_decisive_battle_idea$§!:"
+ CHI_modify_blue_shirt_society_tt: "Змінює §Y$CHI_blue_shirt_society$§!:"
+ CHI_modify_gung_ho_idea_tt: "Змінює §Y$CHI_gung_ho_idea$§!:"
+ CHI_modify_new_life_movement_tt: "Змінює §Y$CHI_new_life_movement$§!:"
+ CHI_modify_soviet_support_tt: "Змінює §Y$CHI_soviet_support$§!:"
+ CHI_modify_american_support_tt: "Змінює §Y$CHI_american_support$§!:"
+ CHI_modify_declare_war_zone_tt: "Змінює §Y$CHI_declare_war_zone$§!:"
+ CHI_corruption_recruitable_fake_tt: "$MODIFIER_CONSCRIPTION_TOTAL_FACTOR$: §R-78%§!"
+
+ CHI_the_political_tutelage_upgraded_dm: "Відновлена республіка"
+
+ CHI_corruption_in_the_administration: "Корупція в адміністрації"
+ CHI_corruption_in_the_administration_desc: "Підмазані колеса крутяться легше, але це не дорівнює ефективності. Декілька осіб мають непропорційно велику владу, що впливає на національну державу."
+ CHI_reorganized_administration: "Реорганізована адміністрація"
+ CHI_reorganized_administration_desc: "Ми змастили колеса нашої адміністрації, щоб вони крутилися ефективніше, усунувши перешкоди, що стояли на нашому шляху."
+ CHI_switch_administration_modifiers_tt: "Покращує §Y$CHI_corruption_in_the_administration$§! до §Y$CHI_reorganized_administration$§!"
+ CHI_illicit_trade: "Незаконна торгівля"
+ CHI_illicit_trade_desc: "Підпільні ринки та контрабандні мережі підривають авторитет уряду та порушують економічну стабільність. Зусилля з приборкання цієї діяльності залишаються безсистемними, а вплив незаконної торгівлі продовжує перешкоджати національній єдності та реформам."
+ CHI_inefficient_economy: "Неефективна економіка"
+ CHI_inefficient_economy_desc: "Наша індустріалізація перебуває в зародковому стані, оскільки попередні уряди не підтримували належного зростання. Проте ми можемо вирішити це за допомогою внутрішніх і зовнішніх заходів, наш потенціал справді безмежний."
+ CHI_neglected_countryside: "Занедбане село"
+ CHI_neglected_countryside_desc: "Нанкінське десятиліття принесло справді вражаючі зміни в нашому суспільстві. Однак модернізація здебільшого обмежилася міськими районами, а село залишилося поза увагою. Це може стати розплідником радикальних ідей."
+ CHI_corruption_in_the_armed_forces: "Корупція у збройних силах"
+ CHI_corruption_in_the_armed_forces_desc: "Національно-революційна армія вийшла з лав партії і, таким чином, несе той самий багаж, що й партія. Кумівство, хабарництво та розкрадання процвітають, і якщо ми хочемо перемогти, нам доведеться це викорінити."
+ CHI_blue_shirt_society: "Товариство синіх сорочок"
+ CHI_blue_shirt_society_desc: "Товариство впровадження трьох народних принципів, або «Сині сорочки», освітлює наш особливий шлях і вражає тих, хто стоїть на ньому."
+ CHI_ROCAF: "Комісія у справах авіації"
+ CHI_ROCAF_desc: "З моменту свого заснування в минулому десятилітті Комісія у справах авіації була організацією, за допомогою якої ми візьмемо під контроль наше небо. Хоча це все ще не централізовані військово-повітряні сили, прогрес триває, і завдяки наполегливості ми переможемо."
+ CHI_an_appropriate_design_tt: "[GetAppropriateDesign]"
+ CHI_appropriate_design_offensive_idea: "Наступальний проєкт"
+ CHI_appropriate_design_defensive_idea: "Оборонний проєкт"
+ CHI_protracted_warfare_idea: "Затяжна війна"
+ CHI_protracted_warfare_idea_desc: "Деякі армії вважають, що стрімкий удар виграє всі війни, а інші розуміють, що позбавлення їх цього означає руйнування їхньої волі. Протримавшись довше завдяки оборонній позиції, будь-який загарбник буде відбитий."
+ CHI_decisive_battle_idea: "Вирішальна битва"
+ CHI_decisive_battle_idea_desc: "Немає жодного прикладу нації, яка б виграла від затяжної війни, і тому нам потрібно швидко перемогти наших ворогів, визначивши, куди ми докладемо наші наступальні зусилля. Удар має бути швидким і сильним."
+ CHI_gung_ho_idea: "Рух «Ґунхе»"
+ CHI_gung_ho_idea_desc: "Єдиний ресурс, який ми маємо, — це люди, і ми організували їх у невеликі промислові кооперативи. Ця низова організація надасть нам економічну перевагу в поточному конфлікті."
+ CHI_ROCN: "ВМС Китайської Республіки"
+ CHI_ROCN_desc: "Беручи свій початок ще від династії Цін, Центральний флот, що приєднався до Ґоміньдану після Північного походу, тепер дозволить нам проєктувати нашу силу за межі континенту."
+ CHI_ROCN_tt: "[GetEarlyDetectionsTooltip][GetDefendOurCoastsTooltip][GetConcertedPushIdeaTooltip][GetStrikeFromBelowTooltip][GetLongRangeTooltip][GetCoastalDefenceTooltip][GetMobileBasesTooltip][GetLocalAlloyCommissionTooltip]"
+ CHI_early_detections_hidden: "$CHI_early_detections$"
+ CHI_defend_our_coasts_hidden: "$CHI_defend_our_coasts$"
+ CHI_concerted_push_idea: "$CHI_concerted_push$"
+ CHI_chinese_economic_support_idea: "Економічна підтримка [CHI.GetName]"
+ CHI_chinese_economic_support_idea_tt: "[?CHI.CHI_economic_support_cic_amount|Y0] надлишку виробничих потужностей щомісяця"
+ CHI_chinese_economic_support_idea_desc: "Ми отримуємо економічну підтримку від [CHI.GetNameDef], щоб зміцнити нашу промисловість, але натомість поступаємося своїм суверенітетом."
+ CHI_chinese_industrial_support_idea: "Промислова підтримка [CHI.GetName]"
+ CHI_chinese_industrial_support_idea_desc: "Ми отримуємо промислову підтримку від [CHI.GetNameDef], щоб зміцнити нашу промисловість, але натомість поступаємося своїм суверенітетом."
+ CHI_strike_from_below_hidden: "$CHI_strike_from_below$"
+ CHI_long_range_hidden: "$CHI_long_range$"
+ CHI_coastal_defence_hidden: "$CHI_coastal_defence$"
+ CHI_mobile_bases_hidden: "$CHI_mobile_bases$"
+ CHI_local_alloy_commission_hidden: "$CHI_local_alloy_commission$"
+ CHI_empowered_nbis: "Розширені повноваження Бюро розслідувань"
+ CHI_empowered_nbis_desc: "Наша служба збору розвідувальних даних при NBIS (Національне бюро розслідувань і статистики), також відома як Цзюньтун, отримала мандат на пошук усіх ворогів, як іноземних, так і внутрішніх."
+ CHI_tongzi_jun: "Тунцзи Цзюнь"
+ CHI_tongzi_jun_desc: "Наш молодіжний корпус приведе націю до перемоги і далі в майбутнє."
+ CHI_baojia: "Баоцзя"
+ CHI_baojia_desc: "Ця децентралізована організація дозволить нам збільшити чисельність, залишивши вербування на розсуд лідерів місцевих груп — баочжанів."
+
+ CHI_soviet_support: "Радянська підтримка"
+ CHI_soviet_support_dm_tt: "[GetBaseSovietTooltip][GetFacilitateOperationZetTooltip][GetNorthwestHighwayTooltip][GetSellLendLeaseSovietTooltip]"
+ CHI_sell_lend_lease_soviet_tt: "[?CHI_soviet_support_cic_amount|Y0] надлишку виробничих потужностей щомісяця."
+ CHI_facilitate_operation_zet_tt: "\n [?CHI_facilitate_operation_zet_fighter|Y0] од. $small_plane_airframe$ \n [?CHI_facilitate_operation_zet_bomber|Y0] од. $medium_plane_airframe$"
+ CHI_the_northwest_highway_tt: "\n [?CHI_facilitate_the_northwest_highway_support_equipment|Y0] од. $support_equipment$ \n [?CHI_facilitate_the_northwest_highway_motorized_equipment|Y0] од. $motorized_equipment$"
+
+ CHI_delivery_tt: ", що будуть доставлятися щомісяця."
+
+ idea_CHI_central_government_minquan_pressure_democratic: "Застосування принципу Міньцюань"
+
+ CHI_american_aid: "Допомога для Китайської Республіки"
+ CHI_USA_aid_for_republic: "$CHI_american_aid$"
+ CHI_broke_the_nine_powers_treaty_opm: "Порушення Угоди дев'яти держав"
+
+ CHI_electrification_and_mass_education_modifier: "Електрифікація та масова освіта"
+ CHI_infiltrated_state_1: "Наявні місцеві відділення"
+ CHI_infiltrated_state_2: "Засновані місцеві відділення"
+ CHI_infiltrated_state_3: "Укріплені місцеві відділення"
+
+ CHI_three_princpals_idea: "Три народні принципи"
+ CHI_three_princpals_idea_desc: "Засновник республіки, доктор Сунь Ятсен, встановив три фундаментальні принципи, які повинні її формувати: Міньцзу, Міньцюань і Міньшен — Націоналізм, Демократія і Народний добробут. Ми повинні прагнути втілити ці принципи в нашому уряді."
+
+ CHI_three_princpals_reorganized_idea: "Три принципи держави"
+ CHI_three_princpals_reorganized_idea_desc: "Засновник Республіки, доктор Сунь Ятсен, встановив три фундаментальні принципи, які повинні її формувати: Міньцзу, Міньцюань і Міньшен — Націоналізм, Демократія і Народний добробут. Хоча це не зовсім відповідає нашому підходу до тридемізму, ми все ж повинні намагатися використовувати їх на свою користь."
+
+ CHI_tewu_idea: "Те'у"
+
+ CHI_academy_of_sciences_dm: "Китайська академія наук"
+
+ CHI_american_support: "Американська підтримка"
+ CHI_american_support_dm_tt: "[?CHI_american_support_cic_amount|Y0] надлишку виробничих потужностей щомісяця\n[GetHanoiRouteTooltip][GetBurmaRoadTooltip][GetHumpTooltip]"
+ CHI_american_support_reconstruction_dm_tt: "[?CHI_american_reconstruction_support_cic_amount|Y0] надлишку виробничих потужностей щомісяця"
+ CHI_foreign_economic_support: "Іноземна економічна підтримка"
+ CHI_foreign_economic_support_dm_tt: "[?CHI_foreign_economic_support_cic_amount|Y0] надлишку виробничих потужностей щомісяця"
+ CHI_american_reconstruction_support: "Китайсько-американська спільна комісія з сільського відновлення"
+ CHI_american_support_equipment_tt: "\nДодати [USA.GetAdjective]е спорядження на склад:" #TODO_JNS Change to getting the proper sender
+ CHI_the_hanoi_route_tt: "\n [?CHI_the_hanoi_route_support_equipment|Y0] од. $support_equipment$"
+ CHI_the_burma_road_tt: "\n [?CHI_the_burma_road_motorized_equipment|Y0] од. $motorized_equipment$"
+ CHI_the_hump_sea_tt: "\n [?CHI_the_hump_sea_infantry_equipment|Y0] од. $infantry_equipment$"
+ CHI_soviet_support_hidden: "Гарантовані поставки"
+ CHI_operation_zet_hidden: "$CHI_facilitate_operation_zet$"
+ CHI_northwest_highway_hidden: "$CHI_the_northwest_highway$"
+ CHI_the_hanoi_route_hidden: "$CHI_the_hanoi_route$"
+ CHI_the_burma_road_hidden: "$CHI_the_burma_road$"
+ CHI_the_hump_sea_hidden: "$CHI_the_hump_sea$"
+
+ idea_CHI_troop_inspection: "Інспекції військ"
+ idea_CHI_professional_army: "Професійна армія"
+ idea_CHI_popular_army: "Народна армія"
+ idea_CHI_production_efforts: "Національні виробничі зусилля"
+ idea_CHI_central_government_integration_pressure: "Тиск щодо інтеграції з Центральним урядом"
+ idea_CHI_central_government_integration_pressure_desc: "Центральний уряд тисне на наше керівництво, вимагаючи повної інтеграції в його ієрархію, що фактично означає відмову від усіх владних повноважень."
+ idea_CHI_ban_immoral_entertainment: "Заборонено аморальні розваги"
+ idea_CHI_expropriate_industrialists: "Експропріація промисловців"
+ idea_CHI_opposition_censured: "Опозицію піддано цензурі"
+ idea_CHI_sympathetic_judges: "Судді, лояльні до Центрального уряду"
+ idea_CHI_rooting_out_hardliners: "Викорінення прихильників жорсткої лінії"
+ idea_CHI_stabilized_government: "Стабілізований уряд"
+ idea_CHI_punish_the_signatories: "$CHI_punish_the_signatories$"
+ idea_CHI_a_new_chapter: "Нова глава"
+ idea_CHI_a_new_middle_kingdom: "Нова Піднебесна"
+ idea_CHI_cradle_of_civilization: "Колиска цивілізації"
+ idea_CHI_eternal_revolution: "Початок вічної революції"
+ idea_CHI_cult_of_shek: "Культ Чана Кайші"
+ idea_CHI_cult_of_shek_desc: "Навіть після смерті вплив Чана Кайші відлунює у вищих ешелонах китайської адміністрації, залишаючись маяком опору та непокори перед обличчям іноземної агресії."
+ idea_CHI_our_place: "Наше місце"
+ idea_CHI_our_place_desc: "Наше членство в [ROOT.GetFactionName] зміцнює нас, але ми повинні прагнути до лідерства. Це просто наше право."
+
+ CHI_whampoa_military_academy_spirit: "Верховенство Вампу"
+ CHI_whampoa_military_academy_spirit_desc: "Військова академія Ґоміньдану у Вампу має владу над новобранцями та підвищеннями в армії. Хоча вона не є повністю неефективною, в ній присутня значна частка інституціоналізованої корупції."
+
+ CHI_the_political_tutelage_dm: "Політична опіка"
+ CHI_the_political_tutelage_dm_desc: "Настав час повною мірою втілити ідеї Сунь Ятсена, підвищуючи грамотність китайського народу та пробуджуючи його політичну свідомість, що дозволить створити та зберегти Республіку на нашій землі."
+
+ CHI_modify_CHI_the_political_tutelage_dm_tt: "Змінює §Y$CHI_the_political_tutelage_dm$§!:"
+ CHI_modify_CHI_the_political_tutelage_upgraded_dm_tt: "Змінює §Y$CHI_the_political_tutelage_upgraded_dm$§!:"
+
+ CHI_saco: "КАОС"
+ CHI_saco_desc: "Китайсько-американська організація співробітництва — це спільна група, зосереджена на обміні розвідувальними даними, де ми можемо вчитися одне в одного."
+ CHI_women_in_the_war_effort_idea: "Жінки у національній боротьбі"
+ CHI_women_in_the_war_effort_idea_desc: "Сучасність — це не лише прерогатива чоловіків, і жінки нашої нації піднялися і зайняли своє законне місце у збройних силах та власних батальйонах."
+ CHI_chinese_womens_national_war_relief_society: "Китайське національне жіноче товариство допомоги у війні"
+ CHI_chinese_womens_national_war_relief_society_desc: "Нація сильна настільки, наскільки сильна її найслабша ланка, тому товариство має на меті зміцнити її."
+
+ CHI_local_rural_reconstruction_modifier: "Ініціативи Руху за сільське відновлення"
+
+ CHI_new_culture_movement_idea: "Рух за нову культуру"
+
+ CHI_asian_bastion_of_liberty_idea: "Азійський бастіон свободи"
+
+ CHI_republican_agitation: "Республіканська агітація"
+ CHI_republican_agitation_tt: "§RГромадянська війна почнеться, якщо підтримка §Yдемократів§! перевищить 40%!§!"
+
+ CHI_correcting_a_hisotrical_wrong_idea: "Виправлення історичної помилки"
+
+ CHI_liberated_by_democratic_china: "Звільнені [CHI.GetNameDefCap]"
+ CHI_liberated_by_democratic_china_desc: "Наша країна нарешті здобула законну незалежність від колонізаторів. За допомогою [CHI.GetNameDef] ми знову вільна країна. Оскільки їхні дії так явно допомагають нам, комуністичні ідеї, які вони проповідують, починають вкорінюватися в нашому народі."
+
+ # State modifiers
+ CHI_declared_war_zone_idea: "Оголошена зона бойових дій"
+ CHI_bog_defensive_modifier: "Скоординована оборона"
+ CHI_shanghai_international_settlement: "Шанхайський міжнародний сетльмент"
+ CHI_shanghai_international_settlement_desc: "Іноземні держави затвердили свій контроль через договори, зробивши Шанхай відкритими дверима."
+ # General
+ add_cic_monthly_tt: "$RIGHT|+=0$ надлишку виробничих потужностей"
+
+ # Industrial Concerns
+ CHI_national_resource_commission: "Національна ресурсна комісія"
+ CHI_national_resource_commission_desc: "$CHI_mining_commission_desc$"
+ CHI_china_national_aviation_corporation: "Китайська національна авіаційна корпорація"
+ CHI_china_merchant_group: "China Merchants Group"
+ CHI_shanghai_power_company: "Шанхайська енергетична компанія"
+ CHI_bank_of_china: "Банк Китаю"
+ CHI_yongli_chemical_industries: "Хімічна промисловість Юнлі"
+
+ # Designers
+ CHI_camco_SEA: "$CHI_camco_1$"
+ CHI_sinaw: "$CHI_sinaw_organization_sea$"
+ CHI_shanghai_arsenal_designer: "$CHI_shanghai_arsenal$"
+
+ CHI_neglected_countryside_fake_ns: "$CHI_neglected_countryside$"
+ CHI_corruption_in_the_armed_forces_fake_ns: "$CHI_corruption_in_the_armed_forces$"
+ CHI_nine_power_treaty_sea_fake_ns: "$CHI_nine_power_treaty_sea$"
+ CHI_corruption_in_the_administration_fake_ns: "$CHI_corruption_in_the_administration$"
+ CHI_protracted_warfare_idea_fake_ns: "$CHI_protracted_warfare_idea$"
+ CHI_gung_ho_idea_fake_ns: "$CHI_gung_ho_idea$"
+
+### ФІЛІППІНИ ###
+ ### Dynamic Modifiers ###
+
+ ## Defense Strategy
+ PHI_defense_strategy_dynamic_modifier: "Оборонна стратегія"
+ PHI_defense_strategy_dynamic_modifier_desc: "Оскільки Філіппіни є групою островів, вони від природи досить зручні для оборони. Це не означає, що ми не повинні створювати додаткових перешкод для будь-якого загарбника."
+ PHI_defense_strategy_dynamic_modifier_tt: "Оборонна стратегія"
+ PHI_modify_defense_strategy_dynamic_modifier_tt: "Змінює §Y$PHI_defense_strategy_dynamic_modifier_tt$§!:"
+ PHI_add_defense_strategy_dynamic_modifier_tt: "Додає §Y$PHI_defense_strategy_dynamic_modifier_tt$§!, що дає:\n"
+
+ PHI_modify_economy_dynamic_modifier_tt: "[GetPHIEconomicModifier]"
+
+ ## Great Depression
+ PHI_the_great_depression_dynamic_modifier: "Велика депресія"
+ PHI_the_great_depression_dynamic_modifier_desc: "Велика депресія сильно вдарила по Сполучених Штатах, і, будучи їхнім суб'єктом, ми не уникли її фінансових руйнувань."
+ PHI_modify_the_great_depression_dynamic_modifier_tt: "Змінює §Y$PHI_the_great_depression_dynamic_modifier$§!:"
+ PHI_the_great_depression_temp_construction_speed: "Тимчасовий будівельний бум"
+
+ PHI_ruling_ideology_ideology_drift_tt: "Будь-який зсув ідеології буде узгоджуватися з керівною партією"
+ PHI_ruling_ideology_ideology_drift_tt_2: " Щоденний зсув керівної партії: $RIGHT|+=2$"
+
+ ##Shaken/Recovering Economy
+ PHI_shaken_economy_dynamic_modifier: "Розхитана економіка"
+ PHI_shaken_economy_dynamic_modifier_desc: "Наслідки Великої депресії все ще відлунюють по всій нашій країні, і економіка залишається розхитаною та вразливою до потрясінь. Але не все так погано, на горизонті з'являються слабкі проблески відновлення."
+ PHI_replace_depression_dynamic_modifier_tt: "Замінити §Y$PHI_the_great_depression_dynamic_modifier$§! на §Y$PHI_shaken_economy_dynamic_modifier$§!\nЕфективна зміна:"
+ PHI_replace_depression_dynamic_modifier_no_modifiers_tt: "Замінити §Y$PHI_the_great_depression_dynamic_modifier$§! на §Y$PHI_shaken_economy_dynamic_modifier$§!"
+ PHI_modify_shaken_economy_dynamic_modifier_tt: "Змінює §Y$PHI_shaken_economy_dynamic_modifier$§!:"
+
+ PHI_recovering_economy_dynamic_modifier: "Відновлення економіки"
+ PHI_recovering_economy_dynamic_modifier_desc: "Наша економіка почала відновлюватися після попередніх фінансових негараздів, і інвестиції знову почали надходити. Хоча реального зростання ще не спостерігається, ми принаймні повернулися приблизно до того стану, в якому були до початку Великої депресії."
+ PHI_replace_shaken_dynamic_modifier_tt: "Замінити §Y$PHI_shaken_economy_dynamic_modifier$§! на §Y$PHI_recovering_economy_dynamic_modifier$§!\nЕфективна зміна:"
+ PHI_modify_recovering_economy_dynamic_modifier_tt: "Змінює §Y$PHI_recovering_economy_dynamic_modifier$§!:"
+
+ ## Economic Growth/Pearl of the Orient (Great Depression's lategame replacement)
+ PHI_economic_growth_dynamic_modifier: "Економічне зростання"
+ PHI_economic_growth_dynamic_modifier_desc: "Ми нарешті починаємо бачити реальне економічне зростання, оскільки малий бізнес і підприємницький дух закріпилися, ведучи націю до фінансового процвітання."
+ PHI_modify_economic_recovery_dynamic_modifier_tt: "Змінює §Y$PHI_economic_growth_dynamic_modifier$§!:"
+
+ PHI_replace_economic_dynamic_modifier_tt: "Замінити §Y$PHI_recovering_economy_dynamic_modifier$§! на §Y$PHI_economic_growth_dynamic_modifier$§!\nЕфективна зміна:\nЛіміт напруги для вступу в альянс: §G-[?PHI_the_great_depression_join_faction_tension|%0]§!"
+
+ PHI_pearl_of_the_orient_dynamic_modifier: "$PHI_pearl_of_the_orient_seas$"
+ PHI_pearl_of_the_orient_dynamic_modifier_desc: "Наша економіка переживає справжній бум, і тепер, не обмежені колоніальним господарем, ми вільні приймати власні рішення і є свідченням економічного процвітання, можливого тут, у Південно-Східній Азії."
+ PHI_remove_economic_recovery_dynamic_modifier_tt: "Замінити §Y$PHI_economic_growth_dynamic_modifier$§! на §Y$PHI_pearl_of_the_orient_dynamic_modifier$§!\n Ефективна зміна:"
+ PHI_modify_pearl_of_the_orient_dynamic_modifier_tt: "Змінює §Y$PHI_pearl_of_the_orient_dynamic_modifier$§!:"
+
+ ## Philippine Army
+ PHI_philippine_army_dynamic_modifier: "Філіппінська армія"
+ PHI_philippine_army_dynamic_modifier_desc: "Сухопутні сили Філіппін, що відповідають насамперед за захист наших рідних островів. Спочатку сформовані з кількох розвідувальних підрозділів, сили під їхнім контролем продовжують зростати."
+ PHI_philippine_army_dynamic_modifier_tt: "Змінює §Y$PHI_philippine_army_dynamic_modifier$§!:"
+ PHI_philippine_rule_cant_volunteer: "Може надсилати добровольців: §RНі§!"
+
+ ## Philippine Army Air Corps
+ PHI_philippine_army_air_corps_dynamic_modifier: "Повітряний корпус Філіппінської армії"
+ PHI_philippine_army_air_corps_dynamic_modifier_desc: "Хоча це дуже нова сила у філіппінській армії, бажання панувати в небі через це не згасає."
+ PHI_philippine_army_air_corps_dynamic_modifier_tt: "Змінює §Y$PHI_philippine_army_air_corps_dynamic_modifier$§!:"
+
+ ## American Interference
+ PHI_american_interference_dynamic_modifier: "Американське втручання"
+ PHI_american_interference_dynamic_modifier_desc: "Іноземна держава має значний вплив на нашу націю, і якщо ми коли-небудь захочемо по-справжньому відчути свою незалежність, цей надмірний контроль, який вони утримують над нами, має бути зламаний."
+ PHI_american_interference_dynamic_modifier_tt: "Змінює §Y$PHI_american_interference_dynamic_modifier$§!:"
+
+ ## Island Nation
+ PHI_island_nation_dynamic_modifier: "Острівна держава"
+ PHI_island_nation_dynamic_modifier_desc: "Філіппіни — це держава островів, і тому наш народ розвинув природну схильність до моря."
+ PHI_island_nation_dynamic_modifier_tt: "Змінює §Y$PHI_island_nation_dynamic_modifier$§! на"
+
+ ## Asian Trade
+ PHI_asian_trade_connections_dynamic_modifier: "Азійські торговельні зв'язки"
+ PHI_asian_trade_connections_dynamic_modifier_desc: "Торгівля була наріжним каменем філіппінської економіки протягом століть, і ми не повинні соромитися пожинати її плоди."
+ PHI_asian_trade_connections_dynamic_modifier_tt: "[GetAsianTradePartnersSiam] \n[GetAsianTradePartnersMalaya] \n[GetAsianTradePartnersDutchEastIndia]"
+ PHI_asian_trade_connections_siam: "Торговельна угода з Сіамом"
+ PHI_asian_trade_connections_malaya: "Торговельна угода з Малаєю"
+ PHI_asian_trade_connections_dutch_east_india: "Торговельна угода з Голландською Ост-Індією"
+ PHI_japanese_investors_mod: "Японські інвестори"
+ PHI_japanese_trade_connections: "Японські торговельні зв'язки"
+
+ ## Preemtive Strike
+ PHI_preemptive_strikes_dynamic_modifier: "Упереджувальні удари"
+ PHI_preemptive_strikes_dynamic_modifier_desc: "Є лише один спосіб гарантувати, що до нас не вторгнуться — вторгнутися до всіх інших першими!"
+ PHI_preemptive_strikes_dynamic_modifier_tt: "Змінює §Y$PHI_preemptive_strikes_dynamic_modifier$§!:"
+
+ ## Resistance
+ PHI_philippine_resistance_movement_dynamic_modifier: "Філіппінський рух опору"
+ PHI_philippine_resistance_movement_dynamic_modifier_tt: "Змінює §Y$PHI_philippine_resistance_movement_dynamic_modifier$§!:"
+
+ PHI_strong_guerrilla_presence: "Сильна присутність партизанів"
+
+ PHI_no_gtd_concrete_battleship: "$PHI_the_concrete_battleship$"
+
+ ## Investment plan bonuses
+ PHI_investment_plan_1_building_bonus: "Інвестовано в інфраструктуру регіону"
+
+ ### National Spirits ###
+
+ PHI_maritime_communism_idea: "Морський комунізм"
+ PHI_struggle_conference_idea: "Конференція боротьби"
+ PHI_encourage_chinese_immigration_idea: "Заохочення китайської імміграції"
+ PHI_asian_trade_connections: "Азійські торговельні зв'язки"
+ PHI_cobalt_supremacy_idea: "Кобальтова перевага"
+ PHI_submarine_supply: "Скидання припасів з підводних човнів"
+ PHI_add_bell_trade_act_opinion_modifier_tt: "Торговельні відносини з §Y[ROOT.GetName]§! змінено на §G+30§!"
+ PHI_rehabilitation_finance_corporation_idea: "$PHI_rehabilitation_finance_corporation$" #inconsistency with using name = on other ideas is intentional, as name = also copies the focus description
+ PHI_development_bank: "Банк розвитку Філіппін"
+ PHI_dockworker_infiltration: "Співпраця з докерами"
+ PHI_unified_naval_command: "Об'єднане військово-морське командування"
+ PHI_unified_naval_command_desc: "Військові плани [USA.GetNameDef] за ініціативою [PHI.GetAdjective]ої влади були використані як основа для координації між флотами [ROOT.GetFactionName]."
+ PHI_government_reform: "Урядова реформа"
+ PHI_mosquito_fleet_ns: "Москітний флот"
+ PHI_devil_boats_ns: "Диявольські човни"
+ PHI_coastal_defense_ships_ns: "$ROM_coastal_defense_ships$"
+ PHI_volunteers_to_nationalists: "Добровольці до Націоналістичної Іспанії"
+ PHI_volunteers_to_republicans: "Добровольці до Республіканської Іспанії"
+ PHI_ties_with_nationalist_spain: "Зв'язки з Націоналістичною Іспанією"
+ PHI_ties_with_republican_spain: "Зв'язки з Республіканською Іспанією"
+ PHI_ties_with_carlist_spain: "Зв'язки з Карлістською Іспанією"
+ PHI_ties_with_anarchist_spain: "Зв'язки з Анархістською Іспанією"
+ PHI_reignited_independence_struggle: "Відроджена боротьба за свободу"
+ considered_as_extremist_for_war_economy_tt: "§Y[ROOT.GetNameDefCap]§! матиме такі ж послаблені обмеження щодо §Y$war_economy$§!, як і §Yфашистські§!/§Yкомуністичні§! режими"
+ considered_as_extremist_for_manpower_laws_tt: "§Y[ROOT.GetNameDefCap]§! матиме такі ж послаблені обмеження щодо §Y$extensive_conscription$§! та §Y$service_by_requirement$§!, як і §Yфашистські§!/§Yкомуністичні§! режими"
+ PHI_integration_efforts: "Інтеграційні зусилля"
+
+ ### Timed Spirits ###
+
+ PHI_government_filipinization_surrender_limit_timed_idea: "Філіппінізація"
+ PHI_petition_the_supreme_court_communism_timed_idea: "Комуністичний тиск"
+ PHI_recognize_unions_timed_idea: "Визнання профспілок — Щасливі робітники"
+ PHI_subsidies_timed_idea: "Субсидії"
+ PHI_sakdalistas_timed_idea: "Відновлення сакдалістів"
+ PHI_slippery_slope_timed_idea: "Слизький шлях"
+ PHI_restore_order_timed_idea: "Відновлення порядку"
+ PHI_japanese_investment: "[JAP.GetAdjective]і інвестиції"
+
+ ### MIO / Design Company ###
+
+ PHI_san_miguel_company: "Пивоварня Сан-Мігель"
+ PHI_san_miguel_improved_tt: "Ефекти від промислового концерну §Y$PHI_san_miguel_company$§! покращено"
+ PHI_south_seas_development_company: "Компанія розвитку Південних морів"
+ PHI_south_seas_development_company_tt: "§Y$PHI_south_seas_development_company$§!, що надає:\nШвидкість промислових досліджень: §G+20%§!\nФактор фабрик споживчих товарів: §Y-5.0%§!"
+ PHI_manila_railroad_company: "Манільська залізнична компанія"
+ PHI_philippine_long_distance_telephone_company: "Філіппінська міжміська телефонна компанія"
+ PHI_benguet_corporation: "Корпорація Benguet"
+ PHI_benguet_corporation_improved_tt: "Ефекти від промислового концерну §Y$PHI_benguet_corporation$§! покращено"
+ PHI_marsman_and_company: "Marsman and Company"
+ PHI_marsman_and_company_improved_tt: "Ефекти від промислового концерну §Y$PHI_marsman_and_company$§! покращено"
+ PHI_compania_maritima_de_cebu: "Compañía Marítima de Cebú"
+
+ ### Focus ###
+
+ PHI_japan_aligned_ideology: "Ідеологія, орієнтована на Японію"
+ PHI_japan_aligned_ideology_tt: "Зблизитися з поточною керівною партією Японії"
+ PHI_japan_aligned_ideology_improved_tt: "Змінює §Y$PHI_japan_aligned_ideology$§!:"
+ PHI_clock_tt: "Прискорені фокуси позначено маленькою піктограмою годинника."
+ PHI_reduce_national_defense_act_cost_tt: "Вибір фокусів на шляху §YЗближення зі США§! або §YЗближення з Японією§! зменшить час виконання цього фокуса до мінімум 35 днів."
+
+ ### Misc ###
+
+ PHI_convoys_for_consumer_goods_idea: "Продаж конвоїв на цивільному ринку"
+ PHI_selling_convoys_fake_modifier_tt: "§Y2§! §Y$industrial_complex_plural$§! поза мапою"
+
+ PHI_recently_broke_USA_alliance: "Нещодавно розірвано альянс із @USA§Y[USA.GetName]§!"
+
+ ### Fake Ideas ###
+ PHI_the_great_depression_ns_fake: "Велика депресія"
+ PHI_the_great_depression_ns_fake_tt: "Щоденний приріст політвлади: §R0.75%§! \nЕфективність видобутку ресурсів: §R-25%§! \nФактор фабрик споживчих товарів: §Y50%§! \nШвидкість будівництва: §R-25%§! \nЛіміт напруги для вступу в альянс: §R+100%§!"
+ PHI_philippine_army_ns_fake: "Філіппінська армія"
+ PHI_philippine_army_ns_fake_tt: "Приріст досвіду армії: §R-80%§! \nФактор військовозобов'язаного населення: §R-50%§! \nПродуктивність заводів: §R-90%§! \nПродуктивність верфей: §R-50%§! \nЧас тренування: §R+40%§! \nМножник щоденного приросту командного ресурсу: §R-50%§!"
+ PHI_island_nation_ns_fake: "Острівна держава"
+ PHI_island_nation_ns_fake_tt: "Швидкість конвоїв при відступі: §G+15%§! \nПомітність: §G-5.00%§!"
+
+
+ #Nine Power Treaty
+ CHI_repudiated_nine_power_treaty_no_bba: "Відмова від Угоди дев'яти держав"
+ CHI_repudiated_nine_power_treaty: "$CHI_repudiated_nine_power_treaty_no_bba$"
+
+ #### POST WARLORD
+ PRC_tsr_warlord_peoples_liberation_army: "Народно-визвольна армія"
+
+### СТАНДАРТНЕ ###
+ alternate_political_infiltrated_opposition: "Підривна опозиція"
+ alternate_political_dockworker_strike: "Страйк докерів"
+ alternate_political_dockworker_strike_demands_met: "Погоджено вимоги страйкарів"
+ alternate_political_corruption_exposed: "Корупційний скандал"
+ alternate_political_major_protest: "Масштабні протести"
+
+### ВОЄНАЧАЛЬНИКИ ###
+ SOV_cooperation_with_sinkiang: "Співпраця з Сіньцзяном"
+ failed_revolutionaries: "Невдалі революціонери"
+ criticized_our_intervention_opm: "Критика нашого втручання в Сіньцзян"
+ turned_a_blind_eye_opm: "Заплющили очі"
+ tsr_fake_china_opm: "Уряд самозванців"
+ CHI_cooperating_with_republicans_dynamic_modifier: "Співпраця з республіканським урядом"
+ tsr_anti_soviet_government_opm: "Відвернулися від нас"
+ tsr_pro_soviet_government_opm: "Прорадянський уряд"
+ CHI_warlord_army_dynamic_modifier: "[ROOT.GetAdjective]а армія"
+ add_warlord_army_tt: "Додає §Y$CHI_warlord_army_dynamic_modifier$§!, що дає:\n"
+ modify_warlord_army_tt: "Змінює §Y$CHI_warlord_army_dynamic_modifier$§!:"
+ XSM_the_military_governor_dynamic_modifier: "Військовий губернатор"
+ add_military_governor_tt: "Додає §Y$XSM_the_military_governor_dynamic_modifier$§!, що дає:\n"
+ modify_military_governor_tt: "Змінює §Y$XSM_the_military_governor_dynamic_modifier$§!:"
+ MAN_invite_japanese_investors_tt: "Завершено фокус §Y$MAN_invite_japanese_investors$§!"
+ MAN_expand_the_railways_tt: "Завершено фокус §Y$MAN_expand_the_railways$§!"
+ MAN_manchukuo_film_association_tt: "Завершено фокус §Y$MAN_obedience$§!"
+ MAN_manchukuo_film_association_2_tt: "Завершено фокус §Y$MAN_reform_the_civil_service$§!"
+ MAN_mamc_tt: "Завершено фокус §Y$MAN_mamc$§!"
+ MAN_pacify_the_countryside_tt: "Завершено фокус §Y$MAN_pacify_the_countryside$§!"
+ MAN_bolster_nationalism_tt: "Завершено фокус §Y$MAN_bolster_nationalism$§!"
+ MAN_not_assertiveness_tt: "НЕ завершено фокус §Y$MAN_assertiveness$§!"
+ MAN_independence_war_tt: "Завершено фокус §Y$MAN_independence_war$§!"
+ MAN_local_arms_procurement_tt: "Завершено фокус §Y$MAN_local_arms_procurement$§!"
+ MAN_purge_the_general_affairs_council_tt: "Завершено фокус §Y$MAN_purge_the_general_affairs_council$§!"
+ MAN_nissan: "Nissan"
+ MAN_mangyo: "Манґьо"
+ MAN_state_shintoism_dm: "Державний шінтоїзм"
+ MAN_add_state_shinotism_modifier_tt: "Додає §Y$MAN_state_shintoism_dm$§!, що дає:\n"
+ MAN_modify_state_shinotism_modifier_tt: "Змінює §Y$MAN_state_shintoism_dm$§!:"
+ SIC_add_sichuan_clique_modifier_tt: "Додає §Y$SIC_sichuan_clique_dynamic_modifier$§!, що дає:\n"
+ SIC_modify_sichuan_clique_modifier_tt: "Змінює §Y$SIC_sichuan_clique_dynamic_modifier$§!:"
+ SIC_sichuan_clique_dynamic_modifier: "Сичуанська кліка"
+ tsr_bandit_suppresion_opm: "Придушення бандитизму"
+ tsr_pro_soviet_stance_opm: "Прорадянська позиція"
+ tsr_untrustworthy_ally_opm: "Ненадійний союзник"
+ XIC_inlux_of_funds_for_the_communists_idea: "Кошти від Чжан Сюеляна"
+ tsr_rebellious_warlord_opm: "Бунтівний воєначальник"
+ tsr_refused_our_relocation: "Відмовлено в нашому проханні про передислокацію"
+ XIC_new_fengtian_zhili_army_idea: "Нова армія Фентянь-Чжилі"
+ SIK_influx_of_soviet_supplies: "Наплив радянських припасів"
+ KHM_confiscated_gold: "Конфісковане золото Ма Хушана"
+ CHI_tsr_reorganized_government_idea: "Реорганізований національний уряд"
+ RNG_state_shintoism_dm: "Державний шінтоїзм"
+ RNG_add_state_shinotism_modifier_tt: "Додає §Y$RNG_state_shintoism_dm$§!, що дає:\n"
+ RNG_modify_state_shinotism_modifier_tt: "Змінює §Y$RNG_state_shintoism_dm$§!:"
+ CHI_tsr_low_legitimacy: "Низька легітимність"
+ CHI_tsr_low_legitimacy_4: "Легітимна династія"
+ CHI_tsr_a_new_empire_idea: "Нова імперія"
+ idea_MAN_central_government_integration_pressure:0 "Imperial Government Integration Pressure" # (!)
+
+ ### National Spirits ###
+
+ SIK_soviet_military_cooperation: "Радянська військова співпраця"
+ SIK_battle_for_sinkiang: "Битва за Сіньцзян"
+ SIK_battle_for_sinkiang_desc: "З військовим губернатором на півночі та Новою 36-ю дивізією на півдні, провінція Сіньцзян стикається з дедалі більшою ескалацією. Якщо держави, що зараз беруть участь у цій боротьбі, хочуть звернути свій погляд на інший конфлікт, вони повинні спочатку завершити свій власний."
+ KHM_unrest:0 "Widespread Unrest" # (!)
+ KHM_unrest_desc:0 "The population in the province is actively up in arms against our rule, and are resisting heavily. This may prove detrimental to us if we do not deal with it in rapid order."
+ KHM_influx_of_funds_idea:0 "Collecting Additional Funds"
+ KHM_promoting_jadidist_movements_idea:0 "Promoting Jadidist Movements"
+ KHM_pushing_them_back_idea: "Зміна ходу подій"
+ tsr_the_true_china: "Справжній Китай"
+ prc_tsr_warlord_army: "Сільська армія"
+ prc_tsr_agrarian_socialism: "Аграрний соціалізм"
+ prc_tsr_urbanization_efforts: "Зусилля з урбанізації"
+ CHI_tsr_funding_public_research: "Фінансування державних досліджень"
+ tsr_anti_communist_campaign: "Антикомуністичні кампанії"
+ XSM_tsr_diarchy: "Двовладдя"
+ XSM_tsr_strike_the_traitors: "Удар по зрадниках"
+ tsr_united_ma_cliques: "Об'єднані кліки Ма"
+ MAN_tsr_illicit_trade: "Нелегальна торгівля"
+ MAN_kempeitai_idea_lar: "Кемпейтай"
+ MAN_kempeitai_idea_no_lar: "Кемпейтай"
+ MAN_mobilization: "Мобілізаційні зусилля"
+ MAN_strengthen_army: "Зміцнення армії"
+ MAN_strong_army: "Підготовлена армія"
+ MAN_qing_army: "Нова армія Цін"
+ MAN_beiyang_army: "Нова Бейянська армія"
+ MAN_illegitimate_government: "Нелегітимний уряд"
+ MAN_illegitimate_government_desc: "В очах Заходу, і особливо Китаю, нас все ще вважають державою-ізгоєм, очолюваною бандитами та повстанцями. Ми повинні прагнути легітимізувати себе, щоб краще співпрацювати з ними."
+ MAN_rising_republican_sentiments: "Зростання республіканських настроїв"
+ MAN_peoples_army: "Народна армія"
+ MAN_peoples_liberation_army: "Народно-визвольна армія"
+ MAN_rival_government: "Конкуруючий уряд"
+ MAN_southern_expedition: "Південна експедиція"
+ MAN_the_legitimate_successor: "Легітимний наступник"
+ MAN_the_legitimate_successor_desc: "Маючи під контролем весь Китай, ми нарешті можемо назвати себе легітимними наступниками Китайської Республіки."
+ MAN_finish_off_japan: "Прикінчити Японію"
+ MAN_an_industrial_power: "Промислова держава"
+ MAN_the_communist_party_triumphant: "Тріумф Комуністичної партії"
+ MAN_battle_for_china: "Битва за Китай"
+ MAN_the_revolution_triumphant: "Тріумф Революції"
+ MAN_soviet_military_cooperation: "Радянська військова співпраця"
+ MAN_xingan_army_resigned: "Армія Сін'ань пішла у відставку"
+ MAN_xingan_army_appeased: "Армія Сін'ань заспокоєна"
+ MAN_korean_liberation_army: "Корейська визвольна армія"
+ MAN_korean_liberation_army_desc: "Організувавшись разом з бандитами, Корейська визвольна армія тепер вирішила допомогти нам своїми знаннями та досвідом у боротьбі з японцями."
+ MAN_yong_ying_idea: "Юн-ін"
+ SIC_drive_out_the_japanese_idea: "Вигнати японців"
+ SIC_push_into_xikang_idea: "Відкинути тибетців"
+ SIC_a_loose_unity: "Хитка єдність"
+ SIC_a_loose_unity_desc: "Хоча номінально ми об'єднані під прапором «Сичуанської кліки», у нашій провінції є кілька різних правителів, які мають свої власні цілі та амбіції. Деякі, як Лю Веньхуей, навіть створили своє власне маленьке царство, яке функціонально відокремлене від решти провінції, тоді як інші мають свої власні ідеї щодо управління армією."
+ GXC_scorched_earth_policy: "Випалена земля"
+ XSM_wool_and_hide_bureau:0 "The Wool and Hide Bureau" # (!)
+ XSM_salar_officers_idea:0 "Salar Officers"
+ XSM_new_ninghai_army_idea:0 "New Ninghai Army"
+ GXC_uneasy_minds_idea:0 "Local Unease"
+ GXC_uneasy_minds_idea_desc:0 "Both the local population and the leadership of this province are uneasy about the Low-Key approach towards the Japanese showcased by the Central Government. If nothing is done soon to press the issue and ease the minds of the people, more problems are sure to arise."
+
+ SIK_the_nkvd_no_lar: "НКВС"
+
+ SIK_soviet_pilot_schools: "Радянські школи пілотів"
+
+ SIK_three_year_plan: "Трирічний план"
+
+ SIK_transformation_of_nature_idea: "Перетворення природи"
+
+ SIK_state_atheism_freedom_of_religion: "Державний атеїзм — Індивідуальна свобода віросповідання"
+
+ SIK_detracting_from_party_line: "Відхилення від лінії партії"
+
+ SIK_if_war_with_sov_this_disappears_tt: "§RБуде видалено, якщо ми опинимося у стані війни з [SOV.GetNameDef]§!"
+ YUN_will_be_removed_if_no_long_yun_tt: "§RБуде видалено, якщо $YUN_long_yun$ більше не є лідером нашої країни.§!"
+
+ SIK_a_modern_province: "Сучасна провінція"
+
+ SIK_the_six_policies: "Шість великих політик"
+
+ SIC_the_new_guominjun_idea: "Новий Ґоміньцзюнь"
+
+ CHI_warlord_looting_idea:0 "Commonplace Looting" # (!)
+ CHI_warlord_looting_idea_desc:0 "Due to a lack of morale and overarching control over all of our military forces, looting of local produce is commonplace. We must put an end to this if we wish to create a stable province."
+
+ CHI_ma_clique_collective:0 "Ma Clique Collective"
+ CHI_ma_clique_collective_desc:0 "Being a part of a larger whole, the warlord in this region shares a close bond and cooperates with their fellow kinsmen of the northwest."
+ CHI_modify_ma_clique_collective_modifier_tt:0 "Modify §Y$CHI_ma_clique_collective$§! by:"
+ MA_family_ties_opm:0 "Strong Ma Family Ties"
+ MA_family_ties_2_opm:0 "Formalized the Ma Clique Collective"
+
+ ### state ###
+
+ SIK_state_autonomous_prefecture: "Автономна префектура"
+ SIK_state_autonomous_prefecture_desc: "Цією префектурою керують місцеві лідери, тому втручання уряду тут менше, а у випадку війни ці лідери можуть виявитися не зовсім лояльними."
+
+ PRC_the_yulin_garrison: "Гарнізон Юйлінь"
+ PRC_the_yulin_garrison_desc: "Незважаючи на всі наші зусилля знищити їх, 86-та та 84-та дивізії під командуванням Цзін Юесю та Гао Гуйцзи зуміли відбити наші атаки та ефективно утримали північ під контролем Ґоміньдану. Позбутися їх буде нелегко, оскільки їхні позиції добре укріплені."
+
+### ДУХИ АРМІЇ (офіцерський корпус) ###
+ living_off_the_land_army_spirit: "Життя за рахунок землі"
+ living_off_the_land_army_spirit_desc: "Добре знищити ворога вашою зброєю, але ще краще знищити його його ж зброєю."
+ rapid_emplacement_army_spirit: "Швидке розгортання вогневих позицій"
+ rapid_emplacement_army_spirit_desc: "Уся вогнева міць у світі нічого не варта, якщо вона не в тому місці."
+ direct_fire_support_army_spirit: "Вогнева підтримка прямою наводкою"
+ direct_fire_support_army_spirit_desc: "Опустіть стволи до нуля і стріляйте по ворогу через відкриті приціли!"
+ subsidized_contracts_army_spirit: "Субсидовані контракти"
+ subsidized_contracts_army_spirit_desc: "Хоча заміна коня на танк бажана в довгостроковій перспективі, це не може бути зроблено ціною національного економічного краху."
+ subsidized_contracts_no_lar_army_spirit: "$subsidized_contracts_army_spirit$"
+ subsidized_contracts_no_lar_army_spirit_desc: "$subsidized_contracts_army_spirit_desc$"
+ all_arms_at_defense_army_spirit: "Загальновійськова протитанкова оборона"
+ all_arms_at_defense_army_spirit_desc: "Бронетанкові прориви можуть статися в будь-який час і в будь-якому місці. Бог війни допомагає тим, хто допомагає собі сам."
+ spirit_of_defiance_army_spirit: "Дух непокори"
+ spirit_of_defiance_army_spirit_desc: "Народ не можна завоювати, поки він не визнає себе завойованим."
+ proxy_wars_army_spirit: "Спеціалісти з інтервенцій"
+ proxy_wars_army_spirit_desc: "Ворог мого ворога — мій друг."
+ naval_tripwire_navy_spirit: "Морська «розтяжка»"
+ naval_tripwire_navy_spirit_desc: "Ми не можемо повністю зупинити ворога від наближення до наших берегів, але ми можемо зробити це кривавим і дорогим для нього."
+ ship_to_shore_navy_spirit: "Взаємодія кораблів з берегом"
+ ship_to_shore_navy_spirit_desc: "Жодна наземна артилерія не може зрівнятися з вогневою міццю десятків тисяч тонн флотської сталі, яку можна залучити до «танцю»."
+ scouting_force_navy_spirit: "Розвідувальні сили"
+ scouting_force_navy_spirit_desc: "Море величезне. Перемога в битві зазвичай дістається тій стороні, яка першою виявить і завдасть вирішального удару іншій."
+ fleet_defense_navy_spirit: "Оборона флоту"
+ fleet_defense_navy_spirit_desc: "Бойовий повітряний патруль і легкі кораблі існують для того, щоб дозволити нашим важковаговикам виконувати свою роботу без грубого втручання."
+ fleet_interoperability_navy_spirit: "Оперативна сумісність флоту"
+ fleet_interoperability_navy_spirit_desc: "Швидке поповнення запасів та ефективна боротьба за живучість не виграють битви самі по собі, але вони змушують гармати перемоги стріляти."
+ rapid_concentration_navy_spirit: "Швидка концентрація"
+ rapid_concentration_navy_spirit_desc: "Швидко сходяться на ворогові, як рій сарани, стріляючи з кожної наявної зброї: найшвидший шлях до перемоги."
+ aa_curtain_navy_spirit: "Зенітна завіса"
+ aa_curtain_navy_spirit_desc: "Подібно до стародавньої стіни щитів, кожен корабель у бойовому флоті відповідає не лише за власний захист, а й за допомогу сусідові."
+ stay_at_your_posts_navy_spirit: "Залишатися на постах"
+ stay_at_your_posts_navy_spirit_desc: "Поки крутиться хоча б один гвинт і хоча б одна гармата залишається над ватерлінією, ми все ще в бою."
+ selective_engagement_navy_spirit: "Вибірковий бій"
+ selective_engagement_navy_spirit_desc: "Дурень стоїть на місці перед сильнішим ворогом і дозволяє себе знищити. Відмовляйтеся від боїв, які не можете виграти."
+ sea_lane_denial_navy_spirit: "Блокування морських шляхів"
+ sea_lane_denial_navy_spirit_desc: "Ніхто не їсть морських їжаків, і на те є вагома причина."
+ underdog_mentality_navy_spirit: "Ментальність аутсайдера"
+ underdog_mentality_navy_spirit_desc: "Якщо з першого разу не вийшло, пускай торпеду знову."
+ cult_of_heroism_army_spirit: "Культ героїзму"
+ cult_of_heroism_army_spirit_desc: "Протягом історії і до сьогодні солдати та громадяни вшановують жертви своїх товаришів."\

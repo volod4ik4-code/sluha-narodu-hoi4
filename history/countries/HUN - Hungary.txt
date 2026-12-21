@@ -1,0 +1,112 @@
+capital = 479
+set_variable = { cash = 1 }
+set_variable = { debt = -135 }
+
+recruit_character = HUN_viktor_orban
+recruit_character = HUN_peter_magyar
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело HUN; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.75 }
+set_variable = { gdp_per_capita = 19.409 }
+set_variable = { domestic_influence_amount = 150 }
+set_variable = { landowners_opinion = 60 }
+set_variable = { international_bankers_opinion = 80 }
+set_variable = { debt = 109.894 }
+set_variable = { treasury = 16 }
+set_variable = { corporate_tax_rate = 9 }
+set_variable = { population_tax_rate = 15 }
+set_variable = { int_investments = 0 }
+set_variable = { inflation_rate_var = 0.09998 }
+set_variable = { cb_policy_rate = 15 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	extensive_maintenance
+	us_dollar
+	strong_regulations
+	stable_growth
+	corruption_level_06
+	landowners
+	small_medium_business_owners
+	international_bankers
+	bureau_03
+	defence_01
+	police_03
+	edu_03
+	health_03
+	social_05
+	export_economy
+	partial_draft_army
+	volunteer_women
+	officer_international_education
+	nuclear_energy
+	christian
+	heavily_regulated_immigration
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+
+	add_ideas = {
+		volunteer_only
+		# free_trade # торгівля — закон MD
+		civilian_economy
+	}
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_grand_doctrine = mass_assault
+
+	set_politics = {
+		ruling_party = autoritarian_democracy
+		last_election = "2010.04.11"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 6
+		conservatism_democracy = 8
+		social_democracy = 16
+		nationalism = 21
+		communism = 1
+		autoritarian_democracy = 48
+	}
+}

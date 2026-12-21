@@ -1,0 +1,178 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_MD_alert_scripted_effect.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+add_md_alert = {
+	if = {
+		limit = {
+			is_ai = no
+		}
+		add_to_array = { array = md_alerts value = alert_id index = 0 }
+		add_to_array = { array = md_alert_color value = alert_color index = 0 }
+		add_to_array = { array = md_alert_data value = alert_data index = 0 }
+
+		hidden_effect = {
+			add_ideas = var:alert_id
+			remove_ideas = var:alert_id
+		}
+
+		md_alert_update_gui = yes
+	}
+}
+
+add_md_alert_unless_exists = {
+	if = {
+		limit = {
+			NOT = { is_in_array = { md_alerts = alert_id } }
+			NOT = { is_in_array = { md_alerts_suppressed = alert_id } }
+		}
+
+		add_md_alert = yes
+	}
+}
+
+md_alert_update_gui = {
+	if = {
+		limit = {
+			is_ai = no
+		}
+		add_to_variable = { md_alertbar_dirty = 0.00001 }
+	}
+}
+
+md_check_energy_balance_alert = {
+	set_temp_variable = { alert_id = token:md_negative_eletricity }
+	if = {
+		limit = { check_variable = { energy_balance_value_display < 1 } }
+		set_temp_variable = { alert_color = 2 }
+		add_md_alert_unless_exists = yes
+	}
+	else_if = {
+		limit = { is_in_array = { md_alerts = alert_id } }
+		remove_md_alert = yes
+	}
+}
+
+md_check_idle_nuclear_reactors_alert = {
+	set_temp_variable = { alert_id = token:md_idle_nuclear_reactors }
+	if = {
+		limit = {
+			NOT = { has_country_flag = disable_nuclear_power_plant_flag }
+			has_nuclear_reactors = yes
+			has_idea = non_nuclear_power
+		}
+		set_temp_variable = { alert_color = 2 }
+		add_md_alert_unless_exists = yes
+	}
+	else_if = {
+		limit = { is_in_array = { md_alerts = alert_id } }
+		remove_md_alert = yes
+	}
+}
+
+md_check_nuclear_fuel_alert = {
+	set_temp_variable = { alert_id = token:md_negative_nuclear_fuel }
+	if = {
+		limit = { check_variable = { net_nuclear_fuel_display < 0 } }
+		set_temp_variable = { alert_color = 2 }
+		add_md_alert_unless_exists = yes
+	}
+	else_if = {
+		limit = { is_in_array = { md_alerts = alert_id } }
+		remove_md_alert = yes
+	}
+}
+
+md_check_research_slot_alert = {
+	set_temp_variable = { alert_id = token:md_available_tech_slot_expansion }
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					check_variable = { next_slot_from_gdp > 0 }
+					check_variable = { next_slot_from_gdp < 10 }
+					NOT = { has_decision = gdp_gain_slot }
+					NOT = { has_country_flag = gdp_gain_industry_slot_flag }
+					check_variable = { gdp_total > GLOBAL.gdp_slot^next_slot_from_gdp }
+				}
+				AND = {
+					check_variable = { next_slot_from_gdp_c > 0 }
+					check_variable = { next_slot_from_gdp_c < 7 }
+					NOT = { has_decision = gdp_c_gain_slot }
+					NOT = { has_country_flag = gdp_gain_developmental_size_flag }
+					check_variable = { gdp_per_capita > GLOBAL.gdp_c_slot^next_slot_from_gdp_c }
+				}
+			}
+		}
+		set_temp_variable = { alert_color = 1 }
+		add_md_alert_unless_exists = yes
+	}
+	else_if = {
+		limit = { is_in_array = { md_alerts = alert_id } }
+		remove_md_alert = yes
+	}
+}
+
+md_check_spending_alert = {
+	if = {
+		limit = { check_variable = { spending_delta > 0 } }
+		set_temp_variable = { alert_color = 2 }
+		add_md_alert_unless_exists = yes
+	}
+	else_if = {
+		limit = { is_in_array = { md_alerts = alert_id } }
+		remove_md_alert = yes
+	}
+}
+
+md_check_spending_alerts = {
+	set_temp_variable = { alert_id = token:md_negative_expected_social_spending }
+	set_temp_variable = { spending_delta = expected_welfare_spending }
+	subtract_from_temp_variable = { spending_delta = social_law }
+	md_check_spending_alert = yes
+
+	set_temp_variable = { alert_id = token:md_negative_expected_healthcare_spending }
+	set_temp_variable = { spending_delta = expected_health_spending }
+	subtract_from_temp_variable = { spending_delta = health_law }
+	md_check_spending_alert = yes
+
+	set_temp_variable = { alert_id = token:md_negative_expected_administrative_spending }
+	set_temp_variable = { spending_delta = expected_adm_spending }
+	subtract_from_temp_variable = { spending_delta = bureau_law }
+	md_check_spending_alert = yes
+
+	set_temp_variable = { alert_id = token:md_negative_expected_education_spending }
+	set_temp_variable = { spending_delta = expected_edu_spending }
+	subtract_from_temp_variable = { spending_delta = education_law }
+	md_check_spending_alert = yes
+
+	set_temp_variable = { alert_id = token:md_negative_expected_police_spending }
+	set_temp_variable = { spending_delta = expected_police_spending }
+	subtract_from_temp_variable = { spending_delta = police_law }
+	md_check_spending_alert = yes
+
+	set_temp_variable = { alert_id = token:md_negative_expected_defense_spending }
+	set_temp_variable = { spending_delta = expected_military_sp }
+	subtract_from_temp_variable = { spending_delta = military_law }
+	md_check_spending_alert = yes
+}
+
+remove_md_alert = {
+	set_temp_variable = { idx = 0 }
+
+	while_loop_effect = {
+		limit = { check_variable = { idx < md_alerts^num } }
+
+		if = {
+			limit = { check_variable = { md_alerts^idx = alert_id } }
+
+			remove_from_array = { array = md_alerts index = idx }
+			remove_from_array = { array = md_alert_color index = idx }
+			remove_from_array = { array = md_alert_data index = idx }
+
+			subtract_from_temp_variable = { idx = 1 }
+		}
+		add_to_temp_variable = { idx = 1 }
+	}
+
+	md_alert_update_gui = yes
+}

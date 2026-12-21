@@ -1,0 +1,12 @@
+# Ідеї MD, на які посилається економіка (з ideas/Indian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		RAJ_Local_markets = {
+			picture = export_bakdash
+			modifier = {
+				custom_modifier_tooltip = TT_RAJ_LOCAL_MARKETS_MODIFIER
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	}
+}

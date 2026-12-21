@@ -1,0 +1,157 @@
+# «Слуга народу»: калібрування економіки MD під Україну 2015 року. Згенеровано md_ukr2015.py — правити генератор.
+# Цілі (млрд $ на тиждень, x52 = на рік): bureau 2.331, defence 2.381, police 2.516, edu 5.228, health 3.250, social 8.072, infra 3.294, доходи 29.848, відсотки 4.051 (ставка 6.26%), ВВП 91.03, безробіття 9.1%
+sn_md_2015_eval = {
+	force_update_dynamic_modifier = yes
+	ingame_update_setup = yes
+}
+
+# ВВП і безробіття: продуктивність регіонів ×(ціль/ВВП); робоча сила — так, щоб зайнятих лишилось стільки ж, а безробіття стало 9.1%
+sn_md_2015_gdp_step = {
+	sn_md_2015_eval = yes
+	if = { limit = { check_variable = { gdp_total > 0.001 } }
+		set_variable = { sn_cal_gdp_r = 91.03 }
+		divide_variable = { sn_cal_gdp_r = gdp_total }
+		multiply_variable = { sn_mult_gdp = sn_cal_gdp_r }
+		clamp_variable = { var = sn_mult_gdp min = 0.01 max = 5 }
+	}
+	set_variable = { gdpc_converging_var = gdp_per_capita }
+	if = { limit = { check_variable = { average_worker_fulfillment < 0.999 } }
+		add_to_variable = { sn_cal_wf = 0.2 }
+		clamp_variable = { var = sn_cal_wf min = -0.9 max = 0.5 }
+	}
+	else_if = { limit = { check_variable = { population_total_m > 0.001 } check_variable = { workforce_total_display > 0.001 } }
+		# частка робочої сили зараз: W / (населення × 0.6); потрібна: зайняті / (1 - 0.091) / (населення × 0.6)
+		set_temp_variable = { sn_w_now = workforce_total_display }
+		set_temp_variable = { sn_emp = workforce_total_display }
+		subtract_from_temp_variable = { sn_emp = total_unemployed }
+		set_temp_variable = { sn_w_need = sn_emp }
+		divide_temp_variable = { sn_w_need = 0.909 }
+		subtract_from_temp_variable = { sn_w_need = sn_w_now }
+		set_temp_variable = { sn_p6 = population_total_m }
+		multiply_temp_variable = { sn_p6 = 0.6 }
+		divide_temp_variable = { sn_w_need = sn_p6 }
+		add_to_variable = { sn_cal_wf = sn_w_need }
+		clamp_variable = { var = sn_cal_wf min = -0.9 max = 0.5 }
+	}
+}
+
+# видатки (чисто мультиплікативні sn_mult_*), податки (січна), ставка за боргом
+sn_md_2015_cost_probe = {
+	sn_md_2015_eval = yes
+	# bureau: ціль 2.331 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { bureaucracy_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.045 } subtract_from_temp_variable = { sn_t = additional_expenses_rate } subtract_from_temp_variable = { sn_t = border_control_gain } subtract_from_temp_variable = { sn_t = united_nations_expenses } clamp_temp_variable = { var = sn_t min = 0.005 }
+		divide_temp_variable = { sn_t = bureaucracy_gain }
+		multiply_variable = { sn_mult_bureau = sn_t }
+		clamp_variable = { var = sn_mult_bureau min = 0.005 max = 5 }
+	}
+	# defence: ціль 2.381 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { defence_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.046 }
+		divide_temp_variable = { sn_t = defence_gain }
+		multiply_variable = { sn_mult_defence = sn_t }
+		clamp_variable = { var = sn_mult_defence min = 0.005 max = 5 }
+	}
+	# police: ціль 2.516 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { security_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.048 }
+		divide_temp_variable = { sn_t = security_gain }
+		multiply_variable = { sn_mult_police = sn_t }
+		clamp_variable = { var = sn_mult_police min = 0.005 max = 5 }
+	}
+	# edu: ціль 5.228 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { education_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.101 }
+		divide_temp_variable = { sn_t = education_gain }
+		multiply_variable = { sn_mult_edu = sn_t }
+		clamp_variable = { var = sn_mult_edu min = 0.005 max = 5 }
+	}
+	# health: ціль 3.250 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { health_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.063 }
+		divide_temp_variable = { sn_t = health_gain }
+		multiply_variable = { sn_mult_health = sn_t }
+		clamp_variable = { var = sn_mult_health min = 0.005 max = 5 }
+	}
+	# social: ціль 8.072 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { welfare_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.155 }
+		divide_temp_variable = { sn_t = welfare_gain }
+		multiply_variable = { sn_mult_social = sn_t }
+		clamp_variable = { var = sn_mult_social min = 0.005 max = 5 }
+	}
+	# infra: ціль 3.294 млрд $ на рік (мультиплікативно, без підсилення модифікаторів)
+	if = { limit = { check_variable = { infra_gain > 0.0001 } }
+		set_temp_variable = { sn_t = 0.063 }
+		divide_temp_variable = { sn_t = infra_gain }
+		multiply_variable = { sn_mult_infra = sn_t }
+		clamp_variable = { var = sn_mult_infra min = 0.005 max = 5 }
+	}
+	set_variable = { sn_cal_tax_c0 = tax_gain }
+	set_variable = { sn_cal_tax_m0 = sn_cal_tax }
+	add_to_variable = { sn_cal_tax = 0.1 }
+	sn_md_2015_eval = yes
+	# доходи: ціль 29.848 млрд $ на рік = податки + сировина + інвестиції + інше
+	set_temp_variable = { sn_slope = tax_gain } subtract_from_temp_variable = { sn_slope = sn_cal_tax_c0 } divide_temp_variable = { sn_slope = 0.1 }
+	if = { limit = { check_variable = { sn_slope > 0.0001 } }
+		set_temp_variable = { sn_t = 0.574 }
+		subtract_from_temp_variable = { sn_t = resource_sale_rate } subtract_from_temp_variable = { sn_t = int_investments_collected_rate } subtract_from_temp_variable = { sn_t = additional_income_rate }
+		subtract_from_temp_variable = { sn_t = sn_cal_tax_c0 } divide_temp_variable = { sn_t = sn_slope }
+		set_variable = { sn_cal_tax = sn_cal_tax_m0 } add_to_variable = { sn_cal_tax = sn_t }
+	}
+	else = { set_variable = { sn_cal_tax = sn_cal_tax_m0 } }
+	clamp_variable = { var = sn_cal_tax min = -0.98 max = 10 }
+	# ставка за боргом: ціль 4.051 млрд $ на рік при борзі 65.5 з урахуванням debt_fx_factor; модифікатор MD додається до ставки
+	set_temp_variable = { sn_t = 6.259 }
+	if = { limit = { check_variable = { debt_fx_factor > 0.01 } } divide_temp_variable = { sn_t = debt_fx_factor } }
+	subtract_from_temp_variable = { sn_t = interest_rate } add_to_variable = { sn_cal_int = sn_t }
+}
+
+sn_md_2015_calibrate = {
+	log = "SNDBG start sn_md_2015_calibrate"
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = sn_md_2015_calibration } } } add_dynamic_modifier = { modifier = sn_md_2015_calibration } }
+	set_variable = { sn_corr_weekly_loss = 0 }
+	recalculate_resources_price = yes
+	set_variable = { debt = 65.5 }
+	set_variable = { gdpc_converging_var = 2.047 }
+	set_variable = { sn_mult_gdp = 1 }
+	set_variable = { var_reactor_material_stockpile = 10000 }
+	set_variable = { sn_mult_res_exp = 0.03 }
+	set_variable = { sn_mult_bureau = 1 }
+	set_variable = { sn_mult_defence = 1 }
+	set_variable = { sn_mult_police = 1 }
+	set_variable = { sn_mult_edu = 1 }
+	set_variable = { sn_mult_health = 1 }
+	set_variable = { sn_mult_social = 1 }
+	set_variable = { sn_mult_infra = 1 }
+	set_variable = { sn_cal_wf = 0 }
+	set_variable = { sn_cal_tax = 0 }
+	set_variable = { sn_cal_int = 0 }
+	set_variable = { sn_cal_gdp_r = 0 }
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_cost_probe = yes
+	sn_md_2015_cost_probe = yes
+	sn_md_2015_gdp_step = yes
+	sn_md_2015_cost_probe = yes
+	sn_md_2015_eval = yes
+	set_variable = { gdpc_converging_var = gdp_per_capita }
+	set_variable = { last_quarter_gdp_total = gdp_total }
+	if = { limit = { has_variable = sn_corruption NOT = { has_variable = sn_ppu0 } } sn_corr_md_calc = yes }
+	graph_initial_setup = yes
+	set_country_flag = sn_md_2015_calibrated
+	sn_md_2015_log = yes
+}
+
+# перевірка без екрана: цифри в game.log (тижневі суми ×52 = рік; цілі — у заголовку файлу)
+sn_md_2015_log = {
+	log = "SN2015 [?gdp_total|3] gdp, unemp [?total_unemployed_percentage_display|3], income/wk [?display_income|3] tax [?tax_gain|3], expense/wk [?display_expense|3], debt [?debt|3] rate [?interest_rate|3] interest/wk [?debt_rate|3], treasury [?treasury|3]"
+	log = "SN2015 wk: bureau [?bureaucracy_gain|3] defence [?defence_gain|3] police [?security_gain|3] edu [?education_gain|3] health [?health_gain|3] social [?welfare_gain|3] infra [?infra_gain|3] other [?additional_expenses_rate|3]"
+	log = "SN2015 parts/wk: resources [?resource_sale_rate|3] investments [?int_investments_collected_rate|3] other_income [?additional_income_rate|3] border [?border_control_gain|3] UN [?united_nations_expenses|3] other_exp [?additional_expenses_rate|3] debt_fx [?debt_fx_factor|3] corruption [?sn_corruption|0]"
+	log = "SN2015 cal: tax [?sn_cal_tax|3] int [?sn_cal_int|3] wf [?sn_cal_wf|3] bureau [?sn_mult_bureau|3] defence [?sn_mult_defence|3] police [?sn_mult_police|3] edu [?sn_mult_edu|3] health [?sn_mult_health|3] social [?sn_mult_social|3] infra [?sn_mult_infra|3]"
+	log = "SN2015 prod/en: prod [?overall_productivity|1] mult_gdp [?sn_mult_gdp|3] const_spd [?construction_speed_output_var|3] mil_out [?military_factories_output_var|3] en_sum [?energy_sum|1] en_use [?energy_consumption|1] en_pen [?unfulfilled_energy_demand_dynmod_var|3]"
+}

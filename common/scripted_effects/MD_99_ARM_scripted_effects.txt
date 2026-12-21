@@ -1,0 +1,24 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_ARM_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+ARM_protests_subject_script = {
+	clear_temp_array = ARM_protest_targets
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = MDX.id }
+	add_to_temp_array = { ARM_protest_targets = POL.id }
+	for_each_loop = {
+		array = ARM_protest_targets
+		var:v = {
+			if = {
+				limit = { is_subject_of = MDX }
+				add_autonomy_score = { value = 500 }
+			}
+		}
+	}
+}

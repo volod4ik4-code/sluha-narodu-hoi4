@@ -1,0 +1,21 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_SUB_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+SUB_has_russian_special_autonomy = {
+	custom_trigger_tooltip = {
+		tooltip = SOV_subjects_exist_tt
+		any_subject_country = {
+			SUB_is_rf_subject = yes
+		}
+	}
+}
+
+SUB_is_rf_subject = {
+	OR = {
+		has_autonomy_state = autonomy_state_rf
+		has_autonomy_state = autonomy_republic_rf
+		has_autonomy_state = autonomy_kray_rf
+		has_autonomy_state = autonomy_oblast_rf
+		has_autonomy_state = autonomy_okrug_rf
+	}
+}

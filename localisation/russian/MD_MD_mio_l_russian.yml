@@ -1,0 +1,9 @@
+﻿l_russian:
+ GENERIC_brunn_heavy_engineering_werke:0 "Brünn Heavy Engineering Werke"
+ GENERIC_mil_kamov_rotorworks:0 "Вертолітний завод «Міль-Камов»"
+ GENERIC_second_academy_missile_bureau:0 "Second Academy Missile Bureau"
+ GENERIC_sentinel_grid_networks:0 "Sentinel Grid Networks"
+ GENERIC_southwestern_aerospace_dynamics_bureau:0 "Southwestern Aerospace Dynamics Bureau"
+ GENERIC_whitehall_strategic_solutions:0 "Whitehall Strategic Solutions Ltd"
+ free_trait_picks:0 "§YДоступні риси ВПО§!"
+ free_trait_picks_tt:0 "$free_trait_picks$: $RIGHT|+=0$"

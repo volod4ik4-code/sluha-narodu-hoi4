@@ -1,0 +1,31 @@
+# Події MD, на які посилається економіка. Згенеровано md_port.py.
+add_namespace = arme
+country_event = {
+	id = arme.184
+	title = arme.184.t
+	desc = arme.184.d
+	picture = GFX_arm_opposition_protests
+	is_triggered_only = yes
+
+	option = {
+		name = arme.184.a
+		log = "[GetDateText]: [This.GetName]: arme.184.a executed"
+		add_timed_idea = {
+			idea = ARM_democratic_opposition
+			days = 100
+		}
+	}
+}
+country_event = {
+	id = arme.187
+	title = arme.187.t
+	desc = arme.187.d
+	picture = GFX_arm_opposition_protests
+	is_triggered_only = yes
+
+	option = {
+		name = arme.187.a
+		log = "[GetDateText]: [This.GetName]: arme.187.a executed"
+		ARM_protests_subject_script = yes
+	}
+}

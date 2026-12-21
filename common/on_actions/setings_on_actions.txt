@@ -1,0 +1,144 @@
+on_actions = {
+	on_startup = {
+		effect = {
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = wal
+						option = WAL_ANNEX_ON
+					}
+				}
+
+				WAL = {
+					annex_country = { target = LIT }
+					annex_country = { target = SLO }
+					annex_country = { target = HUN }
+					annex_country = { target = ROM }
+					annex_country = { target = POL }
+					annex_country = { target = SER }
+					annex_country = { target = BLR }
+					annex_country = { target = MOL }
+					annex_country = { target = NAT }
+
+					every_owned_state = {
+						WAL_make_state_empty_effect = yes
+					}
+				}
+
+				set_global_flag = WAL_annex
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = wal
+						option = WALL_ANNEX_ON
+					}
+				}
+
+				WAL = {
+					annex_country = { target = LIT }
+					annex_country = { target = SLO }
+					annex_country = { target = HUN }
+					annex_country = { target = ROM }
+					annex_country = { target = POL }
+					annex_country = { target = SER }
+					annex_country = { target = BLR }
+					annex_country = { target = MOL }
+					annex_country = { target = NAT }
+					annex_country = { target = TMR }
+
+					every_owned_state = {
+						WAL_make_state_empty_effect = yes
+					}
+				}
+
+				set_global_flag = WALL_annex
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = sep
+						option = SEP_FREE
+					}
+				}
+
+				MOL = { release = GAG }
+				CRI = { release = CRT }
+				SER = { release = VOJ }
+				RUS = { release = ADY }
+				RUS = { release = CRT }
+				UKR = { release = CRT }
+
+				set_global_flag = EU_SEP_FREE
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = streamer_mode
+						option = STREAMER_ON
+					}
+				}
+
+				set_global_flag = streamer_mode_enabled
+
+				set_portraits = {
+					character = WGN_dmitry_utkin
+					civilian = {
+						large = "GFX_portrait_WGN_dmitry_utkin_streamer"
+					}
+				}
+			}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = minsk_1_borders
+					option = minsk_1_borders_historical
+				}
+			}
+			set_global_flag = minsk_1_borders_historical
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = minsk_1_borders
+					option = minsk_1_borders_dynamic
+				}
+			}
+			set_global_flag = minsk_1_borders_dynamic
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = minsk_2_borders
+					option = minsk_2_borders_historical
+				}
+			}
+			set_global_flag = minsk_2_borders_historical
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = minsk_2_borders
+					option = minsk_2_borders_dynamic
+				}
+			}
+			set_global_flag = minsk_2_borders_dynamic
+		}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = ilovaisk_encirclement_of_troops_status
+						option = ilovaisk_encirclement_of_troops_status_events
+					}
+				}
+				set_global_flag = ilovaisk_encirclement_of_troops_status_events
+			}
+
+
+		}
+	}
+}

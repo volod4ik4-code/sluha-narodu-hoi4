@@ -1,0 +1,42 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_ALG_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+ALG_update_anti_poaching = {
+	
+	if = {
+		limit = { has_idea = police_01 }
+		set_variable = { chance_to_kill_poachers = 15 }
+	}
+	else_if = {
+		limit = { has_idea = police_02 }
+		set_variable = { chance_to_kill_poachers = 30 }
+	}
+	else_if = {
+		limit = { has_idea = police_03 }
+		set_variable = { chance_to_kill_poachers = 45 }
+	}
+	else_if = {
+		limit = { has_idea = police_04 }
+		set_variable = { chance_to_kill_poachers = 60 }
+	}
+	else_if = {
+		limit = { has_idea = police_05 }
+		set_variable = { chance_to_kill_poachers = 75 }
+	}
+
+	
+	if = {
+		limit = { has_decision = ALG_anti_poaching_extra_security }
+		add_to_variable = { chance_to_kill_poachers = 10 }
+	}
+
+	clamp_variable = { var = chance_to_kill_poachers max = 100 }
+	set_variable = { chance_to_not_kill_poachers = 100 }
+	subtract_from_variable = { chance_to_not_kill_poachers = chance_to_kill_poachers }
+
+	set_variable = { no_of_poachers_to_kill = 10 }
+	if = {
+		limit = { has_decision = ALG_anti_poaching_heavy_weapons }
+		add_to_variable = { no_of_poachers_to_kill = 5 }
+	}
+}

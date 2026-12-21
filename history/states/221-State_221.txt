@@ -1,0 +1,33 @@
+state = { 
+	id = 221 
+	name = "STATE_221" 
+	manpower = 56851 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 2 
+	
+	resources = { 
+		oil = 1 
+		coal = 6 
+	} 
+	history = { 
+		victory_points = { 2288 3 }
+		victory_points = { 8225 5 }
+		victory_points = { 8813 3 }
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.006 } # MD
+		
+		victory_points = { 14391 3 }
+		victory_points = { 14424 5 }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = UKR 
+	}
+	provinces = { 2288 2364 3415 3974 5769 6510 7838 8225 8468 8813 9030 9036 9171 9314 9368 9376 9860 10334 11494 12094 14217 14279 14353 14389 14391 14424 14448 14489 14550 18053 }
+}

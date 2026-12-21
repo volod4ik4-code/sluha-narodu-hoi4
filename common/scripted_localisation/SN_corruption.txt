@@ -1,0 +1,57 @@
+# «Слуга народу»: назви для подій корупції. Згенеровано corruption_gen.py.
+defined_text = {
+	name = sn_ready_name
+	text = { trigger = { check_variable = { sn_ready = 1 } } localization_key = SN_SCH1_NAME }
+	text = { trigger = { check_variable = { sn_ready = 2 } } localization_key = SN_SCH2_NAME }
+	text = { trigger = { check_variable = { sn_ready = 3 } } localization_key = SN_SCH3_NAME }
+	text = { trigger = { check_variable = { sn_ready = 4 } } localization_key = SN_SCH4_NAME }
+	text = { trigger = { check_variable = { sn_ready = 5 } } localization_key = SN_SCH5_NAME }
+	text = { trigger = { check_variable = { sn_ready = 6 } } localization_key = SN_SCH6_NAME }
+	text = { trigger = { check_variable = { sn_ready = 7 } } localization_key = SN_SCH7_NAME }
+	text = { trigger = { check_variable = { sn_ready = 8 } } localization_key = SN_SCH8_NAME }
+}
+defined_text = {
+	name = sn_ready_patron
+	text = { trigger = { check_variable = { sn_ready = 1 } } localization_key = SN_OLIG1_NAME }
+	text = { trigger = { check_variable = { sn_ready = 2 } } localization_key = SN_OLIG2_NAME }
+	text = { trigger = { check_variable = { sn_ready = 3 } } localization_key = SN_OLIG3_NAME }
+	text = { trigger = { check_variable = { sn_ready = 4 } } localization_key = SN_OLIG1_NAME }
+	text = { trigger = { check_variable = { sn_ready = 5 } } localization_key = SN_OLIG3_NAME }
+	text = { trigger = { check_variable = { sn_ready = 6 } } localization_key = SN_OLIG2_NAME }
+	text = { trigger = { check_variable = { sn_ready = 7 } } localization_key = SN_OLIG1_NAME }
+	text = { trigger = { check_variable = { sn_ready = 8 } } localization_key = SN_OLIG2_NAME }
+}
+defined_text = {
+	name = sn_angry_name
+	text = { trigger = { check_variable = { sn_angry = 1 } } localization_key = SN_OLIG1_NAME }
+	text = { trigger = { check_variable = { sn_angry = 2 } } localization_key = SN_OLIG2_NAME }
+	text = { trigger = { check_variable = { sn_angry = 3 } } localization_key = SN_OLIG3_NAME }
+}
+defined_text = {
+	name = sn_md_corr_level_name # поточний закон корупції MD
+	text = { trigger = { has_idea = corruption_level_01 } localization_key = corruption_level_01 }
+	text = { trigger = { has_idea = corruption_level_02 } localization_key = corruption_level_02 }
+	text = { trigger = { has_idea = corruption_level_03 } localization_key = corruption_level_03 }
+	text = { trigger = { has_idea = corruption_level_04 } localization_key = corruption_level_04 }
+	text = { trigger = { has_idea = corruption_level_05 } localization_key = corruption_level_05 }
+	text = { trigger = { has_idea = corruption_level_06 } localization_key = corruption_level_06 }
+	text = { trigger = { has_idea = corruption_level_07 } localization_key = corruption_level_07 }
+	text = { trigger = { has_idea = corruption_level_08 } localization_key = corruption_level_08 }
+	text = { trigger = { has_idea = corruption_level_09 } localization_key = corruption_level_09 }
+	text = { trigger = { has_idea = corruption_level_10 } localization_key = corruption_level_10 }
+}
+defined_text = {
+	name = sn_olig1_status
+	text = { trigger = { has_country_flag = sn_olig1_jailed } localization_key = SN_OLIG_JAILED }
+	text = { localization_key = SN_OLIG1_ANGER_VAL }
+}
+defined_text = {
+	name = sn_olig2_status
+	text = { trigger = { has_country_flag = sn_olig2_jailed } localization_key = SN_OLIG_JAILED }
+	text = { localization_key = SN_OLIG2_ANGER_VAL }
+}
+defined_text = {
+	name = sn_olig3_status
+	text = { trigger = { has_country_flag = sn_olig3_jailed } localization_key = SN_OLIG_JAILED }
+	text = { localization_key = SN_OLIG3_ANGER_VAL }
+}

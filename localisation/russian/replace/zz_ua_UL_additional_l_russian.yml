@@ -1,0 +1,116 @@
+﻿l_russian:
+infrastructure_gen: "інфраструктури"
+industrial_complex_acc: "цивільний завод"
+industrial_complex_pl_gen: "цивільних заводів"
+industrial_complex_pl_acc: "цивільні заводи"
+industrial_complex_pl_ins: "цивільними заводами"
+arms_factory_pl_gen: "військових заводів"
+arms_factory_pl_acc: "військові заводи"
+arms_factory_pl_ins: "військовими заводами"
+dockyard_pl_gen: "верфей"
+dockyard_pl_acc: "верфі"
+dockyard_pl_ins: "верфями"
+air_base_pl_gen: "авіабаз"
+naval_base_gen: "морської бази"
+naval_base_ins: "морською базою"
+naval_base_pl_gen: "морських баз"
+naval_base_pl_acc: "морські бази"
+bunker_pl_gen: "наземних укріплень"
+coastal_bunker_pl_gen: "прибережних укріплень"
+anti_air_building_pl_gen: "гармат ППО"
+synthetic_refinery_pl_gen: "синтетичних НПЗ"
+radar_station_pl_gen: "радарних станцій"
+rocket_site_pl_gen: "ракетних майданчиків"
+nuclear_reactor_pl_gen: "ядерних реакторів"
+fuel_silo_pl_gen: "паливних сховищ"
+supply_node_pl_gen: "центрів постачання"
+rail_way_pl_gen: "залізниць"
+mega_gun_emplacement_gen: "багатозарядної великокаліберної гармати"
+stronghold_network_gen: "мережі укріплень"
+
+DEN_STATE_37: "Шєлланн" # звичайна в АЛ назва
+#GER_STATE_52: "Обербаєрн" # звичайна в АЛ назва
+#GER_STATE_53: "Нідербаєрн" # звичайна в АЛ назва
+#GER_STATE_62: "Форпоммерн" # звичайна в АЛ назва
+#GER_STATE_63: "Гінтерпоммерн" # звичайна в АЛ назва
+GER_STATE_68: "Остмарк"
+POL_STATE_97: "Бялисток" # звичайна в АЛ назва
+SWE_STATE_138: "Сконе"
+#FIN_STATE_145: "Агвенанмаа"
+SPM_STATE_158: "$ITA_STATE_158$" # П'ємонте (П'ємонт)
+LIT_STATE_189: "Жемайтія" # звичайна в АЛ назва — фонет. Жємайтія/Жямайтія
+UKR_STATE_240: "Білгород"
+UKR_STATE_260: "Вороніж"
+ITA_STATE_736: "Літорале" # звичайна в АЛ назва
+LBV_STATE_736: "$ITA_STATE_736$"
+LIT_STATE_814: "Судува" # звичайна в АЛ назва
+LIT_STATE_815: "Аукштайтія" # звичайна в АЛ назва
+GER_STATE_976: "Штаєрмарк і Кернтен" # звичайна в АЛ назва
+AUS_STATE_976: "Штаєрмарк і Кернтен"
+
+# `traits`
+ offensive_doctrine_short: "Наступ. доктрина"
+ fortress_buster_short: "Підрив. укріплень"
+ panzer_leader_short: "Бронетанк. лідер"
+ fast_planner_short: "Швидкий планув."
+ thorough_planner_short: "Ретельний планув."
+ organisational_leader_short: "Організ. передусім"
+ panzer_expert_short: "Бронетанк. експерт"
+ unyielding_defender_short: "Непохит. захисник"
+ camouflage_expert_short: "Експ. із камуфляжу"
+ expert_delegator_short: "Експ. із делегування"
+
+# `unit`
+anti_tank_short: "ПТА підтримки"
+mot_anti_tank_brigade_short: "Моторизована ПТА"
+mot_anti_air_brigade_short: "Моторизована ЗА"
+#light_tank_destroyer_brigade_short: "Легкий ВТ"
+#medium_tank_destroyer_brigade_short: "Середній ВТ"
+#heavy_tank_destroyer_brigade_short: "Важкий ВТ"
+#super_heavy_tank_destroyer_brigade_short: "Надважкий ВТ"
+#modern_tank_destroyer_brigade_short: "Сучасний ВТ"
+#light_sp_anti_air_brigade_short: "Легка ЗСУ"
+#medium_sp_anti_air_brigade_short: "Середня ЗСУ"
+#heavy_sp_anti_air_brigade_short: "Важка ЗСУ"
+#super_heavy_sp_anti_air_brigade_short: "Надважка ЗСУ"
+#modern_sp_anti_air_brigade_short: "Сучасна ЗСУ"
+#light_sp_artillery_brigade_short: "Легка САУ"
+#medium_sp_artillery_brigade_short: "Середня САУ"
+#heavy_sp_artillery_brigade_short: "Важка САУ"
+#super_heavy_sp_artillery_brigade_short: "Надважка САУ"
+#modern_sp_artillery_brigade_short: "Сучасна САУ"
+
+UKR_VICTORY_POINTS_413: "Вороніж"
+#ROM_VICTORY_POINTS_577: "Чернеуць"
+UKR_VICTORY_POINTS_3483: "Тернопіль" # сучасна назва
+POL_VICTORY_POINTS_3545: "Валбжих"
+#CZE_VICTORY_POINTS_3581: "Прешов"
+#SLO_VICTORY_POINTS_3581: "$CZE_VICTORY_POINTS_3581$"
+ITA_VICTORY_POINTS_3604: "Падова"
+#ROM_VICTORY_POINTS_3707: "Кішінеу" # фонетично достовірно
+#MOL_VICTORY_POINTS_3707: "$ROM_VICTORY_POINTS_3707$"
+LBV_VICTORY_POINTS_3780: "$ITA_VICTORY_POINTS_3780$" # Мілано (Мілан)
+GRE_VICTORY_POINTS_3914: "Іоанніна" # фонетично достовірно
+LBV_VICTORY_POINTS_3943: "$ITA_VICTORY_POINTS_3943$" # Дзара (Задар)
+ITA_VICTORY_POINTS_6626: "Трієсте"
+LBV_VICTORY_POINTS_6626: "$ITA_VICTORY_POINTS_6626$"
+ROM_VICTORY_POINTS_6706: "Ґалаць" # фонетично достовірно
+MOL_VICTORY_POINTS_6706: "$ROM_VICTORY_POINTS_6706$"
+ITA_VICTORY_POINTS_6780: "Торіно"
+SPM_VICTORY_POINTS_6780: "$ITA_VICTORY_POINTS_6780$"
+SPM_VICTORY_POINTS_6788: "$ITA_VICTORY_POINTS_6788$" # Дженова (Ґенуя)
+UKR_VICTORY_POINTS_9289: "Могилів"
+UKR_VICTORY_POINTS_9449: "Білгород"
+GER_VICTORY_POINTS_9541: "Будвайс"
+RKH_VICTORY_POINTS_9541: "$GER_VICTORY_POINTS_9541$"
+#CZE_VICTORY_POINTS_9692: "Братіслава" # фонетично достовірно
+#SLO_VICTORY_POINTS_9692: "$CZE_VICTORY_POINTS_9692$"
+#ROM_VICTORY_POINTS_9716: "Яшь" # фонетично достовірно
+#MOL_VICTORY_POINTS_9716: "$ROM_VICTORY_POINTS_9716$"
+TOS_VICTORY_POINTS_9907: "$ITA_VICTORY_POINTS_9907$" # Фіренце (Флоренція)
+POL_VICTORY_POINTS_11301: "Бялисток" # звичайна в АЛ назва
+POL_VICTORY_POINTS_11386: "Елк"
+#CZE_VICTORY_POINTS_11539: "Жіліна" # фонетично достовірно
+#SLO_VICTORY_POINTS_11539: "$CZE_VICTORY_POINTS_11539$"
+LBV_VICTORY_POINTS_11564: "$ITA_VICTORY_POINTS_11564$"
+SOV_VICTORY_POINTS_12333: "Ашхабад" # звичайна в АЛ назва

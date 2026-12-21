@@ -1,0 +1,1543 @@
+# Скопійовано з Millennium Dawn. Згенеровано md_port.py.
+AFRICA_idea_nepad_modifier = {
+	icon = "GFX_idea_AU_member"
+
+	health_cost_multiplier_modifier = global.africa_nepad_health_cost_modifier
+	social_cost_multiplier_modifier = global.africa_nepad_social_care_modifier
+	education_cost_multiplier_modifier = global.africa_nepad_education_modifier
+	production_speed_buildings_factor = global.africa_nepad_building_construction_modifier
+	custom_modifier_tooltip = AFRICA_idea_nepad_modifier_tt
+}
+
+BRA_amazon_modifier = {
+	icon = GFX_idea_amazon_rainforest_idea2
+
+	
+	monthly_population = BRA_amazon_penalties
+	state_resources_factor = BRA_amazon_penalties
+	army_speed_factor_for_controller = BRA_amazon_penalties
+	state_production_speed_buildings_factor = BRA_amazon_penalties
+	local_building_slots_factor = BRA_building_slots_factor
+	state_productivity_growth_modifier = BRA_building_slots_factor
+}
+
+BSH_tatar_kommi_modifier = {
+	icon = "GFX_idea_bsh_commiesrule"
+
+	local_resources_oil_factor = BSH_tatar_kommi_local_resources_factor
+	local_resources_aluminium_factor = BSH_tatar_kommi_local_resources_factor
+	local_resources_rubber_factor = BSH_tatar_kommi_local_resources_factor
+	local_resources_tungsten_factor = BSH_tatar_kommi_local_resources_factor
+	local_resources_steel_factor = BSH_tatar_kommi_local_resources_factor
+	local_resources_chromium_factor = BSH_tatar_kommi_local_resources_factor
+	drift_defence_factor = BSH_tatar_kommi_drift_defence_factor
+	research_speed_factor = BSH_tatar_kommi_research_speed_factor
+	stability_factor = BSH_tatar_stability_factor
+	political_power_gain = BSH_tatar_kommi_political_power_gain
+	production_factory_efficiency_gain_factor = BSH_tatar_kommi_production_factory_efficiency_gain_factor
+	production_speed_buildings_factor = BSH_tatar_kommi_production_speed_buildings_factor
+	communism_drift = BSH_tatar_kommi_communism_drift
+	education_cost_multiplier_modifier = BSH_tatar_kommi_education_cost_multiplier_modifier
+	consumer_goods_factor = BSH_tatar_kommi_consumer_goods_factor
+	social_cost_multiplier_modifier = BSH_tatar_kommi_social_cost_multiplier_modifier
+	health_cost_multiplier_modifier = BSH_tatar_kommi_health_cost_multiplier_modifier
+	recruitable_population_factor = BSH_tatar_kommi_recruitable_population_factor
+	nationalism_drift = BSH_tatar_kommi_nationalist_drift
+}
+
+BSH_tatarin_nati_modifier = {
+	icon = "GFX_idea_bsh_indep"
+
+	stability_factor = BSH_tatarin_nati_stability_factor
+	nationalism_drift = BSH_tatarin_nati_nationalist_drift
+	political_power_gain = BSH_tatarin_nati_political_power_gain
+	drift_defence_factor = BSH_tatarin_nati_drift_defence_factor
+	monthly_population = BSH_tatarin_nati_monthly_population
+	liberal_democracy_drift = BSH_tatarin_nati_democratic_drift
+	foreign_influence_defense_modifier = BSH_tatarin_nati_foreign_influence_defense_modifier
+	research_speed_factor = BSH_tatarin_nati_research_speed_factor
+}
+
+Commonwealth_member_modifier = {
+	icon = GFX_idea_commonwealth_member
+
+	trade_opinion_factor = 0.10
+	research_speed_factor = 0.02
+	custom_modifier_tooltip = CMW_member_eng_influence_tt
+}
+
+DEN_colonial_holding_modifier = {
+	icon = GFX_idea_central_management
+
+	remove_trigger = {
+		NOT = { is_subject_of = MDX }
+	}
+
+	production_speed_buildings_factor = DEN_colonial_holding_modifier_1
+	political_power_factor = DEN_colonial_holding_modifier_2
+	consumer_goods_factor = DEN_colonial_holding_modifier_3
+	local_resources_oil_factor = DEN_colonial_holding_modifier_4
+	local_resources_aluminium_factor = DEN_colonial_holding_modifier_4
+	local_resources_rubber_factor = DEN_colonial_holding_modifier_4
+	local_resources_tungsten_factor = DEN_colonial_holding_modifier_4
+	local_resources_steel_factor = DEN_colonial_holding_modifier_4
+	local_resources_chromium_factor = DEN_colonial_holding_modifier_4
+	conscription_factor = DEN_colonial_holding_modifier_5
+	stability_factor = DEN_colonial_holding_modifier_6
+	custom_modifier_tooltip = DEN_colonial_holding_tt
+}
+
+FRA_6th_rep = {
+	icon = "GFX_idea_FRA_sixth_republic"
+	stability_factor = FRA_6th_STAB
+	foreign_influence_defense_modifier = FRA_6th_foreign_influence_defense
+	political_power_factor = FRA_6th_BP
+	drift_defence_factor = FRA_6th_driftdef
+	offensive_war_stability_factor = FRA_6offensewar
+	justify_war_goal_time = FRA_wargoal_6
+	max_command_power = FRA_commandpower_6
+	foreign_influence_modifier = FRA_6threp_foreiginf
+	encryption_factor = FRA_6threp_encryption_factor
+	decryption_factor = FRA_6threp_decryption_factor
+	personnel_cost_multiplier_modifier = FRA_6threp_personnel_cost
+	war_support_factor = FRA_6th_war_support_factor
+	police_cost_multiplier_modifier = FRA_6threp_policecost
+	enemy_operative_detection_chance_factor = FRA_6threp_enemy_operative_detection_chance_factor
+	resistance_damage_to_garrison = FRA_6threp_resistance_damage_to_garrison
+	resistance_growth = FRA_6threp_resistance_growth
+	education_cost_multiplier_modifier = FRA_6theducost
+	bureaucracy_cost_multiplier_modifier = FRA_6th_bureaucracy_cost
+	social_cost_multiplier_modifier = FRA_6th_social_cost
+	health_cost_multiplier_modifier = FRA_6th_health_cost
+	autoritarian_democracy_drift = FRA_6th_neutrality_drift
+	nationalism_drift = FRA_6th_natio_drift
+	civ_facs_worker_requirement_modifier = FRA_6thned_civ
+	mil_facs_worker_requirement_modifier = FRA_6th_ned_mil
+	offices_worker_requirement_modifier = FRA_6th_ned_office
+	agriculture_tax_modifier = FRA_tax_6th
+	production_factory_max_efficiency_factor = FRA_6th_efficiency_cap
+	production_speed_industrial_complex_factor = FRA_6th_civ_speed
+	production_speed_arms_factory_factor = FRA_6th_mils_speed
+	production_speed_offices_factor = FRA_6th_office_speed
+	production_speed_buildings_factor = FRA_6th_construction_speed
+	interest_rate_multiplier_modifier = FRA_6th_interest
+	office_park_income_tax_modifier = FRA_6thoffice_revenue
+	civilian_industry_tax_modifier = FRA_6thcivs_revenue
+	energy_use_modifier_civs = FRA_6thenergy_cons
+	energy_use_modifier_offices = FRA_6thenergy_cons
+	energy_use_modifier_mils = FRA_6thenergy_cons
+	monthly_population = FRA_6th_monthly_pop
+	consumer_goods_factor = FRA_6thcons_goo
+	research_speed_factor = FRA_6th_research
+	opinion_gain_monthly_factor = FRA_6th_opinion
+	corruption_cost_factor = FRA_6th_corrupt
+	army_core_defence_factor = FRA_6thcoredef
+	army_core_attack_factor = FRA_6thcoreatta
+	migration_rate_value_factor = FRA_6th_migrantrate
+	tax_gain_multiplier_modifier = FRA_6th_taxgain
+	population_tax_income_multiplier_modifier = FRA_6th_tax_pop
+	corporate_tax_income_multiplier_modifier = FRA_6th_tax_corpo
+}
+
+FRA_eelv_econ_policy = {
+	icon = "GFX_idea_sustainable_development"
+
+	civilian_industry_tax_modifier = FRA_eelv_econ_civs_revenue
+	consumer_goods_factor = FRA_eelv_econ_cons_goo
+	production_speed_buildings_factor = FRA_eelv_econ_construction_speed
+	dockyard_productivity = FRA_eelv_econ_dock_output
+	renewable_energy_gain_multiplier = FRA_eelv_econ_eco_prod
+	production_speed_synthetic_refinery_factor = FRA_eelv_econ_eco_speed
+	production_factory_max_efficiency_factor = FRA_eelv_econ_efficiency_cap
+	energy_use_multiplier = FRA_eelv_econ_energy_cons
+	civilian_factories_productivity = FRA_eelv_econ_factout
+	production_factory_efficiency_gain_factor = FRA_eelv_econ_growth
+	monthly_population = FRA_eelv_econ_monthly_pop
+	production_speed_nuclear_reactor_factor = FRA_eelv_econ_nuke_reactor_construction_speed
+	office_park_income_tax_modifier = FRA_eelv_econ_office_revenue
+	supply_node_range = FRA_eelv_econ_supply_range
+	corporate_tax_income_multiplier_modifier = FRA_eelv_econ_tax_efficiency
+	agriculture_tax_modifier = FRA_eelv_econ_tax_farm
+	population_tax_income_multiplier_modifier = FRA_eelv_econ_tax_revenue
+	nuclear_energy_generation_modifier = FRA_eelv_nuclear_energy_prod
+	pop_energy_use_multiplier = FRA_eelv_pop_energy_cons
+}
+
+FRA_eelv_political_balance = {
+	icon = "GFX_idea_sustainable_development"
+
+	autoritarian_democracy_drift = FRA_eelv_balance_domestic_neutrality_drift
+	drift_defence_factor = FRA_eelv_balance_drift_defense
+}
+
+FRA_eelv_social_balance = {
+	icon = "GFX_idea_sustainable_development"
+
+	health_cost_multiplier_modifier = FRA_eelv_soc_health_cost
+	social_cost_multiplier_modifier = FRA_eelv_soc_social_cost
+	foreign_influence_defense_modifier = FRA_eelv_social_foreign_influence_defense
+	stability_factor = FRA_eelv_social_stab
+}
+
+FRA_fn_econ_policy = {
+	icon = "GFX_idea_migrant_crisis_europe"
+
+	civilian_industry_tax_modifier = FRA_fn_econ_civs_revenue
+	consumer_goods_factor = FRA_fn_econ_cons_goo
+	renewable_energy_gain_multiplier = FRA_fn_econ_eco_prod
+	resource_export_multiplier_modifier = FRA_fn_econ_market_resources
+	monthly_population = FRA_fn_econ_monthly_pop
+	research_speed_factor = FRA_fn_econ_research
+	gdp_from_resource_sector_modifier = FRA_fn_econ_resource_gdp
+	corporate_tax_income_multiplier_modifier = FRA_fn_econ_tax_efficiency
+	population_tax_income_multiplier_modifier = FRA_fn_econ_tax_revenue
+	civ_facs_worker_requirement_modifier = FRA_fn_ned_econ_civ
+	nuclear_energy_generation_modifier = FRA_fn_nuclear_energy_prod
+}
+
+FRA_fn_political_balance = {
+	icon = "GFX_idea_migrant_crisis_europe"
+
+	liberal_democracy_drift = FRA_fn_balance_democratic_drift
+	communism_drift = FRA_fn_balance_domestic_communist_drift
+	nationalism_drift = FRA_fn_balance_domestic_nationalist_drift
+	autoritarian_democracy_drift = FRA_fn_balance_domestic_neutrality_drift
+	drift_defence_factor = FRA_fn_balance_drift_defense
+}
+
+FRA_fn_social_balance = {
+	icon = "GFX_idea_migrant_crisis_europe"
+
+	migration_rate_value_factor = FRA_fn_migration_rate
+	army_attack_factor = FRA_fn_soc_army_attack
+	army_defence_factor = FRA_fn_soc_army_defence
+	bureaucracy_cost_multiplier_modifier = FRA_fn_soc_bureaucracy_cost
+	army_core_defence_factor = FRA_fn_soc_coredef
+	education_cost_multiplier_modifier = FRA_fn_soc_education_cost
+	health_cost_multiplier_modifier = FRA_fn_soc_health_cost
+	offensive_war_stability_factor = FRA_fn_soc_offensewar
+	popularity_attack_modifier = FRA_fn_soc_party_attack
+	expected_police_modifier = FRA_fn_soc_pol_ned
+	police_cost_multiplier_modifier = FRA_fn_soc_police_cost
+	political_power_gain = FRA_fn_soc_pp_gain
+	social_cost_multiplier_modifier = FRA_fn_soc_social_cost
+	war_support_factor = FRA_fn_soc_war_support
+	foreign_influence_defense_modifier = FRA_fn_social_foreign_influence_defense
+	opinion_gain_monthly_factor = FRA_fn_social_opinion_gain
+	stability_factor = FRA_fn_social_stab
+}
+
+FRA_idea_nepad_modifier = {
+	icon = "GFX_idea_AU_member"
+
+	political_power_factor = 0.15
+	custom_modifier_tooltip = FRA_idea_nepad_modifier_cost_tt
+}
+
+FRA_lfi_econ_policy = {
+	icon = "GFX_idea_popular_front"
+
+	civilian_industry_tax_modifier = FRA_lfi_econ_civs_revenue
+	consumer_goods_factor = FRA_lfi_econ_cons_goo
+	production_speed_buildings_factor = FRA_lfi_econ_construction_speed
+	econ_cycle_upg_cost_multiplier_modifier = FRA_lfi_econ_cycle_multi
+	industrial_capacity_dockyard = FRA_lfi_econ_dock_capacity
+	dockyard_productivity = FRA_lfi_econ_dock_output
+	production_factory_max_efficiency_factor = FRA_lfi_econ_efficiency_cap
+	civilian_factories_productivity = FRA_lfi_econ_factout
+	production_factory_efficiency_gain_factor = FRA_lfi_econ_growth
+	industrial_capacity_factory = FRA_lfi_econ_ind_capacity
+	interest_rate_multiplier_modifier = FRA_lfi_econ_interest
+	resource_export_multiplier_modifier = FRA_lfi_econ_market_resources
+	monthly_population = FRA_lfi_econ_monthly_pop
+	offices_worker_requirement_modifier = FRA_lfi_econ_ned_office
+	office_park_income_tax_modifier = FRA_lfi_econ_office_revenue
+	research_speed_factor = FRA_lfi_econ_research
+	population_tax_income_multiplier_modifier = FRA_lfi_econ_tax_revenue
+	civ_facs_worker_requirement_modifier = FRA_lfi_ned_econ_civ
+}
+
+FRA_lfi_political_balance = {
+	icon = "GFX_idea_popular_front"
+
+	liberal_democracy_drift = FRA_lfi_balance_democratic_drift
+	nationalism_drift = FRA_lfi_balance_domestic_nationalist_drift
+	autoritarian_democracy_drift = FRA_lfi_balance_domestic_neutrality_drift
+	drift_defence_factor = FRA_lfi_balance_drift_defense
+}
+
+FRA_lfi_social_balance = {
+	icon = "GFX_idea_popular_front"
+
+	migration_rate_value_factor = FRA_lfi_migration_rate
+	health_cost_multiplier_modifier = FRA_lfi_soc_health_cost
+	police_cost_multiplier_modifier = FRA_lfi_soc_police_cost
+	war_support_factor = FRA_lfi_soc_war_support
+	foreign_influence_defense_modifier = FRA_lfi_social_foreign_influence_defense
+	foreign_influence_modifier = FRA_lfi_social_influence_power
+	stability_factor = FRA_lfi_social_stab
+}
+
+FRA_lr_econ_policy = {
+	icon = "GFX_idea_fra_undividable"
+
+	production_speed_industrial_complex_factor = FRA_lr_econ_civ_speed
+	civilian_industry_tax_modifier = FRA_lr_econ_civs_revenue
+	consumer_goods_factor = FRA_lr_econ_cons_goo
+	production_speed_buildings_factor = FRA_lr_econ_construction_speed
+	econ_cycle_upg_cost_multiplier_modifier = FRA_lr_econ_cycle_multi
+	dockyard_productivity = FRA_lr_econ_dock_output
+	production_factory_max_efficiency_factor = FRA_lr_econ_efficiency_cap
+	energy_use_multiplier = FRA_lr_econ_energy_cons
+	civilian_factories_productivity = FRA_lr_econ_factout
+	production_factory_efficiency_gain_factor = FRA_lr_econ_growth
+	interest_rate_multiplier_modifier = FRA_lr_econ_interest
+	investment_cost_modifier = FRA_lr_econ_investment_cost_modifier
+	monthly_population = FRA_lr_econ_monthly_pop
+	office_park_income_tax_modifier = FRA_lr_econ_office_revenue
+	agriculture_tax_modifier = FRA_lr_econ_tax_farm
+	population_tax_income_multiplier_modifier = FRA_lr_econ_tax_revenue
+	agriculture_workers_modifier = FRA_lr_far_ned_econ
+	civ_facs_worker_requirement_modifier = FRA_lr_ned_econ_civ
+	trade_laws_cost_factor = FRA_lr_trade_law_cost
+}
+
+FRA_lr_political_balance = {
+	icon = "GFX_idea_fra_undividable"
+
+	liberal_democracy_drift = FRA_lr_balance_democratic_drift
+	drift_defence_factor = FRA_lr_balance_drift_defense
+}
+
+FRA_lr_social_balance = {
+	icon = "GFX_idea_fra_undividable"
+
+	expected_adm_modifier = FRA_lr_soc_adm_ned
+	political_power_factor = FRA_lr_soc_bp
+	bureaucracy_cost_multiplier_modifier = FRA_lr_soc_bureaucracy_cost
+	supply_combat_penalties_on_core_factor = FRA_lr_soc_core_supply
+	army_core_defence_factor = FRA_lr_soc_coredef
+	defensive_war_stability_factor = FRA_lr_soc_defenswar
+	health_cost_multiplier_modifier = FRA_lr_soc_health_cost
+	expected_healthcare_modifier = FRA_lr_soc_health_ned
+	expected_police_modifier = FRA_lr_soc_pol_ned
+	police_cost_multiplier_modifier = FRA_lr_soc_police_cost
+	social_cost_multiplier_modifier = FRA_lr_soc_social_cost
+	expected_welfare_modifier = FRA_lr_soc_welf_ned
+	foreign_influence_defense_modifier = FRA_lr_social_foreign_influence_defense
+	opinion_gain_monthly_factor = FRA_lr_social_opinion_gain
+	stability_factor = FRA_lr_social_stab
+}
+
+FRA_pcf_econ_policy = {
+	icon = "GFX_idea_fra_liberte_egalite_solidarite"
+
+	production_speed_industrial_complex_factor = FRA_pcf_econ_civ_speed
+	civilian_industry_tax_modifier = FRA_pcf_econ_civs_revenue
+	production_speed_buildings_factor = FRA_pcf_econ_construction_speed
+	econ_cycle_upg_cost_multiplier_modifier = FRA_pcf_econ_cycle_multi
+	dockyard_productivity = FRA_pcf_econ_dock_output
+	renewable_energy_gain_multiplier = FRA_pcf_econ_eco_prod
+	production_speed_synthetic_refinery_factor = FRA_pcf_econ_eco_speed
+	production_factory_max_efficiency_factor = FRA_pcf_econ_efficiency_cap
+	civilian_factories_productivity = FRA_pcf_econ_factout
+	production_factory_efficiency_gain_factor = FRA_pcf_econ_growth
+	interest_rate_multiplier_modifier = FRA_pcf_econ_interest
+	resource_export_multiplier_modifier = FRA_pcf_econ_market_resources
+	monthly_population = FRA_pcf_econ_monthly_pop
+	office_park_income_tax_modifier = FRA_pcf_econ_office_revenue
+	production_speed_offices_factor = FRA_pcf_econ_office_speed
+	population_tax_income_multiplier_modifier = FRA_pcf_econ_tax_revenue
+	civ_facs_worker_requirement_modifier = FRA_pcf_ned_econ_civ
+	trade_laws_cost_factor = FRA_pcf_trade_law_cost
+}
+
+FRA_pcf_political_balance = {
+	icon = "GFX_idea_fra_liberte_egalite_solidarite"
+
+	liberal_democracy_drift = FRA_pcf_balance_democratic_drift
+	communism_drift = FRA_pcf_balance_domestic_communist_drift
+	nationalism_drift = FRA_pcf_balance_domestic_nationalist_drift
+	autoritarian_democracy_drift = FRA_pcf_balance_domestic_neutrality_drift
+	drift_defence_factor = FRA_pcf_balance_drift_defense
+}
+
+FRA_pcf_social_balance = {
+	icon = "GFX_idea_fra_liberte_egalite_solidarite"
+
+	political_power_factor = FRA_pcf_soc_bp
+	army_core_defence_factor = FRA_pcf_soc_coredef
+	defensive_war_stability_factor = FRA_pcf_soc_defenswar
+	health_cost_multiplier_modifier = FRA_pcf_soc_health_cost
+	offensive_war_stability_factor = FRA_pcf_soc_offensewar
+	popularity_attack_modifier = FRA_pcf_soc_party_attack
+	social_cost_multiplier_modifier = FRA_pcf_soc_social_cost
+	foreign_influence_defense_modifier = FRA_pcf_social_foreign_influence_defense
+	stability_factor = FRA_pcf_social_stab
+}
+
+FRA_political_balance = {
+	icon = "GFX_idea_well_balanced"
+
+	liberal_democracy_drift = FRA_balance_democratic_drift
+	communism_drift = FRA_balance_domestic_communist_drift
+	autoritarian_democracy_drift = FRA_balance_domestic_neutrality_drift
+	nationalism_drift = FRA_balance_domestic_nationalist_drift
+	drift_defence_factor = FRA_Balance_drift_defense
+}
+
+FRA_ps_econ_policy = {
+	icon = "GFX_idea_democratic_socialism"
+
+	production_speed_industrial_complex_factor = FRA_ps_econ_civ_speed
+	civilian_industry_tax_modifier = FRA_ps_econ_civs_revenue
+	consumer_goods_factor = FRA_ps_econ_cons_goo
+	dockyard_productivity = FRA_ps_econ_dock_output
+	renewable_energy_gain_multiplier = FRA_ps_econ_eco_prod
+	production_speed_synthetic_refinery_factor = FRA_ps_econ_eco_speed
+	civilian_factories_productivity = FRA_ps_econ_factout
+	production_factory_efficiency_gain_factor = FRA_ps_econ_growth
+	interest_rate_multiplier_modifier = FRA_ps_econ_interest
+	production_speed_nuclear_reactor_factor = FRA_ps_econ_nuke_reactor_construction_speed
+	production_speed_offices_factor = FRA_ps_econ_office_speed
+	corporate_tax_income_multiplier_modifier = FRA_ps_econ_tax_efficiency
+	population_tax_income_multiplier_modifier = FRA_ps_econ_tax_revenue
+	nuclear_energy_generation_modifier = FRA_ps_nuclear_energy_prod
+}
+
+FRA_ps_political_balance = {
+	icon = "GFX_idea_democratic_socialism"
+
+	liberal_democracy_drift = FRA_ps_balance_democratic_drift
+	nationalism_drift = FRA_ps_balance_domestic_nationalist_drift
+	drift_defence_factor = FRA_ps_balance_drift_defense
+}
+
+FRA_ps_social_balance = {
+	icon = "GFX_idea_democratic_socialism"
+
+	migration_rate_value_factor = FRA_ps_migration_rate
+	political_power_factor = FRA_ps_soc_bp
+	bureaucracy_cost_multiplier_modifier = FRA_ps_soc_bureaucracy_cost
+	health_cost_multiplier_modifier = FRA_ps_soc_health_cost
+	social_cost_multiplier_modifier = FRA_ps_soc_social_cost
+	foreign_influence_modifier = FRA_ps_social_influence_power
+	opinion_gain_monthly_factor = FRA_ps_social_opinion_gain
+}
+
+FRA_rpf_econ_policy = {
+	icon = "GFX_idea_fra_national_resistance_council"
+
+	production_speed_industrial_complex_factor = FRA_rpf_econ_civ_speed
+	civilian_industry_tax_modifier = FRA_rpf_econ_civs_revenue
+	consumer_goods_factor = FRA_rpf_econ_cons_goo
+	corruption_cost_factor = FRA_rpf_econ_corrupt_change
+	econ_cycle_upg_cost_multiplier_modifier = FRA_rpf_econ_cycle_multi
+	industrial_capacity_dockyard = FRA_rpf_econ_dock_capacity
+	production_factory_max_efficiency_factor = FRA_rpf_econ_efficiency_cap
+	production_factory_efficiency_gain_factor = FRA_rpf_econ_growth
+	industrial_capacity_factory = FRA_rpf_econ_ind_capacity
+	interest_rate_multiplier_modifier = FRA_rpf_econ_interest
+	internal_investments_money_cost_modifier = FRA_rpf_econ_investment_money_cost
+	production_speed_arms_factory_factor = FRA_rpf_econ_mils_speed
+	monthly_population = FRA_rpf_econ_monthly_pop
+	office_park_income_tax_modifier = FRA_rpf_econ_office_revenue
+	production_speed_offices_factor = FRA_rpf_econ_office_speed
+	gdp_from_resource_sector_modifier = FRA_rpf_econ_resource_gdp
+	tax_rate_change_multiplier_modifier = FRA_rpf_econ_tax_change_cost
+	corporate_tax_income_multiplier_modifier = FRA_rpf_econ_tax_efficiency
+	agriculture_tax_modifier = FRA_rpf_econ_tax_farm
+	population_tax_income_multiplier_modifier = FRA_rpf_econ_tax_revenue
+	trade_laws_cost_factor = FRA_rpf_trade_law_cost
+}
+
+FRA_rpf_political_balance = {
+	icon = "GFX_idea_fra_national_resistance_council"
+
+	liberal_democracy_drift = FRA_rpf_balance_democratic_drift
+	nationalism_drift = FRA_rpf_balance_domestic_nationalist_drift
+	autoritarian_democracy_drift = FRA_rpf_balance_domestic_neutrality_drift
+	drift_defence_factor = FRA_rpf_balance_drift_defense
+}
+
+FRA_rpf_social_balance = {
+	icon = "GFX_idea_fra_national_resistance_council"
+
+	migration_rate_value_factor = FRA_rpf_migration_rate
+	expected_adm_modifier = FRA_rpf_soc_adm_ned
+	army_attack_factor = FRA_rpf_soc_army_attack
+	political_power_factor = FRA_rpf_soc_bp
+	bureaucracy_cost_multiplier_modifier = FRA_rpf_soc_bureaucracy_cost
+	army_core_defence_factor = FRA_rpf_soc_coredef
+	health_cost_multiplier_modifier = FRA_rpf_soc_health_cost
+	expected_healthcare_modifier = FRA_rpf_soc_health_ned
+	police_cost_multiplier_modifier = FRA_rpf_soc_police_cost
+	social_cost_multiplier_modifier = FRA_rpf_soc_social_cost
+	expected_welfare_modifier = FRA_rpf_soc_welf_ned
+	max_command_power = FRA_rpf_social_commandpower
+	foreign_influence_defense_modifier = FRA_rpf_social_foreign_influence_defense
+	foreign_influence_modifier = FRA_rpf_social_influence_power
+	stability_factor = FRA_rpf_social_stab
+}
+
+FRA_social_balance = {
+	icon = "GFX_idea_FRA_social_flag"
+	stability_weekly = FRA_social_weekly_stab
+	police_cost_multiplier_modifier = FRA_soc_police_cost
+	education_cost_multiplier_modifier = FRA_soc_education_cost
+	health_cost_multiplier_modifier = FRA_soc_health_cost
+	bureaucracy_cost_multiplier_modifier = FRA_soc_bureaucracy_cost
+	social_cost_multiplier_modifier = FRA_soc_social_cost
+	stability_factor = FRA_social_STAB
+	foreign_influence_defense_modifier = FRA_social_foreign_influence_defense
+	foreign_influence_modifier = FRA_social_influence_power
+	expected_adm_modifier = FRA_SOC_adm_ned
+	expected_police_modifier = FRA_SOC_pol_ned
+	expected_education_modifier = FRA_SOC_educ_ned
+	expected_healthcare_modifier = FRA_SOC_health_ned
+	expected_welfare_modifier = FRA_SOC_welf_ned
+	political_power_factor = FRA_SOC_BP
+	political_power_gain = FRA_soc_pp_gain
+	migration_rate_value_factor = FRA_migration_rate
+	war_support_factor = FRA_soc_war_support
+	offensive_war_stability_factor = FRA_soc_offensewar
+	defensive_war_stability_factor = FRA_soc_defenswar
+	popularity_attack_modifier = FRA_soc_party_attack
+	opinion_gain_monthly_factor = FRA_social_opinion_gain
+	supply_combat_penalties_on_core_factor = FRA_soc_core_supply
+	army_core_defence_factor = FRA_soc_coredef
+	max_command_power = FRA_social_commandpower
+	army_attack_factor = FRA_soc_Army_attack
+	army_defence_factor = FRA_soc_Army_defence
+}
+
+FRA_udf_econ_policy = {
+	icon = "GFX_idea_fra_market_dynamism"
+
+	production_speed_industrial_complex_factor = FRA_udf_econ_civ_speed
+	civilian_industry_tax_modifier = FRA_udf_econ_civs_revenue
+	consumer_goods_factor = FRA_udf_econ_cons_goo
+	production_speed_buildings_factor = FRA_udf_econ_construction_speed
+	econ_cycle_upg_cost_multiplier_modifier = FRA_udf_econ_cycle_multi
+	industrial_capacity_dockyard = FRA_udf_econ_dock_capacity
+	production_factory_max_efficiency_factor = FRA_udf_econ_efficiency_cap
+	production_factory_efficiency_gain_factor = FRA_udf_econ_growth
+	industrial_capacity_factory = FRA_udf_econ_ind_capacity
+	interest_rate_multiplier_modifier = FRA_udf_econ_interest
+	investment_cost_modifier = FRA_udf_econ_investment_cost_modifier
+	internal_investments_money_cost_modifier = FRA_udf_econ_investment_money_cost
+	monthly_population = FRA_udf_econ_monthly_pop
+	production_speed_nuclear_reactor_factor = FRA_udf_econ_nuke_reactor_construction_speed
+	office_park_income_tax_modifier = FRA_udf_econ_office_revenue
+	production_speed_offices_factor = FRA_udf_econ_office_speed
+	research_speed_factor = FRA_udf_econ_research
+	return_on_investment_modifier = FRA_udf_econ_return_on_investment_modifier
+	tax_rate_change_multiplier_modifier = FRA_udf_econ_tax_change_cost
+	corporate_tax_income_multiplier_modifier = FRA_udf_econ_tax_efficiency
+	population_tax_income_multiplier_modifier = FRA_udf_econ_tax_revenue
+	civ_facs_worker_requirement_modifier = FRA_udf_ned_econ_civ
+	nuclear_energy_generation_modifier = FRA_udf_nuclear_energy_prod
+}
+
+FRA_udf_political_balance = {
+	icon = "GFX_idea_fra_market_dynamism"
+
+	liberal_democracy_drift = FRA_udf_balance_democratic_drift
+	nationalism_drift = FRA_udf_balance_domestic_nationalist_drift
+	drift_defence_factor = FRA_udf_balance_drift_defense
+}
+
+FRA_udf_social_balance = {
+	icon = "GFX_idea_fra_market_dynamism"
+
+	migration_rate_value_factor = FRA_udf_migration_rate
+	political_power_factor = FRA_udf_soc_bp
+	bureaucracy_cost_multiplier_modifier = FRA_udf_soc_bureaucracy_cost
+	defensive_war_stability_factor = FRA_udf_soc_defenswar
+	health_cost_multiplier_modifier = FRA_udf_soc_health_cost
+	offensive_war_stability_factor = FRA_udf_soc_offensewar
+	popularity_attack_modifier = FRA_udf_soc_party_attack
+	police_cost_multiplier_modifier = FRA_udf_soc_police_cost
+	social_cost_multiplier_modifier = FRA_udf_soc_social_cost
+	war_support_factor = FRA_udf_soc_war_support
+	foreign_influence_defense_modifier = FRA_udf_social_foreign_influence_defense
+	foreign_influence_modifier = FRA_udf_social_influence_power
+	opinion_gain_monthly_factor = FRA_udf_social_opinion_gain
+	stability_factor = FRA_udf_social_stab
+}
+
+HOL_conservative_society_modifier = {
+	icon = GFX_idea_dutch_conservative_idea
+
+	political_power_factor = HOL_political_power_factor_conservative
+	foreign_influence_defense_modifier = HOL_foreign_influence_defense_modifier_conservative
+	industrial_capacity_factory = HOL_industrial_capacity_factory_conservative
+	health_cost_multiplier_modifier = HOL_health_cost_multiplier_modifier_conservative
+	social_cost_multiplier_modifier = HOL_social_cost_multiplier_modifier_conservative
+	education_cost_multiplier_modifier = HOL_education_cost_multiplier_modifier_conservative
+	research_speed_factor = HOL_research_speed_factor_conservative
+	corporate_tax_income_multiplier_modifier = HOL_corporate_tax_income_multiplier_modifier_conservative
+	energy_use_multiplier = HOL_energy_use_multiplier_conservative
+	gdp_from_resource_sector_modifier = HOL_gdp_from_resource_sector_modifier_conservative
+	stability_factor = HOL_stability_factor_conservative
+	bureaucracy_cost_multiplier_modifier = HOL_bureaucracy_cost_multiplier_modifier_conservative
+	offices_productivity = HOL_offices_productivity_conservative
+	civilian_factories_productivity = HOL_civilian_factories_productivity_conservative
+	agricolture_productivity_modifier = HOL_agricolture_productivity_modifier_conservative
+	police_cost_multiplier_modifier = HOL_police_cost_multiplier_modifier_conservative
+	drift_defence_factor = HOL_drift_defence_factor_conservative
+	renewable_energy_gain_multiplier = HOL_renewable_energy_gain_multiplier_conservative
+	tax_gain_multiplier_modifier = HOL_tax_gain_multiplier_modifier_conservative
+	productivity_growth_modifier = HOL_productivity_growth_modifier_conservative
+	expected_healthcare_modifier = HOL_expected_healthcare_modifier_conservative
+}
+
+HOL_liberal_society_modifier = {
+	icon = GFX_idea_dutch_liberty_idea
+
+	corporate_tax_income_multiplier_modifier = HOL_liberal_corporate_tax
+	productivity_growth_modifier = HOL_liberal_productivity_growth
+	production_speed_offices_factor = HOL_liberal_prod_offices
+	production_speed_industrial_complex_factor = HOL_liberal_prod_industrial
+	expected_adm_modifier = HOL_liberal_expected_adm
+	bureaucracy_cost_multiplier_modifier = HOL_liberal_bureaucracy_cost
+	social_cost_multiplier_modifier = HOL_liberal_social_cost
+	health_cost_multiplier_modifier = HOL_liberal_health_cost
+	stability_factor = HOL_liberal_stability
+	migration_rate_value_factor = HOL_liberal_migration_rate
+	drift_defence_factor = HOL_liberal_drift_defence
+	police_cost_multiplier_modifier = HOL_liberal_police_cost
+	operative_slot = HOL_liberal_operative_slot
+	enemy_operative_detection_chance_factor = HOL_liberal_operative_detection
+	resistance_growth = HOL_liberal_resistance_growth
+	expected_police_modifier = HOL_liberal_expected_police
+	expected_welfare_modifier = HOL_liberal_expected_welfare
+	high_unemployment_threshold_modifier = HOL_liberal_unemployment_threshold
+	decryption_factor = HOL_liberal_decryption
+	foreign_influence_defense_modifier = HOL_liberal_foreign_influence_defense
+	subjects_autonomy_gain = HOL_liberal_subjects_autonomy
+	foreign_subversive_activites = HOL_liberal_foreign_subversive
+	expected_mil_modifier = HOL_liberal_expected_mil
+	international_market_purchase_modifier = HOL_liberal_market_purchase
+	education_cost_multiplier_modifier = HOL_liberal_education_cost
+	offices_productivity = HOL_liberal_offices_productivity
+	civilian_factories_productivity = HOL_liberal_civ_fac_productivity
+	trade_opinion_factor = HOL_liberal_trade_opinion
+}
+
+HOL_nationalist_populism_modifier = {
+	icon = GFX_idea_dutch_populist_idea
+
+	war_support_factor = 0.05
+	nationalism_drift = 0.05
+	bureaucracy_cost_multiplier_modifier = HOL_bureaucracy_cost_multiplier_modifier_lpfpvv
+	stability_factor = HOL_stability_factor_lpfpvv
+	social_cost_multiplier_modifier = HOL_social_cost_multiplier_modifier_lpfpvv
+	high_unemployment_threshold_modifier = HOL_high_unemployment_threshold_modifier_lpfpvv
+	police_cost_multiplier_modifier = HOL_police_cost_multiplier_modifier_lpfpvv
+	migration_rate_value_factor = HOL_migration_rate_value_factor_lpfpvv
+	foreign_influence_defense_modifier = HOL_foreign_influence_defense_modifier_lpfpvv
+	foreign_influence_auto_influence_cap_modifier = HOL_foreign_influence_auto_influence_cap_modifier_lpfpvv
+	communism_drift = HOL_communism_drift_lpfpvv
+	expected_healthcare_modifier = HOL_expected_healthcare_modifier_lpfpvv
+}
+
+HOL_social_democratic_modifier = {
+	icon = GFX_idea_dutch_social_democrats_idea
+
+	expected_healthcare_modifier = HOL_expected_healthcare_modifier_pvda
+	monthly_population = HOL_monthly_population_pvda
+	expected_welfare_modifier = HOL_expected_welfare_modifier_pvda
+	consumer_goods_factor = HOL_consumer_goods_factor_pvda
+	tax_gain_multiplier_modifier = HOL_tax_gain_multiplier_modifier_pvda
+	productivity_growth_modifier = HOL_productivity_growth_modifier_pvda
+	buildings_worker_requirement_modifier = HOL_buildings_worker_requirement_modifier_pvda
+	civilian_factories_productivity = HOL_civilian_factories_productivity_pvda
+	expected_education_modifier = HOL_expected_education_modifier_pvda
+	research_speed_factor = HOL_research_speed_factor_pvda
+	base_migration_rate_value = HOL_base_migration_rate_value_pvda
+	production_speed_renewable_energy_infra_factor = HOL_production_speed_renewable_energy_infra_factor_pvda
+	recruitable_population_factor = HOL_recruitable_population_factor_pvda
+	social_cost_multiplier_modifier = HOL_social_cost_multiplier_modifier_pvda
+	health_cost_multiplier_modifier = HOL_health_cost_multiplier_modifier_pvda
+	industrial_capacity_factory = HOL_industrial_capacity_factory_pvda
+	training_time_factor = HOL_training_time_factor_pvda
+	projects_cost_modifier = HOL_projects_cost_modifier_pvda
+	global_building_slots_factor = HOL_global_building_slots_factor_pvda
+	agricolture_productivity_modifier = HOL_agricolture_productivity_modifier_pvda
+	agriculture_district_income_tax_modifier = HOL_agriculture_district_income_tax_modifier_pvda
+	agriculture_district_worker_requirement_modifier = HOL_agriculture_district_worker_requirement_modifier_pvda
+	production_speed_internet_station_factor = HOL_production_speed_internet_station_factor_pvda
+	production_speed_buildings_factor = HOL_production_speed_buildings_factor_pvda
+	non_core_manpower = HOL_non_core_manpower_pvda
+	political_power_factor = HOL_political_power_factor_pvda
+
+
+}
+
+SIN_singaporean_trade_strength = {
+	icon = "GFX_idea_trade"
+
+	foreign_influence_modifier = SIN_foreign_influence_strength
+	bureaucracy_cost_multiplier_modifier = SIN_bureaucracy_cost_multiplier_modifier_strength
+	custom_modifier_tooltip = SIN_tariff_income_tt
+}
+
+SOV_500_days_modifier = {
+	icon = "GFX_idea_SOV_5500_days"
+
+	production_speed_offices_factor = SOV_500_days_offices
+	production_speed_buildings_factor = SOV_500_days_building
+	education_cost_multiplier_modifier = SOV_500_days_education_cost
+	health_cost_multiplier_modifier = SOV_500_days_health_cost
+	stability_factor = SOV_500_days_stability
+	consumer_goods_factor = SOV_500_days_consumer
+	tax_gain_multiplier_modifier = SOV_500_days_tax_multiplier
+	projects_cost_modifier = SOV_500_days_projects_cost
+	econ_cycle_upg_cost_multiplier_modifier = SOV_500_days_econ_cycle_upg
+	productivity_growth_modifier = SOV_500_days_productivity_growth
+}
+
+SOV_just_inner_modifier = {
+	icon = "GFX_idea_sov_sr_logo"
+
+	political_power_factor = SOV_just_inner_political_power_factor
+	stability_factor = SOV_just_inner_stability_factor
+	liberal_democracy_drift = SOV_just_inner_democratic_drift
+	communism_drift = SOV_just_inner_communism_drift
+	autoritarian_democracy_drift = SOV_just_inner_neutrality_drift
+	war_support_factor = SOV_just_inner_war_support_factor
+	monthly_population = SOV_just_inner_monthly_population
+	tax_gain_multiplier_modifier = SOV_just_inner_tax_gain_multiplier_modifier
+	bureaucracy_cost_multiplier_modifier = SOV_just_inner_bureaucracy_cost_multiplier_modifier
+	production_speed_arms_factory_factor = SOV_just_inner_production_speed_arms_factory_factor
+	population_tax_income_multiplier_modifier = SOV_just_inner_population_tax_income_multiplier_modifier
+	police_cost_multiplier_modifier = SOV_just_inner_police_cost_multiplier_modifier
+	social_cost_multiplier_modifier = SOV_just_inner_social_cost_multiplier_modifier
+	health_cost_multiplier_modifier = SOV_just_inner_health_cost_multiplier_modifier
+	corporate_tax_income_multiplier_modifier = SOV_just_inner_corporate_tax_income_multiplier_modifier
+	production_speed_buildings_factor = SOV_just_inner_production_speed_buildings_factor_modifier
+	agriculture_tax_modifier = SOV_just_inner_agriculture_tax_modifier
+	agricolture_productivity_modifier = SOV_just_inner_agricolture_productivity_modifier
+	consumer_goods_factor = SOV_just_inner_consumer
+}
+
+SOV_koba_politic_modifier = {
+	icon = "GFX_idea_sov_kob_politics"
+
+	custom_modifier_tooltip = SOV_koba_attack_tooltip
+	political_power_factor = SOV_koba_politic_political_power_factor
+	drift_defence_factor = SOV_koba_politic_drift_defence_factor
+	nationalism_drift = SOV_koba_politic_nationalist_drift
+	stability_factor = SOV_koba_politic_stability_factor
+	conscription_factor = SOV_koba_politic_conscription_factor
+	police_cost_multiplier_modifier = SOV_koba_politic_police_cost_multiplier_modifier
+	tax_gain_multiplier_modifier = SOV_koba_politic_tax_gain_multiplier_modifier
+	personnel_cost_multiplier_modifier = SOV_koba_politic_personnel_cost_multiplier_modifier
+	bureaucracy_cost_multiplier_modifier = SOV_koba_politic_bureaucracy_cost_multiplier_modifier
+	liberal_democracy_drift = SOV_koba_politic_democratic_drift
+	research_speed_factor = SOV_koba_politic_research_speed_factor
+	communism_drift = SOV_koba_politic_communism_drift
+	air_volunteer_cap = SOV_koba_politic_air_volunteer_cap
+	air_chief_cost_factor = SOV_koba_politic_air_chief_cost_factor
+	airforce_personnel_cost_multiplier_modifier = SOV_koba_politic_airforce_personnel_cost_multiplier_modifier
+}
+
+SOV_navalny_inner_modifier = {
+	icon = "GFX_idea_Provisional_Council_of_the_Russian_Republic"
+
+	political_power_factor = SOV_navalny_inner_political_power_factor
+	stability_factor = SOV_navalny_inner_stability_factor
+	liberal_democracy_drift = SOV_navalny_inner_democratic_drift
+	war_support_factor = SOV_navalny_inner_war_support_factor
+	nationalism_drift = SOV_navalny_inner_nationalist_drift
+	monthly_population = SOV_navalny_inner_monthly_population
+	tax_gain_multiplier_modifier = SOV_navalny_inner_tax_gain_multiplier_modifier
+	bureaucracy_cost_multiplier_modifier = SOV_navalny_inner_bureaucracy_cost_multiplier_modifier
+	drift_defence_factor = SOV_navalny_inner_drift_defence_factor
+	production_speed_arms_factory_factor = SOV_navalny_inner_production_speed_arms_factory_factor
+	population_tax_income_multiplier_modifier = SOV_navalny_inner_population_tax_income_multiplier_modifier
+	conscription_factor = SOV_navalny_inner_conscription_factor
+	police_cost_multiplier_modifier = SOV_navalny_inner_police_cost_multiplier_modifier
+}
+
+SOV_putin_politic_modifier = {
+	icon = "GFX_idea_sov_putinism_idea"
+
+	political_power_factor = SOV_putin_politic_political_power_factor
+	stability_factor = SOV_putin_politic_stability_factor
+	communism_drift = SOV_putin_politic_communism_drift
+}
+
+SOV_revived_politburo_modifier = {
+	icon = "GFX_idea_sov_politburo"
+
+	drift_defence_factor = SOV_revived_politburo_drift_defence_factor
+	communism_drift = SOV_revived_politburo_communism_support
+	nationalism_drift = SOV_revived_politburo_nationalist_support
+	liberal_democracy_drift = SOV_revived_politburo_democratic_support
+	consumer_goods_factor = SOV_revived_politburo_tax_cost
+	mobilization_speed = SOV_revived_politburo_mobilization_speed
+	operative_slot = SOV_revived_politburo_operative_slot
+	conscription_factor = SOV_revived_politburo_recruitable_pop
+	opinion_gain_monthly_same_ideology_factor = SOV_revived_politburo_opinion_gain
+	production_speed_buildings_factor = SOV_revived_politburo_construction_speed
+	production_speed_arms_factory_factor = SOV_revived_politburo_military_construction_speed
+	research_speed_factor = SOV_revived_politburo_research_speed
+	air_accidents = SOV_revived_politburo_air_accidents
+	office_park_income_tax_modifier = SOV_revived_politburo_office_tax_gain
+	military_industry_tax_modifier = SOV_revived_politburo_military_industry_tax_gain
+	army_attack_factor = SOV_revived_politburo_army_attack_factor
+	justify_war_goal_time = SOV_revived_politburo_justify_time
+}
+
+SOV_russian_oligarchs_modifier = {
+	icon = "GFX_idea_SOV_the_true_tsars"
+
+	corruption_cost_factor = SOV_oligarchs_corruption_cost_factor
+	production_speed_buildings_factor = SOV_oligarchs_construction_speed_factor
+	receiving_investment_duration_modifier = SOV_oligarchs_investment_duration_factor
+	receiving_investment_cost_modifier = SOV_oligarchs_investment_cost_factor
+	consumer_goods_factor = SOV_oligarchs_tax_cost_factor
+	office_park_income_tax_modifier = SOV_oligarchs_office_income_factor
+	political_power_factor = SOV_oligarchs_political_power_factor
+	autoritarian_democracy_drift = SOV_oligarchs_neutrality_drift_factor
+	local_resources_oil_factor = SOV_oligarchs_local_resources_factor
+	local_resources_aluminium_factor = SOV_oligarchs_local_resources_factor
+	local_resources_rubber_factor = SOV_oligarchs_local_resources_factor
+	local_resources_tungsten_factor = SOV_oligarchs_local_resources_factor
+	local_resources_steel_factor = SOV_oligarchs_local_resources_factor
+	local_resources_chromium_factor = SOV_oligarchs_local_resources_factor
+}
+
+TAT_liberals_modifier = {
+	icon = GFX_idea_democracy
+
+	drift_defence_factor = TAT_liberals_drift_defence_factor
+	liberal_democracy_drift = TAT_liberals_democratic_support
+	bureaucracy_cost_multiplier_modifier = TAT_liberals_bureaucracy_cost_multiplier_modifier
+	stability_factor = TAT_liberals_stability_factor
+	social_cost_multiplier_modifier = TAT_liberals_social_cost_multiplier_modifier
+	health_cost_multiplier_modifier = TAT_liberals_health_cost_multiplier_modifier
+	nationalism_drift = TAT_liberals_nationalist_drift
+	communism_drift = TAT_liberals_communism_drift
+	monthly_population = TAT_liberals_monthly_population
+	research_speed_factor = TAT_liberals_research_speed_factor
+	education_cost_multiplier_modifier = TAT_liberals_education_budget_cost_factor
+}
+
+TAT_tatar_kommi_modifier = {
+	icon = "GFX_idea_tat_commiesrule"
+
+	local_resources_oil_factor = TAT_tatar_kommi_resource_factor
+	local_resources_aluminium_factor = TAT_tatar_kommi_resource_factor
+	local_resources_rubber_factor = TAT_tatar_kommi_resource_factor
+	local_resources_tungsten_factor = TAT_tatar_kommi_resource_factor
+	local_resources_steel_factor = TAT_tatar_kommi_resource_factor
+	local_resources_chromium_factor = TAT_tatar_kommi_resource_factor
+	drift_defence_factor = TAT_tatar_kommi_drift_defence_factor
+	research_speed_factor = TAT_tatar_kommi_research_speed_factor
+	stability_factor = TAT_tatar_stability_factor
+	political_power_gain = TAT_tatar_kommi_political_power_gain
+	production_factory_efficiency_gain_factor = TAT_tatar_kommi_production_factory_efficiency_gain_factor
+	production_speed_buildings_factor = TAT_tatar_kommi_production_speed_buildings_factor
+	communism_drift = TAT_tatar_kommi_communism_drift
+	education_cost_multiplier_modifier = TAT_tatar_kommi_education_cost_multiplier_modifier
+	consumer_goods_factor = TAT_tatar_kommi_consumer_goods_factor
+	social_cost_multiplier_modifier = TAT_tatar_kommi_social_cost_multiplier_modifier
+	health_cost_multiplier_modifier = TAT_tatar_kommi_health_cost_multiplier_modifier
+	recruitable_population_factor = TAT_tatar_kommi_recruitable_population_factor
+	nationalism_drift = TAT_tatar_kommi_nationalist_drift
+}
+
+TAT_tatarin_nati_modifier = {
+	icon = "GFX_idea_tat_nationalisms"
+
+	stability_factor = TAT_tatarin_nati_stability_factor
+	nationalism_drift = TAT_tatarin_nati_nationalist_drift
+	political_power_gain = TAT_tatarin_nati_political_power_gain
+	drift_defence_factor = TAT_tatarin_nati_drift_defence_factor
+	monthly_population = TAT_tatarin_nati_monthly_population
+	liberal_democracy_drift = TAT_tatarin_nati_democratic_drift
+	foreign_influence_defense_modifier = TAT_tatarin_nati_foreign_influence_defense_modifier
+	research_speed_factor = TAT_tatarin_nati_research_speed_factor
+}
+
+advanced_production_modifier = {
+	icon = GFX_idea_composit_production_spirit
+	country_resource_cost_microchips = country_microchip_production_var
+	country_resource_cost_composites = country_composite_production_var
+}
+
+african_union_reforms_modifier = {
+	icon = "GFX_idea_African_union2"
+
+
+	return_on_investment_modifier = african_union_return_on_investment_modifier
+	interest_rate_multiplier_modifier = african_union_interest_rate_multiplier_modifier
+	productivity_growth_modifier = african_union_productivity_growth_modifier
+	production_speed_buildings_factor = african_union_production_speed_buildings_factor
+	production_speed_dockyard_factor = african_union_production_speed_dockyard_factor
+	production_speed_arms_factory_factor = african_union_production_speed_arms_factory_factor
+	production_speed_fossil_powerplant_factor = african_union_production_speed_fossil_powerplant_factor
+	oil_export_multiplier_modifier = african_union_oil_export_multiplier_modifier
+	fossil_pp_fuel_consumption_modifier = african_union_fossil_pp_fuel_consumption_modifier
+	resource_export_multiplier_modifier = african_union_resource_export_multiplier_modifier
+	foreign_influence_defense_modifier = african_union_foreign_influence_defense_modifier
+	foreign_influence_modifier = african_union_foreign_influence_modifier
+	local_resources_oil_factor = african_union_local_resources_factor
+	local_resources_aluminium_factor = african_union_local_resources_factor
+	local_resources_rubber_factor = african_union_local_resources_factor
+	local_resources_tungsten_factor = african_union_local_resources_factor
+	local_resources_steel_factor = african_union_local_resources_factor
+	local_resources_chromium_factor = african_union_local_resources_factor
+	tax_gain_multiplier_modifier = african_union_tax_gain_multiplier_modifier
+	health_cost_multiplier_modifier = african_union_health_cost_multiplier_modifier
+	education_cost_multiplier_modifier = african_union_education_cost_multiplier_modifier
+	political_power_factor = african_union_political_power_factor
+	migration_rate_value_factor = african_union_migration_rate_value_factor
+	army_defence_factor = african_union_army_defence_factor
+	army_attack_factor = african_union_army_attack_factor
+	corruption_cost_factor = african_union_corruption_cost_factor
+	stability_factor = african_union_stability_factor
+	drift_defence_factor = african_union_drift_defence_factor
+	liberal_democracy_drift = african_union_democratic_drift
+	communism_drift = african_union_communism_drift
+	fascism_drift = african_union_fascism_drift
+	autoritarian_democracy_drift = african_union_neutrality_drift
+	nationalism_drift = african_union_nationalist_drift
+	send_volunteers_tension = african_union_send_volunteers_tension
+	send_volunteer_size = african_union_send_volunteer_size
+	olv_production_speed_modifier = african_union_satellite_speed_modifier
+	gnss_production_speed_modifier = african_union_satellite_speed_modifier
+	comsat_production_speed_modifier = african_union_satellite_speed_modifier
+	spysat_production_speed_modifier = african_union_satellite_speed_modifier
+
+}
+
+antarctica_laboratory_dynamic_modifier = {
+	icon = GFX_idea_antarctic_research
+	remove_trigger = { NOT = { has_country_flag = antarctica_has_active_station } }
+
+	monthly_population = antarctica_lab_population_growth_factor
+	gnss_production_speed_modifier = antarctica_lab_gnss_production_speed_modifier
+	spysat_production_speed_modifier = antarctica_lab_spysat_production_speed_modifier
+	health_cost_multiplier_modifier = antarctica_lab_health_cost_multiplier_modifier
+	acclimatization_cold_climate_gain_factor = antarctica_lab_acclimatization_cold_climate_gain_factor
+	naval_detection = antarctica_lab_naval_detection
+	nuclear_fuel_consumption_modifier = antarctica_lab_nuclear_fuel_consumption_modifier
+	production_speed_radar_station_factor = antarctica_lab_production_speed_radar_station_factor
+	intel_network_gain_factor = antarctica_lab_intel_network_gain_factor
+	air_mission_efficiency = antarctica_lab_air_mission_efficiency
+	carrier_traffic = antarctica_lab_carrier_traffic
+	screening_efficiency = antarctica_lab_screening_efficiency
+	air_accidents_factor = antarctica_lab_air_accidents_factor
+	airforce_intel_factor = antarctica_lab_airforce_intel_factor
+	productivity_growth_modifier = antarctica_lab_productivity_growth_modifier
+	antarctica_lab_iteration_progress_modifier = antarctica_lab_iteration_progress_modifier
+
+	local_resources_oil_factor = antarctica_lab_local_resources_factor
+	local_resources_aluminium_factor = antarctica_lab_local_resources_factor
+	local_resources_rubber_factor = antarctica_lab_local_resources_factor
+	local_resources_tungsten_factor = antarctica_lab_local_resources_factor
+	local_resources_steel_factor = antarctica_lab_local_resources_factor
+	local_resources_chromium_factor = antarctica_lab_local_resources_factor
+}
+
+canal_damaged_modifier = {
+
+	icon = GFX_decision_hol_inundate_water_lines
+
+	custom_modifier_tooltip = canal_damaged_tt
+}
+
+cartel_penalties = {
+	icon = "GFX_idea_cartels"
+
+	political_power_factor = CAR_political_power_factor 
+	corruption_cost_factor = CAR_corruption_cost_factor 
+	industry_free_repair_factor = CAR_industry_free_repair_factor 
+	stability_factor = CAR_stability_factor 
+	monthly_population = CAR_monthly_population 
+	army_morale_factor = CAR_army_morale_factor 
+	army_org_factor = CAR_army_org_factor 
+	tax_gain_multiplier_modifier = CAR_tax_gain_multiplier_modifier 
+	autoritarian_democracy_drift = CAR_neutrality_drift
+}
+
+chaebols_force_dynamic_modifier = {
+
+	production_speed_industrial_complex_factor = CHAE_psic_factor_var
+	production_speed_infrastructure_factor = CHAE_psinfra_factor_avr
+	local_resources_oil_factor = CHAE_local_resouces_factor
+	local_resources_aluminium_factor = CHAE_local_resouces_factor
+	local_resources_rubber_factor = CHAE_local_resouces_factor
+	local_resources_tungsten_factor = CHAE_local_resouces_factor
+	local_resources_steel_factor = CHAE_local_resouces_factor
+	local_resources_chromium_factor = CHAE_local_resouces_factor
+}
+
+civilian_microchip_consumption_modifier = {
+	icon = GFX_idea_microchip_spirit
+	country_resource_cost_microchips = country_base_civilian_microchip_consumption_var
+	stability_factor = country_base_microchip_civ_consumption_stab_var
+}
+
+communist_cadres_dynamic_modifier = {
+
+	army_org_regain = COM_army_org_regain_var
+	consumer_goods_factor = COM_consumer_good_factor_var
+	army_core_defence_factor = COM_army_core_defence_factor_var
+	mobilization_speed = COM_mobilization_speed_var
+	bureaucracy_cost_multiplier_modifier = COM_bureaucracy_cost_multiplier_modifier_var
+}
+
+currency_effects_modifier = {
+	inflation_cost_multiplier_modifier = inflation_cost_combined_var
+	trade_opinion_factor = reserve_trade_bonus
+}
+
+defense_industry_dynamic_modifier = {
+
+	production_speed_arms_factory_factor = DEF_military_factory_speed_factor_var
+	production_factory_efficiency_gain_factor = DEF_factory_efficiency_gain_factor_var
+	production_factory_start_efficiency_factor = DEF_factory_base_efficiency_factor_var
+	military_factories_productivity = DEF_military_factories_productivity_var
+	military_industry_tax_modifier = DEF_military_industry_tax_modifier_var
+	military_industrial_organization_industrial_manufacturer_assign_cost = DEF_military_industrial_organization_industrial_manufacturer_assign_cost_var
+	military_industrial_organization_design_team_assign_cost = DEF_military_industrial_organization_design_team_assign_cost_var
+}
+
+education_dynamic_modifier = {
+	icon = "GFX_idea_brain_negative"
+
+	research_speed_factor = literacy_research
+	education_cost_multiplier_modifier = literacy_education_cost
+	productivity_growth_modifier = literacy_productivity_gain
+	offices_productivity = literacy_educated_workers
+	agricolture_productivity_modifier = literacy_uneducated_workers
+}
+
+energy_dynamic_modifier = {
+	icon = GFX_idea_power_spirit
+	custom_modifier_tooltip = energy_dynamic_modifier_TT
+
+	
+	production_speed_buildings_factor = unfulfilled_energy_demand_dynmod_var
+	research_speed_factor = unfulfilled_energy_demand_dynmod_var
+	tax_gain_multiplier_modifier = unfulfilled_energy_demand_dynmod_var_3
+	industrial_capacity_dockyard = unfulfilled_energy_demand_dynmod_var
+	industrial_capacity_factory = unfulfilled_energy_demand_dynmod_var
+	stability_factor = unfulfilled_energy_demand_dynmod_var_2
+
+	energy_gain = energy_load_sharing_gain_var
+	energy_use = energy_load_sharing_use_var
+
+	
+	base_fuel_gain = powerplants_and_pop_fuel_consumption
+}
+
+farmers_dynamic_modifier = {
+
+	conscription_factor = FARM_conscription_factor_var 
+	consumer_goods_factor = FARM_consumer_goods_factor_var 
+	monthly_population = FARM_monthly_pop_var 
+	agricolture_productivity_modifier = FARM_productivity_modifier_var
+	production_speed_agriculture_district_factor = FARM_production_speed_agricultural_district_factor_var
+}
+
+foreign_jihadis_force_dynamic_modifier = {
+
+	fascism_drift = JIHAD_fascism_drift_var
+	non_core_manpower = JIHAD_non_core_manpower_var
+	special_forces_cap = JIHAD_special_forces_cap_var
+}
+
+fossil_fuel_industry_dynamic_modifier = {
+
+	local_resources_oil_factor = FFI_local_resource_factor_var
+	local_resources_aluminium_factor = FFI_local_resource_factor_var
+	local_resources_rubber_factor = FFI_local_resource_factor_var
+	local_resources_tungsten_factor = FFI_local_resource_factor_var
+	local_resources_steel_factor = FFI_local_resource_factor_var
+	local_resources_chromium_factor = FFI_local_resource_factor_var
+	base_fuel_gain_factor = FFI_fuel_gain_factor_var
+	justify_war_goal_time = FFI_justify_war_goal_time_var
+	oil_export_multiplier_modifier = FFI_oil_export_multiplier_modifier_var
+	production_speed_fuel_silo_factor = FFI_production_speed_fuel_silo_factor_var
+}
+
+gdp_per_capita_country_modifiers = {
+	production_speed_buildings_factor = production_speed_buildings_factor_gdp_modifier
+	monthly_population = monthly_population_gdp_modifier
+	research_speed_factor = research_speed_factor_gdp_modifier
+	stability_factor = stability_factor_gdp_modifier
+	education_cost_multiplier_modifier = research_slot_modifier
+	total_workforce_modifier = total_workforce_gdp_c_modifier_var
+	production_speed_fossil_powerplant_factor = fossil_pp_construction_gdp_c_modifier_var
+}
+
+government_popularity_modifier = {
+
+	
+	stability_factor = gov_pop_stability_factor
+	political_power_factor = gov_pop_political_power_factor
+	drift_defence_factor = gov_pop_drift_defence_factor
+
+	
+	monthly_population = net_immigration_rate
+}
+
+hydroelectric_infrastructure_in_state = {
+	icon = GFX_idea_hydroelectric
+	custom_modifier_tooltip = hydroelectric_infrastructure_in_state_TT 
+	energy_gain = hydroelectric_energy_production_var 
+	hydroelectric_energy_storage = hydroelectric_energy_storage_var 
+}
+
+impact_of_tax_dynamic_modifier = {
+
+	stability_factor = stability_factor_from_population_tax
+	consumer_goods_expected_value = consumer_goods_from_corporate_tax
+	productivity_growth_modifier = productivity_growth_modifier_from_corporate_tax
+}
+
+industrial_conglomerates_dynamic_modifier = {
+
+	production_speed_infrastructure_factor = ICL_psifra_factor_var
+	local_resources_oil_factor = ICL_local_resources_factor_var
+	local_resources_aluminium_factor = ICL_local_resources_factor_var
+	local_resources_rubber_factor = ICL_local_resources_factor_var
+	local_resources_tungsten_factor = ICL_local_resources_factor_var
+	local_resources_steel_factor = ICL_local_resources_factor_var
+	local_resources_chromium_factor = ICL_local_resources_factor_var
+	civilian_industry_tax_modifier = ICL_civilian_industry_tax_modifier_var
+	communism_acceptance = ICL_communism_acceptance_factor_var
+	communism_drift = ICL_communism_drift
+}
+
+inflation_dynamic_modifier = {
+	icon = "GFX_idea_inflation_spirit"
+	projects_cost_modifier = inflation_rate_var
+	economic_cycles_cost_factor = inflation_rate_econ_var
+	corruption_cost_factor = inflation_corruption_var
+	country_productivity_growth_modifier = inflation_rate_prod_var
+	production_speed_buildings_factor = inflation_construction_speed_var
+	industrial_capacity_factory = inflation_rate_output_var
+	industrial_capacity_dockyard = inflation_rate_output_var
+	consumer_goods_factor = inflation_goods_var
+	trade_laws_cost_factor = trade_law_cost_var
+	propaganda_campaign_cost_modifier = inflation_rate_var
+	international_market_purchase_modifier = inflation_rate_var
+}
+
+influence_drift_modifier = {
+
+	nationalism_drift = nationalist_drift_influence_var
+	fascism_drift = fascism_drift_influence_var
+	autoritarian_democracy_drift = neutrality_drift_influence_var
+	communism_drift = communism_drift_influence_var
+	liberal_democracy_drift = democratic_drift_influence_var
+}
+
+intelligence_community_dynamic_modifier = {
+
+	decryption_factor = INTC_decryption_factor_var
+	encryption_factor = INTC_encryption_factor_var
+	civilian_intel_factor = INTC_civilian_intel_factor_var
+	army_intel_factor = INTC_army_intel_factor_var
+	navy_intel_factor = INTC_navy_intel_factor_var
+	airforce_intel_factor = INTC_airforce_intel_factor_var
+	production_speed_radar_station_factor = INTC_radar_station_factor_var
+	subversive_activites_upkeep = INTC_foreign_subversive_activies_upkeep_var
+	foreign_subversive_activites = INTC_foreign_subversive_activies_var
+	foreign_influence_modifier = INTC_foreign_influence_modifier
+}
+
+international_bankers_dynamic_modifier = {
+
+	production_speed_offices_factor = INTB_psof_var
+	local_resources_oil_factor = INTB_local_resources_factor_var
+	local_resources_aluminium_factor = INTB_local_resources_factor_var
+	local_resources_rubber_factor = INTB_local_resources_factor_var
+	local_resources_tungsten_factor = INTB_local_resources_factor_var
+	local_resources_steel_factor = INTB_local_resources_factor_var
+	local_resources_chromium_factor = INTB_local_resources_factor_var
+	trade_opinion_factor = INTB_trade_opinion_factor_var
+	liberal_democracy_acceptance = INTB_democratic_acceptance_factor_var
+	liberal_democracy_drift = INTB_democratic_drift_var
+	office_park_income_tax_modifier = INTB_office_park_income_tax_modifier_var
+}
+
+iranian_quds_force_dynamic_modifier = {
+
+	communism_drift = IRGC_commmunist_drift_var
+}
+
+labour_unions_dynamic_modifier = {
+
+	production_factory_start_efficiency_factor = LBU_production_start_effiency_factor_var 
+	production_factory_efficiency_gain_factor = LBU_production_factory_efficiency_gain_factor_var 
+	political_power_factor = LBU_political_power_factor_var 
+	health_cost_multiplier_modifier = LBU_health_cost_multiplier_modifier_var
+	social_cost_multiplier_modifier = LBU_social_cost_multiplier_modifier_var
+}
+
+landowners_dynamic_modifier = {
+
+	local_resources_oil_factor = LAND_local_resources_factor_var
+	local_resources_aluminium_factor = LAND_local_resources_factor_var
+	local_resources_rubber_factor = LAND_local_resources_factor_var
+	local_resources_tungsten_factor = LAND_local_resources_factor_var
+	local_resources_steel_factor = LAND_local_resources_factor_var
+	local_resources_chromium_factor = LAND_local_resources_factor_var
+	conscription_factor = LAND_conscription_factor_var 
+	production_speed_industrial_complex_factor = LAND_psic_factor_var 
+	office_park_income_tax_modifier = LAND_office_park_income_tax_modifier_var
+	political_power_factor = LAND_political_power_factor_var
+}
+
+maritime_industry_dynamic_modifier = {
+
+	production_speed_dockyard_factor = MRI_dockyard_factor_var
+	production_speed_naval_base_factor = MRI_psvb_factor_var
+	industrial_capacity_dockyard = MRI_industrial_capacity_dockyard_var
+	navy_max_range_factor = MRI_navy_max_range_factor_var
+	dockyard_productivity = MRI_dockyard_productivity_var
+	dockyard_income_tax_modifier = MRI_dockyard_income_tax_modifier_var
+}
+
+narco_state_bonuses = {
+	icon = "GFX_idea_cartels"
+
+	political_power_factor = CAR_political_power_factor 
+	corruption_cost_factor = CAR_corruption_cost_factor 
+	stability_factor = CAR_stability_factor 
+	army_morale_factor = CAR_army_morale_factor 
+	army_org_factor = CAR_army_org_factor 
+	tax_gain_multiplier_modifier = CAR_tax_gain_multiplier_modifier 
+	autoritarian_democracy_drift = CAR_neutrality_drift 
+	foreign_influence_modifier = CAR_foreign_influence_modifier 
+	custom_modifier_tooltip = CAR_additional_income_drug_trade_tt
+}
+
+neighbor_effect_modifiers = {
+
+	
+	stability_factor = stability_factor_neighbor_var
+
+	
+	nationalism_drift = nationalist_drift_neighbor_var
+	fascism_drift = fascism_drift_neighbor_var
+	autoritarian_democracy_drift = neutrality_drift_neighbor_var
+	communism_drift = communism_drift_neighbor_var
+	liberal_democracy_drift = democratic_drift_neighbor_var
+}
+
+occupation_of_lebanon_dynamic_modifier = {
+	icon = "GFX_idea_occupation_of_lebanon"
+
+
+	custom_modifier_tooltip = TT_occupation_of_lebanon_dynamic_modifier
+
+	remove_trigger = {
+		NOT = {
+			MDX = { is_subject_of = MDX }
+		}
+	}
+
+	stability_factor = occupation_of_lebanon_stability_effect
+	political_power_factor = occupation_of_lebanon_political_power_effect
+	conscription_factor = occupation_of_lebanon_manpower_effect
+
+}
+
+oligarchs_dynamic_modifier = {
+
+	production_speed_industrial_complex_factor = OLI_psic_factor_var
+	local_resources_oil_factor = OLI_local_resources_factor_var
+	local_resources_aluminium_factor = OLI_local_resources_factor_var
+	local_resources_rubber_factor = OLI_local_resources_factor_var
+	local_resources_tungsten_factor = OLI_local_resources_factor_var
+	local_resources_steel_factor = OLI_local_resources_factor_var
+	local_resources_chromium_factor = OLI_local_resources_factor_var
+	communism_acceptance = OLI_communism_acceptance_factor_var
+	communism_drift = OLI_communism_drift_var
+	military_industrial_organization_funds_gain = OLI_military_industrial_organization_funds_gain_var
+}
+
+productivity_and_employment_modifier = {
+	
+	stability_factor = high_unemployment_modifier_var
+	social_cost_multiplier_modifier = high_unemployment_modifier_var_2
+
+	
+	industrial_capacity_factory = military_factories_output_var
+	industrial_capacity_dockyard = dockyards_output_var
+	production_speed_buildings_factor = construction_speed_output_var
+	production_speed_agriculture_district_factor = agriculture_district_output_var
+
+	
+	local_resources_oil_factor = resource_sector_worker_fulfillment_var
+	local_resources_aluminium_factor = resource_sector_worker_fulfillment_var
+	local_resources_rubber_factor = resource_sector_worker_fulfillment_var
+	local_resources_tungsten_factor = resource_sector_worker_fulfillment_var
+	local_resources_steel_factor = resource_sector_worker_fulfillment_var
+	local_resources_chromium_factor = resource_sector_worker_fulfillment_var
+}
+
+resource_storage_modifier = {
+	country_resource_steel = steel_from_storage
+	country_resource_aluminium = light_from_storage
+	country_resource_rubber = rubber_from_storage
+	country_resource_tungsten = tech_from_storage
+	country_resource_chromium = precious_from_storage
+}
+
+satellite_system = {
+	icon = GFX_idea_GNSS_system
+	
+	army_speed_factor = var_GNSS_mil_army_speed_factor
+	air_cas_efficiency = var_GNSS_mil_air_cas_efficiency
+	air_nav_efficiency = var_GNSS_mil_air_nav_efficiency
+	air_strategic_bomber_bombing_factor = var_GNSS_mil_air_strategic_bomber_bombing_factor
+	positioning = var_GNSS_mil_positioning
+	naval_hit_chance = var_GNSS_mil_naval_hit_chance
+	
+	production_speed_buildings_factor = var_GNSS_civ_production_speed_buildings_factor
+	production_speed_infrastructure_factor = var_GNSS_civ_production_speed_infrastructure_factor
+	local_resources_oil_factor = var_GNSS_civ_local_resources_factor
+	local_resources_aluminium_factor = var_GNSS_civ_local_resources_factor
+	local_resources_rubber_factor = var_GNSS_civ_local_resources_factor
+	local_resources_tungsten_factor = var_GNSS_civ_local_resources_factor
+	local_resources_steel_factor = var_GNSS_civ_local_resources_factor
+	local_resources_chromium_factor = var_GNSS_civ_local_resources_factor
+	
+	max_command_power = var_COM_mil_max_command_power
+	army_org_factor = var_COM_mil_army_org_factor
+	planning_speed = var_COM_mil_planning_speed
+	air_escort_efficiency = var_COM_mil_air_escort_efficiency
+	air_intercept_efficiency = var_COM_mil_air_intercept_efficiency
+	naval_coordination = var_COM_mil_naval_coordination
+	
+	
+	
+	political_power_factor = var_COM_civ_political_power_factor
+	
+	decryption_factor = var_COM_civ_decryption_factor
+	encryption_factor = var_COM_civ_encryption_factor
+	intel_network_gain_factor = var_COM_civ_intel_network_gain_factor
+	operation_outcome = var_COM_civ_operation_outcome
+	
+	max_planning_factor = var_SPY_mil_max_planning_factor
+	recon_factor = var_SPY_mil_recon_factor
+	air_weather_penalty = var_SPY_mil_air_weather_penalty
+	spotting_chance = var_SPY_mil_spotting_chance
+	convoy_raiding_efficiency_factor = var_SPY_mil_convoy_raiding_efficiency_factor
+	convoy_escort_efficiency = var_SPY_mil_convoy_escort_efficiency
+	
+	research_speed_factor = var_SPY_civ_research_speed_factor
+	civilian_intel_factor = var_SPY_civ_civilian_intel_factor
+	army_intel_factor = var_SPY_civ_army_intel_factor
+	navy_intel_factor = var_SPY_civ_navy_intel_factor
+	airforce_intel_factor = var_SPY_civ_airforce_intel_factor
+	root_out_resistance_effectiveness_factor = var_SPY_civ_root_out_resistance_effectiveness_factor
+}
+
+saudi_royal_family_dynamic_modifier = {
+
+	political_power_factor = SARF_political_power_factor_var 
+	drift_defence_factor = SARF_ideology_drift_defense_var 
+	stability_factor = SARF_stability_factor_var 
+}
+
+small_medium_business_owners_dynamic_modifier = {
+
+	production_speed_industrial_complex_factor = SMBO_production_speed_industrial_complex_factor
+	stability_factor = SMBO_stability_factor
+	consumer_goods_factor = SMBO_consumer_goods_factor_var
+	civilian_industry_tax_modifier = SMBO_civilian_industry_tax_modifier_var
+	production_speed_internet_station_factor = SMBO_production_speed_internet_station_factor_var
+	civilian_factories_productivity = SMBO_civilian_factories_productivity_var
+}
+
+state_owned_build_forward_logistics_base_modifier = {
+
+	local_supply_impact_factor = -0.25
+}
+
+state_owned_encouraged_productivity = {
+
+	state_productivity_growth_modifier = 0.20
+}
+
+state_owned_hire_extra_primary_sector_workers_modifier = {
+
+	state_resources_factor = 0.15
+}
+
+state_owned_improve_rebuilding_efforts_modifier = {
+
+	compliance_growth = 0.15
+	resistance_activity = -0.05
+}
+
+state_owned_local_energy_infrastructure_modifier = {
+
+	state_production_speed_renewable_energy_infra_factor = 0.15
+	state_production_speed_fossil_powerplant_factor = 0.15
+	state_production_speed_fuel_silo_factor = 0.15
+	state_production_speed_nuclear_reactor_factor = 0.15
+	state_production_speed_energy_infrastructure_factor = 0.15
+	state_production_speed_industrial_infrastructure_factor = 0.15
+}
+
+state_owned_local_fortification_efforts_modifier = {
+
+	state_production_speed_bunker_factor = 0.15
+	state_production_speed_coastal_bunker_factor = 0.15
+	state_production_speed_stronghold_network_factor = 0.15
+}
+
+state_owned_local_infrastructure_modifier = {
+
+	state_production_speed_infrastructure_factor = 0.20
+	state_production_speed_internet_station_factor = 0.20
+	state_production_speed_rail_way_factor = 0.20
+	state_production_speed_rail_terminal_factor = 0.20
+}
+
+state_owned_local_military_infrastructure_modifier = {
+
+	state_production_speed_air_base_factor = 0.15
+	state_production_speed_anti_air_building_factor = 0.15
+	state_production_speed_radar_station_factor = 0.15
+	state_production_speed_rocket_site_factor = 0.15
+}
+
+state_owned_local_naval_infrastructure_modifier = {
+
+	state_production_speed_naval_supply_hub_factor = 0.15
+	state_production_speed_naval_headquarters_factor = 0.15
+	state_production_speed_naval_base_factor = 0.15
+}
+
+state_owned_local_renewable_capacity_modifier = {
+
+	state_renewable_energy_generation_modifier = 0.25
+}
+
+the_clergy_dynamic_modifier = {
+
+	stability_factor = CLER_stability_factor_var
+	monthly_population = CLER_monthly_population_var
+	political_power_factor = CLER_political_power_var
+	education_cost_multiplier_modifier = CLER_education_cost_multiplier_modifier_var
+}
+
+the_donju_dynamic_modifier = {
+
+	production_speed_industrial_complex_factor = DONJU_production_speed_industrial_complex_factor
+	stability_factor = DONJU_stability_factor
+	consumer_goods_factor = DONJU_consunmer_goods_factor_var
+	production_speed_infrastructure_factor = DONJU_infrastructure_production_speed_var
+}
+
+the_great_chip_race_modifier = {
+	icon = "GFX_idea_microchip_spirit"
+	production_speed_microchip_plant_factor = tai_microchip_const_boost_var
+	local_resources_microchips_factor = tai_microchip_prod_boost_var
+}
+
+the_military_dynamic_modifier = {
+
+	army_org_factor = MILI_army_org_factor_var
+	army_morale_factor = MILI_army_morale_factor_var
+	training_time_army_factor = MILI_training_time_factor_var
+	production_speed_air_base_factor = MILI_air_base_production_factor_var
+	generate_wargoal_tension = MILI_generate_wargoal_tension_var
+	personnel_cost_multiplier_modifier = MILI_personnel_cost_multiplier_modifier_var
+}
+
+the_priesthood_dynamic_modifier = {
+
+	stability_factor = PRIEST_stability_factor_var
+	monthly_population = PRIEST_monthly_population_var
+	political_power_factor = PRIEST_political_power_var
+	education_cost_multiplier_modifier = PRIEST_education_cost_multiplier_modifier_var
+}
+
+the_ulema_dynamic_modifier = {
+
+	stability_factor = ULE_stability_factor_var
+	monthly_population = ULE_monthly_population_var
+	political_power_factor = ULE_political_power_var
+	education_cost_multiplier_modifier = ULE_education_cost_multiplier_modifier_var
+}
+
+un_aid_subsidies_modifier = {
+
+	icon = "GFX_idea_UNSC_spirit"
+
+	political_power_factor = un_esco_political_power_var
+	research_speed_factor = un_esco_research_speed_var
+	production_speed_buildings_factor = un_ido_construction_speed_var
+	receiving_investment_duration_modifier = un_ido_investment_speed_var
+	receiving_investment_cost_modifier = un_ido_investment_speed_var
+	un_aid_leased_civs_tracker_modifier = un_ido_current_building_count
+	country_productivity_growth_modifier = un_cdf_productivity_var
+	production_cost_internet_station_factor = un_cdf_construction_cost_var
+	production_cost_offices_factor = un_cdf_construction_cost_var
+}
+
+united_nations_member = {
+
+	icon = "GFX_idea_UNGA_spirit"
+
+	stability_factor = 0.01
+	political_power_gain = 0.1
+	political_power_factor = united_nations_political_power_var
+	foreign_influence_modifier = united_nations_influence_gain_var
+	foreign_influence_defense_modifier = united_nations_influence_defense_var
+	investment_duration_modifier = united_nations_investment_duration_var
+	investment_cost_modifier = united_nations_investment_cost_var
+}
+
+very_high_interest_country_modifiers = {
+	icon = "GFX_idea_great_depression2"
+
+	production_speed_buildings_factor = high_interest_penalty_modifier
+	industrial_capacity_factory = high_interest_penalty_modifier
+	industrial_capacity_dockyard = high_interest_penalty_modifier
+	stability_factor = stability_factor_very_high_interest_modifier
+	liberal_democracy_drift = western_drift_very_high_interest_modifier
+	communism_drift = emerging_drift_very_high_interest_modifier
+	autoritarian_democracy_drift = nonaligned_drift_very_high_interest_modifier
+	fascism_drift = salafist_drift_very_high_interest_modifier
+	nationalism_drift = nationalist_drift_very_high_interest_modifier
+	custom_modifier_tooltip = very_high_interest_country_modifiers_tt
+}
+
+wahabi_ulema_dynamic_modifier = {
+
+	stability_factor = WAHULE_stability_factor_var
+	monthly_population = WAHULE_monthly_population_var
+	political_power_factor = WAHULE_political_power_var
+	fascism_drift = WAHULE_fascism_drift_var
+	education_cost_multiplier_modifier = CLER_education_cost_multiplier_modifier_var
+}
+
+wall_street_force_dynamic_modifier = {
+
+	local_resources_oil_factor = WALL_local_resources_factor_var
+	local_resources_aluminium_factor = WALL_local_resources_factor_var
+	local_resources_rubber_factor = WALL_local_resources_factor_var
+	local_resources_tungsten_factor = WALL_local_resources_factor_var
+	local_resources_steel_factor = WALL_local_resources_factor_var
+	local_resources_chromium_factor = WALL_local_resources_factor_var
+	trade_opinion_factor = WALL_trade_opinion_factor_var
+	production_speed_industrial_complex_factor = WALL_psic_factor_var
+	office_park_income_tax_modifier = WALL_office_park_income_tax_modifier_var
+	investment_cost_modifier = WALL_investment_cost_var
+	investment_duration_modifier = WALL_investment_duration_var
+}

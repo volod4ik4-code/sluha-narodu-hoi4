@@ -1,0 +1,55 @@
+# Ідеї MD, на які посилається економіка (з ideas/Burmese.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		Massive_International_Sanctions = {
+
+
+			picture = international_treaty
+
+			modifier = {
+				stability_factor = -0.10
+				political_power_gain = -0.25
+				production_speed_buildings_factor = -0.6
+				trade_opinion_factor = -0.75
+				resource_export_multiplier_modifier = -0.75
+			}
+		}
+		Reduced_Western_Sanctions = {
+
+
+			picture = international_treaty2
+
+			modifier = {
+				stability_factor = -0.01
+				political_power_gain = -0.05
+				production_speed_buildings_factor = -0.20
+				trade_opinion_factor = -0.10
+				resource_export_multiplier_modifier = -0.20
+			}
+		}
+		WAA_Narcotics_Producer = {
+
+
+			picture = cartels
+
+			modifier = {
+				stability_factor = -0.02
+				political_power_factor = 0.25
+				custom_modifier_tooltip = WAA_Narcotics_Producer_idea_tt
+			}
+		}
+		Western_Sanctions = {
+
+
+			picture = budapest_memorandum
+
+			modifier = {
+				stability_factor = -0.02
+				political_power_gain = -0.1
+				trade_opinion_factor = -0.50
+				production_speed_buildings_factor = -0.4
+				resource_export_multiplier_modifier = -0.50
+			}
+		}
+	}
+}

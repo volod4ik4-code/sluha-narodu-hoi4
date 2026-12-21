@@ -1,0 +1,106 @@
+# Ідеї MD, на які посилається економіка (з ideas/Various.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		international_sanctions = {
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea international_sanctions"
+				set_rule = { can_access_market = no }
+			}
+			on_remove = {
+				set_rule = { can_access_market = yes }
+			}
+			picture = nko_un_sanctions
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = -0.10
+				consumer_goods_factor = 0.10
+				stability_factor = -0.10
+				production_speed_buildings_factor = -0.10
+				trade_opinion_factor = -0.50
+			}
+
+			rule = { can_access_market = no	}
+		}
+		mp_optimization_idea = {
+
+			picture = nuclear_power
+			modifier = {
+				conversion_cost_civ_to_mil_factor = 1.0
+				lend_lease_tension = 1.00
+				send_volunteers_tension = 1.00
+				guarantee_tension = 1.00
+				join_faction_tension = 1.00
+				war_support_factor = -0.25
+				industrial_capacity_factory = -0.50
+				industrial_capacity_dockyard = -0.50
+				enemy_justify_war_goal_time = 10
+				research_speed_factor = -0.9
+				production_speed_buildings_factor = -0.5
+				consumer_goods_factor = 999
+				agency_upgrade_time = 999
+				conscription = -999
+				training_time_factor = 999
+				hidden_modifier = {
+					ai_focus_aggressive_factor = -999
+					ai_get_ally_desire_factor = -999
+					ai_join_ally_desire_factor = -999
+					ai_license_acceptance = -999
+				}
+			}
+		}
+	}
+	hidden_ideas = {
+		un_aid_cdf_member = {
+			on_add = {
+				if = {
+					limit = { NOT = { is_in_array = { global.un_aid_cdf_contributor = THIS } } }
+					add_to_array = { global.un_aid_cdf_contributor = THIS }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { is_in_array = { global.un_aid_cdf_contributor = THIS } }
+					remove_from_array = { global.un_aid_cdf_contributor = THIS }
+				}
+			}
+			modifier = {
+				country_productivity_growth_modifier = 0.025
+			}
+		}
+		un_aid_esco_member = {
+			on_add = {
+				if = {
+					limit = { NOT = { is_in_array = { global.un_aid_esco_contributor = THIS } } }
+					add_to_array = { global.un_aid_esco_contributor = THIS }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { is_in_array = { global.un_aid_esco_contributor = THIS } }
+					remove_from_array = { global.un_aid_esco_contributor = THIS }
+				}
+			}
+			modifier = {
+				research_speed_factor = 0.025
+				political_power_gain = 0.5
+			}
+		}
+		un_aid_ido_member = {
+			on_add = {
+				if = {
+					limit = { NOT = { is_in_array = { global.un_aid_ido_contributor = THIS } } }
+					add_to_array = { global.un_aid_ido_contributor = THIS }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { is_in_array = { global.un_aid_ido_contributor = THIS } }
+					remove_from_array = { global.un_aid_ido_contributor = THIS }
+				}
+			}
+			modifier = {
+				production_speed_buildings_factor = 0.025
+			}
+		}
+	}
+}

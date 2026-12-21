@@ -1,0 +1,78 @@
+# Ідеї MD, на які посилається економіка (з ideas/Hezbollah.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		HEZ_iranian_business = {
+			picture = iranian_flag
+			cancel = {
+				NOT = {
+					OR = {
+						is_subject_of = MDX
+						MDX = {
+							OR = {
+								emerging_hardline_shiite_are_in_power = yes
+								emerging_moderate_shiite_are_in_power = yes
+							}
+						}
+					}
+				}
+			}
+			modifier = { production_speed_buildings_factor = 0.20 }
+		}
+		HEZ_iranian_business_5 = {
+			name = HEZ_iranian_business
+			picture = iranian_flag
+			cancel = {
+				NOT = {
+					OR = {
+						is_subject_of = MDX
+						MDX = {
+							OR = {
+								emerging_hardline_shiite_are_in_power = yes
+								emerging_moderate_shiite_are_in_power = yes
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = HEZ_Iranian_Business_Stimulus_modifier_TT
+				production_speed_buildings_factor = 0.20
+				production_speed_infrastructure_factor = 0.15
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_offices_factor = 0.15
+			}
+		}
+		HEZ_iranian_business_6 = {
+			name = HEZ_iranian_business
+			picture = iranian_flag
+			cancel = {
+				NOT = {
+					OR = {
+						is_subject_of = MDX
+						MDX = {
+							OR = {
+								emerging_hardline_shiite_are_in_power = yes
+								emerging_moderate_shiite_are_in_power = yes
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = HEZ_Iranian_Business_Stimulus_modifier_TT
+				research_speed_factor = 0.10
+				production_speed_buildings_factor = 0.20
+				production_speed_infrastructure_factor = 0.15
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_offices_factor = 0.15
+			}
+		}
+		HEZ_our_cartels_in_south_america = {
+			picture = cartels
+			modifier = {
+				political_power_factor = 0.15
+				weekly_manpower = -10
+			}
+		}
+	}
+}

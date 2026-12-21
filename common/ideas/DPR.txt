@@ -1,0 +1,287 @@
+ideas = {
+
+	country = {
+
+		DPR_republic_without_state = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_republic_without_state
+			
+			modifier = {
+				stability_factor = -0.35
+				political_power_gain = -0.25
+				consumer_goods_factor = 0.30
+				production_factory_max_efficiency_factor = -0.40
+			}
+		}
+
+		DPR_power_of_bandits = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_power_of_bandits
+			
+			modifier = {
+				stability_factor = -0.25
+				political_power_gain = -0.15
+				war_support_factor = -0.10
+				army_org_factor = -0.15
+			}
+		}
+
+		DPR_blockade_and_chaos = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_blockade_and_chaos
+			
+			modifier = {
+				consumer_goods_factor = 0.40
+				production_speed_buildings_factor = -0.35
+				industrial_capacity_factory = -0.30
+				stability_factor = -0.20
+			}
+		}
+
+		DPR_war_for_donbass = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_war_for_donbass
+			
+			modifier = {
+				war_support_factor = 0.25
+				army_attack_factor = 0.10
+				army_morale_factor = 0.15
+				breakthrough_factor = 0.10
+			}
+		}
+
+		DPR_people_militia_of_donbass = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_people_militia_of_donbass
+			
+			modifier = {
+				army_core_defence_factor = 0.2
+				war_support_factor = 0.15
+				surrender_limit = 0.15
+				army_morale_factor = 0.05
+				army_core_attack_factor = 0.05
+				army_org_factor = -0.10
+				planning_speed = -0.10
+				max_planning_factor = -0.15
+			}
+		}
+
+		DPR_hidden_presence = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_hidden_presence
+			
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.075
+				army_org_factor = 0.05
+				equipment_capture_factor = 0.05
+			}
+		}
+
+		
+		DPR_arrise_donbass_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_hidden_presence
+			
+			modifier = {
+				army_defence_factor = 0.10
+				surrender_limit = 0.75
+			}
+		}
+
+		DPR_roadblock_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_hidden_presence
+			
+			modifier = {
+				stability_factor = 0.1
+				army_defence_factor = 0.075
+				army_org_factor = 0.05
+				army_morale_factor = 0.05
+				equipment_capture_factor = 0.01
+			}
+		}
+
+		DPR_russian_spring_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_russian_spring
+			
+			modifier = {
+				war_support_factor = 0.15
+				political_power_gain = 0.05
+				army_morale_factor = 0.10
+			}
+		}
+
+		DPR_ai_buff_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_russian_spring
+			
+			modifier = {
+				army_morale_factor = 0.05
+				army_org_factor = 0.05
+				army_defence_factor = 0.035
+				ai_focus_aggressive_factor = 0.65
+			}
+		}
+
+		DPR_disorganized_uprising_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_russian_spring
+			
+			modifier = {
+				army_morale_factor = -0.05
+				army_org_factor = -0.05
+				army_attack_factor = -0.225
+				breakthrough_factor = -0.15
+				army_speed_factor = -0.1
+				army_defence_factor = 0.035
+			}
+		}
+
+		NDR_hold_slavyansk_idea = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_russian_spring
+			
+			modifier = {
+				army_defence_factor = 0.25
+				army_org_factor = 0.05
+				army_attack_factor = -0.55
+				breakthrough_factor = -0.15
+				army_core_defence_factor = 0.55
+				army_speed_factor = -0.35
+			}
+		}
+
+		SDR_weak_organization = {
+			allowed = {
+				always = yes
+			}
+		
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = GFX_idea_DPR_russian_spring
+			
+			modifier = {
+				army_attack_factor = -0.55
+				army_speed_factor = -0.35
+				army_defence_factor = -0.15
+				army_org_factor = -0.15
+				breakthrough_factor = -0.15
+			}
+		}
+	}
+
+}

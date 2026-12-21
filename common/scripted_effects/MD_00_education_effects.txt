@@ -1,0 +1,32 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_education_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+EDU_learn_your_ABCs_with_dread = {
+	if = {
+		limit = { has_variable = literacy_rate }
+		add_dynamic_modifier = { modifier = education_dynamic_modifier }
+		set_country_flag = education_mechanic
+		EDU_update_education_idea_DYNMOD = yes
+		set_country_flag = {
+			flag = EDU_pulse_checked_this_year
+			days = 230
+			value = 1
+		}
+	}
+}
+
+EDU_update_education_idea_DYNMOD = {
+	
+	
+	set_temp_variable = { base_modifier = { value = literacy_rate  multiply = 100  add = -95 } }
+	set_variable = { literacy_research = { value = base_modifier  multiply = 0.005 } }
+	set_variable = { literacy_education_cost = { value = base_modifier  multiply = -0.01 } }
+	set_variable = { literacy_productivity_gain = { value = base_modifier  multiply = 0.02 } }
+	set_variable = { literacy_educated_workers = { value = base_modifier  multiply = 0.005 } }
+	set_variable = { literacy_uneducated_workers = { value = base_modifier  multiply = -0.005 } }
+	
+	clamp_variable = { var = literacy_education_cost max = 1 }
+	clamp_variable = { var = literacy_productivity_gain max = 1 }
+	clamp_variable = { var = literacy_educated_workers max = 1 }
+	clamp_variable = { var = literacy_uneducated_workers max = 1 }
+}

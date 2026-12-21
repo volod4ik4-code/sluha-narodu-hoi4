@@ -1,0 +1,10 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_FRA_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+FRA_regime_restored = {
+	OR = {
+		has_idea = FRA_kingdom_restored_idea
+		has_idea = FRA_empire_restored_idea
+		has_idea = FRA_commune_reborn_idea
+	}
+}

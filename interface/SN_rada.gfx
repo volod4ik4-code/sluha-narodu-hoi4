@@ -1,0 +1,11 @@
+spriteTypes = {
+	spriteType = { name = "GFX_sn_rada_dots" textureFile = "gfx/interface/sn_rada/sn_rada_dots.png" noOfFrames = 7 }
+	spriteType = { name = "GFX_sn_rada_bar" textureFile = "gfx/interface/sn_rada/sn_rada_bar.png" noOfFrames = 7 }
+	spriteType = { name = "GFX_sn_rada_legend" textureFile = "gfx/interface/sn_rada/sn_rada_legend.png" noOfFrames = 7 }
+	spriteType = { name = "GFX_sn_rada_button" textureFile = "gfx/interface/sn_rada/sn_rada_button.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_rada_marker" textureFile = "gfx/interface/sn_rada/sn_rada_marker.png" }
+	spriteType = { name = "GFX_sn_rada_row" textureFile = "gfx/interface/sn_rada/sn_rada_row.png" }
+	spriteType = { name = "GFX_sn_rada_panel" textureFile = "gfx/interface/sn_rada/sn_rada_panel.png" }
+	spriteType = { name = "GFX_sn_rada_building" textureFile = "gfx/interface/scripted_guis/ukraine_gui/Ukraine_parlamient/UKR_parlamient_icon.png" }
+	spriteType = { name = "GFX_sn_rada_bg" textureFile = "gfx/interface/scripted_guis/ukraine_gui/Ukraine_parlamient/UKR_parlamient_background.png" }
+}

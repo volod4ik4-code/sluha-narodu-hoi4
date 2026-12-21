@@ -1,0 +1,39 @@
+# Ідеї MD, на які посилається економіка (з ideas/Greek.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		GRE_enosis_campaign_idea = {
+			name = GRE_enosis_campaign
+			picture = wargaming
+			allowed_civil_war = { always = yes }
+			modifier = {
+				custom_modifier_tooltip = GRE_enosis_campaign_influence_tt
+				drift_defence_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+		GRE_enosis_campaign_idea_2 = {
+			name = GRE_enosis_campaign
+			picture = wargaming
+			allowed_civil_war = { always = yes }
+			modifier = {
+				custom_modifier_tooltip = GRE_enosis_campaign_2_influence_tt
+				drift_defence_factor = -0.15
+				stability_factor = -0.05
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.10
+			}
+		}
+		GRE_the_drachma_idea = {
+			picture = gold
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = -0.15
+				consumer_goods_factor = 0.04
+				economic_cycles_cost_factor = 0.50
+				interest_rate_multiplier_modifier = 0.5
+				trade_opinion_factor = 0.10
+				international_market_income_modifier = 0.10
+			}
+		}
+	}
+}

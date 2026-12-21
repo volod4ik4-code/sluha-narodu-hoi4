@@ -1,0 +1,96 @@
+spriteTypes = {
+	spriteType = {
+			name = "GFX_Military_Spending_cost_factor_texticon"
+			texturefile = "gfx/texticons/modifier_icons/Military_Spending_cost_factor.dds"
+			legacy_lazy_load = no
+		}
+
+	spriteType = {
+				name = "GFX_key_ctrl"
+				textureFile = "gfx/texticons/keys_and_clicks/ctrl.dds"
+				legacy_lazy_load = no
+			}
+
+	spriteType = {
+				name = "GFX_key_e"
+				textureFile = "gfx/texticons/keys_and_clicks/e.dds"
+				legacy_lazy_load = no
+			}
+
+	spriteType = {
+			name = "GFX_subtech_td"
+			textureFile = "gfx//interface//technologies//subtech_td.dds"
+		}
+
+	spriteType = {
+			name = "GFX_subtech_art"
+			textureFile = "gfx//interface//technologies//subtech_art.dds"
+		}
+
+	spriteType = {
+			name = "GFX_subtech_aa"
+			textureFile = "gfx//interface//technologies//subtech_aa.dds"
+		}
+
+	spriteType = {
+			name = "GFX_subtech_rocket"
+			textureFile = "gfx//interface//technologies//subtech_rocket.dds"
+		}
+
+	spriteType = {
+			name = "GFX_subtech_heavy_battleship"
+			textureFile = "gfx//interface//subtech_heavy_battleship.dds"
+		}
+
+	SpriteType = {
+			name = "GFX_radio_detection_medium"
+			texturefile = "gfx/interface/technologies/radio_detection.dds"
+		}
+
+	SpriteType = {
+			name = "GFX_mobile_warfare_medium"
+			texturefile = "gfx/interface/doctrines/icons/doctrine_placeholder.dds"
+			alwaystransparent = yes
+		}
+
+	spriteType = {
+			name = "GFX_privacy_reveal_eye"
+			texturefile = "gfx/interface/privacy_reveal_eye.dds"
+			noOfFrames = 2
+		}
+
+	spriteType = {
+			name = "GFX_report_event_001"
+			texturefile = "gfx/event_pictures/report_event_001.dds"
+		}
+
+	spriteType = {
+		name = "GFX_MAIN_desctext_internal_factions"
+		texturefile = "gfx/interface/decisions/main/decision_text/MAIN_desctext_internal_factions.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_key_shift"
+		texturefile = "gfx/texticons/keys_and_clicks/shift.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_click_left"
+		texturefile = "gfx/texticons/keys_and_clicks/mouse_left.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_click_right"
+		texturefile = "gfx/texticons/keys_and_clicks/mouse_right.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_key_alt"
+		texturefile = "gfx/texticons/keys_and_clicks/alt.dds"
+		legacy_lazy_load = no
+	}
+}

@@ -1,0 +1,22 @@
+# Ідеї MD, на які посилається економіка (з ideas/Serbian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		KOS_international_aid = {
+
+			picture = kos_un_mission_idea
+			modifier = {
+				custom_modifier_tooltip = KOS_international_aid_income_tt
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = 0.10
+			}
+		}
+		MNT_yacht = {
+
+			picture = mnt_yacht_idea
+			cancel = { has_war = yes }
+			modifier = {
+				custom_modifier_tooltip = mnt_yacht_income_tt
+			}
+		}
+	}
+}

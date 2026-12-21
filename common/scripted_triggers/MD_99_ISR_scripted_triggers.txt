@@ -1,0 +1,25 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/99_ISR_scripted_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+isr_forming_government = {
+	OR = {
+		has_country_flag = coalition_forming
+		has_country_flag = elections_in_progress
+	}
+}
+
+isr_likud_policy_valid = {
+	OR = {
+		western_conservatism_are_in_power_or_coalition = yes
+		neutrality_neutral_autocracy_in_power_or_coalition = yes
+		has_country_leader = { name = "Shaul Mofaz" ruling_only = yes }
+		has_country_leader = { name = "Benjamin Netanyahu" ruling_only = yes }
+		AND = {
+			has_country_flag = ISR_nationalcamp
+			OR = {
+				has_country_leader = { name = "Gideon Sa'ar" ruling_only = yes }
+				has_country_leader = { name = "Benny Gantz" ruling_only = yes }
+			}
+		}
+	}
+}

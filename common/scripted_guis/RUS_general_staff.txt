@@ -1,0 +1,542 @@
+scripted_gui = {
+
+	RUS_general_staff = {
+	   context_type = decision_category
+	   window_name = "RUS_general_staff"
+ 
+		visible = {
+			tag = RUS
+		}
+ 
+		effects = {
+			RUS_general_staff_button_click = {
+				set_country_flag = show_rus_general_staff_selection_gui
+			}
+		}
+
+		triggers = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_selection_gui = {
+	   context_type = player_context
+	   window_name = "RUS_general_staff_selection_gui"
+ 
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_selection_gui
+		}
+ 
+		effects = {
+			RUS_general_staff_open_map_click = {
+				set_country_flag = show_rus_general_staff_map
+				clr_country_flag = show_rus_general_staff_selection_gui
+			}
+
+			RUS_general_staff_open_preparation_for_smo_click = {
+				set_country_flag = show_rus_general_staff_preparation_for_operation
+				clr_country_flag = show_rus_general_staff_selection_gui
+			}
+
+			
+
+			close_button_click = {
+				clr_country_flag = show_rus_general_staff_selection_gui
+			}
+		}
+
+		triggers = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_preparation_for_operation_gui = {
+	   context_type = player_context
+	   window_name = "RUS_general_staff_preparation_for_operation_gui"
+ 
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_preparation_for_operation
+		}
+ 
+		effects = {
+
+			close_button_click = {
+				clr_country_flag = show_rus_general_staff_preparation_for_operation
+			}
+			back_button_click = {
+				clr_country_flag = show_rus_general_staff_preparation_for_operation
+				set_country_flag = show_rus_general_staff_selection_gui
+			}
+			Large_scale_invasion_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_operation_mangust_selected
+				}
+			}
+			Across_the_entire_border_invasion_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_Across_the_entire_border_invasion_selected
+				}
+			}
+			from_border_to_border_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_from_border_to_border_selected
+				}
+			}
+			liberation_of_Novorossiya_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_liberation_of_Novorossiya_selected
+				}
+			}
+			offensive_on_Donbass_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_offensive_on_donbass_selected
+				}
+			}
+			offensive_on_Dnieper_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_offensive_on_dnieper_selected
+				}
+			}
+			Kyiv_offensive_operation_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_Kyiv_offensive_operation_selected
+				}
+			}
+			Volyn_Galician_barrier_click = {
+				if = {
+					limit = { NOT = { has_country_flag = SMO_Plan_is_selected }}
+					set_country_flag = SMO_Plan_is_selected
+					set_country_flag = SMO_Plan_Volyn_Galician_barrier_selected
+				}
+			}
+			##################
+			#### Landings ####
+			##################
+			airborne_assault_hostomel_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Hostomel_airborne_assault_prepared }
+						command_power > 9
+					}
+					set_country_flag = Hostomel_airborne_assault_prepared
+					add_command_power = -10
+				}
+			}
+			airborne_assault_borispol_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Borispol_airborne_assault_prepared }
+						command_power > 14
+					}
+					set_country_flag = Borispol_airborne_assault_prepared
+					add_command_power = -15
+				}
+			}
+			airborne_assault_zhitomir_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Zhitomir_airborne_assault_prepared }
+						command_power > 14
+					}
+					set_country_flag = Zhitomir_airborne_assault_prepared
+					add_command_power = -15
+				}
+			}
+			airborne_assault_kharkov_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Kharkov_airborne_assault_prepared }
+						command_power > 14
+					}
+					set_country_flag = Kharkov_airborne_assault_prepared
+					add_command_power = -15
+				}
+			}
+			airborne_assault_zaporozhye_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Zaporozhye_airborne_assault_prepared }
+						command_power > 14
+					}
+					set_country_flag = Zaporozhye_airborne_assault_prepared
+					add_command_power = -15
+				}
+			}
+			seaborne_landing_berdyansk_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Berdyansk_seaborne_landing_prepared }
+						command_power > 9
+					}
+					set_country_flag = Berdyansk_seaborne_landing_prepared
+					add_command_power = -10
+				}
+			}
+			seaborne_landing_odesa_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Odesa_seaborne_landing_prepared }
+						command_power > 19
+					}
+					set_country_flag = Odesa_seaborne_landing_prepared
+					add_command_power = -20
+				}
+			}
+			seaborne_landing_izmail_button_click = {
+				if = {
+					limit = { 
+						NOT = { has_country_flag = Izmail_seaborne_landing_prepared }
+						command_power > 19
+					}
+					set_country_flag = Izmail_seaborne_landing_prepared
+					add_command_power = -20
+				}
+			}
+		}
+
+		triggers = {
+
+		}
+		
+		properties = {
+			airborne_assault_hostomel_button = { image = "[airborne_assault_hostomel_button_image]" }
+			airborne_assault_borispol_button = { image = "[airborne_assault_borispol_button_image]" }
+			airborne_assault_zhitomir_button = { image = "[airborne_assault_zhitomir_button_image]" }
+			airborne_assault_kharkov_button = { image = "[airborne_assault_kharkov_button_image]" }
+			airborne_assault_zaporozhye_button = { image = "[airborne_assault_zaporozhye_button_image]" }
+			seaborne_landing_berdyansk_button = { image = "[seaborne_landing_berdyansk_button_image]" }
+			seaborne_landing_odesa_button = { image = "[seaborne_landing_odesa_button_image]" }
+			seaborne_landing_izmail_button = { image = "[seaborne_landing_izmail_button_image]" }
+			smo_plan_border_glow = { image = "[smo_plan_border_glow_image]" }
+
+		}
+	}
+
+
+	RUS_general_staff_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_map
+			}
+
+			### Coats of arms of Regions
+			coat_donetsk_button_click = { set_variable = { select_separatists_region = 1}}
+			coat_luhansk_button_click = { set_variable = { select_separatists_region = 2}}
+			coat_kharkiv_button_click = { set_variable = { select_separatists_region = 3}}
+			coat_odesa_button_click = { set_variable = { select_separatists_region = 4}}
+			coat_krym_button_click = { set_variable = { select_separatists_region = 5}}
+			coat_cherkasy_button_click = { set_variable = { select_separatists_region = 6}}
+			coat_chernihiv_button_click = { set_variable = { select_separatists_region = 7}}
+			coat_chernivtsi_button_click = { set_variable = { select_separatists_region = 8}}
+			coat_dnipro_button_click = { set_variable = { select_separatists_region = 9}}
+			coat_ivanofrankivsk_button_click = { set_variable = { select_separatists_region = 10}}
+			coat_khmelnytskyi_button_click = { set_variable = { select_separatists_region = 11}}
+			coat_kherson_button_click = { set_variable = { select_separatists_region = 12}}
+			coat_kyiv_button_click = { set_variable = { select_separatists_region = 13}}
+			coat_kyrovohrad_button_click = { set_variable = { select_separatists_region = 14}}
+			coat_lviv_button_click = { set_variable = { select_separatists_region = 15}}
+			coat_mykolaiv_button_click = { set_variable = { select_separatists_region = 16}}
+			coat_poltava_button_click = { set_variable = { select_separatists_region = 17}}
+			coat_sumy_button_click = { set_variable = { select_separatists_region = 18}}
+			coat_ternopil_button_click = { set_variable = { select_separatists_region = 19}}
+			coat_vinnytsia_button_click = { set_variable = { select_separatists_region = 20}}
+			coat_volyn_button_click = { set_variable = { select_separatists_region = 21}}
+			coat_zakarpattya_button_click = { set_variable = { select_separatists_region = 22}}
+			coat_zaporizhzhia_button_click = { set_variable = { select_separatists_region = 23}}
+			coat_zhytomyr_button_click = { set_variable = { select_separatists_region = 24}}
+			coat_rivne_button_click = { set_variable = { select_separatists_region = 25}}
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			separatism_gui_background = {
+				image = "[separatism_gui_background_image]"
+			}
+			separatismgui_ukraine_noleader = {
+				image = "[get_leader_prorukranian_separatism_gui]"
+			}
+			separatismgui_prorussian_noleader = {
+				image = "[get_leader_prorrussian_separatism_gui]"
+			}
+			UKR_separatismgui_separatist_value_text = {
+				image = "[get_region_separatists_value]"
+			}
+			donetsk_icon = {
+				image = "[donetsk_icon_glow]"
+			}
+			luhansk_icon = {
+				image = "[luhansk_icon_glow]"
+			}
+			odessa_icon = {
+				image = "[odessa_icon_glow]"
+			}
+			kharkov_icon = {
+				image = "[kharkov_icon_glow]"
+			}
+			crimea_icon = {
+				image = "[crimea_icon_glow]"
+			}
+		}
+	}
+
+	RUS_general_staff_donetsk_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_donetsk_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_donetsk_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_donetsk_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_luhansk_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_luhansk_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_luhansk_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_luhansk_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_dnepr_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_dnepr_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_dnepr_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_dnepr_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_zaporozhie_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_zaporozhie_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_zaporozhie_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_zaporozhie_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_kharkov_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_kharkov_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_kharkov_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_kharkov_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_kherson_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_kherson_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_kherson_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_kherson_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_nikolayev_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_nikolayev_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_nikolayev_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_nikolayev_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+	RUS_general_staff_odessa_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_odessa_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+	
+	RUS_general_staff_kiyv_region_map = {
+		context_type = player_context
+		window_name = "RUS_general_staff_kiyv_region_map"
+
+		visible = {
+			tag = RUS
+			has_country_flag = show_rus_general_staff_kiyv_region_map
+		}
+		
+		effects = {
+			close_map_button_click = {
+				clr_country_flag = show_rus_general_staff_kiyv_region_map
+			}
+				
+		}
+		
+		dynamic_lists = {
+
+		}
+		
+		properties = {
+			
+		}
+	}
+
+}

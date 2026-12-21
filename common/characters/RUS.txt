@@ -1,0 +1,124 @@
+characters = {
+	vladimir_putin = {
+		name = vladimir_putin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_vladimir_putin"
+			}
+		}
+		country_leader = {
+			desc = "vladimir_putin_desc"
+			ideology = autoritarian_democracy
+			traits = {}
+		}
+	}
+	maxim_katz = {
+		name = maxim_katz
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_maxim_katz"
+			}
+		}
+		country_leader = {
+			desc = "maxim_katz_desc"
+			ideology = liberalism
+			traits = {}
+		}
+	}
+	sergey_shoigu = {
+		name = sergey_shoigu
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_sergey_shoigu_small"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	sergey_surovikin = {
+		name = sergey_surovikin
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_sergey_surovikin_small"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	igor_turchenuk = {
+		name = igor_turchenuk
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_igor_turchenuk_small"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	alexander_lapin = {
+		name = alexander_lapin
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_alexander_lapin_small"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	valelry_gerasimov = {
+		name = alexander_lapin
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_valery_gerasimov"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	viktor_bondarev = {
+		name = viktor_bondarev
+		portraits = {
+			civilian = {
+				small = "GFX_portrait_viktor_bondarev"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}	
+}

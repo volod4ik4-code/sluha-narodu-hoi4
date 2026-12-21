@@ -1,0 +1,329 @@
+# Ідеї MD, на які посилається економіка (з ideas/05_armenia.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		ARM_Eraz_idea = {
+			picture = arm_old_doctrine
+			cancel = { has_war_with = RUS }
+			modifier = { custom_modifier_tooltip = ARM_Economy_unfluency_ycrdi_SOV_TT }
+			equipment_bonus = {
+				util_vehicle_type = {
+					instant = yes
+					reliability = 0.05
+					build_cost_ic = -0.05
+				}
+				heavy_util_vehicle_type = {
+					instant = yes
+					reliability = 0.05
+					build_cost_ic = -0.05
+				}
+			}
+		}
+		ARM_armbel_trade_center = {
+			picture = blr_agro_culture_idea
+			allowed_civil_war = { always = yes }
+			cancel = {
+				OR = {
+					has_war_with = BLR
+					BLR = {
+						has_opinion = {
+							target = MDX
+							value < 0
+						}
+					}
+				}
+			}
+			modifier = {
+				agricolture_productivity_modifier = 0.03
+				agriculture_tax_modifier = 0.03
+				custom_modifier_tooltip = ARM_Economy_unfluency_armbel_BLR_TT
+			}
+		}
+		ARM_armenia_zhirayr_idea = {
+			picture = arm_jirair_idea
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = { custom_modifier_tooltip = ARM_armenia_zhirayr_idea_tt }
+		}
+		ARM_armenian_foreign_legion_idea = {
+			picture = french_foreign_legion
+			modifier = {
+				special_forces_training_time_factor = -0.05
+				command_abilities_cost_factor = -0.05
+				special_forces_cap = 0.05
+			}
+		}
+		ARM_democratic_opposition = {
+			name = ARM_reactionary_opposition
+			picture = arm_opposition_protest_idea
+			modifier = {
+				political_power_gain = -0.01
+				stability_factor = -0.02
+				liberal_democracy_drift = 0.03
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_democratic_opposition"
+				if = {
+					limit = {
+						OR = {
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							POL = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+						}
+					}
+					country_event = { id = arme.187 days = 2 }
+				}
+			}
+		}
+		ARM_has_artsakh_idea = {
+			picture = arm_no_beznal_idea
+			cancel = {
+				OR = {
+					MDX = { NOT = { has_idea = NKR_marz_arm } }
+					NOT = { country_exists = MDX }
+				}
+			}
+			modifier = {
+				stability_factor = -0.05
+				police_cost_multiplier_modifier = 0.1
+				monthly_population = -0.1
+			}
+		}
+		ARM_reactionary_opposition = {
+			picture = arm_opposition_protest_idea
+			modifier = {
+				political_power_gain = -0.01
+				stability_factor = -0.02
+				communism_drift = 0.03
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_reactionary_opposition"
+				if = {
+					limit = {
+						OR = {
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+							POL = { is_subject_of = MDX }
+							MDX = { is_subject_of = MDX }
+						}
+					}
+					country_event = { id = arme.187 days = 2 }
+				}
+			}
+		}
+		ARM_usa_embaracy_idea = {
+			picture = arm_usa_embaracy
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_drift = 0.03
+				custom_modifier_tooltip = ARM_Economy_unfluency_it_USA_TT
+			}
+		}
+		ARM_usa_ngo_leave_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_drift = -0.02
+				drift_defence_factor = 0.10
+				custom_modifier_tooltip = ARM_Leave_NGO_USA_TT
+			}
+		}
+		ARM_zhirayr_in_blr_ukr_idea = {
+			picture = arm_armenian_influency_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_drift = 0.02
+				custom_modifier_tooltip = ARM_Zhirair_UKR_BLR_TT
+			}
+		}
+		NKR_marz_arm = {
+			picture = arm_nkr_puppet
+			allowed_civil_war = { always = yes }
+			cancel = {
+				NOT = { has_autonomy_state = autonomy_marz_arm }
+				MDX = { exists = no }
+			}
+			modifier = {
+				political_power_factor = 0.1
+				military_spending_cost_factor = 1
+				foreign_intervention_law_cost_factor = 2
+				opinion_gain_monthly_factor = -0.50
+				trade_laws_cost_factor = 0.15
+				trade_opinion_factor = -0.4
+				production_speed_buildings_factor = -0.10
+				expected_police_modifier = -1.00
+				resource_export_multiplier_modifier = 0.20
+				custom_modifier_tooltip = NKR_marz_tt
+			}
+		}
+	}
+	hidden_ideas = {
+		ARM_zhirayr_e_commerce_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				research_speed_factor = 0.07
+				projects_cost_modifier = -0.10
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_e_commerce_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_fight_freedom_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				resistance_activity = -0.08
+				surrender_limit = 0.10
+				foreign_influence_modifier = 0.10
+				liberal_democracy_drift = 0.05
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_fight_freedom_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_first_armenia_war_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				training_time_factor = -0.10
+				max_training = -0.10
+			}
+			targeted_modifier = {
+				tag = MDX
+				attack_bonus_against = 0.10
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_first_armenia_war_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_heroes_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				conscription_factor = 0.08
+				training_time_army_factor = -0.05
+				army_morale_factor = 0.1
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_heroes_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_no_russian_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = { custom_modifier_tooltip = ARM_Zhirair_SOV_TT }
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_no_russian_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_pro_western_position_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				liberal_democracy_drift = 0.05
+				liberal_democracy_acceptance = 20
+				political_power_factor = 0.05
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_pro_western_position_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: Idea ARM_zhirayr_pro_western_position_idea removed"
+				MDX = { country_event = arme.184 }
+			}
+		}
+		ARM_zhirayr_radicalism_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				war_support_factor = 0.07
+				stability_factor = -0.05
+				conscription = 0.04
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_radicalism_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_sassoun_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				army_core_defence_factor = 0.07
+				army_breakthrough_against_major_factor = 0.03
+				army_breakthrough_against_minor_factor = 0.07
+				army_infantry_attack_factor = 0.05
+				army_fuel_consumption_factor = -0.10
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_sassoun_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+		ARM_zhirayr_veterans_idea = {
+			picture = arm_usa_no_embaracy
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { western_autocrats_are_in_power = yes } }
+			modifier = {
+				army_leader_cost_factor = -0.10
+				planning_speed = 0.15
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea ARM_zhirayr_veterans_idea"
+				if = {
+					limit = { NOT = { has_idea = ARM_armenia_zhirayr_idea } }
+					add_ideas = ARM_armenia_zhirayr_idea
+				}
+			}
+		}
+	}
+}

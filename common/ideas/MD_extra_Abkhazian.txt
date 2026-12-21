@@ -1,0 +1,19 @@
+# Ідеї MD, на які посилається економіка (з ideas/Abkhazian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		ABK_tourism1_idea = {
+			picture = tourism
+
+			modifier = {
+				custom_modifier_tooltip = ABK_tourism_income_1_tt
+			}
+		}
+		ABK_tourism2_idea = {
+			picture = tourism
+
+			modifier = {
+				custom_modifier_tooltip = ABK_tourism_income_2_tt
+			}
+		}
+	}
+}

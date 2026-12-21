@@ -1,0 +1,28 @@
+state = { 
+	id = 642 
+	name = "STATE_642" 
+	manpower = 251013 
+	
+	state_category = slot_16 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.038 } # MD
+		
+		victory_points = { 2631 35 }
+		
+		buildings = {
+			dockyard = 3
+			internet_station = 1
+			offices = 1
+ 
+			infrastructure = 4 
+			2631 = { naval_base = 10 }
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 2631 }
+}

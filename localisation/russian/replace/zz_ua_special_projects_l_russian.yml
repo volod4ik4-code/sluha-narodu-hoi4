@@ -1,0 +1,1437 @@
+﻿l_russian:
+ ESTABLISHING_PROJECT_STATE: "Заснування"
+ INITIAL_RESEARCH_STATE: "Початкове дослідження"
+ PROTOTYPE_STATE: "Прототип"
+ RESEARCH_COMPLETED: "Дослідження завершено"
+ STOPPING_STATE: "Дослідження зупиняється"
+ STOPPED_STATE: "Дослідження зупинено"
+
+ FACILITY_BUILDINGS: "Експериментальні комплекси"
+
+ CAP_SCIENTIST: "Науковець"
+
+ PROJECT_STOPPING_TIME_DESC: "Проєкт зупиняється: $DAYS|Y$ дн."
+ SCIENTIST_ROSTER_WINDOW_TITLE: "Науковці"
+ RECRUIT_SCIENTIST_WINDOW_TITLE: "Найняти науковця"
+ RECRUIT_SCIENTIST_WINDOW_INSTRUCTIONS: "Оберіть одного §Yнауковця§!, щоби найняти."
+ SCIENTIST_ROSTER_SORT_BUTTON_TOOLTIP: "§YКлацніть§!, щоби відсортувати за: $REASON|Y$."
+ SCIENTIST_ROSTER_SORT_BY_NAME_REASON: "Ім'я"
+ SCIENTIST_ROSTER_SEARCH_FILTER_TEXT: "Текст пошуку"
+ SCIENTIST_ROSTER_SEARCH_FILTER_TT: "Відфільтрувати §Yнауковців§! за ім'ям або рисами."
+ HISTORY_ROSTER_WINDOW_TITLE: "Історія"
+ PROJECT_SIMPLE_ROSTER_WINDOW_TITLE: "Доступні проєкти"
+ FILTER_ON_SPECIALIZATION_TOOLTIP: "§GКлацніть§!, щоби відсортувати за: $SPECIALIZATION|Y$.\n§GShift + клацніть§!, щоби додати до фільтру.\n\nЗа спеціалізацією доступні проєкти: $PROJECT_COUNT|Y$."
+ SCIENTIST_ROSTER_WINDOW_PICK_SCIENTIST: "Оберіть §Yнауковця§! для комплексу в області $STATE|Y$."
+ OPEN_SCIENTIST_ROSTER_BUTTON: "$SCIENTIST_ROSTER_WINDOW_TITLE$"
+ OPEN_HISTORY_ROSTER_BUTTON: "$HISTORY_ROSTER_WINDOW_TITLE$"
+ OPEN_PROJECT_SIMPLE_ROSTER_BUTTON: "$PROJECT_SIMPLE_ROSTER_WINDOW_TITLE$"
+ RECRUIT_SCIENTIST_BUTTON: "Найняти науковця"
+ FACILITIES_ROSTER_TITLE: "Комплекси"
+ FACILITY_OVERVIEW_TITLE: "Доступні проєкти"
+ FACILITY_WITH_SPECIALIZATION_MISSING: "§RБракує комплексу $SPECIALIZATION|Y$§!"
+ FACILITY_BREAKTHROUGH_TITLE: "Прориви"
+ FACILITY_OWNED_TITLE: "Є у власності:"
+ FACILITY_FILTER_PROGRAM_SPECIALIZATION: "§GКлацніть§!, щоби відсортувати комплекси у власності за: $SPECIALIZATION|Y$.\n§GShift + клацніть§!, щоби додати до фільтру."
+ SCIENTIST_TOOLTIP_NAME: "$NAME|Y$"
+ SCIENTIST_TOOLTIP_SUPPORTIVE:0 "As a §HSupportive Scientist§!, they will work at $VALUE|.0Y$% effectiveness at the §Hfacility§!, in return once an §Hiteration§! is done their country will receive $PROG|.0Y$% of the §Hprogress§! to that §Hproject§! and will get $CONT|.0Y$ §Hcontribution§! per day in your faction.\n\nIn addition, each §HSupportive Scientist§! in your faction will increase the §HResearch Sharing§! bonus by §H5%§!." # (!)
+ SCIENTIST_TOOLTIP_CLICK_ASSIGN: "§GКлацніть§!, щоб §Yпризначити§! до комплексу в області $STATE|Y$."
+ SCIENTIST_TOOLTIP_CLICK_UNASSIGN: "§GКлацніть§!, щоби §Rвідкликати§! з комплексу в області $STATE|Y$"
+ SCIENTIST_CANT_CLICK: "§RЦього науковця не можна призначити до комплексу в області $STATE$.§!"
+ SCIENTIST_SKILL_LEVEL: "$LEVEL$"
+ SCIENTIST_ALREADY_ASSIGNED: "£trigger_no Уже призначено до комплексу в області $STATE|Y$"
+ SCIENTIST_TOOLTIP_SKILL_LEVEL_HEADER: "§YРівні навичок§!"
+ SCIENTIST_TOOLTIP_SKILL_LEVEL: "($LEVELNAME|Y$) ($CURRENT_XP|0$ / $NEEDED_XP|0$)"
+ SCIENTIST_TOOLTIP_EXPERIENCE: "($CURRENT_XP|0$ / $NEEDED_XP|0$)"
+ SCIENTIST_TOOLTIP_SKILL_LEVEL_MAX: "($LEVELNAME|G$)"
+ SCIENTIST_SKILL_LEVEL_NAME_0: "недостатній"
+ SCIENTIST_SKILL_LEVEL_NAME_1: "недосвідчений"
+ SCIENTIST_SKILL_LEVEL_NAME_2: "кваліфікований"
+ SCIENTIST_SKILL_LEVEL_NAME_3: "досвідчений"
+ SCIENTIST_SKILL_LEVEL_NAME_4: "експерт"
+ SCIENTIST_SKILL_LEVEL_NAME_5: "геній"
+ SCIENTIST_SKILL_NAME: "$SPECIALIZATION_NAME$ — навички"
+ SCIENTIST_SKILL_LEVEL_TOOLTIP: "$SKILL_NAME$: $SKILL_LEVEL_NAME|Y$"
+ SCIENTIST_LACKING_SKILL: "§RНауковець не має необхідних навичок:§! $SKILL|Y$"
+ SCIENTIST_RECRUIT_COST: "£pol_power §Y$AMOUNT$§!"
+ SCIENTIST_RECRUIT_COST_NOT_ENOUGH: "£pol_power §R$AMOUNT$§!"
+ SCIENTIST_RECRUIT_POPUP_TITLE: "Найняти науковця"
+ SCIENTIST_RECRUIT_POPUP_DESC: "Витратити £pol_power §R$AMOUNT$§!, щоби найняти науковця $NAME|Y$."
+
+ SCIENTIST_RECRUIT_COST_DESC: "Вартість заснована на доступних науковцях:"
+ SCIENTIST_RECRUIT_COST_DEFAULT: "$AMOUNT|Y$ науковець (науковців): $COST|Y$ £pol_power£"
+ SCIENTIST_RECRUIT_COST_LAST: "$AMOUNT|Y$§Y+§! науковець (науковців): $COST|Y$ £pol_power£"
+
+ PROGRAM_ITEM_SUPPORTING_SCIENTISTS_TOOLTIP_HEADER:0 "Scientists assisting in this project:" # (!)
+ PROGRAM_ITEM_SCIENTIST_TOOLTIP_NAME: "$NAME|Y$ ($COUNTRY$)"
+
+ # Program is the view that bundles the facility building + scientist + ongoing project
+ PROGRAM_STATE_NAME: "$STATE$"
+ PROGRAM_SPECIALIZATION_NAME: "$SPECIALIZATION$"
+ PROGRAM_SPECIALIZATION_NAME_YELLOW: "$SPECIALIZATION|Y$"
+ PROGRAM_PROJECT_NAME: "$PROJECT_NAME$"
+ PROGRAM_CAN_START: "Активного проєкту нема\n§GКлацніть§!, щоби почати."
+ PROGRAM_BASIC_RESEARCH: "Надає $BREAKTHROUGH_PROGRESS$% прогресу до прориву та $TECHNOLOGY_BONUS|1%$ бонусу до дослідження технологій «$SPECIALIZATION$». Здобуває $EXP|2$ од. досвіду щодня."
+ PROGRAM_BASIC_RESEARCH_BREAKTHROUGH_DETAIL_TT: "Здобуває $BREAKTHROUGH_PROGRESS|%%Y$ прогресу до прориву в галузі $SPECIALIZATION|Y$ за рівнем навичок.\n  Рівень навичок $SKILL_LEVEL|Y$: $BREAKTHROUGH_TOTAL|Y%%$ прогресу до прориву щодня"
+ PROGRAM_BASIC_RESEARCH_TECHNOLOGY_DETAIL_TT: "Здобуває $TECHNOLOGY_BONUS|1%Y$ бонусу до дослідження технологій у галузі $SPECIALIZATION|Y$ за рівнем навичок.\n  Рівень навичок $SKILL_LEVEL|Y$: $TECHNOLOGY_TOTAL|1%Y$ бонусу до дослідження технологій"
+ RESEARCH_BONUS_DIMINISHING_RETURN: "§RДодатковий бонус до дослідження в однаковій спеціалізації зменшено на $AMOUNT|1%Y$§!"
+ PROGRAM_SCIENTIST_XP:0 "Daily experience gain: $VALUE|2H$" # (!)
+ PROGRAM_SCIENTIST_BREAKTHROUGH:0 "Providing breakthrough progress $VALUE|%%H$ for $SPECIALIZATION|H$" # (!)
+ PROGRAM_SCIENTIST_BONUS:0 "Providing technology research bonus $VALUE|H%$ for $SPECIALIZATION|H$" # (!)
+ PROGRAM_SCIENTIST_NAME: "[(Character?.GetName:'PROGRAM_NO_SCIENTIST_ASSIGNED)]" # Видалити пізніше.
+ PROGRAM_NO_SCIENTIST_ASSIGNED: "Призначте науковця, щоби почати проєкт."
+ PROGRAM_SCIENTIST_QUIT: "Не можна призначити науковця"
+ PROGRAM_ITEM_TOOLTIP: "§Y[Building.GetName]§! в області §Y[State.GetName]§!\n\n§GКлацніть§!, щоби відкрити подробиці.\n§GКлацніть ПКМ§!, щоби перейти до споруди."
+ PROGRAM_ITEM_BASIC_RESEARCH_TOOLTIP: "§Y[Building.GetName]§! в області §Y[State.GetName]§!\n\nПроводить базові дослідження для нового прориву."
+ PROGRAM_ITEM_BASIC_RESEARCH_TOOLTIP_END: "§GКлацніть§!, щоби відкрити подробиці.\n§GКлацніть ПКМ§!, щоби перейти до споруди."
+ PROGRAM_ITEM_CLICK_TO_ASSIGN_SCIENTIST: "§GКлацніть§!, щоби призначити §Yнауковця§! до споруди §Y[Building.GetName]§! в області §Y[State.GetName]§!."
+ PROGRAM_ITEM_CHANGE_SCIENTIST_BUTTON: "§YКлацніть§!, щоби замінити науковця §Y[Character.GetName]§! у споруді §Y[Building.GetName]§! в області §Y[State.GetName]§! на іншого."
+ PROGRAM_ITEM_UNASSIGN_SCIENTIST_BUTTON: "§RКлацніть§!, щоби прибрати науковця §Y[Character.GetName]§! зі споруди §Y[Building.GetName]§! в області §Y[State.GetName]§!."
+ PROGRAM_VIEW_TITLE: "[Building.GetName] в області [State.GetName]"
+ PROGRAM_VIEW_SELECT_PROJECT: "§GОберіть§!, який проєкт почати."
+ PROGRAM_VIEW_RESEARCH_TIME: "Приблизний час: $DAYS|0$ дн."
+ PROGRAM_VIEW_REQUIRE_SCIENTIST: "§RПотрібен §Yнауковець§!, аби почати.§!"
+ PROGRAM_VIEW_ACTIVE_RESEARCH: "Фазу $PHASE$ буде завершено за десь $DAYS|Y$ дн."
+ PROGRAM_VIEW_PROJECT_PROGRESS: "Прогрес проєкту: $PROGRESS|0%$"
+ PROGRAM_VIEW_HISTORY_COMPLETED_PROJECTS: "Завершені проєкти"
+ SPECIAL_PROJECT_RESEARCH_OUTPUT: "§GПри завершенні дослідження:§!"
+ SPECIAL_PROJECT_MAY_HAVE_FACILITY_STATE_OUTPUT: "§YМоже мати ефект на стан комплексу§!"
+ SPECIAL_PROJECT_MAY_HAVE_SCIENTIST_OUTPUT: "§YМоже мати ефект на науковця§!"
+ SPECIAL_PROJECT_OUTPUT_SUBUNITS: "§YПідрозділи:§!"
+ SPECIAL_PROJECT_OUTPUT_EQUIPMENT: "§YОснащення:§!"
+ SPECIAL_PROJECT_OUTPUT_MODULE: "§YМодулі оснащення:§!"
+ SPECIAL_PROJECT_OUTPUT_NO_STATE_LOCATION: "§YПриховане місце§!"
+ SPECIAL_PROJECT_REMOVE_SCIENTIST_DELAY: "Науковця буде усунуто за $DAYS|0Y$ дн."
+ SPECIAL_PROJECT_SCIENTIST_INJURED_DELAY: "Науковець дістав поранення та відновиться за $DAYS|0Y$ дн."
+ ONGOING_PROJECT_OUTPUT_HEADER: "Результати проєкту"
+ ONGOING_PROJECT_BREAKTHROUGH_REFUND: "Скасування проєкту до завершення ітерації відшкодує бали прориву:"
+ ONGOING_PROJECT_BREAKTHROUGH_REFUND_DETAIL: "$SPECIALIZATION|Y$: $AMOUNT|Y$"
+ ONGOING_PROJECT_BREAKTHROUGH_REFUND_DELAYED: "Буде відшкодовано після зупинки проєкту. Зупинка проєкту займає $DAYS|Y$ дн."
+ ONGOING_PROJECT_BREAKTHROUGHS_NUMBER: "Завершено ітерацій проєкту: $NUMBER$"
+ ONGOING_PROJECT_BREAKTHROUGH_PAGE_HEADER: "Подія $NUMBER|0$/$TOTAL_NUMBER|0$"
+ ONGOING_PROJECT_GO_TO_NEXT_BREAKTHROUGH: "§GКлацніть§!, щоби перейти до наступної події.\n§GShift + клацніть§!, щоби перейти до останньої події."
+ ONGOING_PROJECT_GO_TO_PREVIOUS_BREAKTHROUGH: "§GКлацніть§!, щоби перейти до попередньої події.\n§GShift + клацніть§!, щоби перейти до першої події."
+ ONGOING_PROJECT_CONFIRM_OPTION: "Підтвердити"
+ ONGOING_PROJECT_SHOW_PROJECT_OUTPUT: "§GКлацніть§!, щоби показати $ONGOING_PROJECT_OUTPUT_HEADER$."
+ ONGOING_PROJECT_SHOW_BREAKTHROUGHS_OUTPUT: "§GКлацніть§!, щоби показати події проєкту."
+ ONGOING_PROJECT_START_RESEARCH: "Почати"
+ ONGOING_PROJECT_BACK_TO_AVAILABLE: "Назад"
+ UNREAD_PROTOTYPE_REWARD: "Ви маєте непрочитані події з ітерацій прототипу ($AMOUNT|Y$)"
+ PROJET_OUTPUT_BUTTON: "Результати"
+ PROJET_REWARD_BUTTON: "Ітерації"
+
+ SPECIAL_PROJECT_AVAILABLE_PROJECTS_COUNT: "$COUNT|G$"
+ SPECIAL_PROJECT_NO_AVAILABLE_PROJECTS: "§G0§!"
+ SPECIAL_PROJECT_SPECIALIZATION_AVAILABLE_PROJECT: "Доступно проєктів: $COUNT|G$"
+ SPECIAL_PROJECT_SPECIALIZATION_NO_AVAILABLE_PROJECT: "Доступно проєктів: §R0§!"
+ SPECIAL_PROJECT_SPECIALIZATION_FILTER_ACTIONS: "§GShift + клацніть§!, щоби збудувати: $FACILITY|Y$." # (&)
+
+ SPECIAL_PROJECT_INJURE_SCIENTIST_FOR_DAYS: "[Character.GetName] отримає поранення на $DAYS|Y$ дн."
+ SPECIAL_PROJECT_SCIENTIST_INJURED: "[Character.GetName] отримає поранення ще на $DAYS|Y$ дн."
+ SPECIAL_PROJECT_SCIENTIST_ALREADY_ASSIGNED: "$CHARACTER|Y$ має призначення до проєкту $PROJECT|Y$" # (&?)
+
+ SPECIAL_PROJECT_PHASE_TIME: "$DAYS|0$ дн."
+ SPECIAL_PROJECT_NUMBER_OF_ITERATIONS: "Ітерації: $MIN|0$–$MAX|0$"
+ SPECIAL_PROJECT_SPEED_FACTOR_FORMAT: "x$FACTOR|2$"
+ SPECIAL_PROJECT_TOTAL_SPEED_FACTOR: "Темпи досліджень: $FACTOR$"
+ SPECIAL_PROJECT_FACILITY_SPEED_FACTOR: "Темпи досліджень комплексів: $FACTOR$"
+ SPECIAL_PROJECT_SUPPLY_UTILIZATION: "Використання припасів: $RATIO$"
+ SPECIAL_PROJECT_SUPPLY_UTILIZATION_FULL_SPEED_TT: "Цей комплекс споживає $SUPPLY|2Y$ £supply_texticon£"
+ SPECIAL_PROJECT_SUPPLY_UTILIZATION_REDUCED_SPEED_TT: "Потрібно $NEED|2Y$ £supply_texticon£, але наразі є лише $CURRENT|2Y$ £supply_texticon£"
+ SPECIAL_PROJECT_SUPPLY_UTILIZATION_DELAYED: "Якщо потреби у припасах не буде задоволено, комплекс буде працювати зі зменшеним об'ємом. Завдяки винахідливості інженерів, застосування ніколи не впаде нижче §R20%§!."
+ SPECIAL_PROJECT_RESOURCE_USAGE_NONE: "Використання ресурсів: §Yжодне§!"
+ SPECIAL_PROJECT_RESOURCE_USAGE: "Використання ресурсів"
+ SPECIAL_PROJECT_RESOURCE_USAGE_VALUE: " ($VALUE$) "
+ SPECIAL_PROJECT_RESOURCE_USAGE_TOOLTIP: "Використання ресурсів: $RESOURCES$\n§gПротягом ітерацій: $PROTOTYPE_STATE$§!"
+ SPECIAL_PROJECT_RESOURCE_USAGE_DESC_TOOLTIP: "§gНестача ресурсів уповільнить дослідження.§!"
+ SPECIAL_PROJECT_ACQUIRED_RESOURCE_FACTOR: "Застосування ресурсів: $FACTOR$"
+ SPECIAL_PROJECT_BUILDING_HEALTH_FACTOR: "Міцність споруди: $FACTOR$"
+ SPECIAL_PROJECT_STOP_PROJECT_TT: "§YЗупинити дослідження цього проєкту§!"
+ SPECIAL_PROJECT_RESTART_PROJECT_TT: "§YПоновити дослідження§!"
+ STOP_PROJECT_POPUP_TITLE: "Зупинити проєкт"
+ STOP_PROJECT_POPUP_DESC: "Ви справді хочете зупинити поточний проєкт?"
+ RESTART_PROJECT_POPUP_TITLE: "Поновити проєкт"
+ RESTART_PROJECT_POPUP_DESC: "Ви справді хочете поновити поточний проєкт?"
+ DISMANTLE_PROJECT_POPUP_TITLE: "Демонтувати комплекс"
+ ABORT_DISMANTLE_PROJECT_POPUP_TITLE: "Скасувати демонтаж"
+ DISMANTLE_PROJECT_POPUP_DESC: "Ви справді хочете демонтувати комплекс в області $STATE_NAME|Y$?"
+ SPECIAL_PROJECT_CAPTURED_TITLE: "Захоплено комплекс в області $STATE|Y$"
+ SPECIAL_PROJECT_CAPTURED_MESSAGE: "Наш комплекс в області $STATE|Y$ було захоплено й нам не вдалося втекти з усіма нашими прототипами.\n\n $PROJECT|Y$: $LOST_PROGRESS|+%1$ прогресу"
+ SPECIAL_PROJECT_ITERATION_PROGRESS_REWARD: "Невеликий прорив"
+ SPECIAL_PROJECT_ITERATION_PROGRESS_DESC: "Ця ітерація створила $AMOUNT|Y$% прогресу"
+
+ SPECIAL_PROJECT_ITERATION_REWARD_ALERT_TT: "§YДоступне рішення для прототипу§!"
+ SPECIAL_PROJECT_ITERATION_REWARD_ALERT_DELAYED_TT: "Є доступне рішення для прототипу:"
+ SPECIAL_PROJECT_ITERATION_DEFAULT_CHOICE_REWARD_ALERT_DELAYED_TT: "Якщо ніщо не вибрано, варіант за замовчуванням буде вибрано з наступною ітерацією."
+ SPECIAL_PROJECT_DEFAULT_ITERATION_REWARD_OPTION_DESC: "§GКлацніть§!, щоби побачити ефекти."
+ SPECIAL_PROJECT_DEFAULT_ITERATION_REWARD_OPTION_CHOICE: "Цей варіант буде автоматично вибрано, якщо буде завершено новий прототип або проєкт загалом."
+
+ SPECIAL_PROJECT_AVAILABLE_ALERT_TT: "§YДоступний спеціальний проєкт§!"
+ SPECIAL_PROJECT_AVAILABLE_ALERT_DELAYED_TT: "Можна почати спеціальний проєкт у:"
+
+ SPECIAL_PROJECT_UNASSIGNED_SCIENTIST_ALERT_TT: "§YКомплекс із непризначеним науковцем§!"
+ SPECIAL_PROJECT_UNASSIGNED_SCIENTIST_ALERT_DELAYED_TT: "Призначте науковця, щоби розпочати §Yбазові дослідження§! або новий спеціальний проєкт для:"
+ SPECIAL_PROJECT_CANNOT_ASSIGN_SCIENTIST_DISMANTLED:0 "§RFacility is being dismantled§!" # (!)
+ SPECIAL_PROJECT_CANNOT_ASSIGN_SCIENTIST_OWN_FACILITY:0 "§R-Cannot assign supportive scientists to your own facility§!" # (!)
+ SPECIAL_PROJECT_CANNOT_ASSIGN_SCIENTIST_CANNOT_AFFORD:0 "§R-Cannot afford§!" # (!)
+ SPECIAL_PROJECT_CANNOT_ASSIGN_SCIENTIST_ALREADY_HAS_ONE:0 "§R-You can only assign one supportive scientist per facility§!" # (!)
+ SPECIAL_PROJECT_UNABLE_TO_START: "§RПотребує бали прориву:§!"
+ SPECIAL_PROJECT_BREAKTHROUGH_COST: "Потребує бали прориву: $AMOUNT$ $SPECIALIZATION|Y$"
+ SPECIAL_PROJECT_BREAKTHROUGH_COST_ENOUGH: "$SPECIALIZATION|Y$: $AMOUNT|G$"
+ SPECIAL_PROJECT_BREAKTHROUGH_COST_NOT_ENOUGH: "$SPECIALIZATION|Y$: $AMOUNT|R$"
+ BREAKTHROUGH_BONUS_BASIC_RESEARCH: "§Y$PROGRESS$%§! прогресу здобувається щодня від споруди $BUILDING|Y$ в області $STATE|Y$ завдяки базовим дослідженням"
+ BREAKTHROUGH_BONUS_TECHNOLOGY_RESEARCH: "§Y$PROGRESS$%§! прогресу здобувається щодня від дослідження $TECHNOLOGY|Y$"
+ BREAKTHROUGH_BONUS_FROM_NUCLEAR_BUILDING: "§Y$PROGRESS$%§! прогресу здобувається щодня від $AMOUNT|Y$ споруд $BUILDING|Y$"
+ BREAKTHROUGH_BONUS_FROM_ROCKET_SITE_LEVELS: "§Y$PROGRESS$%§! прогресу здобувається щодня від $AMOUNT|Y$ споруд $BUILDING|Y$"
+ BREAKTHROUGH_POINTS_TRIGGER_ENOUGH_POINTS: "§GМає принаймні $AMOUNT$ балів прориву в: $SPECIALIZATION$§!"
+ BREAKTHROUGH_POINTS_TRIGGER_NOT_ENOUGH_POINTS: "§RНе має принаймні $AMOUNT$ балів прориву в: $SPECIALIZATION$§!"
+
+ SPECIAL_PROJECT_REWARDS_HEADER: "Історія проєкту $PROJECT_NAME|Y$"
+ SPECIAL_PROJECT_REWARDS_HEADER_TEXT: "Результати"
+ SPECIAL_PROJECT_REWARD_SUBUNITS: "Підрозділи"
+ SPECIAL_PROJECT_REWARD_EQUIPMENT_MODULE: "Модулі оснащення"
+ SPECIAL_PROJECT_REWARD_EQUIPMENT: "Оснащення"
+ SPECIAL_PROJECT_REWARD_COUNTRY: "Ефекти держави"
+ SPECIAL_PROJECT_REWARD_SCIENTIST: "Ефекти науковця"
+ SPECIAL_PROJECT_REWARD_STATE: "Ефекти області"
+ SPECIAL_PROJECT_REWARD_UNIT_BONUS: "Бонус до військ"
+ SPECIAL_PROJECT_REWARD_EQUIPMENT_BONUS: "Бонус до оснащення"
+
+ HIDE_UNAVAILABLE_PROJECTS: "§GКлацніть§!, щоби приховати/показати недоступні проєкти."
+ HAS_ALL_PREREQUISITES: "£trigger_yes Досліджено спеціальний проєкт $PROJECT$"
+ NOT_HAS_ALL_PREREQUISITES: "£trigger_no Досліджено спеціальний проєкт $PROJECT$"
+ CAN_CONSTRUCT_BUILDING_IN_STATE: "Можна збудувати споруду $BUILDING|Y$ в області $STATE|Y$"
+ NOT_CAN_CONSTRUCT_BUILDING_IN_STATE: "Не можна збудувати споруду $BUILDING|Y$ в області $STATE|Y$"
+ CONSTRUCT_BUILDING_IN_STATE: "Збудувати споруду $BUILDING|Y$ в області $STATE|Y$"
+
+ DISMANTLE_FACILITY_DESC_TT: "§GКлацніть§!, щоби демонтувати комплекс.\n\nЦе займе $DAYS|Y$ дн."
+ ABORT_DISMANTLE_FACILITY_DESC_TT: "§GКлацніть§!, щоби скасувати демонтаж комплексу."
+ ABORT_DISMANTLE_PROJECT_POPUP_DESC: "Скасувати демонтаж комплексу?"
+ DISMANTLE_FACILITY_TT: "Демонтаж за $DAYS|Y$ дн."
+ DISMANTLE_FACILITY_PROGRESS: "$PROGRESS|0%Y$"
+
+ SPECIAL_PROJECT_CAPTURE_FACILITY_PROGRESS_GAINED_TITLE: "Дослідження вкрадено"
+ SPECIAL_PROJECT_CAPUTRE_FACILITY_PROGRESS_GAINED_INFO: "Вкрадено здобутки в проєкті $PROJECT|Y$ від держави $COUNTRY|Y$. Здобуто $GAIN|1%Y$ прогресу до нашого власного проєкту."
+ SPECIAL_PROJECT_CAPTURE_FACILITY_TOOLTIP: "Захоплено комплекс $FACILITY|Y$ в області $STATE|Y$"
+
+ SPECIAL_PROJECT_BREAKTHROUGH_PROGRESS: "Поточний поступ до нового прориву: $PROGRESS|1%Y$"
+ SPECIAL_PROJECT_BREAKTHROUGH_AVAILABLE: "Досягнуто прориви: $AMOUNT|Y$"
+ SPECIAL_PROJECT_AVAILABLE_PROJECTS: "Доступні проєкти: $AMOUNT|Y$"
+
+ BASIC_RESEARCH_TECHNOLOGY_BONUS: "Отримує додатковий бонус $AMOUNT|1%G$ від досліджень науковців"
+ ADD_BREAKTHROUGH_POINTS_EFFECT_DESC: "Здобуде бали прориву:"
+ ADD_BREAKTHROUGH_POINTS_EFFECT_SPECIALIZATION: "$SPECIALIZATION|Y$: $AMOUNT|G$"
+ ADD_BREAKTHROUGH_PROGRESS_EFFECT_DESC: "Здобуде прогрес прориву:"
+ ADD_BREAKTHROUGH_PROGRESS_EFFECT_SPECIALIZATION: "$SPECIALIZATION|Y$: $AMOUNT|2%G$"
+ TECHNOLOGY_RESEARCH_BREAKTHROUGH_BONUS: "Щодня виробляє §Y$AMOUNT$%§! прогресу до прориву: "
+ TECHNOLOGY_RESEARCH_BREAKTHROUGH_SPECIALIZATION: "- $SPECIALIZATION|Y$"
+
+### СПЕЦІАЛІЗАЦІЇ ###
+ specialization: "Спеціалізації"
+ specialization_nuclear: "Ядерні дослідження"
+ specialization_naval: "Морська інженерія"
+ specialization_air: "Аеродинаміка й авіоніка"
+ specialization_land: "Наземна війна"
+ specialization_nuclear_short: "Фізика"
+ specialization_naval_short: "Флот"
+ specialization_air_short: "Авіація"
+ specialization_land_short: "Наземна війна"
+
+ SPECIAL_PROJECT_COMPLETED_POPUP_TITLE: "Спеціальний проєкт завершено"
+ SPECIAL_PROJECT_COMPLETED_POPUP_TOOLTIP: "Спеціальний проєкт завершено: $FACILITY|Y$ в області $STATE|Y$"
+
+ SPECIAL_PROJECT_CANT_START: "§RЦей проєкт недоступний.§!"
+ SPECIAL_PROJECT_CAN_START: "§GЦей проєкт доступний.§!"
+
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_MODIFIER: "$MODIFIER_NAME$: $MODIFIER_VALUE$"
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_SCIENTIST_MODIFIER: "($SCIENTIST_NAME$) $SCIENTIST_TRAIT|Y$ $MODIFIER_NAME_AND_VALUE$"
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_SCIENTIST_MODIFIER_ADDITIONAL:0 "As supportive scientist: ($SCIENTIST_NAME$) $SCIENTIST_TRAIT|Y$ $MODIFIER_NAME_AND_VALUE$" # (!)
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_TOTAL: "Приблизний час на дослідження: $REMAINING_DAYS|Y0$ дн."
+ SPECIAL_PROJECT_STOP_TIME_TOOLTIP: "Час до зупинки: $REMAINING_DAYS|Y0$ дн."
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_GAIN_PER_PROTOTYPE_PHASE: "Поступ: $CURRENT_PROGRESS|Y0%$ (здобуває $PROGRESS_PER_ITERATION|Y0%$ з кожною ітерацією)"
+ SPECIAL_PROJECT_RESEARCH_TIME_MIN_MAX_TOOLTIP_GAIN_PER_PROTOTYPE_PHASE: "Поступ: $CURRENT_PROGRESS|Y0%$ (здобуває $PROGRESS_PER_ITERATION_MIN|Y0%$ до $PROGRESS_PER_ITERATION_MAX|Y0%$ з кожною ітерацією)"
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_NUMBER_PROTOTYPE_PHASE: "вимагає $TOTAL_NEEDED|Y0$ ітерації прототипу — завершено $NUMBER_DONE|Y0$"
+ SPECIAL_PROJECT_RESEARCH_TIME_MIN_MAX_TOOLTIP_NUMBER_PROTOTYPE_PHASE: "вимагає $TOTAL_NEEDED_MIN|Y0$ до $TOTAL_NEEDED_MAX|Y0$ ітерацій прототипу — завершено $NUMBER_DONE|Y0$"
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_SCIENTIST_SKILL: "$SCIENTIST_NAME$ ($SKILL_LEVEL_NAME|Y$): $MODIFIER_VALUE|%+=$"
+ SPECIAL_PROJECT_RESEARCH_TIME_TOOLTIP_SCIENTIST_SKILL_ADDITIONAL:0 "Supportive scientist: $SCIENTIST_NAME$ ($SKILL_LEVEL_NAME|Y$): $MODIFIER_VALUE|%+=$" # (!)
+
+ TRIGGER_SCIENTIST_ANY_STARTS: "Будь-який науковець"
+ TRIGGER_SCIENTIST_ALL_STARTS: "Усі науковці"
+ TRIGGER_ANY_ACTIVE_SCIENTIST_STARTS: "Будь-який активний науковець"
+ TRIGGER_ALL_ACTIVE_SCIENTIST_STARTS: "Усі активні науковці"
+
+ HAS_SCIENTIST_WITH_SKILL_IN_SPECIALIZATION: "Має науковця зі спеціалізацією: $SPECIALIZATION$"
+ NOT_HAS_SCIENTIST_WITH_SKILL_IN_SPECIALIZATION: "Не має науковця зі спеціалізацією: $SPECIALIZATION$"
+ HAS_FACILITY_WITH_SPECIALIZATION: "Має комплекс $SPECIALIZATION$"
+ NOT_HAS_FACILITY_WITH_SPECIALIZATION: "Не має комплекс $SPECIALIZATION$"
+ SCIENTIST_ADD_LEVEL_SPECIALIZATION_EFFECT: "здобуває $LEVELS|0Y$ рівн. у галузі $SPECIALIZATION|Y$."
+ SCIENTIST_ADD_XP_SPECIALIZATION_EFFECT: "здобуває $XP|0Y$ од. досвіду в галузі $SPECIALIZATION|Y$."
+ SCIENTIST_ADD_TRAIT_EFFECT: "здобуває рису $TRAIT_NAME|Y$."
+ SCIENTIST_IS_ASSIGNED_TO_A_PROJECT:0 "Scientist $NAME|Y$ is assigned to a project" # (!)
+ SCIENTIST_IS_NOT_ASSIGNED_TO_A_PROJECT:0 "Scientist $NAME|Y$ is not assigned to a project" # (!)
+ SCIENTIST_IS_INJURED: "$NAME|Y$ має поранення"
+ SCIENTIST_IS_NOT_INJURED: "$NAME|Y$ в повному здоров'ї"
+
+ TRIGGER_SPECIAL_PROJECT_FLAG_NOT_SET: "Не:"
+ TRIGGER_SPECIAL_PROJECT_FLAG_SET: ""
+
+### CONTENT DESIGN LAIR ###
+ # BEWARE OF THE DOG
+
+#       / \__
+#      (    @\___
+#      /         O
+#     /   (_____/
+#    /_____/   U
+
+#########################
+### Scripted tooltips ###
+#########################
+ SP_UNLOCK_BUILDING: "Відкриває споруду: $BUILDING|Y$."
+ SP_UNLOCK_BUILDING_ICON_DESC: "Відкриває споруду: $BUILDING|Y$.\n\n£GFX_buildings_strip|$ICON_FRAME$£\n\n$BUILDING_DESCRIPTION$"
+ SP_BUILDING_MISSING_PROJECT: "Не виконано вимогу для спеціального проєкту $PROJECT|Y$"
+ SP_UNLOCK_PROJECT: "Відкриває спеціальний проєкт: $PROJECT|Y$."
+ SP_UNLOCK_TECH: "Відкриває технологію $TECH|Y$."
+ SP_UNLOCK_TECH_WITH_EXTRA_PROJECT: "У поєднанні зі спеціальним проєктом $EXTRA_PROJECT|Y$ відкриває $TECH|Y$."
+ SP_UNLOCK_TECH_WITH_EXTRA_TECH: "У поєднанні з технологією $EXTRA_TECH|Y$ відкриває $TECH|Y$."
+
+##########################
+### Complexity Strings ###
+##########################
+ complexity_small: "Мала" # (&?)
+ complexity_medium: "Середня" # (&?)
+ complexity_large: "Велика" # (&?)
+ complexity_insane: "Величезна" # (&?)
+
+ generic_no_effects_to_equipment_tt: "Жодні зміни не буде застосовано до оснащення $EQUIPMENT$."
+
+#####################
+### LAND PROJECTS ###
+#####################
+ sp_land_multi_charge_large_caliber_gun: "Багатозарядна великокаліберна гармата"
+ sp_land_multi_charge_large_caliber_gun_desc: "Завдяки багатозарядній рушійній установці та великому калібру, ця зброя здатна здійснювати руйнівні бомбардування на величезних відстанях."
+ GER_sp_land_multi_charge_large_caliber_gun: "Багатозарядна великокаліберна гармата «V3»"
+ IRQ_sp_land_multi_charge_large_caliber_gun: "Проєкт «Babylon»"
+ CAN_sp_land_multi_charge_large_caliber_gun: "Проєкт «HARP»"
+ USA_sp_land_multi_charge_large_caliber_gun: "Проєкт «HARP»"
+ ENG_sp_land_multi_charge_large_caliber_gun: "Little David"
+ sp_land_reward_multi_charge_large_caliber_gun_test_failure: "Катастрофічний вибух"
+ sp_land_reward_multi_charge_large_caliber_gun_successful_test_firing: "Успішні вогневі випробування"
+ sp_land_reward_multi_charge_large_caliber_gun_breakthrough_in_propulsion_technology: "Прорив у рушійних технологіях"
+ multi_charge_large_caliber_gun_small_size: "Малогабаритна багатозарядна гармата"
+ sp_multi_charge_large_caliber_gun_small_size_ns: "$multi_charge_large_caliber_gun_small_size$" #Hidden NS: no need for desc
+
+ sp_land_super_heavy_railway_gun: "Надважка залізнична гармата"
+ JAP_sp_land_super_heavy_railway_gun: "Експериментальна гаубиця 41H"
+ GER_sp_land_super_heavy_railway_gun: "Schwerer Gustav"
+ ENG_sp_land_super_heavy_railway_gun: "Boche Buster"
+ sp_land_super_heavy_railway_gun_desc: "Колосальна зброя незрівнянної моці та точності, яка стане свідченням військової переваги всякої країни, здатної її розгорнути."
+ sp_land_stronghold_network: "Мережа укріплень"
+ sp_land_stronghold_network_desc: "Складна мережа надійно укріплених бункерів й опорних пунктів, побудованих витримувати інтенсивні напади та захищати важливі стратегічні об'єкти від ворожих вторгнень."
+ sp_land_flamethrower_tank: "Вогнеметний танк"
+ GER_sp_land_flamethrower_tank: "Flammpanzer"
+ ITA_sp_land_flamethrower_tank: "Lancia Fiamme"
+ JAP_sp_land_flamethrower_tank: "Sōkō Sagyō Ki «Otsu»"
+ USA_sp_land_flamethrower_tank: "M3 Satan"
+ CAN_sp_land_flamethrower_tank: "Проєкт «Ram Badger»"
+ SOV_sp_land_flamethrower_tank: "Проєкт «ХТ-133»"
+ ENG_sp_land_flamethrower_tank: "Проєкт «Ronson Flamethrower»"
+ SWE_sp_land_flamethrower_tank: "Проєкт «Nidhögg»"
+ ICE_sp_land_flamethrower_tank: "Проєкт «Níðhöggr»"
+ POL_sp_land_flamethrower_tank: "Smok Wawelski"
+ sp_land_flamethrower_tank_desc: "Броньована машина, оснащена нищівною на близькій відстані вогневою міццю, призначеною випускати потоки полум'я на ворожі позиції."
+ sp_land_military_engineering_vehicles: "Броньовані інженерні машини"
+ ENG_sp_land_military_engineering_vehicles: "Hobart's Funnies"
+ JAP_sp_land_military_engineering_vehicles: "Sōkō Sagyō Ki"
+ AUS_sp_land_military_engineering_vehicles: "SB-20 Greif"
+ ARG_sp_land_military_engineering_vehicles: "TAM VCRT"
+ CAN_sp_land_military_engineering_vehicles: "Ram ARV Project"
+ SOV_sp_land_military_engineering_vehicles: "Инженерная машина разграждения"
+ sp_land_military_engineering_vehicles_desc: "Спеціалізовані машини для підвищення мобільності на полі бою, будівництва фортифікаційних споруд та подолання перешкод у бойових умовах."
+ sp_land_super_heavy_howitzer: "Надважка гаубиця"
+ AUS_sp_land_super_heavy_howitzer: "42 cm Haubitze M. 14/16"
+ BEL_sp_land_super_heavy_howitzer: "Mortier Monstre"
+ USA_sp_land_super_heavy_howitzer: "M115 203 mm Howitzer"
+ sp_land_super_heavy_howitzer_desc: "Грізна артилерійська гармата великого калібру, здатна з безпрецедентною руйнівною силою прорвати оборону противника."
+ sp_land_self_propelled_super_heavy_howitzer: "Самохідна надважка гаубиця"
+ IRQ_sp_land_self_propelled_super_heavy_howitzer: "Проєкт «Al-Fao»"
+ SAF_sp_land_self_propelled_super_heavy_howitzer: "G6 Rhino"
+ SOV_sp_land_self_propelled_super_heavy_howitzer: "2А3 «Конденсатор-2П»"
+ sp_land_self_propelled_super_heavy_howitzer_desc: "Самохідна масивна артилерійська установка, яка має більшу маневреність на полі бою, ніж її буксируваний аналог, і при цьому вміщує ще більший калібр."
+ sp_land_land_cruiser: "Сухопутний крейсер"
+ GER_sp_land_land_cruiser: "Landkreuzer P. 1000 Ratte"
+ USA_sp_land_land_cruiser: "Проєкт надважкого танка «T28»"
+ ENG_sp_land_land_cruiser: "Проєкт «Flying Elephant»"
+ JAP_sp_land_land_cruiser: "Проєкт надважкого танка «O-Ni»"
+ NZL_sp_land_land_cruiser: "Проєкт танка «Bigger Bob»"
+ sp_land_land_cruiser_desc: "Масивний броньований велетень, створений домінувати на полі бою. Маючи неперевершені розміри та вогневу міць, ця машина є вершиною танкової війни."
+ sp_air_radar: "Радар"
+ POL_sp_air_radar: "Кодова назва «Hejnał»"
+ sp_air_radar_desc: "Використовуючи імпульсні радіохвилі та виявляючи їхні відбиття, ми зможемо відстежувати пересування ворога з суші, повітря та моря."
+ sp_air_centimetric_radar: "Сантиметровий радар"
+ sp_air_centimetric_radar_desc: "Розробка сантиметрових радарів дозволить виявляти набагато менші цілі та застосовувати набагато менші антени."
+ #Pfot
+ sp_land_large_caliber_kinetic_energy_sabot:0 "Large Caliber Kinetic Energy Sabot" # (!) — і зміни sp_land_large_caliber_kinetic_energy_sabot_speed_factor
+ sp_land_large_caliber_kinetic_energy_sabot_desc:0 "A larger caliber version of armor piercing artillery ammunition designed for penetrating fortifications." # (!)
+ GER_sp_land_large_caliber_kinetic_energy_sabot:0 "Röchling shell" # (!)
+ #End Pfot
+
+ sp_land_reward_land_cruiser_overheating: "Перегрів під час випробувань"
+ sp_land_reward_land_cruiser_chassis: "Перевантаження шасі"
+ sp_land_reward_land_cruiser_chassis_desc: "Під час стрес-тестування проєкту «[SpecialProject.GetName]» було виявлено, що його шасі не здатне витримати величезну вагу, викликаючи структурні деформації. Команда проєктувальників розділилася в думках, чи варто додавати додаткове посилення, яке ще більше збільшить вагу автомобіля, або ж використовувати легші матеріали, що цілком може поставити під загрозу міцність."
+ sp_land_reward_option_land_cruiser_chassis_redesign: "Повністю переробити шасі"
+ sp_land_reward_option_land_cruiser_chassis_redesign_bonus_name: "Перероблене шасі"
+ sp_land_reward_option_land_cruiser_chassis_reinforce: "Зміцнити шасі"
+ sp_land_reward_option_land_cruiser_chassis_reinforce_bonus_name: "Зміцнене шасі"
+ sp_land_reward_option_land_cruiser_chassis_lighter_materials: "Використати легші матеріали"
+ sp_land_reward_option_land_cruiser_chassis_lighter_materials_bonus_name: "Легші матеріали для шасі"
+ sp_land_reward_land_cruiser_engine: "Потужність двигуна недостатня"
+ sp_land_reward_land_cruiser_engine_desc: "Перші випробування проєкту «[SpecialProject.GetName]» показали, що масивна рама прототипу створює навантаження на двигун, що робить техніку повільною та неповороткою. Команда пропонує два варіанти: розробити новий, потужніший двигун або спробувати модифікувати існуючий, щоби збільшити його потужність, але з ризиком виходу з ладу."
+ sp_land_reward_option_land_cruiser_engine_leave: "Залишити як є"
+ sp_land_reward_option_land_cruiser_engine_modify: "Змінити поточний двигун"
+ sp_land_reward_option_land_cruiser_engine_modify_bonus_name: "Поліпшений двигун"
+ sp_land_reward_option_land_cruiser_engine_new: "Розробити новий двигун"
+ sp_land_reward_option_land_cruiser_engine_new_bonus_name: "Перероблений двигун"
+ sp_land_reward_land_cruiser_turret: "Складний баштовий механізм"
+ sp_land_reward_land_cruiser_turret_desc: "Величезна конструкція з декількома баштами викликає серйозні проблеми з вирівнюванням і прицілюванням, що затримує інтеграцію зброї. Команда інженерів рекомендує спростити компонування башт для підвищення надійності, але це зменшить заплановану вогневу потужність проєкту «[SpecialProject.GetName]»."
+ sp_land_reward_option_land_cruiser_turret_original: "Зберегти первісний дизайн"
+ sp_land_reward_option_land_cruiser_turret_simplify: "Спростити дизайн башт"
+ sp_land_reward_option_land_cruiser_turret_simplify_bonus_name: "Спрощений дизайн башт"
+ sp_land_reward_option_land_cruiser_turret_redesign: "Переробити баштовий механізм"
+ sp_land_reward_option_land_cruiser_turret_redesign_bonus_name: "Перероблений баштовий механізм"
+ sp_land_reward_land_cruiser_track: "Несправність ходової системи"
+ sp_land_reward_land_cruiser_track_desc: "Вага техніки перевантажила ходову систему, що призвело до постійних поломок під час випробувань проєкту «[SpecialProject.GetName]». Варіанти — посилити гусениці, що вимагатиме значної переробки, або зменшити броню транспортного засобу, щоби зменшити навантаження."
+ sp_land_reward_option_land_cruiser_track_current: "Продовжити з поточною системою"
+ sp_land_reward_option_land_cruiser_track_reduce_armor: "Зменшити броньоване покриття"
+ sp_land_reward_option_land_cruiser_track_reduce_armor_bonus_name: "Зменшене броньоване покриття"
+ sp_land_reward_option_land_cruiser_track_reinforce_track: "Зміцнити ходову систему"
+ sp_land_reward_option_land_cruiser_track_reinforce_track_bonus_name: "Зміцнена ходова система"
+ sp_land_reward_land_cruiser_communication: "Проблема системи зв'язку"
+ sp_land_reward_land_cruiser_communication_desc: "Величезні розміри техніки проєкту «[SpecialProject.GetName]» вимагають складну систему внутрішнього зв'язку для координації роботи екіпажу. Поточна система виявляється недостатньою: накази затримуються або губляться. Команда пропонує переробити внутрішню схему, щоби поліпшити потік комунікації, або встановити досконалішу, але ще неперевірену систему."
+ sp_land_reward_option_land_cruiser_communication_current: "Залишити поточну систему"
+ sp_land_reward_option_land_cruiser_communication_new: "Установити нову, досконалішу систему"
+ sp_land_reward_option_land_cruiser_communication_new_bonus_name: "Удосконалена система комунікації"
+ sp_land_reward_option_land_cruiser_communication_redesign: "Перероблена внутрішня схема"
+ sp_land_reward_option_land_cruiser_communication_redesign_bonus_name: "Перероблена система комунікації"
+ sp_land_reward_land_cruiser_assembly: "Точна збірка"
+ sp_land_reward_land_cruiser_assembly_desc: "На етапі складання інженери проєкту «[SpecialProject.GetName]» успішно вдосконалили техніку точного вирівнювання для встановлення масивних компонентів техніки, як-от кільце башти та обшивка корпусу, що значно зменшило ризик механічних руйнувань під дією напруги. Ми можемо інтегрувати цю інноваційну технологію на всіх етапах проєкту, щоби збільшити надійність конструкції загалом. Як нам її застосувати?"
+ sp_land_reward_option_land_cruiser_assembly_all: "На всіх етапах збірки"
+ sp_land_reward_option_land_cruiser_assembly_bonus_name: "Точна збірка"
+ sp_land_reward_option_land_cruiser_assembly_key: "Лише на ключових компонентах"
+ sp_land_reward_land_cruiser_suspension: "Гідропневматична підвіска"
+ sp_land_reward_land_cruiser_suspension_desc: "Команда проєкту «[SpecialProject.GetName]» вдосконалила передову гідропневматичну підвіску, яка врівноважує величезну вагу техніки, забезпечуючи стабільність і зменшуючи навантаження на ходову систему навіть при пересуванні пересіченою місцевістю. [Character.GetName] вважає, що ця підвіска може бути надійно впроваджена для кращої продуктивності в польових умовах."
+ sp_land_reward_option_land_cruiser_suspension_full: "Повна гідропневматична підвіска"
+ sp_land_reward_option_land_cruiser_suspension_rear: "Обмежити до задньої частини"
+ sp_land_reward_land_cruiser_ammunition: "Рішення щодо зберігання набоїв"
+ sp_land_reward_land_cruiser_ammunition_desc: "Під час випробувань проєкту «[SpecialProject.GetName]» виникли побоювання щодо безпечного зберігання та перевезення великокаліберних набоїв, оскільки стандартні стелажі не могли безпечно витримати вагу вибухонебезпечних боєголовок. Було запропоновано нову систему зберігання набоїв із використанням посилених перегородок і гідравлічних навантажувачів, що дозволяє безпечніше поводитися з набоями та швидше завантажувати їх у бойових умовах."
+ sp_land_reward_option_land_cruiser_ammunition_current: "Зберегти поточну систему"
+ sp_land_reward_option_land_cruiser_ammunition_simplified: "Використати спрощену систему"
+ sp_land_reward_option_land_cruiser_ammunition_new: "Упровадити нову систему зберігання"
+
+ sp_land_reward_super_heavy_howitzer_focus_preference: "Ставка в дизайні"
+ sp_land_reward_super_heavy_howitzer_focus_preference_desc: "У ході розробки необхідно прийняти критично важливе рішення: ми можемо надати перевагу швидкому виробництву та гарматам меншого калібру, або ж інвестувати в більші й важчі гармати, жертвуючи ефективністю виробництва заради незрівнянної вогневої моці та нищівного удару."
+ sp_land_reward_option_super_heavy_howitzer_focus_preference_balance: "Зберігати рівновагу"
+ sp_land_reward_option_super_heavy_howitzer_focus_preference_firepower: "Зосередитися на вогневій моці"
+ sp_land_reward_option_super_heavy_howitzer_focus_preference_production: "Зосередитися на швидкому виробництві"
+ sp_land_reward_self_propelled_super_heavy_howitzer_focus_preference: "$sp_land_reward_super_heavy_howitzer_focus_preference$"
+ sp_land_reward_self_propelled_super_heavy_howitzer_focus_preference_desc: "$sp_land_reward_super_heavy_howitzer_focus_preference_desc$"
+ sp_land_reward_option_self_propelled_super_heavy_howitzer_focus_preference_balance: "$sp_land_reward_option_super_heavy_howitzer_focus_preference_balance$"
+ sp_land_reward_option_self_propelled_super_heavy_howitzer_focus_preference_firepower: "$sp_land_reward_option_super_heavy_howitzer_focus_preference_firepower$"
+ sp_land_reward_option_self_propelled_super_heavy_howitzer_focus_preference_production: "$sp_land_reward_option_super_heavy_howitzer_focus_preference_production$"
+
+ sp_land_reward_stronghold_network_structural_weakness_discovered: "Виявлено структурну ваду"
+ sp_land_reward_stronghold_network_delayed_by_concrete_shortage: "Затримка через нестачу бетону"
+ sp_land_reward_stronghold_network_underground_rail_systems: "Підземні мережі залізниць"
+ sp_land_reward_stronghold_network_integration_of_anti_blast_doors: "Інтеграція противибухових дверей"
+ sp_land_reward_stronghold_network_communication_system_overhaul: "Переосмислення системи комунікації"
+ sp_land_reward_stronghold_network_communication_system_overhaul_desc: "Під час тестування внутрішньої мережі комунікацій випробувального комплексу команда виявила недоліки, які можуть бути використані для вдосконалення подібних систем у традиційних фортах."
+ sp_land_reward_option_stronghold_network_communication_system_overhaul_standardize: "Стандартизувати"
+ sp_land_reward_option_stronghold_network_communication_system_overhaul_further_study: "Вивчати далі"
+ sp_land_reward_stronghold_network_leadership_approach: "Підхід до лідерства"
+ sp_land_reward_stronghold_network_leadership_approach_desc: "У міру просування проєкту [Character.GetName], провідний науковець, мусить вирішити, наскільки [Character.GetSheHe] залучиться до повсякденних операцій. [Character.GetSheHeCap] може вибрати нагляд за будівництвом безпосередньо в полі, забезпечуючи точне виконання, або залишитися в офісі, зосередившися на стратегії та плануванні."
+ sp_land_reward_option_stronghold_network_leadership_approach_oversee_work_personally: "Наглядати за роботою особисто"
+ sp_land_reward_option_stronghold_network_leadership_approach_office_planning: "Офісне планування"
+ sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_01: "Прорив в армуванні бетону"
+ sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_01_desc: "Один із молодших інженерів відкрив новий метод армування, який можна застосувати до стандартних фортифікацій. Задокументувавши його зараз, наші науковці та інженери можуть отримати перевагу в майбутніх дослідженнях."
+ sp_land_reward_option_stronghold_network_breakthrough_in_concrete_reinforcement_01_apply_and_document_discovery: "Застосувати та задокументувати відкриття"
+ sp_land_reward_option_stronghold_network_breakthrough_in_concrete_reinforcement_01_use_in_current_project: "Використати в поточному проєкті"
+ sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_02: "$sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_01$"
+ sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_02_desc: "Новий метод армування, відкритий одним із молодших інженерів, був переданий зовнішній дослідницькій групі на подальшу оцінку. Хоча результати все ще вивчаються, цей метод можна застосувати в поточному проєкті, якщо він буде визнаний придатним."
+ sp_land_reward_option_stronghold_network_collapse_01: "Обвал під час риття тунелю"
+ sp_land_reward_option_stronghold_network_collapse_01_desc: "Тунель під одним із головних бункерів несподівано обвалився, внаслідок чого під завалами опинилися кілька робітників і провідний науковець, [Character.GetName], який керував роботами. Необхідно вжити екстрених заходів для порятунку персоналу, але інцидент вже призвів до затримки загального прогресу."
+ sp_land_reward_option_stronghold_network_collapse_01_prioritize_scientist: "Виділити зусилля на нашого провідного науковця"
+ sp_land_reward_option_stronghold_network_collapse_01_prioritize_safety: "Виділити зусилля на безпеку робітників"
+ sp_land_reward_option_stronghold_network_collapse_01_continue_without_delay: "Продовжити без затримок"
+ sp_land_reward_option_stronghold_network_collapse_02: "$sp_land_reward_option_stronghold_network_collapse_01$"
+ sp_land_reward_option_stronghold_network_collapse_02_desc: "Тунель під одним із головних бункерів несподівано обвалився, заваливши кількох робітників і зупинивши будівництво. Необхідно вжити екстрених заходів, щоби вирішити ситуацію та безпечно витягти застряглий персонал, але інцидент уже спричинив затримку в загальному прогресі."
+
+############################
+### GENERIC LAND REWARDS ###
+############################
+ sp_land_generic_reward_scientist_xp_1: "Нові пізнання"
+ sp_land_generic_reward_scientist_xp_2: "Витончена експертиза"
+ sp_land_generic_reward_scientist_xp_3: "Глибоке відкриття"
+
+ sp_land_generic_reward_army_xp_1: "Інновації на полі бою"
+ sp_land_generic_reward_army_xp_2: "Оперативне бачення"
+ sp_land_generic_reward_army_xp_3: "Адаптовані польові тактики"
+
+
+ sp_land_generic_reward_major_progress_1: "Багатообіцяючий прототип"
+ sp_land_generic_reward_major_progress_2: "Критичне випробування дало успіх"
+ sp_land_generic_reward_major_progress_3: "Ключове відкриття"
+
+
+ sp_land_generic_reward_test_failure_1: "Випробування безрезультатні"
+ sp_land_generic_reward_test_failure_2: "Виявлено ваду в дизайні"
+ sp_land_generic_reward_test_failure_3: "Несправність при малому випробуванні"
+
+
+ sp_land_generic_reward_armor_tech_1: "Новаторські методи"
+ sp_land_generic_reward_armor_tech_2: "Інновативні здобутки"
+ sp_land_generic_reward_armor_tech_3: "Експериментальна методологія"
+ sp_land_generic_reward_option_armor_tech_bonus_name: "Дослідження експериментальних танків"
+
+ sp_land_generic_reward_artillery_tech_1: "$sp_land_generic_reward_armor_tech_1$"
+ sp_land_generic_reward_artillery_tech_2: "$sp_land_generic_reward_armor_tech_2$"
+ sp_land_generic_reward_artillery_tech_3: "$sp_land_generic_reward_armor_tech_3$"
+ sp_land_generic_reward_option_artillery_tech_bonus_name: "Дослідження експериментальної артилерії"
+
+ sp_land_generic_reward_armor_bonus_1: "Удосконалене покриття"
+ sp_land_generic_reward_armor_bonus_2: "Поліпшення балістичного опору"
+ sp_land_generic_reward_armor_bonus_3: "Поліпшені сплави для броні"
+
+
+ sp_land_generic_reward_engine_bonus_1: "Паливно-ефективні двигуни"
+ sp_land_generic_reward_engine_bonus_2: "Збільшена надійність двигуна"
+ sp_land_generic_reward_engine_bonus_3: "Оптимізована робота двигуна"
+
+ sp_land_generic_reward_artillery_bonus_1: "Поліпшена точність на відстанях"
+ sp_land_generic_reward_artillery_bonus_2: "Нові системи зменшення віддачі"
+ sp_land_generic_reward_artillery_bonus_3: "Удосконалений дизайн дула"
+
+ sp_land_generic_reward_resource_scarcity: "Брак ресурсів"
+
+ sp_land_generic_reward_critical_failure: "Критична несправність"
+
+
+
+######################
+### ЯДЕРНІ ПРОЄКТИ ###
+######################
+
+ sp_nuclear_reactor: "Ядерний реактор"
+ sp_nuclear_reactor_desc: "Експерименти довели, що при розщепленні атомів вивільняється величезна кількість енергії, яку можна використати для вироблення електроенергії. Або, можливо, як паливо для бомб..."
+ ENG_sp_nuclear_reactor: "Tube Alloys"
+ FRA_sp_nuclear_reactor: "EL-1"
+ SOV_sp_nuclear_reactor: "Ф-1"
+ USA_sp_nuclear_reactor: "Pile-1"
+ GER_sp_nuclear_reactor: "Uranmaschine"
+ SWE_sp_nuclear_reactor: "R1"
+ COG_sp_nuclear_reactor: "Проєкт «TRIGA 1»"
+ BEL_sp_nuclear_reactor: "BR1"
+ SAF_sp_nuclear_reactor: "Проєкт «Koeberg»"
+ JAP_sp_nuclear_reactor: "Проєкт «F-Go»"
+ POL_sp_nuclear_reactor: "Проєкт «MSC-1»"
+ sp_commercial_nuclear_reactor: "Комерційний ядерний реактор"
+ SWE_sp_commercial_nuclear_reactor: "Civila Kärnkraftprogrammet"
+ sp_commercial_nuclear_reactor_desc: "Ядерні реактори добре підходять для виробництва матеріалів для бомб. Але кількість виробленої енергії могла би натомість забезпечувати цивільну та військову промисловість електроенергією."
+ sp_nuclear_engines: "Ядерні двигуни"
+ sp_nuclear_engines_desc: "Двигуни, які можуть працювати вічно, — без потреби в дозаправці. Така є обіцянка атомної енергії. Обіцянка, до виконання якої, за словами наших інженерів, ми дуже близькі."
+ sp_nuclear_bomb: "Проєкт бомби з поділом ядра" # (&)
+ USA_sp_nuclear_bomb: "Проєкт «Manhattan»"
+ SOV_sp_nuclear_bomb: "Проєкт «РДС-1»"
+ ENG_sp_nuclear_bomb: "Дослідження вибухових речовин" # (&?)
+ PRC_sp_nuclear_bomb: "Проєкт «596»"
+ RAJ_sp_nuclear_bomb: "Усміхнений Будда"
+ PAK_sp_nuclear_bomb: "Chagai-I"
+ SWE_sp_nuclear_bomb: "Kärnvapenprogrammet"
+ SAF_sp_nuclear_bomb: "Проєкт бомби «Hamerkop»"
+ POL_sp_nuclear_bomb: "Проєкт «Polonium»"
+ JAP_sp_nuclear_bomb: "Проєкт «Jin»"
+ sp_nuclear_bomb_desc: "Бомба, що використовує процес поділу ядра для вивільнення накопиченої енергії атома в один апокаліптичний момент. З такою зброєю в нашому арсеналі, хто наважиться виступити проти нас?"
+ sp_nuclear_bomb_tt: "Ядерні реактори почнуть виробляти §Yядерні бомби§!."
+ sp_thermo_nuclear_bomb: "Термоядерна бомба"
+ sp_thermo_nuclear_bomb_desc: "Справді важко уявити щось більше за бомбу з поділом ядра, але завдяки ядерному синтезу можна створити вибух набагато потужніший, ніж будь-що створене раніше."
+ sp_thermo_nuclear_bomb_tt: "Ядерні реактори почнуть виробляти §Yтермоядерні бомби§!."
+ SOV_sp_thermo_nuclear_bomb: "РДС-6с"
+ USA_sp_thermo_nuclear_bomb: "Ivy Mike"
+ ENG_sp_thermo_nuclear_bomb: "Green Granite"
+ POL_sp_thermo_nuclear_bomb: "Пристрій Уляма"
+ sp_nuclear_warheads: "Ядерні боєголовки"
+ sp_nuclear_warheads_desc: "Створюючи компактну ядерну зброю, ми зможемо застосовувати її як корисне навантаження для широкого спектру ракетних пускових систем, що дозволить нам наносити удари на величезні відстані."
+
+
+##################################
+### НАГОРОДИ ЗА ЯДЕРНІ ПРОЄКТИ ###
+##################################
+
+ # Nuclear reactor
+ sp_nuclear_design_choice_reward: "Дизайн реактора"
+ sp_nuclear_design_choice_reward_desc: "Намагаючися спроєктувати реактор, ми мусимо вибрати, який матеріал використовувати в якості сповільнювача. Від цього буде залежати конструкція всього реактора. Ми можемо використати важку воду або графіт, кожен із яких має свої переваги та недоліки..."
+ sp_nuclear_design_choice_reward_graphite: "Очищений графіт — ліпший сповільнювач"
+ sp_nuclear_design_choice_reward_heavy_water: "Важка вода буде дешевша"
+ sp_nuclear_major_breakthrough_reward: "Великий прорив у ядерних реакціях"
+ sp_nuclear_major_breakthrough_reward_desc: "Контрольований експеримент із деякими з наших обмежених ядерних матеріалів продемонстрував здійсненність нашого задуму. Це дало поштовх до подальшої роботи над проєктом із новим ентузіазмом."
+ sp_nuclear_isotope_separation_choice_reward: "Засоби розділення ізотопів"
+ sp_nuclear_isotope_separation_choice_reward_desc: "Щоби забезпечити наші реактори ядерним паливом, нам потрібно визначитися з процесом відокремлення корисних ізотопів урану від решти. Існує низка пропозицій щодо засобів розділення, але двома провідними є газовий і відцентровий."
+ sp_nuclear_isotope_separation_choice_reward_gaseous: "Газовий має доведену техніку." # (&)
+ sp_nuclear_isotope_separation_choice_reward_centrifugal: "Центрифуги будуть ефективніші в довгостроковій перспективі."
+
+ # Generic
+ sp_nuclear_scientist_xp_generic_reward: "Нові пізнання"
+ sp_nuclear_generic_industry_tech_reward: "Технологічні здобутки"
+ sp_nuclear_generic_industry_tech_reward_desc: "Під час роботи над проєктом наші інженери зробили кілька нових винаходів, які з великою ймовірністю можуть бути адаптовані для використання і в інших сферах."
+ sp_nuclear_generic_reward_option_industry_tech_name: "Удосконалені промислові дослідження" # (&?)
+ sp_nuclear_scientist_xp_generic_reward_desc: "TODO_TA"
+ sp_nuclear_minor_progress_generic_reward: "Малий прорив"
+ sp_nuclear_minor_progress_generic_reward_desc: "Під час роботи над останнім прототипом наші вчені зробили кілька дійсно проривних відкриттів. Їхні знахідки значно поглибили наші знання та дослідження в цій галузі."
+ sp_nuclear_generic_electronics_tech_reward: "Технологічні інновації"
+ sp_nuclear_generic_electronics_tech_reward_desc: "Під час останньої ітерації проєкту було отримано значні пізнання. Сподіваємося, ми зможемо застосувати їх на практиці, що дозволить нам прискорити дослідження в суміжних галузях."
+ sp_nuclear_generic_reward_option_electronics_tech_bonus_name: "Удосконалені дослідження електроніки" # (&)
+ sp_nuclear_war_support_generic_reward: "Підтримка громадськості"
+ sp_nuclear_war_support_generic_reward_desc: "Успішне випробування, а також пов'язане з ним жорстко контрольоване висвітлення в ЗМІ призвело до розуміння громадськістю того, що ми наближаємося до розробки якоїсь суперзброї, яка може бути використана для перемоги над усіма ворогами."
+ sp_nuclear_major_political_interference_generic_reward: "Значне політичне втручання"
+ sp_nuclear_major_political_interference_generic_reward_desc: "Проєкт «[SpecialProject.GetName]» опинився під посиленою увагою та втручанням із боку політичних лідерів, що спричинило затримки та, можливо, змусило змінити керівництво проєкту. [Character.GetName] лютує з цього приводу. Нам потрібно вирішити ці політичні проблеми, щоби продовжити роботу над проєктом."
+ sp_nuclear_major_political_interference_generic_reward_option_keep: "[(Character?.GetName:'CAP_SCIENTIST)] залишиться"
+ sp_nuclear_major_political_interference_generic_reward_option_fire: "[(Character?.GetName:'CAP_SCIENTIST)] піде"
+
+ sp_nuclear_bomb_theoretical_breakthrough_generic_reward: "Теоретичний прорив"
+ sp_nuclear_bomb_theoretical_breakthrough_generic_reward_desc: "[Character.GetName] зумі[Character.GetVerbGendEndA_RU] вирішити складну теоретичну задачу під час роботи з останнім прототипом. Це дозволило оптимізувати конструкцію бомби, що зробить її менш складною у виробництві."
+
+ sp_nuclear_bomb_critical_mass_generic_reward: "Експеримент із критичною масою пішов не за планом"
+ sp_nuclear_bomb_critical_mass_generic_reward_desc: "Критична аварія сталася під час експериментів із визначення критичної маси, що призвело до радіаційного опромінення та жертв серед ключового персоналу."
+
+ sp_nuclear_bomb_information_leak_reward: "Витік інформації"
+ sp_nuclear_bomb_information_leak_reward_desc: "Один з працівників проєкту «[SpecialProject.GetName]», ймовірно, зливав інформацію іноземним агентам. Чи було це навмисно чи ні, поки що невідомо. Так само важко визначити, якої шкоди це завдало проєкту."
+ sp_nuclear_bomb_information_leak_reward_tt: "Здобуде прогрес у проєкті."
+
+# Nuclear Reactor
+ sp_nuclear_reactor_radioactive_leak_stabilized_reward: "Радіоактивний витік: під контролем"
+ sp_nuclear_reactor_radioactive_leak_stabilized_reward_desc: "На жаль, під час роботи з реактором стався серйозний інцидент. Завдяки швидкому реагуванню персоналу пошкодження було локалізовано, і команда змогла отримати цінні дані з інциденту."
+ sp_nuclear_reactor_minor_explosion_reward: "Малий вибух, без поранень"
+ sp_nuclear_reactor_minor_explosion_reward_desc: "Під час роботи над останньою ітерацією прототипу ядерного реактора стався невеликий інцидент. Стався невеликий вибух, який пошкодив частину лабораторії, але пожежу, що виникла, вдалося легко загасити. Після того, як лабораторію буде відремонтовано, роботи зможуть продовжитися за планом, лише з невеликою затримкою."
+ sp_nuclear_reactor_tested_reward: "Перше успішне випробування ядерного реактора"
+ sp_nuclear_reactor_tested_reward_desc: "Наш перший ядерний реактор успішно пройшов випробування, довівши можливість контрольованого поділу ядер. Цей прорив обіцяє нову еру виробництва енергії, а може й набагато більше."
+ sp_nuclear_reactor_tested_reward_public: "Публічно оспівати це досягнення"
+ nuclear_reactor_tested_reward_classify: "Поки що зберегти інформацію засекреченою"
+ sp_nuclear_reactor_tested_reward_public_tt: "Інші країни можуть отримати з цього вигоду."
+ sp_nuclear_reactor_tested_tech_bonus: "Отримано інформацію про ядерні випробування"
+ sp_commercial_nuclear_reactor_concerns_reward: "Занепокоєння ядерною безпекою"
+ sp_commercial_nuclear_reactor_concerns_reward_desc: "[Character.GetName] вислови[Character.GetVerbGendEndA_RU] занепокоєння відсутністю фільтрів у градирнях наших нових реакторів. [Character.GetSheHeCap] наполягає на тому, що фільтри необхідно додати, щоби запобігти викиду радіації з реактора в разі аварії. Інженери тим часом стверджують, що це значно затримає реалізацію проєкту."
+ sp_commercial_nuclear_reactor_concerns_reward_option_safety: "Додати фільтри."
+ sp_commercial_nuclear_reactor_concerns_reward_option_ignore: "Цілковита дурість!"
+
+
+ # Nuclear bombs
+ sp_nuclear_bomb_test_prototype_reward: "Прототип бомби"
+ sp_nuclear_bomb_test_prototype_reward_desc: "[Character.GetName] і [Character.GetHerHis] команда створили прототип бомби. Проведення й оцінка успішного випробування значно поліпшило б наш прогрес. З іншого боку, тепер у нас є ядерна бомба..."
+ sp_nuclear_bomb_test_prototype_reward_test_bomb: "Протестувати її в регульованому середовищі"
+ sp_nuclear_bomb_test_prototype_reward_keep_bomb: "Ми можемо використати це проти ворогів"
+ sp_nuclear_bomb_espionage_threats_reward: "Загрози шпигунства"
+ sp_nuclear_bomb_espionage_threats_reward_desc: "Співробітники служби безпеки стверджують, що необхідно посилити безпеку на місці проведення проєкту «[SpecialProject.GetName]» та всіх пов'язаних із ним заходів. Однак дослідники, яких очолює [Character.GetName], стверджують, що свобода пересування та спілкування є життєво важливою для прогресу."
+ sp_nuclear_bomb_espionage_threats_reward_no: "Не посилювати безпеку"
+ sp_nuclear_bomb_espionage_threats_reward_increase_security: "Посилити безпеку"
+ sp_nuclear_bomb_espionage_threats_reward_increase_security_tt: "Посилена безпека знижує ризик крадіжки відомостей."
+ sp_nuclear_bomb_breakthrough_plutonium_reward: "Прорив у виробництві плутонію"
+ sp_nuclear_bomb_breakthrough_plutonium_reward_desc: "Наші вчені зробили значний прорив у технології виробництва плутонію, підвищивши ефективність виробництва бомб. Ми сподіваємося, що це зможе прискорити терміни розробки."
+ sp_nuclear_bomb_accident_generic_reward: "Випадкова пожежа"
+ sp_nuclear_bomb_accident_generic_reward_desc: "На одному зі складів підприємства спалахнула пожежа. Початкове розслідування вказує на те, що це був нещасний випадок. Але чи так це насправді?"
+ sp_nuclear_bomb_design_choice_reward: "Простий або складний дизайн бомб"
+ sp_nuclear_bomb_design_choice_reward_desc: "Існують два проєкти атомної зброї, над якими працюють наші вчені, і розгорнулися дебати щодо того, як їх утілити в життя. Одна конструкція, відома як гарматний тип, набагато простіша у створенні, але й менш ефективна у використанні ядерного матеріалу. Інший — вибуховий, набагато складніший, але теоретично ефективніший у використанні ядерного матеріалу."
+ sp_nuclear_bomb_design_choice_reward_gun_type: "Гармата — безпечніший вибір."
+ sp_nuclear_bomb_design_choice_reward_implosion: "Вибух — це найкраща конструкція."
+
+# Thermonuclear Bombs
+ sp_thermonuclear_bomb_test_reward: "Пропозиція тесту"
+ sp_thermonuclear_bomb_test_reward_desc: "З ціллю підтвердження теорії термоядерної бомби наші вчені попросили надати їм можливість здійснити тестовий вибух. Це вимагатиме виділення існуючої атомної бомби для ініціювання ланцюгової реакції, але значно прискорить прогрес проєкту."
+ sp_thermonuclear_bomb_test_reward_option_yes: "Провести тест."
+ sp_thermonuclear_bomb_test_reward_option_no: "Ми не можемо пошкодувати матеріали."
+ sp_no_nukes_available_tt: "$sp_thermonuclear_bomb_test_reward_option_no$"
+
+#########################
+  ## ROCKET PROJECTS ##
+#########################
+ sp_rockets_experimental_rockets: "Експериментальні ракети"
+ sp_rockets_experimental_rockets_desc: "$experimental_rockets_desc$"
+ sp_rockets_flying_bomb: "Летюча бомба"
+ sp_rockets_flying_bomb_desc: "Безпілотний літальний апарат, що використовує ракетний двигун та несе значне корисне навантаження, мусить бути здатен вселяти страх у серця нашого ворога та деморалізувати його."
+ GER_sp_rockets_flying_bomb: "Проєкт «V1»"
+ JAP_sp_rockets_flying_bomb: "MXY-7 Ohka"
+ USA_sp_rockets_flying_bomb: "Проєкт «Bomb MK 57»"
+ GER_sp_rockets_flying_bomb_desc: "Vergeltungswaffe 1. Летюча бомба на ракетному двигуні, здатна вражати наших ворогів на відстані, знищуючи їхню військову промисловість, не потребуючи кваліфікованих пілотів."
+ sp_rockets_ballistic_missile: "Балістична ракета"
+ sp_rockets_ballistic_missile_desc: "Керована балістична ракета, здатна доставити боєголовку з великої відстані з безпрецедентними швидкістю та точністю."
+ GER_sp_rockets_ballistic_missile: "Проєкт «V2»"
+ USA_sp_rockets_ballistic_missile: "Проєкт «PGM-11 Redstone»"
+ FRA_sp_rockets_ballistic_missile: "Проєкт «SE4200»"
+ PRC_sp_rockets_ballistic_missile: "Проєкт «Dong-Feng 15»"
+ RAJ_sp_rockets_ballistic_missile: "Проєкт «Prithvi»"
+ PER_sp_rockets_ballistic_missile: "Проєкт «Naze'at»"
+ IRQ_sp_rockets_ballistic_missile: "Проєкт «Al Fat'h»"
+ ISR_sp_rockets_ballistic_missile: "Проєкт «Jericho I»"
+ KOR_sp_rockets_ballistic_missile: "Проєкт «Hwasong»"
+ PAK_sp_rockets_ballistic_missile: "Проєкт «Hatf-I»"
+ YUG_sp_rockets_ballistic_missile: "Проєкт «Šumadija»"
+ SER_sp_rockets_ballistic_missile: "Проєкт «Šumadija»"
+ SOV_sp_rockets_ballistic_missile: "Проєкт «Р-1»"
+ CHI_sp_rockets_ballistic_missile: "Проєкт «Sky Spear»"
+ TUR_sp_rockets_ballistic_missile: "Проєкт «J-600T Yıldırım I»"
+ UKR_sp_rockets_ballistic_missile: "Проєкт «Грім-2»"
+ YEM_sp_rockets_ballistic_missile: "Проєкт «Qaher-1»"
+ GER_sp_rockets_ballistic_missile_desc: "Vergeltungswaffe 2. Керована балістична ракета, здатна доставити боєголовку з великої відстані з безпрецедентними швидкістю та точністю."
+
+ sp_rockets_medium_range_ballistic_missile: "БРСД"
+ PRC_sp_rockets_medium_range_ballistic_missile: "Проєкт «Dong-Feng 16»"
+ FRA_sp_rockets_medium_range_ballistic_missile: "Проєкт «SSBS S1»"
+ RAJ_sp_rockets_medium_range_ballistic_missile: "Проєкт «Agni-Prime»"
+ PER_sp_rockets_medium_range_ballistic_missile: "Проєкт «Ghadr-110»"
+ IRQ_sp_rockets_medium_range_ballistic_missile: "Проєкт «Badr-2000»"
+ ISR_sp_rockets_medium_range_ballistic_missile: "Проєкт «Jericho II»"
+ KOR_sp_rockets_medium_range_ballistic_missile: "Проєкт «Pukguksong»"
+ PAK_sp_rockets_medium_range_ballistic_missile: "Проєкт «Ababeel»"
+ TUR_sp_rockets_medium_range_ballistic_missile: "Проєкт «Cenk»"
+ SOV_sp_rockets_medium_range_ballistic_missile: "Проєкт «РТ-15»"
+ USA_sp_rockets_medium_range_ballistic_missile: "Проєкт «PGM-19 Jupiter»"
+ sp_rockets_medium_range_ballistic_missile_desc: "Балістичні ракети середньої дальності дозволять нам доставляти боєголовку через континент з вражаючою точністю та руйнівним ударом."
+
+ sp_rockets_long_range_ballistic_missile: "МБР"
+ ISR_sp_rockets_long_range_ballistic_missile: "Проєкт «Jericho III»"
+ RAJ_sp_rockets_long_range_ballistic_missile: "Проєкт «Agni-V»"
+ USA_sp_rockets_long_range_ballistic_missile: "Проєкт «Minuteman»"
+ SOV_sp_rockets_long_range_ballistic_missile: "Проєкт «Р-16»"
+ PRC_sp_rockets_long_range_ballistic_missile: "Проєкт «Dong Feng 31»"
+ sp_rockets_long_range_ballistic_missile_desc: "Міжконтинентальна балістична ракета, ймовірно, - найбільша ракета, яку нам коли-небудь знадобиться побудувати; вона здатна доставити боєголовку з високою точністю практично в будь-яку точку земної кулі."
+
+ sp_rockets_ground_to_air_missile: "Ракети класу «земля–повітря»"
+ sp_rockets_ground_to_air_missile_desc: "Велика зенітна ракета на ракетному двигуні, здатна збити бомбардувальник із неба одним влучанням. Це, безумовно, визначить майбутнє протиповітряної оборони."
+ GER_sp_rockets_ground_to_air_missile: "Проєкт «Wasserfall»"
+ JAP_sp_rockets_ground_to_air_missile: "Проєкт «Funryū»"
+ PRC_sp_rockets_ground_to_air_missile: "Проєкт «Hóng Qí»"
+ FRA_sp_rockets_ground_to_air_missile: "Проєкт «Crotale»"
+ GRE_sp_rockets_ground_to_air_missile: "Проєкт «Aris»"
+ RAJ_sp_rockets_ground_to_air_missile: "Проєкт «Akash»"
+ PER_sp_rockets_ground_to_air_missile: "Проєкт «Sayyad»"
+ IRQ_sp_rockets_ground_to_air_missile: "Проєкт «Al Arq»"
+ ISR_sp_rockets_ground_to_air_missile: "Проєкт «Iron Dome»"
+ ITA_sp_rockets_ground_to_air_missile: "Проєкт «Aster»"
+ BRM_sp_rockets_ground_to_air_missile: "Проєкт «GYD-1B»"
+ ROM_sp_rockets_ground_to_air_missile: "Проєкт «CA-95»"
+ SAF_sp_rockets_ground_to_air_missile: "Проєкт «Umkhonto»"
+ SWE_sp_rockets_ground_to_air_missile: "Проєкт «BAMSE»"
+ SWI_sp_rockets_ground_to_air_missile: "Проєкт «RSA»"
+ CHI_sp_rockets_ground_to_air_missile: "Проєкт «Sky Bow»"
+ TUR_sp_rockets_ground_to_air_missile: "Проєкт «HİSAR»"
+ UKR_sp_rockets_ground_to_air_missile: "Проєкт «Дніпро»"
+ ENG_sp_rockets_ground_to_air_missile: "Проєкт «Bristol Bloodhound»"
+ USA_sp_rockets_ground_to_air_missile: "Проєкт «Avenger»"
+ SOV_sp_rockets_ground_to_air_missile: "Проєкт «С-25 Беркут»"
+ YUG_sp_rockets_ground_to_air_missile: "Проєкт «R-25 Vulkan»"
+ KOR_sp_rockets_ground_to_air_missile: "Проєкт «KN-06»"
+
+ sp_rocket_interceptor: "Ракетний перехоплювач"
+ GER_sp_rocket_interceptor: "Me 163 Komet"
+ POL_sp_rocket_interceptor: "PZL Bielik"
+ JAP_sp_rocket_interceptor: "Mitsubishi J8M Shūsui"
+ sp_rocket_interceptor_desc: "Поєднавши силу ракети з маневреністю невеликого корпусу, ми створимо неперевершений літак-перехоплювач."
+
+
+###################################
+### НАГОРОДИ ЗА РАКЕТНІ ПРОЄКТИ ###
+###################################
+
+ # Загальні
+ sp_rockets_scientist_xp_generic_reward: "Нові пізнання"
+ sp_rockets_scientist_xp_generic_reward_desc: "Під час роботи з останнім прототипом наші науковці заробили кілька нових пізнань."
+ #sp_rockets_scientist_xp_generic_reward_option: "Це добре"
+
+ sp_rockets_political_interference_generic_reward: "$sp_air_political_interference_generic_reward$"
+ sp_rockets_political_interference_generic_reward_desc: "$sp_air_political_interference_generic_reward_desc$"
+ #sp_rockets_political_interference_generic_reward_option: "$sp_air_political_interference_generic_reward_option$"
+
+ sp_rockets_onsite_explosion_generic_reward: "Вибух на місці"
+ sp_rockets_onsite_explosion_generic_reward_desc: "Сильний вибух під час одного з випробувань призвів до серйозних пошкоджень частин комплексу, але також привів до нових відкриттів для наших вчених."
+ #sp_rockets_onsite_explosion_generic_reward_option: "Принаймні його не знищило повністю"
+
+ sp_rockets_generic_major_breakthrough_reward: "$sp_air_generic_major_breakthrough_reward$"
+ sp_rockets_generic_major_breakthrough_reward_desc: "$sp_air_generic_major_breakthrough_reward_desc$"
+ #sp_rockets_generic_major_breakthrough_reward_option: "$sp_air_generic_major_breakthrough_reward_option$"
+
+ sp_rockets_generic_avionics_advancements_reward: "Здобутки в авіоніці"
+ sp_rockets_generic_avionics_advancements_reward_desc: "Під час нашої роботи ми зробили багато відкриттів у загальній галузі авіоніки та аеродинаміки, які можуть принести користь нашому літакобудуванню."
+ #sp_rockets_generic_avionics_advancements_reward_option: "Це неодмінно виявиться корисним"
+
+ sp_rockets_experimental_rockets_improved_accuracy_reward: "Поліпшення точності"
+ sp_rockets_experimental_rockets_stability_improvements_reward: "Підвищена стабільність польоту ракети"
+
+
+ # Летюча бомба
+ sp_rocket_design_choice_reward: "Дальність чи вантаж?"
+ sp_rocket_design_choice_reward_desc: "Розробляючи нашу летючу бомбу, наші інженери стверджують, що важливо вирішити, якою є головна мета проєктування бомби. Чи хочемо ми максимізувати дальність польоту, або ж найважливішим питанням є вантаж."
+ sp_rocket_design_choice_reward_balanced: "Урівноважено"
+ sp_rocket_design_choice_reward_range: "Дальність"
+ sp_rocket_design_choice_reward_payload: "Вантаж"
+
+ sp_rockets_flying_bomb_technical_breakthrough_in_pulsejet_design_reward:0 "Технічний прорив у конструкції імпульсних реактивних двигунів" # (@!)
+ sp_rockets_flying_bomb_technical_breakthrough_in_pulsejet_design_reward_desc:0 "Наші інженери подолали значні перешкоди при проектуванні імпульсного реактивного двигуна ракети, що має вирішальне значення для її дальності та швидкості." # (@!)
+ #sp_rockets_flying_bomb_technical_breakthrough_in_pulsejet_design_reward_option: "Угору й уперед!"
+
+ sp_rockets_flying_bomb_launch_ramp_innovations_reward:0 "Інновації в області стартових рамп" # (@!)
+ sp_rockets_flying_bomb_launch_ramp_innovations_reward_desc:0 "Наші інженери внесли значні поліпшення в спеціалізовані стартові рампи, необхідні для розгортання ракет." # (@!)
+ sp_rockets_flying_bomb_launch_ramp_innovations_reward_option: "Хороші новини"
+
+ sp_rockets_flying_bomb_mass_production_scaling_reward:0 "Масове масштабування виробництва" # (@!)
+ sp_rockets_flying_bomb_mass_production_scaling_reward_desc:0 "Нам вдалося розробити способи підвищення ефективності виробництва, які дозволять нам набагато швидше перейти до масового виробництва." # (@!)
+ #sp_rockets_flying_bomb_mass_production_scaling_reward_option: "Дуже корисно"
+
+ sp_rockets_flying_bomb_engine_optimization_breakthrough_reward:0 "Прорив в оптимізації двигунів" # (@!)
+ sp_rockets_flying_bomb_engine_optimization_breakthrough_reward_desc:0 "Нашим інженерам вдалося значно поліпшити дальність і надійність імпульсного двигуна, підвищивши бойові можливості ракети." # (@!)
+ #sp_rockets_flying_bomb_engine_optimization_breakthrough_reward_option: "Хтось називає це удачею"
+
+ sp_rockets_flying_bomb_technological_innovation_in_guidance_systems_reward:0 "Технологічні інновації в системах наведення" # (@!)
+ sp_rockets_flying_bomb_technological_innovation_in_guidance_systems_reward_desc:0 "Під час останнього етапу створення прототипу було значно покращено точність та стійкість системи наведення до перешкод, що дозволило нам посилити нашу технологічну перевагу." # (@!)
+ #sp_rockets_flying_bomb_technological_innovation_in_guidance_systems_reward_option: "Ми наближаємося до досягнення нашої цілі"
+
+ sp_rockets_flying_bomb_test_flight_failures_reward:0 "Невдалі випробувальні польоти" # (@!)
+ sp_rockets_flying_bomb_test_flight_failures_reward_desc:0 "Ранні випробувальні польоти закінчилися невдачами через несправності системи наведення та конструктивні недоліки. Наші вчені багато чому навчилися з цього, але нам потрібно зробити крок назад і переосмислити ситуацію." # (@!)
+ #sp_rockets_flying_bomb_test_flight_failures_reward_option: "Кажуть, найбільшому навчаєшся з власних невдач"
+
+
+ # Земля–повітря
+ sp_rockets_ground_control_improvements_reward:0 "Покращення наземного управління" # (@!)
+ sp_rockets_ground_control_improvements_reward_desc:0 "Науковцеві [Character.GetName] вдалося вирішити кілька невирішених питань, пов'язаних із можливістю відстежувати та контролювати ракету з землі. Це є значним кроком у напрямку можливості вражати ворожі літаки, що летять на великій висоті." # (@!)
+
+ sp_rockets_vertical_launch_reward:0 "Вертикальна система запуску" # (@!)
+ sp_rockets_vertical_launch_reward_desc:0 "Після кількох невдалих спроб науковцеві [Character.GetName] нарешті вдалося вирішити проблеми, пов'язані з вертикальним запуском цих ракет. Нова система повинна дозволити ракетам без проблем злітати і без затримок досягати великих висот." # (@!)
+
+ sp_rockets_high_speed_flight_control_reward:0 "Високошвидкісне управління польотом" # (@!)
+ sp_rockets_high_speed_flight_control_reward_desc:0 "Нам нарешті вдалося створити робочу систему управління, яка може функціонувати на високих швидкостях і реагувати на зміну динаміки польоту. Ці знання, безсумнівно, можуть бути корисними і в інших сферах." # (@!)
+ sp_rockets_high_speed_flight_control_bonus:0 "Системи управління польотом на високій швидкості" # (@!)
+
+ sp_rockets_warhead_detonation_mechanisms_reward:0 "Механізми детонації боєголовок" # (@!)
+ sp_rockets_warhead_detonation_mechanisms_reward_desc:0 "Важливою частиною всього процесу розробки є забезпечення вибуху зброї в потрібний момент. Схоже, що науковцеві [Character.GetName] вдалося знайти рішення, яке дозволяє підірвати її в найбільш сприятливий момент." # (@!)
+ sp_surface_air_missile_warhead_detonation_bonus:0 "Ракета «земля-повітря»: вдосконалена детонація боєголовки" # (@!)
+ #Ballistic missile
+
+ sp_rocket_wind_tunnel_choice_reward:0 "Інженери просять про аеродинамічну трубу" # (@!)
+ sp_rocket_wind_tunnel_choice_reward_desc:0 "Інженери, які працюють над проектом балістичних ракет, раніше запропонували побудувати надзвукову аеродинамічну трубу для випробування масштабних моделей своїх конструкцій. Це значно прискорило б процес ітерації та дозволило б заощадити ресурси в довгостроковій перспективі." # (@!)
+ sp_rocket_wind_tunnel_choice_reward_reject: "Ресурси потрібні деінде."
+ sp_rocket_wind_tunnel_choice_reward_agree: "Виділити ресурси."
+
+ sp_rocket_glass_wool_choice_reward:0 "Утворення льоду при вході в атмосферу" # (@!)
+ sp_rocket_glass_wool_choice_reward_desc:0 "Під час фази повернення ракети в атмосферу навколо паливних баків утворюється лід, який заважає роботі внутрішніх систем ракети. Незважаючи на цю перешкоду, наші інженери запропонували додати скловату навколо баків, щоб запобігти подібним ситуаціям у майбутньому." # (@!)
+ sp_rocket_glass_wool_choice_reward_accept: "Прикро, але необхідно."
+
+ sp_rocket_guidance_system_choice_reward:0 "Система наведення" # (@!)
+ sp_rocket_guidance_system_choice_reward_desc:0 "Наші інженери обговорюють систему наведення ракети. Деякі хочуть залишитися при перевіреному механічному комп'ютері, а інші бажають використовувати нові радіотехнології для управління та моніторингу ракети після запуску." # (@!)
+ sp_rocket_guidance_system_choice_reward_mechanical: "Механіка — надійна."
+ sp_rocket_guidance_system_choice_reward_radio: "Радіо — це майбутнє!"
+
+ sp_rocket_turbo_pump_froth_reward:0 "Проблема з піноутворенням турбонасоса" # (@!)
+ sp_rocket_turbo_pump_froth_reward_desc:0 "Під час випробувань на великій висоті було виявлено проблему, пов'язану з турбонасосом. Схоже, що мастило всередині насосів починає пінитися в умовах інтенсивного навантаження, що впливає на загальну продуктивність і надійність поточної конструкції." # (@!)
+ sp_rocket_turbo_pump_froth_reward_accept: "Нам треба це вирішити!" # (&+)
+
+ sp_rocket_relay_failure_reward:0 "Відмова реле" # (@!)
+ sp_rocket_relay_failure_reward_desc:0 "Під час підготовки до випробувального запуску було виявлено несправне реле, яке використовується у внутрішніх системах управління ракетою. Інженери вважають, що перед продовженням робіт реле слід замінити, але зростають побоювання щодо політичних наслідків затримки." # (@!)
+ sp_rocket_relay_failure_reward_accept: "Ці реле треба полагодити."
+ sp_rocket_relay_failure_reward_reject: "Ми не можемо затримувати далі."
+
+ sp_rocket_outercoating_reward:0 "Ракетна іржа" # (@!)
+ sp_rocket_outercoating_reward_desc:0 "Висловлюються побоювання щодо зовнішнього корпусу ракети. При тривалому зберіганні матеріали часто піддаються корозії та іржавіють. Якщо не буде знайдено рішення, це може призвести до виходу ракети з ладу." # (@!)
+ sp_rocket_outercoating_reward_accept:0 "Можливо, можна застосувати мастило?" # (@!)
+
+ sp_rocket_launch_site_choice_reward:0 "Проблеми з місцем запуску" # (@!)
+ sp_rocket_launch_site_choice_reward_desc:0 "Сам розмір нової ракети створює обмеження на запланованому місці запуску. Тому керівники проекту просять виділити кошти на будівництво нового спеціалізованого майданчика в іншому місці." # (@!)
+ sp_rocket_launch_site_choice_reward_reject: "Знайти спосіб змусити нинішнє місце запрацювати." # (&+)
+ sp_rocket_launch_site_choice_reward_accept: "Ми вкладемося в новий комплекс."
+
+ SP_ROCKET_AND_SUBMARINE_SITE_REMINDER_PROJECT: "Аби ефективно використовувати проєкт $PROJECT|Y$, нам потрібно збудувати ракетний майданчик або мати підводні човни, здатні наносити ракетні удари."
+ SP_ROCKET_SITE_REMINDER_PROJECT: "Аби ефективно використовувати проєкт $PROJECT|Y$, нам потрібно збудувати ракетний майданчик."
+
+########################
+  ## NAVAL PROJECTS ##
+########################
+ sp_naval_cruiser_submarine: "Підводний крейсер"
+ sp_naval_cruiser_submarine_desc: "Підводний човен із великою дальністю плавання, призначений для подолання великих відстаней без підтримки, був би ідеальним для нападу на ворожі кораблі."
+ sp_naval_cruiser_submarine_free_design: "Підводний крейсер"
+
+ sp_naval_nuclear_submarine: "Ядерний підводний човен"
+ USA_sp_naval_nuclear_submarine: "Програма «USS Nautilus»"
+ ENG_sp_naval_nuclear_submarine: "Програма «HMS Dreadnought»"
+ SOV_sp_naval_nuclear_submarine: "Проєкт «627» К-3"
+ sp_naval_nuclear_submarine_desc: "Ми цілком можемо зробити ядерні двигуни достатньо малими, щоб умістити їх на спеціалізованому підводному човні, зробити судно безшумним і забезпечити йому надзвичайну дальність плавання."
+ sp_naval_nuclear_submarine_free_design: "Ядерний підводний човен"
+
+ sp_naval_rocket_launching_submarine: "Ракетний підводний човен"
+ SOV_sp_naval_rocket_launching_submarine: "Проект 611" # sic! (це рос. назва)
+ PRC_sp_naval_rocket_launching_submarine: "Тип 094 «Цзінь»"
+ sp_naval_rocket_launching_submarine_desc:0 "Оснастивши наші підводні човни ракетами та системами запуску, ми зможемо вражати стратегічні цілі ворога в будь-якому місці без попередження." # (@!)
+
+ sp_naval_torpedo_cruiser: "Торпедний крейсер"
+ sp_naval_torpedo_cruiser_desc:0 "Ми можемо завдати значної шкоди найважливішим і найдорожчим кораблям наших ворогів, використовуючи торпедні крейсери, відповідно до концепції минулого століття — jeune école." # (@!)
+ JAP_sp_naval_torpedo_cruiser: "Інтеграція «Довгого списа» з крейсерами"
+ sp_naval_torpedo_cruiser_free_design: "Торпедний крейсер"
+
+ sp_naval_fleet_submarine: "Ескадрений підводний човен"
+ sp_naval_fleet_submarine_desc:0 "Підводний човен дальнього плавання, здатний виконувати функції супроводу флоту, але без недоліків, притаманних конструкції попередніх крейсерських підводних човнів." # (@!)
+ sp_naval_fleet_submarine_free_design: "Ескадрений підводний човен"
+
+ sp_naval_super_heavy_battleship: "Надважкий лінкор"
+ sp_naval_super_heavy_battleship_desc:0 "Хоча в останні роки морська гонка озброєнь стала більш різноманітною, важко заперечувати велич лінкорів і потенціал для створення ще більших гігантів." # (@!)
+ JAP_sp_naval_super_heavy_battleship: "Лінкор класу «Yamato»"
+ USA_sp_naval_super_heavy_battleship: "Лінкор класу «Montana»"
+ ENG_sp_naval_super_heavy_battleship: "Лінкор класу «Jellicoe»"
+ POL_sp_naval_super_heavy_battleship: "Лінкор класу «Orkan»"
+ sp_naval_super_heavy_battleship_tt: "Додати технологію: §YНадважкий корпус§!"
+ sp_naval_super_heavy_battleship_free_design: "Надважкий лінкор"
+
+ sp_naval_nuclear_missile_submarine: "Підводний човен із ядерними ракетами"
+ RAJ_sp_naval_nuclear_missile_submarine: "Підводний човен класу «Arihant»"
+ FRA_sp_naval_nuclear_missile_submarine: "Підводний човен класу «Triomphant»"
+ USA_sp_naval_nuclear_missile_submarine: "Підводний човен класу «George Washington»"
+ KOR_sp_naval_nuclear_missile_submarine: "Підводний човен «KSS-III»"
+ ENG_sp_naval_nuclear_missile_submarine: "Підводний човен класу «Resolution»"
+ sp_naval_nuclear_missile_submarine_desc:0 "Якщо ми зможемо спливти на поверхню, випустити ракету з ядерним зарядом, а потім знову зануритися, наш потенціал першого удару стане практично необмеженим." # (@!)
+
+ sp_naval_modern_battleship: "Сучасний лінкор"
+ POL_sp_naval_modern_battleship: "Лінкор класу «Huragan»"
+ sp_naval_modern_battleship_desc:0 "Інші можуть вважати, що майбутнє морських боїв буде належати авіаносцям, але ми тут, щоб переконати їх у тому, що вони помиляються." # (@!)
+ sp_naval_modern_battleship_free_design: "Сучасний лінкор"
+
+ sp_naval_midget_submarine: "Карликовий підводний човен"
+ sp_naval_midget_submarine_desc:0 "У наших ВМС існує ніша для легких, дешевих і універсальних підводних човнів, які можна використовувати для будь-яких цілей — від саботажу в портах до нападів на конвої." # (@!)
+ JAP_sp_naval_midget_submarine_desc: "$sp_naval_midget_submarine_desc$[JAP_midget_submarine_pearl_harbor_key]"
+ JAP_sp_naval_midget_submarine_pearl_harbor_hint: "\n\nCarried by our fleet submarines, these craft could slip into the harbor ahead of the $raid_type_JAP_pearl_harbor_strike$, raising the chance of a §Gcritical success§!." # (!)
+ sp_naval_midget_submarine_free_design: "Карликовий підводний човен"
+ JAP_sp_naval_midget_submarine: "Підводний човен класу «Kō-hyōteki»"
+
+ sp_naval_nuclear_torpedo: "Ядерна торпеда"
+ sp_naval_nuclear_torpedo_desc:0 "З появою тактичних боєголовок низької потужності, торпеди великої дальності з такими боєголовками теоретично можуть бути встановлені на будь-якому звичайному підводному човні." # (@!)
+
+ sp_naval_modern_carrier: "Сучасний авіаносець"
+ sp_naval_modern_carrier_desc:0 "Завдяки останнім досягненням у галузі суднобудування ми змогли побудувати нове покоління авіаносців, які значно відрізняються за розмірами та можливостями." # (@!)
+ sp_naval_modern_carrier_free_design: "Сучасний авіаносець"
+
+ sp_naval_anechoic_tiles: "Звукопоглинаюче покриття" # інак. Безлунне (без луни́)
+ sp_naval_anechoic_tiles_desc:0 "Це спеціальне гумове покриття для підводних човнів, яке містить невеликі порожнини між собою, зменшує ризик виявлення ворожими сонарами." # (@!)
+ sp_naval_anechoic_tiles_non_mtg_tt: "Відмикає величину поліпшення «Непомітність» для підводних човнів 6 і 7." # (&)
+
+ sp_naval_aip_engine: "Повітрянонезалежний рушій"
+ sp_naval_aip_engine_desc:0 "Нова система руху, яка може усунути недолік підводних човнів, що потребують спливання на поверхню для підзарядки акумуляторів та поповнення запасів кисню." # (@!)
+ sp_naval_aip_engine_non_mtg_tt: "Відмикає величину поліпшення «Двигун» для підводних човнів 6 і 7." # (&)
+
+ sp_naval_ice_carrier: "Пайкеритовий авіаносець"
+ sp_naval_ice_carrier_desc:0 "Щоб забезпечити свою перевагу в повітрі над величезними океанами, нам потрібні авіаносці, які могли б зберігати і запускати не тільки палубні літаки, а й звичайні літаки дальньої дії." # (@)
+ sp_naval_ice_carrier_free_design: "Пайкеритовий авіаносець"
+ ENG_sp_naval_ice_carrier: "Проєкт «Habakkuk»"
+ USA_sp_naval_ice_carrier: "Проєкт «Habakkuk»"
+ CAN_sp_naval_ice_carrier: "Проєкт «Habakkuk»"
+
+ sp_naval_underway_replenishment: "Поповнення в морі"
+ sp_naval_underway_replenishment_desc:0 "Постачання ВМС, що знаходяться далеко від своїх баз, завжди було обмежуючим фактором. Оскільки наші флоти діють на надзвичайних відстанях, нам потрібно розробити нові методи постачання." # (@!)
+
+ sp_naval_proximity_fuze: "Дистанційний запальник"
+ sp_naval_proximity_fuze_desc:0 "Завдяки вдосконаленій і більш надійній радіотехнології ми можемо розробити новий тип детонаторів, які вибухатимуть, просто перебуваючи поблизу цілі, і пошкоджуватимуть її." # (@!)
+
+ sp_naval_support_ships: "Судна підтримки" # але support_ship має «еорабель»
+ sp_naval_support_ships_desc:0 "Support Ships will help maintain our superiority at sea, by keeping our fleets afloat and effective even during prolonged deployments." # (!)
+
+ sp_naval_escort_carrier: "Ескортний авіаносець"
+ sp_naval_escort_carrier_desc:0 "To safeguard our supply lines, we want to develop smaller, more economical carriers, providing cost-effective air cover and anti-submarine capabilities across oceans." # (!)
+ sp_naval_escort_carrier_free_design: "Ескортний авіаносець"
+
+ sp_naval_submarine_carrier: "Підводний авіаносець"
+ sp_naval_submarine_carrier_desc:0 "We are looking to develop a new kind of submarine, capable of storing and launching multiple planes, to carry out missions beyond aerial reconaissance." # (!)
+ sp_naval_submarine_carrier_free_design: "Підводний авіаносець"
+ JAP_sp_naval_submarine_carrier: "$sp_naval_submarine_carrier$ класу «I-400»"
+
+#################################
+  ## NAVAL PROTOTYPE REWARDS ###
+#################################
+ sp_naval_cruiser_submarine_unique_reward_a:0 "Рейдерський протокол" # (@VZ)
+ sp_naval_cruiser_submarine_unique_reward_a_desc:0 "Безсилля Лондонських морських договорів зробило будь-які реальні обмеження на палубне озброєння підводних човнів неважливими. Проте залишається питання: чи варто нам віддати перевагу показному озброєнню перед тактичною дальністю?"
+ sp_naval_cruiser_submarine_preference_a:0 "Гнучкість операцій"
+ sp_naval_cruiser_submarine_preference_b:0 "Озброєння"
+
+ sp_naval_fleet_submarine_unique_reward_a:0 "Конструкторські принципи"
+ sp_naval_fleet_submarine_unique_reward_a_desc:0 "Ми маємо знати, на чому зосередити зусилля під час проєктування нового типу далекохідних підводних човнів. Чи мають наші підводні човни бути безшумними й смертоносними мисливцями, чи ми прагнемо зробити їх надійнішими та стійкішими до загроз?"
+ sp_naval_fleet_submarine_preference_a:0 "Атакувальний потенціал"
+ sp_naval_fleet_submarine_preference_b:0 "Міцніша конструкція"
+
+ sp_naval_nuclear_submarine_unique_reward_a:0 "Питання витрат"
+ sp_naval_nuclear_submarine_unique_reward_a_desc:0 "Оскільки ми працюємо над абсолютно новим типом підводних човнів, зростає занепокоєння, що вартість будівництва судна зрештою виявиться завеликою. Як нам діяти далі з проєктом?"
+ sp_naval_nuclear_submarine_preference_a:0 "Зекономити"
+ sp_naval_nuclear_submarine_preference_b:0 "Поточні плани"
+ sp_naval_nuclear_submarine_preference_c:0 "Найвища якість"
+
+ sp_naval_rocket_launching_submarine_unique_reward_a:0 "Питання доставки корисного навантаження"
+ sp_naval_rocket_launching_submarine_unique_reward_a_desc:0 "Нам потрібно відповісти на нагальне питання: який спосіб найкраще гарантуватиме, що випущені з підводних човнів ракети дістануться наших ворогів?"
+ sp_naval_rocket_launching_submarine_preference_a:0 "Дальність"
+ sp_naval_rocket_launching_submarine_preference_b:0 "Надійність"
+ sp_naval_rocket_launching_submarine_preference_c:0 "Непомітність"
+
+ sp_naval_nuclear_missile_submarine_unique_reward_a:0 "Уникнення переслідування"
+ sp_naval_nuclear_missile_submarine_unique_reward_a_desc:0 "Якщо інформація про наш планований ядерний удар дійде до противників, вони розпочнуть масштабне полювання на наші атомні підводні ракетоносці. Аби сховатися від переслідувачів, ми мусимо..."
+ sp_naval_nuclear_missile_submarine_preference_a:0 "Залягти на дно"
+ sp_naval_nuclear_missile_submarine_preference_b:0 "Зберігати спокій"
+ sp_naval_nuclear_missile_submarine_preference_c:0 "Витримати шторм"
+
+ sp_naval_nuclear_torpedo_unique_reward_a:0 "Новий курс торпеди"
+ sp_naval_nuclear_torpedo_unique_reward_a_desc:0 "Оскільки розробка ядерних торпед наближається до фінальної мети проєкту, ми маємо прагнути..."
+ sp_naval_nuclear_torpedo_preference_a:0 "Потужні боєголовки"
+ sp_naval_nuclear_torpedo_preference_b:0 "Безпечніші сховища"
+
+ sp_naval_midget_submarine_unique_reward_a:0 "Вмістити більше"
+ sp_naval_midget_submarine_unique_reward_a_desc:0 "Ми зрозуміли, що потенційно можемо спеціалізувати окремі вузли наших карликових підводних човнів, хоча це й вимагатиме певних компромісів."
+ sp_naval_midget_submarine_preference_a:0 "Трохи непомітніші"
+ sp_naval_midget_submarine_preference_b:0 "Трохи менш схильні до вибухів"
+ sp_naval_midget_submarine_preference_c:0 "Трохи більша дальність"
+
+
+ sp_naval_aip_engine_unique_reward_a:0 "Окремі покращення"
+ sp_naval_aip_engine_unique_reward_a_desc:0 "Наші вчені, які працюють над цією технологією, поділилися результатами з колегами, що вдосконалюють традиційніші двигуни. Не варто завчасно тішити себе надіями, адже отримані покращення навряд чи будуть приголомшливими."
+ sp_naval_aip_engine_preference_a:0 "Тихіші двигуни"
+ sp_naval_aip_engine_preference_b:0 "Швидші двигуни"
+ sp_naval_aip_engine_preference_c:0 "Економічніші двигуни"
+
+ sp_naval_anechoic_tiles_unique_reward_a:0 "Новий досвід: конструкція корпусу підводного човна"
+ sp_naval_anechoic_tiles_unique_reward_a_desc:0 "Під час розробки протигідролокаційного покриття ми з'ясували, що отримані знання можна застосувати у будівництві звичайних підводних човнів для посилення скритності або для деякого заощадження коштів зі збереженням поточного рівня помітності."
+ sp_naval_anechoic_tiles_preference_a:0 "Агресивне патрулювання"
+ sp_naval_anechoic_tiles_preference_b:0 "Зниження акустичної помітності"
+ sp_naval_anechoic_tiles_preference_c:0 "Здешевлення корпусу"
+
+ sp_naval_torpedo_cruiser_unique_reward_a:0 "Другий шанс: торпедний крейсер"
+ sp_naval_torpedo_cruiser_unique_reward_a_desc:0 "З відродженням старої концепції торпедного крейсера ми маємо ухвалити важливе рішення щодо його ролі у флоті: чи варто зосередитися на їхній сильній стороні — торпедах, чи вирішити їхню головну проблему — боротьбу з есмінцями?"
+ sp_naval_torpedo_cruiser_preference_a:0 "Сила: торпеди"
+ sp_naval_torpedo_cruiser_preference_b:0 "Слабкість: есмінці"
+
+ sp_naval_super_heavy_battleship_unique_reward_a:0 "Питання пріоритетів: напад"
+ sp_naval_super_heavy_battleship_unique_reward_a_desc:0 "Проєктування нового класу лінкорів дає нам змогу зосередити зусилля на вдосконаленні здатності домінувати в морському бою. Що слід обрати пріоритетом?"
+ sp_naval_super_heavy_battleship_preference_a_a:0 "Важкі гармати"
+ sp_naval_super_heavy_battleship_preference_b_a:0 "Швидкість"
+ sp_naval_super_heavy_battleship_preference_c_a:0 "Легкі гармати"
+ sp_naval_super_heavy_battleship_unique_reward_b:0 "Питання пріоритетів: захист"
+ sp_naval_super_heavy_battleship_unique_reward_b_desc:0 "Вищі військово-морські командири поставили перед нами нездійсненне завдання: зробити цей корабель практично невразливим. І хоча це неможливо, ми принаймні спробуємо наблизитися до цієї мети. Що цього разу стане нашим пріоритетом?"
+ sp_naval_super_heavy_battleship_preference_a_b:0 "Посилені броня та корпус"
+ sp_naval_super_heavy_battleship_preference_b_b:0 "Зенітна артилерія"
+ sp_naval_super_heavy_battleship_preference_c_b:0 "Протиторпедний захист"
+
+ sp_naval_modern_battleship_unique_reward_a:0 "Сучасний лінкор: надія"
+ sp_naval_modern_battleship_unique_reward_a_desc:0 "Поки багато хто стверджує, що ера лінкорів минула, ми все ще віримо в них. Цей корабель має шанс стати нашою новою надією. На якому аспекті слід зосередитися, щоб утілити цю мрію в життя?"
+ sp_naval_modern_battleship_preference_a_a:0 "Чиста вогнева міць"
+ sp_naval_modern_battleship_preference_b_a:0 "Маневреність"
+ sp_naval_modern_battleship_preference_c_a:0 "Точність"
+ sp_naval_modern_battleship_unique_reward_b:0 "Сучасний лінкор завдає удару у відповідь!"
+ sp_naval_modern_battleship_unique_reward_b_desc:0 "Щоб довести нашу правоту та втримати позиції, нам доведеться витримувати удари ворога. Що варто покращити, аби ми могли відповісти тим, хто наважиться стати на нашому шляху?"
+ sp_naval_modern_battleship_preference_a_b:0 "Міцність конструкції"
+ sp_naval_modern_battleship_preference_b_b:0 "Протиповітряна оборона"
+ sp_naval_modern_battleship_preference_c_b:0 "Протиторпедний захист"
+
+ sp_naval_modern_carrier_unique_reward_a:0 "Сучасний авіаносець: призначення"
+ sp_naval_modern_carrier_unique_reward_a_desc:0 "З новим поколінням авіаносців ми можемо зосередитися на певних аспектах корабля, щоб краще відповідати нашим потребам. На чому саме слід сконцентрувати зусилля?"
+ sp_naval_modern_carrier_preference_a_a:0 "Ситуаційна обізнаність"
+ sp_naval_modern_carrier_preference_b_a:0 "Швидкість і всепогодність"
+ sp_naval_modern_carrier_preference_c_a:0 "Стримування легких сил"
+ sp_naval_modern_carrier_unique_reward_b:0 "Сучасний авіаносець: безпека"
+ sp_naval_modern_carrier_unique_reward_b_desc:0 "Авіаносці є беззаперечними володарями морських битв, однак ми маємо забезпечити їм належний захист та безпеку. Що повинно стати нашою головною турботою?"
+ sp_naval_modern_carrier_preference_a_b:0 "Ворожа артилерія"
+ sp_naval_modern_carrier_preference_b_b:0 "Ворожа авіація"
+ sp_naval_modern_carrier_preference_c_b:0 "Ворожі торпеди"
+
+ sp_naval_ice_carrier_unique_reward_a:0 "Зміцнення крижаного авіаносця"
+ sp_naval_ice_carrier_unique_reward_a_desc:0 "Вкладаючи величезну кількість часу в будівництво цього гігантського авіаносця, ми маємо бути впевнені, що забезпечуємо йому найкращий захист. Що становить найбільшу загрозу?"
+ sp_naval_ice_carrier_preference_a:0 "Сили природи"
+ sp_naval_ice_carrier_preference_b:0 "Ворожі сили"
+
+ sp_naval_underway_replenishment_unique_reward_a:0 "Масштаби поповнення запасів"
+ sp_naval_underway_replenishment_unique_reward_a_desc:0 "Поки ми працюємо над тим, щоб система поповнення запасів на ходу діяла максимально безперебійно, нам потрібно ухвалити ще одне рішення: чи хочемо ми змінити наші початкові розрахунки?"
+ sp_naval_underway_replenishment_preference_a:0 "Більша дальність"
+ sp_naval_underway_replenishment_preference_b:0 "Менше залучення конвоїв"
+ sp_naval_underway_replenishment_preference_c:0 "Знайти баланс"
+
+ sp_naval_proximity_fuzes_unique_reward_a:0 "Продуктивність чи ефективність"
+ sp_naval_proximity_fuzes_unique_reward_a_desc:0 "Неконтактні підривники значно зменшують кількість снарядів, необхідних для ураження ворожої авіації. Готуючись застосувати їх у наших мобільних підрозділах протиповітряної оборони, ми можемо скоригувати обсяг постачання боєприпасів, зберігаючи очікуваний щоденний коефіцієнт влучань."
+ sp_naval_proximity_fuzes_preference_a:0 "Скоригувати постачання боєприпасів"
+ sp_naval_proximity_fuzes_preference_b:0 "Зберегти поточний обсяг боєприпасів"
+
+ sp_naval_support_ships_unique_reward_a:0 "Auxiliary Ships - Support Focus" # (!)
+ sp_naval_support_ships_unique_reward_a_desc:0 "While the value of support ships is not in dispute, we need to decide what their operational focus shall be: focused replenishment of a small number of ships, or generalized topping-up of the whole fleet's stores."
+ sp_naval_support_ships_preference_a_a:0 "Needs of the few"
+ sp_naval_support_ships_preference_b_a:0 "Find the balance"
+ sp_naval_support_ships_preference_c_a:0 "Needs of the many"
+ sp_naval_support_ships_unique_reward_b:0 "Auxiliary Ships - Repair Efforts"
+ sp_naval_support_ships_unique_reward_b_desc:0 "The key question for our repair ship organization: either a larger number of small repair crews, able to service a great number of ships slowly, or a smaller number of more lavishly equipped crews that can repair fewer ships more comprehensively."
+ sp_naval_support_ships_preference_a_b:0 "Wider Coverage"
+ sp_naval_support_ships_preference_b_b:0 "Find the balance"
+ sp_naval_support_ships_preference_c_b:0 "Concentrated Efforts"
+
+ sp_naval_submarine_carrier_unique_reward_a:0 "Improving Submersible Carriers"
+ sp_naval_submarine_carrier_unique_reward_a_desc:0 "Our submarine carriers push the limits of naval engineering, and cannot be equally strong in every area. Shall we prioritize range, hull strength, or stealth?"
+ sp_naval_submarine_carrier_preference_a:0 "Extended Range"
+ sp_naval_submarine_carrier_preference_b:0 "Reinforced Structure"
+ sp_naval_submarine_carrier_preference_c:0 "Reduced Visibility"
+
+ sp_naval_escort_carrier_unique_reward_a:0 "Escort Design Drafts"
+ sp_naval_escort_carrier_unique_reward_a_desc:0 "The escort carrier attempts to cram a lot of capability in to a quite small hull. We need to choose between an emphasis on range, durability, or speed."
+ sp_naval_escort_carrier_preference_a_a:0 "Operational Range"
+ sp_naval_escort_carrier_preference_b_a:0 "Stronger Hull"
+ sp_naval_escort_carrier_preference_c_a:0 "Higher Speed"
+ sp_naval_escort_carrier_unique_reward_b:0 "Spotting Priorities"
+ sp_naval_escort_carrier_unique_reward_b_desc:0 "An escort carrier's air group is necessarily limited in size. Shall they specialize in antisubmarine warfare, or spotting surface targets, or adopt a generalized, multi-role approach?"
+ sp_naval_escort_carrier_preference_a_b:0 "Submarines"
+ sp_naval_escort_carrier_preference_b_b:0 "No preferences"
+ sp_naval_escort_carrier_preference_c_b:0 "Surface Ships"
+
+#########################################
+ ### NAVAL ADD_EQUIPMENT_BONUS ###
+########################################
+
+ sp_cruiser_submarine_eq_bonus_range: "Підводний крейсер: збільшена дальність"
+ sp_cruiser_submarine_eq_bonus_raiding: "Підводний крейсер: ефективність рейдів"
+ sp_fleet_submarine_eq_bonus_attack: "Ескадрений підводний човен: ставка на наступ"
+ sp_fleet_submarine_eq_bonus_reliability: "Ескадрений підводний човен: ставка на структуру"
+ sp_nuclear_submarine_eq_bonus_ic_reduction: "Ядерний підводний човен: дешевша збірка"
+ sp_nuclear_submarine_eq_bonus_quality: "Ядерний підводний човен: ставка на якість"
+ sp_rocket_submarine_eq_bonus_range_increase:0 "Missile Launching Submarine - збільшена дальність" # (!)
+ sp_rocket_submarine_eq_bonus_reliability:0 "Missile Launching Submarine - ставка на надійність"
+ sp_rocket_submarine_eq_bonus_stealth:0 "Missile Launching Submarine - ставка на непоміність"
+ sp_nuclear_missile_submarine_eq_bonus_stealth:0 "Nuclear Missile Submarine - ставка на непоміність"
+ sp_nuclear_missile_submarine_eq_bonus_strength:0 "Nuclear Missile Submarine - підвищена міцність"
+ sp_midget_submarine_eq_bonus_stealth: "Карликовий підводний човен: ставка на непоміність"
+ sp_midget_submarine_eq_bonus_reliability: "Карликовий підводний човен: ставка на надійність"
+ sp_midget_submarine_eq_bonus_range: "Карликовий підводний човен: збільшена дальність"
+ sp_torpedo_cruiser_eq_bonus_torpedo:0 "Торпедний крейсер - Enhanced Torpedo Capability" # (!)
+ sp_torpedo_cruiser_eq_bonus_light_attack: "Торпедний крейсер: поліпшення легкої артилерії"
+ sp_super_heavy_battleship_eq_bonus_heavy_attack: "Надважкий лінкор: поліпшення важкої артилерії"
+ sp_super_heavy_battleship_eq_bonus_speed: "Надважкий лінкор: поліпшені двигуни"
+ sp_super_heavy_battleship_eq_bonus_light_attack: "Надважкий лінкор: поліпшення легкої артилерії"
+ sp_super_heavy_battleship_eq_bonus_armor: "Надважкий лінкор: сильніші корпус і броня"
+ sp_super_heavy_battleship_eq_bonus_anti_air: "Надважкий лінкор: поліпшені зенітні батареї"
+ sp_super_heavy_battleship_eq_bonus_anti_torpedo: "Надважкий лінкор: ліпші заходи боротьби з торпедами"
+ sp_modern_battleship_eq_bonus_heavy_attack: "Сучасний лінкор: поліпшення важкої артилерії"
+ sp_modern_battleship_eq_bonus_speed: "Сучасний лінкор: ліпші двигуни"
+ sp_modern_battleship_eq_bonus_light_attack: "Сучасний лінкор: поліпшення легкої артилерії"
+ sp_modern_battleship_eq_bonus_armor: "Сучасний лінкор: зміцнені корпус і броня"
+ sp_modern_battleship_eq_bonus_anti_air: "Сучасний лінкор: сучасні заходи ППО"
+ sp_modern_battleship_eq_bonus_anti_torpedo:0 "Сучасний лінкор - Better Torpedo Damage Control" # (!)
+ sp_modern_carrier_eq_bonus_detection:0 "Сучасний авіаносець - Increased Detection and Awareness Capability"
+ sp_modern_carrier_eq_bonus_speed:0 "Сучасний авіаносець - Speed Improvement"
+ sp_modern_carrier_eq_bonus_light_attack:0 "Сучасний авіаносець - Light Ship Detterence"
+ sp_modern_carrier_eq_bonus_armor:0 "Сучасний авіаносець - Modern Carrier Deck Armor"
+ sp_modern_carrier_eq_bonus_anti_air:0 "Сучасний авіаносець - Modern Anti-Air Defense"
+ sp_modern_carrier_eq_bonus_anti_torpedo:0 "Сучасний авіаносець - Increased Torpedo Damage Protection"
+ sp_mega_carrier_eq_bonus_weather:0 "Пайкеритовий авіаносець - Increased Resistance to Weather"
+ sp_mega_carrier_eq_bonus_strength:0 "Пайкеритовий авіаносець - Stronger Construction"
+ sp_naval_escort_carrier_eq_bonus_range:0 "Escort Carrier - Enhanced Range"
+ sp_naval_escort_carrier_eq_bonus_strength:0 "Escort Carrier - Reinforced Structure"
+ sp_naval_escort_carrier_eq_bonus_speed:0 "Escort Carrier - Faster Engines"
+ sp_naval_escort_carrier_eq_bonus_sub_detection:0 "Escort Carrier - Anti-Submarine Focus"
+ sp_naval_escort_carrier_eq_bonus_compromise:0 "Escort Carrier - Universal Application"
+ sp_naval_escort_carrier_eq_bonus_surface_detection:0 "Escort Carrier - Surface Ships Spotting Focus"
+ sp_naval_submarine_carrier_eq_bonus_range:0 "Submarine Carrier - Extended Range"
+ sp_naval_submarine_carrier_eq_bonus_strength:0 "Submarine Carrier - Sturdy Construction"
+ sp_naval_submarine_carrier_eq_bonus_stealth:0 "Submarine Carrier - Reduced Visibility"
+
+#########################################
+ ## GENERIC NAVAL PROTOTYPE REWARDS ###
+#########################################
+ sp_naval_generic_reward_scientist_xp_1: "Плаваємо в ідеях" # (@VZ)
+ sp_naval_generic_reward_scientist_xp_2: "Потопаємо у творчості" # (@VZ)
+ sp_naval_generic_reward_scientist_xp_3: "Ванна — Еврика!" # (@VZ)
+ sp_naval_generic_reward_navy_xp_1: "Зміна плину думок" # (@VZ)
+ sp_naval_generic_reward_navy_xp_2: "Хвиля ідей" # (@VZ)
+ sp_naval_generic_reward_navy_xp_3: "Цунамі інновацій!" # (@VZ)
+ sp_naval_generic_reward_major_progress_1: "Великий прорив!" # (@VZ)
+ sp_naval_generic_reward_major_progress_2: "Величезний успіх!" # (@VZ)
+ sp_naval_generic_reward_major_progress_3: "Колосальний прогрес!" # (@VZ)
+ sp_naval_generic_reward_test_failure_1: "Затримка проєкту!" # (@VZ)
+ sp_naval_generic_reward_test_failure_2: "Лише тимчасова невдача!" # (@VZ)
+ sp_naval_generic_reward_test_failure_3: "Катастрофічні наслідки" # (@VZ)
+ sp_naval_generic_failure_torpedo_accident: "Вибух торпеди" # (@VZ)
+ sp_naval_generic_reward_artillery_tech_1: "Досвід корабельної артилерії" # (@VZ)
+ sp_naval_generic_reward_artillery_tech_2: "Інновації морських гармат" # (@VZ)
+ sp_naval_generic_reward_artillery_tech_3: "Аналітика корабельних батарей" # (@VZ)
+ sp_naval_generic_reward_armor_tech_1: "Нові дослідження броні" # (@VZ)
+ sp_naval_generic_reward_armor_tech_2: "Інновації морської броні" # (@VZ)
+ sp_naval_generic_reward_armor_tech_3: "Погляд у майбутнє броні" # (@VZ)
+ sp_naval_generic_reward_option_armor_tech_bonus_name: "Експериментальні дослідження морської броні" # (@VZ)
+ sp_naval_generic_reward_option_artillery_tech_bonus_name: "Експериментальні дослідження морської артилерії" # (@VZ)
+
+######################
+  ## AIR PROJECTS ##
+######################
+
+ sp_air_bouncing_bomb: "Стрибуча бомба"
+ sp_air_bouncing_bomb_desc: "Бомба, яка може стрибати та відскакувати від водної поверхні, може стати ідеальним інструментом для прориву захисних споруд гребель, а також може виявитися корисною в інших ситуаціях."
+ sp_air_bouncing_bomb_completion_tt: "Відмикає §Y$raid_type_dam_bombing_raid$§! та §Y$raid_type_lock_bombing_raid$§!."
+
+ sp_air_bouncing_bomb_no_bba: "$sp_air_bouncing_bomb$"
+ sp_air_bouncing_bomb_no_bba_desc: "$sp_air_bouncing_bomb_desc$"
+
+ sp_air_earthshaker_bomb: "Сейсмічна бомба"
+ sp_air_earthshaker_bomb_desc: "Важка бомба, сконструйована таким чином, що вона проникає в землю до того, як вибухне, спричиняючи масивні структурні пошкодження цілі."
+ sp_air_earthshaker_bomb_completion_tt: "Відмикає §Y$raid_type_mega_gun_emplacement_strike$§!."
+ sp_air_earthshaker_bomb_no_bba: "$sp_air_earthshaker_bomb$"
+ sp_air_earthshaker_bomb_no_bba_desc: "$sp_air_earthshaker_bomb_desc$"
+
+ sp_air_intercontinental_bomber: "Міжконтинентальний бомбардувальник"
+ sp_air_intercontinental_bomber_desc: "Величезний літак, навантажений бомбами та пальним, розроблений спеціально для далеких висотних польотів, що дає йому можливість перетинати океани та континенти."
+ GER_sp_air_intercontinental_bomber: "Amerikabomber"
+ GER_amerikabomber_focke_wulf_name: "Конструкція $GER_focke_wulf_organization$"
+ GER_amerikabomber_heinkel_name: "Конструкція $GER_heinkel_organization$"
+ GER_amerikabomber_junkers_name: "Конструкція $GER_junkers_organization$"
+ GER_amerikabomber_messerschmitt_name: "Конструкція $GER_messerschmitt_organization$"
+
+ sp_air_mothership_aircraft: "Літак-матка"
+ sp_air_mothership_aircraft_desc: "Масивний літак, який несе винищувачі в бій, забезпечуючи глибокі супровідні місії на територію противника — воістину повелитель небесного рою."
+
+ sp_air_jet_engine: "Реактивний двигун"
+ JAP_sp_air_jet_engine: "Ishikawajima Ne-20"
+ sp_air_jet_engine_desc: "Реактивні двигуни набагато потужніші за гвинтові, що потенційно може призвести до революції в дизайні літаків і започаткувати нову еру в авіабудуванні."
+
+ sp_air_axial_jet_engine: "Осьовий реактивний двигун"
+ sp_air_axial_jet_engine_desc: "Перші розроблені реактивні двигуни можуть стискати повітря лише до певної міри. Можливо, можна буде встановити кілька компресорів послідовно, щоб іще більше збільшити тягу."
+
+ sp_air_supersonic_jet: "Надзвуковий реактивний двигун"
+ sp_air_supersonic_jet_desc: "Здобутки в технології реактивних двигунів прокладають шлях до літаків, здатних досягати швидкості 1 маха та долати звуковий бар'єр."
+
+ sp_air_helicopter: "Вертоліт"
+ sp_air_helicopter_desc: "Розробка вертольота з його унікальною здатністю зависати на місці може забезпечити критично важливу тактичну перевагу у військових операціях."
+ JAP_sp_air_helicopter: "Kayaba Ka-1"
+
+
+#############################
+  ## AIR PROJECT REWARDS ##
+#############################
+
+ # Generic
+ sp_air_scientist_xp_generic_reward: "Нові відкриття"
+ sp_air_scientist_xp_generic_reward_desc: "Під час роботи з останнім прототипом наші науковці зробили кілька нових відкриттів."
+ sp_air_scientist_xp_generic_reward_option: "Це добре"
+
+ sp_air_political_interference_generic_reward: "Політичне втручання"
+ sp_air_political_interference_generic_reward_desc: "Політики лізуть туди, куди не слід, що призводить до того, що проєкт змушений переробляти вже зроблене з нікому не зрозумілих причин."
+ sp_air_political_interference_generic_reward_option: "Два кроки вперед, один назад"
+
+ sp_air_generic_major_breakthrough_reward: "Великий прорив"
+ sp_air_generic_major_breakthrough_reward_desc: "Під час останньої ітерації прототипу нам вдалося зробити великий прорив."
+ sp_air_generic_major_breakthrough_reward_option: "Чудово!"
+
+ sp_air_generic_aerodynamics_advancements_reward: "Досягнення в аеродинаміці" # (@VZ)
+ sp_air_generic_aerodynamics_advancements_reward_desc: "Під час роботи ми зробили чимало відкриттів у загальній аеродинаміці, які стануть у пригоді для нашого літакобудування." # (@VZ)
+ sp_air_generic_aerodynamics_advancements_reward_option: "Гарні новини" # (@VZ)
+
+ sp_air_generic_discoveries_reward: "Нові супутні відкриття" # (@VZ)
+ sp_air_generic_discoveries_reward_desc: "Під час виконання робіт наші дослідники висунули низку ідей, які можуть стати корисними в інших сферах." # (@VZ)
+ sp_air_generic_discoveries_reward_option: "Цікаво" # (@VZ)
+
+ # Generic Expanded Rewards
+ sp_air_generic_reward_scientist_xp_1: "Цінний досвід" # (@VZ)
+ sp_air_generic_reward_scientist_xp_2: "Поглиблення теоретичних знань" # (@VZ)
+ sp_air_generic_reward_scientist_xp_3: "Безмежні відкриття" # (@VZ)
+ sp_air_generic_reward_air_xp_1: "Ковток свіжого повітря" # (@VZ)
+ sp_air_generic_reward_air_xp_2: "Подих інновацій" # (@VZ)
+ sp_air_generic_reward_air_xp_3: "Вітер змін" # (@VZ)
+ sp_air_generic_reward_major_progress_1: "Зліт проєкту" # (@VZ)
+ sp_air_generic_reward_major_progress_2: "Майстерна посадка" # (@VZ)
+ sp_air_generic_reward_major_progress_3: "Проблиск геніальності" # (@VZ)
+ sp_air_generic_reward_test_failure_1: "Експеримент провалився" # (@VZ)
+ sp_air_generic_reward_test_failure_2: "Розрив бомби" # (@VZ)
+ sp_air_generic_reward_test_failure_3: "Творче фіаско" # (@VZ)
+
+ # Стрибуча бомба
+ sp_air_bouncing_bomb_backspin_mechanism_reward: "Механізм зворотного обертання" # (@VZ)
+ sp_air_bouncing_bomb_backspin_mechanism_reward_desc: "Наші вчені винайшли дотепне рішення для стабілізації бомби після скидання. Механізм надає їй зворотного обертання, що утримує її на траєкторії до цілі." # (@VZ)
+ sp_air_bouncing_bomb_backspin_mechanism_reward_option: "Чудово" # (@VZ)
+
+ sp_air_bouncing_bomb_training_accidents_reward: "Аварії під час тренувань" # (@VZ)
+ sp_air_bouncing_bomb_training_accidents_reward_desc: "На жаль, ми втратили кілька літаків під час відпрацювання заходів на надмалих висотах. Нам необхідно посилити заходи безпеки та програму тренувань." # (@VZ)
+ sp_air_bouncing_bomb_training_accidents_reward_option: "Вкрай прикро" # (@VZ)
+
+ sp_air_bouncing_bomb_aircraft_modifications_reward: "Модифікації літака" # (@VZ)
+ sp_air_bouncing_bomb_aircraft_modifications_reward_desc: "Під час останнього випробування ми нарешті точно визначили, які саме зміни потрібні планеру для правильного встановлення механізму скидання." # (@VZ)
+ sp_air_bouncing_bomb_aircraft_modifications_reward_option: "Головне, що тепер це працює" # (@VZ)
+
+ sp_air_bouncing_bomb_type_of_explosives_reward: "Тип вибухової речовини" # (@VZ)
+ sp_air_bouncing_bomb_type_of_explosives_reward_desc: "Використовуючи торпекс замість тротилу, ми можемо суттєво зменшити розмір бомби без втрати її руйнівної сили." # (@VZ)
+ sp_air_bouncing_bomb_type_of_explosives_reward_option: "Це може стати в пригоді" # (@VZ)
+
+ # Сейсмічна бомба
+ sp_air_earthshaker_bomb_unique_reward: "Напрям розробки" # (@VZ)
+ sp_air_earthshaker_bomb_unique_reward_desc: "Під час розробки ми зрозуміли, що можемо використати нові напрацювання для подальшого посилення руйнівної сили наших бомб. Ми могли б зосередитися на покращенні їхньої точності або ж на збільшенні руйнівної потужності." # (@VZ)
+ sp_air_earthshaker_bomb_preference_naval_targetting: "Точність — це головне" # (@VZ)
+ sp_air_earthshaker_bomb_preference_raw_power: "Руйнівна сила" # (@VZ)
+ sp_air_earthshaker_bomb_preference_both: "Чому б не поєднати?" # (@VZ)
+
+ # Міжконтинентальний бомбардувальник
+ sp_air_intercontinental_bomber_unique_reward: "Доставка на великі відстані" # (@VZ)
+ sp_air_intercontinental_bomber_unique_reward_desc: "Аби гарантувати, що наші бомбардувальники зможуть дістатися інших континентів, нам необхідно вирішити, на чому зосередитися для досягнення найкращих результатів." # (@VZ)
+ sp_air_intercontinental_bomber_preference_bombing_payload: "Більше корисне навантаження" # (@VZ)
+ sp_air_intercontinental_bomber_preference_balanced: "Незначні покращення" # (@VZ)
+ sp_air_intercontinental_bomber_preference_protection: "Кращий захист" # (@VZ)
+
+ # Літак-матка
+ sp_air_mothership_unique_reward: "Пікова ефективність літака-матки" # (@VZ)
+ sp_air_mothership_unique_reward_desc: "Щоб досягти максимальної ефективності від літака-матки, ми могли б спеціалізувати його та посилити окремі характеристики. Питання лише в тому, на чому саме варто зосередитися?" # (@VZ)
+ sp_air_mothership_preference_speed_agility: "Маневреність і швидкість" # (@VZ)
+ sp_air_mothership_preference_reliability: "Безпека та надійність" # (@VZ)
+ sp_air_mothership_preference_strength: "Міцність і потужніше озброєння" # (@VZ)
+
+ # Реактивний двигун
+ sp_air_jet_engine_unique_reward: "Пріоритет розробки" # (@VZ)
+ sp_air_jet_engine_unique_reward_desc: "Ми маємо вирішити, чи варто сконцентрувати зусилля на реактивних двигунах для винищувачів, чи для бомбардувальників. Також ми можемо спробувати зробити їх якомога універсальнішими." # (@VZ)
+ sp_air_jet_engine_preference_fighter: "Винищувачі" # (@VZ)
+ sp_air_jet_engine_preference_compromise: "Універсальні двигуни" # (@VZ)
+ sp_air_jet_engine_preference_bomber: "Бомбардувальники" # (@VZ)
+
+ # Осьовий реактивний двигун
+ sp_air_axial_jet_engine_unique_reward: "Дежавю у розробці" # (@VZ)
+ sp_air_axial_jet_engine_unique_reward_desc: "Це знову відбувається. Це ЗНОВУ відбувається. Ми вкотре постали перед дилемою: зосередитися на одному типі літаків чи шукати більш універсальне рішення." # (@VZ)
+ sp_air_axial_jet_engine_preference_fighter: "Винищувачі" # (@VZ)
+ sp_air_axial_jet_engine_preference_compromise: "Універсальне рішення" # (@VZ)
+ sp_air_axial_jet_engine_preference_bomber: "Бомбардувальники" # (@VZ)
+
+ # Надзвуковий реактивний двигун
+ sp_air_supersonic_jet_unique_reward: "Питання вартості" # (@VZ)
+ sp_air_supersonic_jet_unique_reward_desc: "Ми усвідомили, що потенційні витрати на надзвукові літаки можуть бути приголомшливими. Ми можемо спробувати знизити їх, залишитися в межах поточних розрахунків або піти ва-банк і використати матеріали найвищої якості." # (@VZ)
+ sp_air_supersonic_jet_preference_cost_reduction: "Знизити витрати" # (@VZ)
+ sp_air_supersonic_jet_preference_compromise: "Усе влаштовує" # (@VZ)
+ sp_air_supersonic_jet_preference_cost_increase: "Витрати не мають значення" # (@VZ)
+
+ # Вертоліт
+ sp_air_helicopter_unique_reward: "Питання безпеки" # (@VZ)
+ sp_air_helicopter_unique_reward_desc: "Ця нова техніка буде вразливою до найрізноманітніших загроз, що викликає занепокоєння щодо її живучості на полі бою. Ми могли б розв'язати цю проблему, зосередившись на гелікоптері..." # (@VZ)
+ sp_air_helicopter_preference_speed: "Швидкість і маневреність" # (@VZ)
+ sp_air_helicopter_preference_compromise: "Загальні заходи безпеки" # (@VZ)
+ sp_air_helicopter_preference_protection: "Посилене бронювання" # (@VZ)
+
+
+ ###########################################
+  ### AIR PROJECT EQUIPMENT BONUS NAME ###
+ ###########################################
+ sp_earthshaker_bomb_naval_targetting:0 "Earthshaker Project Integration - точність" # (!)
+ sp_earthshaker_bomb_power:0 "Earthshaker Project Integration - збільшення вантажу"
+ sp_earthshaker_bomb_both:0 "Earthshaker Project Integration - точність і вантаж"
+ sp_air_intercontinental_bomber_bombing_payload: "Міжконтинентальний бомбардувальник: збільшений вантаж"
+ sp_air_intercontinental_bomber_balanced: "Міжконтинентальний бомбардувальник: надійні поліпшення"
+ sp_air_intercontinental_bomber_protection: "Міжконтинентальний бомбардувальник: підвищений захист"
+ sp_air_mothership_speed_agility:0 "Літак-матка - Improved Speed and Dogfighting Capability "
+ sp_air_mothership_balanced:0 "Літак-матка - Safety Improvements "
+ sp_air_mothership_strength:0 "Літак-матка - Stronger Frame and Better Armaments"
+ sp_air_jet_engine_fighter: "Реактивний двигун: ставка на винищувачі"
+ sp_air_jet_engine_compromise: "Реактивний двигун: загальні поліпшення"
+ sp_air_jet_engine_bomber: "Реактивний двигун: ставка на бомбардувальники"
+ sp_air_jet_engine_fighter_2: "Осьовий реактивний двигун: ставка на винищувачі"
+ sp_air_jet_engine_compromise_2: "Осьовий реактивний двигун: загальні поліпшення"
+ sp_air_jet_engine_bomber_2: "Осьовий реактивний двигун: ставка на бомбардувальники"
+ sp_air_supersonic_jet_cost_reduction: "Надзвуковий реактивний двигун: дешевша збірка"
+ sp_air_supersonic_jet_compromise: "Надзвуковий реактивний двигун: малі правки"
+ sp_air_supersonic_jet_cost_increase: "Надзвуковий реактивний двигун: найякісніші матеріали"
+ sp_air_helicopter_speed:0 "Вертоліт - Speed Preference"
+ sp_air_helicopter_compromise:0 "Вертоліт - Safety Preference"
+ sp_air_helicopter_protection: "Вертоліт: захист від стрілецького вогню"
+
+
+
+######################################################
+ ### AIR PROJECT TECH BONUS & DESIGN BONUS NAMES ###
+######################################################
+
+ sp_air_supersonic_jet_fighter_free_design: "Надзвуковий планер малого літака"
+ sp_air_jet_tactical_bomber_free_design: "Планер середнього літака"
+ sp_air_jet_fighter_free_design: "Планер малого літака"
+ sp_air_air_equipment_tech_bonus: "Спеціальні проєкти: бонус до літаків"
+ sp_air_medium_air_tech_bonus: "Спеціальні проєкти: бонус до середніх літаків"
+ sp_air_light_air_tech_bonus: "Спеціальні проєкти: бонус до легких літаків"
+
+### ТЕҐИ СПЕЦІАЛЬНИХ ПРОЄКТІВ ###
+ sp_tag_tank: "Проєкти танків"
+ sp_tag_artillery: "Проєкти артилерії"
+ sp_tag_surface_ship: "Проєкти надводних кораблів"
+ sp_tag_submarine: "Проєкти підводних човнів"
+ sp_tag_nuclear_warfare: "Проєкти ядерної війни"
+ sp_tag_nuclear_power: "Проєкти ядерної енергетики"
+ sp_tag_aircraft: "Проєкти літаків"
+ sp_tag_helicopter: "Проєкти вертольотів"
+ sp_tag_jet: "Проєкти реактивних літаків"
+ sp_tag_bomb: "Проєкти бомб"
+ sp_tag_rocket: "Проєкти ракет"
+ sp_tag_guided_bomb: "Проєкти керованих бомб"
+ sp_tag_radar: "Проєкти радарів"
+
+### РИСИ ###
+ scientist_trait_genius: "Геніальність"
+ scientist_trait_genius_desc: "Прозорливий розум, який розсуває межі науки і технологій, впроваджуючи безпрецедентні інновації. Це талант, який з'являється лише раз на покоління."
+ scientist_trait_gifted_engineer: "Обдарований інженер"
+ scientist_trait_gifted_engineer_desc: "Від природи здібний інженер, вправний у вирішенні складних технічних завдань у найрізноманітніших галузях."
+ scientist_trait_brilliant_theorist: "Блискучий теоретик"
+ scientist_trait_brilliant_theorist_desc: "Майстер абстрактних концепцій і теорій, здатний зробити революцію у військовій стратегії та наукових дослідженнях."
+ scientist_trait_bright: "Кмітливість"
+ scientist_trait_bright_desc: "Кмітливий, швидко мислячий науковець, який чудово засвоює нові концепції й ефективно їх застосовує."
+ scientist_trait_fast_learner: "Швидко навчається"
+ scientist_trait_fast_learner_desc: "Швидко підлаштовується під нові виклики, навчається швидше від однолітків і досягає успіхів у різних наукових галузях."
+ scientist_trait_resourceful: "Винахідливість"
+ scientist_trait_resourceful_desc: "Завжди знаходить творчі рішення, навіть коли ресурси обмежені або ситуація складна."
+ scientist_trait_schrodingers_trait: "Риса Шрьодинґера"
+ scientist_trait_schrodingers_trait_tt: "$MODIFIER_SCIENTIST_XP_GAIN_FACTOR$: §G+10%§!\n$MODIFIER_SCIENTIST_XP_GAIN_FACTOR$: §R-10%§!"
+ scientist_trait_schrodingers_trait_desc: "Перш ніж спостерігач відкриє коробку, хвильова функція, що описує цю рису, формує суперпозицію станів «добре» і «зле»."
+
+ scientist_trait_aircraft_specialist: "Спеціаліст із літаків"
+ scientist_trait_aircraft_specialist_desc: "Спеціаліст із аеродинаміки та проєктування літальних апаратів, здатний розробляти чудові планери, двигуни та конструкції, здатні домінувати в небі."
+ scientist_trait_rocketry_specialist: "Спеціаліст із ракет"
+ scientist_trait_rocketry_specialist_desc: "Спеціалізується на ракетних технологіях, зосереджуючися на принципах руху у програмах балістичних і керованих ракет."
+ scientist_trait_electronics_specialist: "Спеціаліст із електроніки"
+ scientist_trait_electronics_specialist_desc: "Спеціалізується на комунікаційних, радіолокаційних та обчислювальних системах, необхідних для сучасної війни."
+ scientist_trait_helicopter_expert: "Експерт із вертольотів"
+ scientist_trait_helicopter_expert_desc: "Піонер у галузі гвинтокрилих літальних апаратів, спеціалізувався на механіці вертикального польоту, гвинтових системах і ранніх моделях вертольотів."
+ scientist_trait_jet_expert: "Експерт із реактивних технологій"
+ scientist_trait_jet_expert_desc: "Авторитетний фахівець із реактивного руху, просуває дослідження ранніх реактивних двигунів і їхнє застосування у військових літальних апаратах."
+ scientist_trait_bombs_expert: "Експерт із бомб"
+ scientist_trait_bombs_expert_desc: "Має досвід розробки вибухових пристроїв і високоточних бомб, які можуть бути використані в нових вдосконалених стратегіях повітряних бомбардувань."
+ scientist_trait_guidance_systems_expert: "Експерт із систем наведення"
+ scientist_trait_guidance_systems_expert_desc: "Експерт із раннього розвитку технологій наведення, має досвід удосконалення систем управління безпілотними вибуховими пристроями великої дальності."
+ scientist_trait_armored_specialist: "Спеціаліст із бронетехніки"
+ scientist_trait_armored_specialist_desc: "Досвідчений інженер, що спеціалізується на проєктуванні та вдосконаленні танків та іншої броньованої техніки."
+ scientist_trait_artillery_specialist: "Спеціаліст із артилерії"
+ scientist_trait_artillery_specialist_desc: "Фахівець із артилерійських систем із досвідом вдосконалення вогневих засобів великої дальності та великокаліберних гармат."
+ scientist_trait_submarine_specialist: "Спеціаліст із підводних човнів"
+ scientist_trait_submarine_specialist_desc: "Фахівець із підводної війни, зосереджений на розробці нових технологій підводних човнів для поліпшення їхньої ролі у таємних військово-морських операціях."
+ scientist_trait_surface_ship_specialist: "Спеціаліст із поверхневих кораблів"
+ scientist_trait_surface_ship_specialist_desc: "Спеціалізується на проєктуванні, розробці та розгортанні великих надводних військових кораблів, а також на дослідженні нових технологій для оснащення військових суден."
+ scientist_trait_nuclear_specialist: "Спеціаліст із ядерних технологій"
+ scientist_trait_nuclear_specialist_desc: "Фізик на передовій атомних досліджень, глибоко занурений у вивчення ядерного поділу та ланцюгових реакцій."
+ scientist_trait_nuclear_warfare_expert: "Експерт із ядерної війни"
+ scientist_trait_nuclear_warfare_expert_desc: "Експерт із практичного застосування ядерної фізики до розробки зброї, спеціалізується на теорії, що лежить в основі розробки атомної бомби."
+ scientist_trait_nuclear_power_expert: "Експерт із ядерної енергетики"
+ scientist_trait_nuclear_power_expert_desc: "Провідний фахівець у галузі ядерної фізики, знавець ядерного розщеплення з акцентом на виробництво електроенергії."
+
+### ПОДІЇ ###
+ # Ядерні проєкти
+ sp_nuclear_project_events.1.t: "Витік інформації"
+ sp_nuclear_project_events.1.desc: "Зовсім випадково нашим агентам у державі [FROM.GetNameDef] вдалося роздобути інформацію про проєкт, який, вочевидь, є таємним. Працівник, який брав участь у розробці секретної зброї, атомної бомби, розповів про свою роботу на невеликій вечірці, де також був присутній один з наших агентів."
+ sp_nuclear_project_events.1.a: "Це може виявитися корисним."
+
+### СТАРІ, СКАСОВАНІ РЯДКИ (вже перекладені) ###
+ sp_land_generic_reward_scientist_xp_1_desc:0 "[Character.GetName] досягає прориву, прискорюючи прогрес і закріплюючи за собою роль першопрохідця у створенні передового озброєння. З кожним відкриттям [Character.GetHerHis] інженерна майстерність зростає, формуючи майбутнє військових технологій." # (@VZ)
+ sp_land_generic_reward_option_scientist_xp:0 "Знання — це сила!"
+ sp_land_generic_reward_option_scientist_xp_desc:0 "[Character.GetName] досягає прориву, прискорюючи прогрес і закріплюючи за собою роль першопрохідця у створенні передового озброєння."
+ sp_land_generic_reward_army_xp_1_desc:0 "[Character.GetName] проводить зустріч із групою військових офіцерів для обговорення потенціалу проєкту «[SpecialProject.GetName]», отримуючи важливі відомості щодо використання нової технології в сухопутній війні. Ця співпраця посилила наші військові можливості, гарантуючи готовність до майбутніх боїв."
+ sp_land_generic_reward_option_army_xp_desc:0 "[Character.GetName] проводить зустріч із групою військових офіцерів для обговорення потенціалу проєкту «[SpecialProject.GetName]», отримуючи важливі відомості щодо використання нової технології в сухопутній війні. Ця співпраця посилила наші військові можливості, гарантуючи готовність до майбутніх боїв."
+ sp_land_generic_reward_major_progress_1_desc:0 "[Character.GetName] здійснює великий прорив, що значно просуває проєкт уперед, підтверджує [Character.GetHerHis] авторитет і надихає дослідницьку групу. Завдяки цьому прогресу проєкт наближається до мети, увічнюючи ім'я [Character.GetName] як новатора."
+ sp_land_generic_reward_option_major_breakthrough_desc:0 "[Character.GetName] здійснює великий прорив, що значно просуває проєкт уперед, підтверджує [Character.GetHerHis] авторитет і надихає дослідницьку групу. Завдяки цьому прогресу проєкт наближається до мети, увічнюючи ім'я [Character.GetName] як новатора."
+ sp_land_generic_reward_test_failure_1_desc:0 "Під час випробувань сталася незначна невдача, яка виявила неочікувані вади в прототипі [Character.GetName]. Ця прикрість змушує переглянути підхід і вдосконалити методи. Попри тимчасову затримку, здобутий досвід у довгостроковій перспективі зробить проєкт надійнішим і стійкішим."
+ sp_land_generic_reward_option_test_failure_desc:0 "Під час випробувань сталася незначна невдача, яка виявила неочікувані вади в прототипі [Character.GetName]. Ця прикрість змушує переглянути підхід і вдосконалити методи. Попри тимчасову затримку, здобутий досвід у довгостроковій перспективі зробить проєкт надійнішим і стійкішим."
+ sp_land_generic_reward_armor_tech_1_desc:0 "Останні розробки в проєкті «[SpecialProject.GetName]» під керівництвом [Character.GetName] уможливили значний прогрес у суміжних галузях. Ці відкриття докорінно змінюють військові спроможності, торуючи шлях до ефективніших і грізніших стратегій сухопутної війни."
+ sp_land_generic_reward_option_armor_tech_desc:0 "Останні розробки в проєкті «[SpecialProject.GetName]» під керівництвом [Character.GetName] уможливили значний прогрес у суміжних галузях. Ці відкриття докорінно змінюють військові спроможності, торуючи шлях до ефективніших і грізніших стратегій сухопутної війни."
+ sp_land_generic_reward_armor_bonus_1_desc:0 "Очолюючи передові дослідження, [Character.GetName] представляє революційні відкриття в галузі нових сплавів, які змінять танкову броню. Ці знахідки обіцяють значні зрушення в бронетанковій війні, демонструючи ключову роль науковця у формуванні її майбутнього."
+ sp_land_generic_reward_option_armor_bonus_desc:0 "Впровадити цей новий сплав у наші виробничі лінії."
+ sp_land_generic_reward_engine_bonus_1_desc:0 "Останні доопрацювання експериментального двигуна для прототипу «[SpecialProject.GetName]» призвели до значного покращення загальної продуктивності танкових двигунів. Ретельна праця [Character.GetName] та [Character.GetHerHis] команди розширила межі інженерії, обіцяючи розширені можливості в разі впровадження цих інновацій у наші серійні танкові двигуни."
+ sp_land_generic_reward_option_engine_bonus_desc:0 "Розпочати виробництво цих вдосконалених двигунів!"
+ sp_land_generic_reward_resource_scarcity_desc:0 "Команда [Character.GetName] стикається з нестачею критично важливих матеріалів для розробки проєкту «[SpecialProject.GetName]», що змушує [Character.GetHerHim] шукати альтернативні джерела постачання та розробляти нові методи виробництва для задоволення потреб."
+ sp_land_generic_reward_option_resource_scarcity_desc:0 "Команда [Character.GetName] стикається з нестачею критично важливих матеріалів для розробки проєкту «[SpecialProject.GetName]», що змушує [Character.GetHerHim] шукати альтернативні джерела постачання та розробляти нові методи виробництва для задоволення потреб."
+ sp_land_reward_multi_charge_large_caliber_gun_successful_test_firing_desc:0 "Гармата проєкту «[SpecialProject.GetName]» щойно успішно завершила знакові випробувальні стрільби, продемонструвавши вражаючу дальність і точність. Це досягнення підняло бойовий дух дослідницької групи та привернуло увагу вищого керівництва, надавши проєкту нового імпульсу та оптимізму щодо його успіху."
+ sp_land_reward_option_multi_charge_large_caliber_gun_successful_test_firing_desc:0 "Гармата проєкту «[SpecialProject.GetName]» щойно успішно завершила знакові випробувальні стрільби, продемонструвавши вражаючу дальність і точність. Це досягнення підняло бойовий дух дослідницької групи та привернуло увагу вищого керівництва, надавши проєкту нового імпульсу та оптимізму щодо його успіху."
+ sp_land_reward_multi_charge_large_caliber_gun_test_failure_desc:0 "Під час вирішального випробування катастрофічний вибух сколихнув полігон, знищивши гармату та завдавши значних руйнувань прилеглій інфраструктурі. Команда [Character.GetName] з'ясовує причини вибуху та ліквідує наслідки інциденту, зокрема пильну увагу громадськості та ймовірні затримки в графіку проєкту."
+ sp_land_reward_option_multi_charge_large_caliber_gun_test_failure_desc:0 "Під час вирішального випробування катастрофічний вибух сколихнув полігон, знищивши гармату та завдавши значних руйнувань прилеглій інфраструктурі. Команда [Character.GetName] мусила з'ясовувати причини вибуху та ліквідувати наслідки інциденту, зокрема пильну увагу громадськості та ймовірні затримки в графіку проєкту."
+ sp_land_reward_multi_charge_large_caliber_gun_breakthrough_in_propulsion_technology_desc:0 "[Character.GetName] робить важливий прорив у технології метальних зарядів, значно підвищуючи швидкість і потужність снарядів проєкту «[SpecialProject.GetName]». Це досягнення відкриває нові можливості для підвищення ефективності зброї на полі бою та прискорює завершення проєкту."
+ sp_land_reward_option_multi_charge_large_caliber_gun_breakthrough_in_propulsion_technology_desc:0 "[Character.GetName] робить важливий прорив у технології метальних зарядів, значно підвищуючи швидкість і потужність снарядів проєкту «[SpecialProject.GetName]». Це досягнення відкрило нові можливості для підвищення ефективності зброї на полі бою та прискорило завершення проєкту."
+ sp_naval_generic_failure_nuclear_accident:0 "Локалізована ядерна аварія"

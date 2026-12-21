@@ -1,0 +1,39 @@
+state = { 
+	id = 372 
+	name = "STATE_372" 
+	manpower = 680214 
+	
+	state_category = slot_13 
+	buildings_max_level_factor = 2 
+	history = { 
+		victory_points = { 15299 5 }
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.072 } # MD
+		
+		victory_points = { 1658 5 }
+		victory_points = { 11230 10 }
+		victory_points = { 15303 7 }
+		victory_points = { 15321 40 }
+		victory_points = { 15324 5 }
+		victory_points = { 15374 5 }
+		victory_points = { 15405 5 }
+		
+		buildings = {
+			ammunition_plant = 1
+			anti_air_building = 1
+			arms_factory = 1
+			offices = 1
+			rail_terminal = 1
+			fossil_powerplant = 1
+			industrial_complex = 2
+			internet_station = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = UKR 
+	}
+	provinces = { 1658 10457 10628 10736 11230 15299 15303 15321 15324 15342 15374 15405 }
+}

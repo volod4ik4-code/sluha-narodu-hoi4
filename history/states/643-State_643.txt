@@ -1,0 +1,22 @@
+state = { 
+	id = 643 
+	name = "STATE_643" 
+	manpower = 47811 
+	
+	state_category = slot_3 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = SER 
+		set_variable = { productivity_state_var = 522.184 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.554 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.026 } # MD
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = SER 
+	}
+	provinces = { 988 1297 3160 5650 6759 9658 17433 17465 18206 }
+}

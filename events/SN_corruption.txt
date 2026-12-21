@@ -1,0 +1,262 @@
+# «Слуга народу»: події меню корупції — відповідь олігархів і завершене слідство.
+# Логіка — common/scripted_effects/SN_corruption.txt (згенеровано sluha_narodu_tools/corruption_gen.py).
+add_namespace = sn_corr
+
+# медіаатака (гнів від 50)
+country_event = {
+	id = sn_corr.1
+	title = sn_corr.1.t
+	desc = sn_corr.1.desc
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.1.a
+		add_stability = -0.05
+	}
+	option = {
+		name = sn_corr.1.b
+		add_political_power = -40
+		custom_effect_tooltip = SN_CORR_ANGER_M10_TT
+		hidden_effect = { sn_angry_add_m10 = yes }
+	}
+}
+
+# конверт на столі (гнів від 50)
+country_event = {
+	id = sn_corr.2
+	title = sn_corr.2.t
+	desc = sn_corr.2.desc
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.2.a
+		add_stability = 0.02
+		custom_effect_tooltip = SN_CORR_ANGER_P5_TT
+		hidden_effect = { sn_angry_add_p5 = yes }
+	}
+	option = {
+		name = sn_corr.2.b
+		custom_effect_tooltip = sn_corr.2.b.tt
+		hidden_effect = {
+			add_to_variable = { treasury = 1 } # скарбниця MD
+			add_to_variable = { sn_corruption = 5 }
+			clamp_variable = { var = sn_corruption max = 100 }
+			sn_angry_add_m25 = yes
+		}
+	}
+}
+
+# Рада блокує антикорупційний закон (гнів від 70)
+country_event = {
+	id = sn_corr.3
+	title = sn_corr.3.t
+	desc = sn_corr.3.desc
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.3.a
+		add_political_power = -60
+	}
+	option = {
+		name = sn_corr.3.b
+		custom_effect_tooltip = sn_corr.3.b.tt
+		hidden_effect = {
+			subtract_from_variable = { sn_pressure_relief = 0.05 }
+			sn_angry_add_m15 = yes
+		}
+	}
+}
+
+# олігарх іде ва-банк (гнів 100, не частіше ніж раз на пів року)
+country_event = {
+	id = sn_corr.4
+	title = sn_corr.4.t
+	desc = sn_corr.4.desc
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	immediate = { hidden_effect = { set_country_flag = { flag = sn_olig_crisis_cd days = 180 value = 1 } } }
+	option = {
+		name = sn_corr.4.a
+		add_stability = -0.10
+		add_war_support = 0.05
+		custom_effect_tooltip = SN_CORR_ANGER_SET60_TT
+		hidden_effect = { sn_angry_set_60 = yes }
+	}
+	option = {
+		name = sn_corr.4.b
+		custom_effect_tooltip = sn_corr.4.b.tt
+		hidden_effect = {
+			add_to_variable = { sn_corruption = 8 }
+			clamp_variable = { var = sn_corruption max = 100 }
+			sn_angry_set_30 = yes
+		}
+	}
+}
+
+# слідство завершено: що робити з доказами
+country_event = {
+	id = sn_corr.10
+	title = sn_corr.10.t
+	desc = sn_corr.10.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.10.a
+		custom_effect_tooltip = SN_CORR_ARREST_TT
+		hidden_effect = { sn_ready_arrest = yes }
+	}
+	option = {
+		name = sn_corr.10.b
+		custom_effect_tooltip = SN_CORR_DEAL_TT
+		hidden_effect = { sn_ready_deal = yes }
+	}
+	option = {
+		name = sn_corr.10.c
+		custom_effect_tooltip = SN_CORR_TV_TT
+		hidden_effect = { sn_ready_tv = yes }
+	}
+	option = {
+		name = sn_corr.10.d
+		custom_effect_tooltip = sn_corr.10.d.tt
+	}
+}
+
+# Рустем Маматов за ґратами (усі його схеми: Митниця, Дороги, ПДВ — зламано)
+country_event = {
+	id = sn_corr.21
+	title = sn_corr.21.t
+	desc = sn_corr.21.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.21.a
+		add_ideas = sn_mamatov_jailed
+		add_stability = 0.05
+		add_political_power = 50
+		custom_effect_tooltip = sn_corr.21.a.tt
+		hidden_effect = {
+			add_to_variable = { treasury = 1.5 }
+			subtract_from_variable = { sn_corruption = 5 }
+			clamp_variable = { var = sn_corruption min = 0 }
+			subtract_from_variable = { UKR_Oligarchs_consumer_goods_factor = 0.07 }
+			clamp_variable = { var = UKR_Oligarchs_consumer_goods_factor min = 0 }
+			add_to_variable = { UKR_Oligarchs_production_speed_buildings_factor = 0.025 }
+			clamp_variable = { var = UKR_Oligarchs_production_speed_buildings_factor max = 0 }
+			if = {
+				limit = {
+					has_country_flag = sn_olig1_jailed
+					has_country_flag = sn_olig2_jailed
+					has_country_flag = sn_olig3_jailed
+				}
+				remove_dynamic_modifier = { modifier = UKR_oligarchs_idea }
+				if = {
+					limit = { NOT = { has_country_flag = sn_all_oligarchs_jailed_event } }
+					set_country_flag = sn_all_oligarchs_jailed_event
+					country_event = { id = sn_corr.24 days = 1 }
+				}
+			}
+			sn_corr_recalc = yes
+			ingame_update_setup = yes
+		}
+	}
+}
+
+# Андрій Немчук «Плутарх» за ґратами (усі його схеми: Газ і енергетика, Приватизація, Суди — зламано)
+country_event = {
+	id = sn_corr.22
+	title = sn_corr.22.t
+	desc = sn_corr.22.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.22.a
+		add_ideas = sn_nemchuk_jailed
+		add_stability = 0.05
+		add_political_power = 50
+		custom_effect_tooltip = sn_corr.22.a.tt
+		hidden_effect = {
+			add_to_variable = { treasury = 2.0 }
+			subtract_from_variable = { sn_corruption = 5 }
+			clamp_variable = { var = sn_corruption min = 0 }
+			subtract_from_variable = { UKR_Oligarchs_consumer_goods_factor = 0.07 }
+			clamp_variable = { var = UKR_Oligarchs_consumer_goods_factor min = 0 }
+			add_to_variable = { UKR_Oligarchs_production_speed_buildings_factor = 0.025 }
+			clamp_variable = { var = UKR_Oligarchs_production_speed_buildings_factor max = 0 }
+			if = {
+				limit = {
+					has_country_flag = sn_olig1_jailed
+					has_country_flag = sn_olig2_jailed
+					has_country_flag = sn_olig3_jailed
+				}
+				remove_dynamic_modifier = { modifier = UKR_oligarchs_idea }
+				if = {
+					limit = { NOT = { has_country_flag = sn_all_oligarchs_jailed_event } }
+					set_country_flag = sn_all_oligarchs_jailed_event
+					country_event = { id = sn_corr.24 days = 1 }
+				}
+			}
+			sn_corr_recalc = yes
+			ingame_update_setup = yes
+		}
+	}
+}
+
+# Михайло Ройзман за ґратами (усі його схеми: Оборонні закупівлі, Закупівлі ліків — зламано)
+country_event = {
+	id = sn_corr.23
+	title = sn_corr.23.t
+	desc = sn_corr.23.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.23.a
+		add_ideas = sn_roizman_jailed
+		add_stability = 0.05
+		add_political_power = 50
+		custom_effect_tooltip = sn_corr.23.a.tt
+		hidden_effect = {
+			add_to_variable = { treasury = 1.5 }
+			subtract_from_variable = { sn_corruption = 5 }
+			clamp_variable = { var = sn_corruption min = 0 }
+			subtract_from_variable = { UKR_Oligarchs_consumer_goods_factor = 0.07 }
+			clamp_variable = { var = UKR_Oligarchs_consumer_goods_factor min = 0 }
+			add_to_variable = { UKR_Oligarchs_production_speed_buildings_factor = 0.025 }
+			clamp_variable = { var = UKR_Oligarchs_production_speed_buildings_factor max = 0 }
+			if = {
+				limit = {
+					has_country_flag = sn_olig1_jailed
+					has_country_flag = sn_olig2_jailed
+					has_country_flag = sn_olig3_jailed
+				}
+				remove_dynamic_modifier = { modifier = UKR_oligarchs_idea }
+				if = {
+					limit = { NOT = { has_country_flag = sn_all_oligarchs_jailed_event } }
+					set_country_flag = sn_all_oligarchs_jailed_event
+					country_event = { id = sn_corr.24 days = 1 }
+				}
+			}
+			sn_corr_recalc = yes
+			ingame_update_setup = yes
+		}
+	}
+}
+
+# Усі три кити за ґратами — кінець тіньової економіки
+country_event = {
+	id = sn_corr.24
+	title = sn_corr.24.t
+	desc = sn_corr.24.desc
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.24.a
+		if = {
+			limit = { has_dynamic_modifier = { modifier = UKR_ukrainian_economy_idea } }
+			remove_dynamic_modifier = { modifier = UKR_ukrainian_economy_idea }
+		}
+		add_stability = 0.05
+		hidden_effect = {
+			ingame_update_setup = yes
+		}
+	}
+}

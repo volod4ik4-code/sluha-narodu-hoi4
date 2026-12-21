@@ -1,0 +1,42 @@
+state = { 
+	id = 493 
+	name = "STATE_493" 
+	manpower = 86932 
+	
+	state_category = slot_4 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.013 } # MD
+		
+		victory_points = { 3141 2 }
+		victory_points = { 3827 10 }
+		victory_points = { 4449 2 }
+		victory_points = { 4968 2 }
+		victory_points = { 6035 3 }
+		victory_points = { 6074 3 }
+		victory_points = { 8758 2 }
+		victory_points = { 8846 3 }
+		victory_points = { 9014 2 }
+		victory_points = { 11472 2 }
+		victory_points = { 16280 3 }
+		victory_points = { 16321 6 }
+		victory_points = { 16342 3 }
+		victory_points = { 16362 2 }
+		victory_points = { 16402 3 }
+		victory_points = { 16424 2 }
+		victory_points = { 16434 2 }
+		victory_points = { 16439 2 }
+		victory_points = { 16441 3 }
+		
+		buildings = {
+ 
+			infrastructure = 2 
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 1736 2083 2442 3141 3726 3827 4449 4664 4968 5576 6005 6035 6074 6790 7350 7962 8050 8758 8846 9014 9806 10518 10875 11359 11472 11797 12105 16236 16238 16280 16286 16298 16320 16321 16342 16362 16382 16397 16402 16424 16434 16439 16441 }
+}

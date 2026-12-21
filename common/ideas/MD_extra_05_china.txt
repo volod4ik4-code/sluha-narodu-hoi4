@@ -1,0 +1,77 @@
+# Ідеї MD, на які посилається економіка (з ideas/05_china.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		CHI_sco_member = {
+			picture = sco_member
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.40
+				trade_opinion_factor = 0.25
+				communism_drift = 0.05
+				custom_modifier_tooltip = CHI_sco_member_tooltip
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea CHI_sco_member added"
+				hidden_effect = { force_update_map_mode = { mapmode = SCO_map_mode } }
+			}
+		}
+		CHI_sco_member_econ = {
+			name = CHI_sco_member
+			picture = sco_member
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.40
+				trade_opinion_factor = 0.25
+				communism_drift = 0.05
+				production_speed_buildings_factor = 0.1
+				research_speed_factor = 0.1
+				generate_wargoal_tension = 0.05
+				receiving_investment_duration_modifier = -0.075
+				receiving_investment_cost_modifier = -0.075
+				custom_modifier_tooltip = CHI_sco_member_tooltip
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea CHI_sco_member_econ added"
+				hidden_effect = { force_update_map_mode = { mapmode = SCO_map_mode } }
+			}
+		}
+		CHI_sco_member_mil = {
+			name = CHI_sco_member
+			picture = sco_member
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.4
+				trade_opinion_factor = 0.25
+				communism_drift = 0.05
+				experience_gain_army = 0.05
+				max_planning = 0.1
+				command_power_gain = 0.1
+				max_command_power = 10
+				stability_factor = -0.02
+				custom_modifier_tooltip = CHI_sco_member_tooltip
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea CHI_sco_member_mil added"
+				hidden_effect = { force_update_map_mode = { mapmode = SCO_map_mode } }
+			}
+		}
+		CHI_sco_member_pol = {
+			name = CHI_sco_member
+			picture = sco_member
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.4
+				trade_opinion_factor = 0.25
+				political_power_factor = 0.1
+				corruption_cost_factor = -0.1
+				foreign_subversive_activites = -0.1
+				communism_drift = 0.08
+				custom_modifier_tooltip = CHI_sco_member_tooltip
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea CHI_sco_member_pol added"
+				hidden_effect = { force_update_map_mode = { mapmode = SCO_map_mode } }
+			}
+		}
+	}
+}

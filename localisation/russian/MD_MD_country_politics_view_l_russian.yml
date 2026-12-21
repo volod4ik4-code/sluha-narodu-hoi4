@@ -1,0 +1,13 @@
+﻿l_russian:
+ POLITICS_EXPANDED_CLOSE_TT:0 "£click_left §YЛКМ§!, щоб закрити розширений вигляд політики."
+ REFRESH_POLITICSYVIEW_TOOLTIP:0 "£click_left §YЛКМ§!, щоб оновити розширений вигляд політики."
+ emerging_propaganda:0 "§YРеакційна пропагандистська кампанія§! активна\n"
+ emerging_propaganda_tt:0 "  £GFX_corporate_tax_income_multiplier_modifier_texticon  Додаткові витрати: $[?promote_outlook_emerging_costs|-3] \n  £emerging_outlook_campaign_cost_modifier_texticon  Щоденна підтримка реакціонерів: §G+0,10§! \n  £GFX_political_power_texticon  Приріст політичної влади: §R-25%§!"
+ fascism_propaganda:0 "§YСалафітська пропагандистська кампанія§! активна\n"
+ fascism_propaganda_tt:0 "  £GFX_corporate_tax_income_multiplier_modifier_texticon  Додаткові витрати: $[?promote_outlook_salafist_costs|-3] \n  £salafist_outlook_campaign_cost_modifier_texticon Щоденна підтримка салафітів: §G+0,10§! \n  £GFX_political_power_texticon  Приріст політичної влади: §R-25%§!"
+ nationalist_propaganda:0 "§YНаціоналістична пропагандистська кампанія§! активна\n"
+ nationalist_propaganda_tt:0 "  £GFX_corporate_tax_income_multiplier_modifier_texticon  Додаткові витрати: $[?promote_outlook_nationalist_costs|-3] \n  £nationalist_outlook_campaign_cost_modifier_texticon  Щоденна підтримка націоналістів: §G+0,10§! \n  £GFX_political_power_texticon  Приріст політичної влади: §R-25%§!"
+ nonaligned_propaganda:0 "§YПропагандистська кампанія нейтралів§! активна\n"
+ nonaligned_propaganda_tt:0 "  £GFX_corporate_tax_income_multiplier_modifier_texticon  Додаткові витрати: $[?promote_outlook_nonaligned_costs|-3] \n  £nonaligned_outlook_campaign_cost_modifier_texticon  Щоденна підтримка нейтралів: §G+0,10§! \n  £GFX_political_power_texticon  Приріст політичної влади: §R-25%§!"
+ prowestern_propaganda:0 "§YПрозахідна пропагандистська кампанія§! активна\n"
+ prowestern_propaganda_tt:0 "  £GFX_corporate_tax_income_multiplier_modifier_texticon  Додаткові витрати: $[?promote_outlook_western_costs|-3] \n  £western_outlook_campaign_cost_modifier_texticon  Щоденна прозахідна підтримка: §G+0,10§! \n  £GFX_political_power_texticon  Приріст політичної влади: §R-25%§!"

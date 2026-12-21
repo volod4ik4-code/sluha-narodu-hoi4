@@ -1,0 +1,96 @@
+capital = 570
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+
+recruit_character = HPR_kirill_stremousov
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело HPR; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.65 }
+set_variable = { gdp_per_capita = 14.57 }
+set_variable = { treasury = 0 }
+set_variable = { corporate_tax_rate = 3 }
+set_variable = { population_tax_rate = 3 }
+set_variable = { domestic_influence_amount = 10 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	balanced_protections
+	standard_maintenance
+	us_dollar
+	light_regulations
+	corruption_level_07
+	orthodox_christian
+	stable_growth
+	defence_06
+	edu_02
+	health_02
+	social_02
+	bureau_03
+	police_03
+	volunteer_army
+	volunteer_women
+	the_military
+	intelligence_community
+	oligarchs
+	officer_advanced_training
+	no_currency_backing
+}
+
+2013.11.21 = {
+	add_ideas = {
+		service_by_requirement
+		# closed_economy # торгівля — закон MD
+		war_economy
+	}
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+		infantry_weapons4 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+		manpads_weapons3 = 1
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+		mortar_weapons3 = 1
+
+		tech_support = 1
+
+		toward_artilery = 1
+		spau_artillery = 1
+		multiple_launch_rocket_system = 1
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+	}
+
+	set_politics = {
+		ruling_party = autoritarian_democracy
+		last_election = "2010.02.07"
+		election_frequency = 48
+		elections_allowed = no
+	}
+
+	set_popularities = {
+		liberal_democracy = 5
+		conservatism_democracy = 10
+		social_democracy = 4
+		nationalism = 26
+		communism = 35
+		autoritarian_democracy = 20
+	}
+
+}

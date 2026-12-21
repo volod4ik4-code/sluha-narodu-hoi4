@@ -1,0 +1,311 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_eu_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+EU_adopt_passed_laws = {
+	if = {
+		limit = { NOT = { has_country_flag = adopt_eu_law } }
+		set_country_flag = adopt_eu_law
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 101 }
+			}
+			add_ideas = EUU_cfr_eu
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 201 }
+			}
+			add_ideas = ECB_zero_interest_rate_policy
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 202 }
+			}
+			add_stability = 0.05
+			remove_ideas = european_debt_crisis
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 203 }
+			}
+			add_ideas = euro_bonds
+			remove_ideas = european_debt_crisis
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 204 }
+			}
+			add_stability = 0.10
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 205 }
+			}
+			add_ideas = euro_rescue_package
+			remove_ideas = european_debt_crisis
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 206 }
+			}
+			add_ideas = fiscal_union
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 207 }
+			}
+			add_ideas = European_Economic_Government
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 301 }
+			}
+			add_to_tech_sharing_group = EU_Tech_Share
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 302 }
+			}
+			modify_tech_sharing_bonus = { id = EU_Tech_Share bonus = 0.08 }
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 303 }
+			}
+			add_ideas = European_Defence_Fund
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 304 }
+			}
+			add_ideas = European_Security_Council
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 401 }
+			}
+			add_ideas = EUU_idea_gdpr
+			remove_ideas = foreign_data_kraken
+		}
+		else = {
+			
+			if = {
+				limit = { NOT = { has_idea = EUU_idea_gdpr } }
+				add_ideas = foreign_data_kraken
+			}
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 402 }
+			}
+			add_ideas = EU_copyright
+			add_to_variable = { party_pop_array^1 = -0.03 }
+			add_popularity = { ideology = liberal_democracy popularity = -0.03 }
+			add_to_variable = { party_pop_array^6 = -0.03 }
+			add_popularity = { ideology = communism popularity = -0.03 }
+			add_to_variable = { party_pop_array^14 = -0.03 }
+			add_popularity = { ideology = autoritarian_democracy popularity = -0.03 }
+			recalculate_party = yes
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 403 }
+			}
+			remove_ideas = asylum_shopping
+			add_to_variable = { party_pop_array^20 = 0.03 }
+			add_popularity = { ideology = nationalism popularity = 0.03 }
+			recalculate_party = yes
+		}
+		else = {
+			
+			add_ideas = asylum_shopping
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 404 }
+			}
+			if = {
+				limit = { has_global_flag = EUU_migrant_crisis_triggered }
+				remove_ideas = Migrant_Crisis_Europe
+			}
+			add_ideas = relocation_asylum_seekers
+			add_to_variable = { party_pop_array^20 = 0.05 }
+			add_popularity = { ideology = nationalism popularity = 0.05 }
+			recalculate_party = yes
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 405 }
+			}
+			if = {
+				limit = { has_global_flag = EUU_migrant_crisis_triggered }
+				remove_ideas = Migrant_Crisis_Europe
+			}
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 406 }
+			}
+			remove_ideas = relocation_asylum_seekers
+			remove_ideas = EU_Turkey_deal
+			add_ideas = European_Asylum_Agency
+		}
+		
+		if = {
+			limit = {
+				is_in_array = { array = global.EU_passed_votes value = 407 }
+			}
+			add_ideas = Frontex
+		}
+	}
+}
+
+EU_init_default_europeanism = {
+	if = {
+		limit = { NOT = { has_variable = europeanism } }
+		set_variable = { europeanism = 0.3 }
+	}
+}
+
+EU_vacate_offices = {
+	
+	if = { limit = { has_idea = EU_commission_president }
+		remove_ideas = EU_commission_president
+		clr_global_flag = EU_commission_taken_flag
+	}
+	if = { limit = { has_idea = EU_council_president }
+		remove_ideas = EU_council_president
+		
+	}
+	if = { limit = { has_idea = EU_foreign_minister }
+		remove_ideas = EU_foreign_minister
+		clr_global_flag = EU_foreign_taken_flag
+	}
+	if = { limit = { has_idea = EU_parliament_president }
+		remove_ideas = EU_parliament_president
+		clr_global_flag = EU_parliament_taken_flag
+	}
+	if = { limit = { has_idea = ECB_president }
+		remove_ideas = ECB_president
+		
+	}
+	if = { limit = { has_idea = EU_finance_minister }
+		remove_ideas = EU_finance_minister
+		
+	}
+	if = { limit = { has_idea = frontex_ExDir }
+		remove_ideas = frontex_ExDir
+		
+	}
+	if = { limit = { has_idea = EUU_euronavy_sc }
+		remove_ideas = EUU_euronavy_sc
+		
+	}
+	if = { limit = { has_idea = EUU_euroarmy_sc }
+		remove_ideas = EUU_euroarmy_sc
+		
+	}
+	if = { limit = { has_idea = EUU_ambassador_unsc }
+		remove_ideas = EUU_ambassador_unsc
+		
+	}
+	if = { limit = { has_idea = EU_president }
+		remove_ideas = EU_president
+		clr_global_flag = EU_POTEF_taken_flag
+	}
+}
+
+leaving_EU = {
+	if = {
+		limit = { NOT = { has_country_flag = EUU_do_not_remove_eu_idea } }
+		remove_ideas = EU_member
+	}
+	
+	
+	clr_country_flag = EU_candidate
+	set_country_flag = EU_former_member
+	set_country_flag = { flag = EU_rejoin_cooldown days = 1095 value = 1 }
+	remove_ideas = euro
+	custom_effect_tooltip = tooltip_EU_remove_laws_and_offices
+	hidden_effect = {
+		for_each_scope_loop = {
+			array = global.EU_member
+			PREV = { remove_opinion_modifier = { target = PREV modifier = EU_member_opinion } }
+			remove_opinion_modifier = { target = PREV modifier = EU_member_opinion }
+		}
+		
+		
+		remove_ideas = EUU_cfr_eu
+		remove_ideas = ECB_zero_interest_rate_policy
+		remove_ideas = euro_bonds
+		remove_ideas = european_debt_crisis
+		remove_ideas = EUU_national_dept_crisis_eu
+		remove_ideas = euro_rescue_package
+		remove_ideas = fiscal_union
+		remove_ideas = European_Economic_Government
+		remove_from_tech_sharing_group = EU_Tech_Share
+		remove_ideas = European_Defence_Fund
+		remove_ideas = European_Security_Council
+		remove_ideas = EUU_idea_gdpr
+		remove_ideas = EU_copyright
+		remove_ideas = Migrant_Crisis_Europe
+		remove_ideas = relocation_asylum_seekers
+		remove_ideas = EU_Turkey_deal
+		remove_ideas = European_Asylum_Agency
+		remove_ideas = Frontex
+		clr_country_flag = adopt_eu_law
+		
+		EU_vacate_offices = yes
+		
+		if = { limit = { has_country_flag = control_frontex_force }
+			clr_country_flag = control_frontex_force
+			set_variable = { global.EU_frontex_controller = 0 }
+		}
+		if = { limit = { has_country_flag = control_euroarmy_force }
+			clr_country_flag = control_euroarmy_force
+			set_variable = { global.EU_euroarmy_controller = 0 }
+		}
+		
+		remove_mission = EU_budget_yearly_timer
+		remove_mission = EU_budget_draft_preparations
+		remove_mission = EU_budget_draft_ongoing
+		remove_mission = EU_mff_yearly_timer
+		remove_mission = EU_mff_draft_preparations
+		remove_mission = EU_mff_draft_ongoing
+		remove_mission = EU_parliament_focus_EUXXX_approve
+		remove_mission = EU_voting_mission_focus_EUXXX_QMV_result
+		
+		
+		if = { limit = { has_global_flag = EDU }
+			leave_faction = yes
+		}
+	}
+	update_eu_dirty_variable = yes
+}
+
+update_eu_dirty_variable = {
+	if = { limit = { check_variable = { global.EU_dirty_update_var < 10000 } }
+		add_to_variable = { global.EU_dirty_update_var = 1 }
+	}
+	else = {
+		set_variable = { global.EU_dirty_update_var = 1 }
+	}
+}

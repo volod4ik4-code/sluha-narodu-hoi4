@@ -1,0 +1,110 @@
+capital = 325
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+
+recruit_character = SLO_ivan_gasparovic
+recruit_character = SLO_andrej_kiska
+recruit_character = SLO_zuzana_caputova
+recruit_character = SLO_peter_pellegrini
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело SLO; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 0.75 }
+set_variable = { gdp_per_capita = 15.667 }
+set_variable = { landowners_opinion = 60 }
+set_variable = { industrial_conglomerates_opinion = 60 }
+set_variable = { domestic_influence_amount = 100 }
+set_variable = { debt = 20.327 }
+set_variable = { treasury = 6 }
+set_variable = { corporate_tax_rate = 21 }
+set_variable = { population_tax_rate = 25 }
+set_variable = { int_investments = 0 }
+set_variable = { inflation_rate_var = 0.1057 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	extensive_maintenance
+	us_dollar
+	strong_regulations
+	fast_growth
+	corruption_level_07
+	landowners
+	industrial_conglomerates
+	small_medium_business_owners
+	bureau_03
+	defence_01
+	police_04
+	edu_03
+	health_04
+	social_04
+	export_economy
+	partial_draft_army
+	volunteer_women
+	officer_military_school
+	nuclear_energy
+	christian
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = social_democracy 
+		last_election = "2012.03.10"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+
+	set_popularities = {
+		liberal_democracy = 12
+		conservatism_democracy = 20
+		social_democracy = 45
+		nationalism = 12
+		communism = 3
+		autoritarian_democracy = 8
+	}
+
+	add_ideas = {
+		volunteer_only
+		# free_trade # торгівля — закон MD
+		civilian_economy
+	}
+}

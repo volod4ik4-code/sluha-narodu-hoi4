@@ -1,0 +1,23 @@
+# Ідеї MD, на які посилається економіка (з ideas/zzz_army_spirits.txt). Згенеровано md_port.py.
+ideas = {
+	army_spirit = {
+		BOT_army_against_poaching = {
+			allowed = { original_tag = MDX }
+			ledger = army
+			modifier = {
+				custom_modifier_tooltip = BOT_army_against_poaching_tt
+				hidden_modifier = {
+					personnel_cost_multiplier_modifier = -0.10
+					police_cost_multiplier_modifier = 0.10
+				}
+				stability_factor = 0.15
+				army_org_factor = -0.15
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+			visible = { original_tag = MDX }
+			available = { always = no }
+			ai_will_do = { base = 1 }
+		}
+	}
+}

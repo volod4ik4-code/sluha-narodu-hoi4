@@ -1,0 +1,12 @@
+# Ідеї MD, на які посилається економіка (з ideas/Italian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		ITA_nuclear_power_banned = {
+			allowed_civil_war = { always = yes }
+			picture = nuclear_energy
+			modifier = {
+				production_speed_nuclear_reactor_factor = -3
+			}
+		}
+	}
+}

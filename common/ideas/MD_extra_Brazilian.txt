@@ -1,0 +1,31 @@
+# Ідеї MD, на які посилається економіка (з ideas/Brazilian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		BRA_idea_crippled_currency_one = {
+			name = BRA_idea_crippled_currency
+			picture = brasilian_real_broken
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				industry_repair_factor = -0.25
+				production_factory_efficiency_gain_factor = -0.10
+				political_power_cost = 0.50
+				global_building_slots_factor = -0.08
+				stability_factor = -0.08
+			}
+		}
+		BRA_idea_crippled_currency_two = {
+			name = BRA_idea_crippled_currency
+			picture = brasilian_real_crack
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				industry_repair_factor = -0.15
+				production_factory_efficiency_gain_factor = -0.05
+				political_power_cost = 0.25
+				global_building_slots_factor = -0.04
+				stability_factor = -0.04
+			}
+		}
+	}
+}

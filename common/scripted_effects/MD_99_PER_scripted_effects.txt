@@ -1,0 +1,111 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_PER_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+PER_centralized_change = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = MDX
+				NOT = { has_country_flag = PER_buru_cool_down }
+			}
+			MDX = {
+				random_list = {
+					40 = { country_event = { id = PER_majlis.31 days = 5 } }
+					60 = { PER_clear_majles_flags = yes }
+				}
+			}
+		}
+	}
+}
+
+PER_clear_majles_flags = {
+	clr_country_flag = PER_removed_bureau_01
+	clr_country_flag = PER_removed_bureau_02
+	clr_country_flag = PER_removed_bureau_03
+	clr_country_flag = PER_removed_bureau_04
+	clr_country_flag = PER_removed_bureau_05
+	clr_country_flag = PER_removed_police_01
+	clr_country_flag = PER_removed_police_02
+	clr_country_flag = PER_removed_police_03
+	clr_country_flag = PER_removed_police_04
+	clr_country_flag = PER_removed_police_05
+	clr_country_flag = PER_removed_edu_01
+	clr_country_flag = PER_removed_edu_02
+	clr_country_flag = PER_removed_edu_03
+	clr_country_flag = PER_removed_edu_04
+	clr_country_flag = PER_removed_edu_05
+	clr_country_flag = PER_removed_health_01
+	clr_country_flag = PER_removed_health_02
+	clr_country_flag = PER_removed_health_03
+	clr_country_flag = PER_removed_health_04
+	clr_country_flag = PER_removed_health_05
+	clr_country_flag = PER_removed_health_06
+}
+
+PER_education_change = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = MDX
+				NOT = { has_country_flag = PER_edu_cool_down }
+			}
+			MDX = {
+				random_list = {
+					40 = { country_event = { id = PER_majlis.33 days = 5 } }
+					60 = { PER_clear_majles_flags = yes }
+				}
+			}
+		}
+	}
+}
+
+PER_health_change = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = MDX
+				NOT = { has_country_flag = PER_health_cool_down }
+			}
+			MDX = {
+				random_list = {
+					40 = { country_event = { id = PER_majlis.34 days = 5 } }
+					60 = { PER_clear_majles_flags = yes }
+				}
+			}
+		}
+	}
+}
+
+PER_police_change = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = MDX
+				NOT = { has_country_flag = PER_police_cool_down }
+			}
+			MDX = {
+				random_list = {
+					40 = { country_event = { id = PER_majlis.32 days = 5 } }
+					60 = { PER_clear_majles_flags = yes }
+				}
+			}
+		}
+	}
+}
+
+PER_social_change = {
+	hidden_effect = {
+		if = {
+			limit = {
+				original_tag = MDX
+				NOT = { has_country_flag = PER_social_cool_down }
+			}
+			MDX = {
+				random_list = {
+					40 = { country_event = { id = PER_majlis.35 days = 5 } }
+					60 = { PER_clear_majles_flags = yes }
+				}
+			}
+		}
+	}
+}

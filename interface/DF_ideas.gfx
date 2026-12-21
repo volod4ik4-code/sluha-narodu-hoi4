@@ -1,0 +1,310 @@
+spriteTypes = {
+
+    spriteType = {
+        name = "GFX_idea_UKR_dependence_on_russia"
+        texturefile = "gfx/interface/ideas/UKR/UKR_dependence_on_russia.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_UKR_helpless_government"
+        texturefile = "gfx/interface/ideas/UKR/UKR_helpless_government.dds"
+    }        
+
+    spriteType = {
+        name = "GFX_idea_UKR_protests"
+        texturefile = "gfx/interface/ideas/UKR/UKR_protests.dds"
+    }        
+
+    spriteType = {
+        name = "GFX_idea_UKR_separatism"
+        texturefile = "gfx/interface/ideas/UKR/UKR_separatism_idea.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_idea_UKR_disorderly_government"
+        texturefile = "gfx/interface/ideas/UKR/UKR_disorganized_government.dds"
+    } 
+    
+    spriteType = {
+        name = "GFX_idea_UKR_emergency_redeployment_of_troops_idea"
+        texturefile = "gfx/interface/ideas/UKR/UKR_emergency_troop_transfer.dds"
+    } 
+    
+    spriteType = {
+        name = "GFX_idea_UKR_organize_defence_idea"
+        texturefile = "gfx/interface/ideas/UKR/UKR_organize_defense.dds"
+    }    
+
+    spriteType = {
+        name = "GFX_idea_UKR_ukraine_army"
+        texturefile = "gfx/interface/ideas/UKR/UKR_ukrainian_army.dds"
+    }        
+
+    spriteType = {
+        name = "GFX_idea_UKR_ukrainian_mic"
+        texturefile = "gfx/interface/ideas/UKR/UKR_ukrainian_mic.dds"
+    }    
+    
+    spriteType = {
+        name = "GFX_idea_UKR_oligarchs"
+        texturefile = "gfx/interface/ideas/UKR/UKR_oligarchs_idea.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_idea_UKR_the_breadbasket_of_europe_idea"
+        texturefile = "gfx/interface/ideas/UKR/UKR_the_breadbasket_of_europe_idea.dds"
+    }    
+
+    spriteType = {
+        name = "GFX_idea_UKR_electronic_country"
+        texturefile = "gfx/interface/ideas/UKR/UKR_digital_country_idea.dds"
+    }   
+
+    spriteType = {
+        name = "GFX_idea_UKR_air_force"
+        texturefile = "gfx/interface/ideas/UKR/UKR_air_force.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_idea_UKR_navy_forces"
+        texturefile = "gfx/interface/ideas/UKR/UKR_navy_forces.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_UKR_anti_corruption_agencies"
+        texturefile = "gfx/interface/ideas/UKR/UKR_anti_corruption_agencies.dds"
+    }    
+
+
+    spriteType = {
+        name = "GFX_idea_POL_rapid_economy"
+        texturefile = "gfx/interface/ideas/POL/POL_rapid_economy.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_catholic_nation"
+        texturefile = "gfx/interface/ideas/POL/POL_catholic_nation.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_eastern_NATO_shield"
+        texturefile = "gfx/interface/ideas/POL/POL_eastern_NATO_shield.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_political_polarization"
+        texturefile = "gfx/interface/ideas/POL/POL_political_polarization.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_EU_subsidies"
+        texturefile = "gfx/interface/ideas/POL/POL_EU_subsidies.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_eastern_neighbor_concerns"
+        texturefile = "gfx/interface/ideas/POL/POL_eastern_neighbor_concerns.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_POL_fast_es_eco"
+        texturefile = "gfx/interface/ideas/POL/POL_Fast_es_eco.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_autocratic_rule"
+        texturefile = "gfx/interface/ideas/BLR/BEL_autocratic_rule.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_dependence_on_russia"
+        texturefile = "gfx/interface/ideas/BLR/BEL_dependence_on_russia.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_weak_economy"
+        texturefile = "gfx/interface/ideas/BLR/BEL_weak_economy.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_kgb_security_apparatus"
+        texturefile = "gfx/interface/ideas/BLR/BEL_kgb_security_apparatus.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_isolation_from_west"
+        texturefile = "gfx/interface/ideas/BLR/BEL_isolation_from_west.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_BEL_state_propaganda"
+        texturefile = "gfx/interface/ideas/BLR/BEL_state_propaganda.dds"
+    }
+
+    # DPR Ideas
+    spriteType = {
+        name = "GFX_idea_DPR_republic_without_state"
+        texturefile = "gfx/interface/ideas/DPR/DPR_republic_without_state.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_power_of_bandits"
+        texturefile = "gfx/interface/ideas/DPR/DPR_criminality.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_russian_spring_idea"
+        texturefile = "gfx/interface/ideas/DPR/DPR_russian_spring.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_arrise_donbass_idea"
+        texturefile = "gfx/interface/ideas/DPR/DPR_arrise_donbass.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_blockade_and_chaos"
+        texturefile = "gfx/interface/ideas/DPR/DPR_blockade_and_chaos.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_war_for_donbass"
+        texturefile = "gfx/interface/ideas/DPR/DPR_war_for_donbass.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_hidden_presence"
+        texturefile = "gfx/interface/ideas/DPR/DPR_hidden_presence.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_roadblock_idea"
+        texturefile = "gfx/interface/ideas/DPR/DPR_roadblocks.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DPR_people_militia_of_donbass"
+        texturefile = "gfx/interface/ideas/DPR/DPR_people_militia_of_donbass.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_NDR_hold_slavyansk_idea"
+        texturefile = "gfx/interface/ideas/DPR/NDR_hold_slavyansk.dds"
+    }
+
+    # LPR Ideas
+    spriteType = {
+        name = "GFX_idea_LPR_republic_without_power"
+        texturefile = "gfx/interface/ideas/LPR/LPR_republic_without_power.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_LPR_power_of_gun"
+        texturefile = "gfx/interface/ideas/LPR/LPR_power_of_gun.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_LPR_fragmented_gangs"
+        texturefile = "gfx/interface/ideas/LPR/LPR_fragmented_gangs.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_LPR_eastern_intervention"
+        texturefile = "gfx/interface/ideas/LPR/LPR_eastern_intervention.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_LPR_unauthorized_commanders"
+        texturefile = "gfx/interface/ideas/LPR/LPR_unauthorized_commanders.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_LPR_mercenaries_and_supporters"
+        texturefile = "gfx/interface/ideas/LPR/LPR_mercenaries_and_supporters.dds"
+    }
+    
+
+    # RUS Ideas
+    spriteType = {
+        name = "GFX_idea_RUS_active_propaganda_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_active_propaganda.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_RUS_corruption_and_oligarchy_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_corruption_and_oligarchy.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_RUS_fears_of_protests_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_fears_of_protests.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_RUS_oil_economy_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_oil_economy.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_RUS_vertical_of_power_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_vertical_of_power.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_RUS_military_revival_idea"
+        texturefile = "gfx/interface/ideas/RUS/RUS_military_revival.dds"
+    }
+
+
+    spriteType = {
+        name = "GFX_idea_DRP_intra_elite_blackmail"
+        texturefile = "gfx/interface/ideas/DRP/DRP_intra_elite_blackmail.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DRP_promotion_10000_for_a_muscovite"
+        texturefile = "gfx/interface/ideas/DRP/DRP_promotion_10000_for_a_muscovite.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DRP_radical_pragmatism_idea"
+        texturefile = "gfx/interface/ideas/DRP/DRP_radical_pragmatism.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DRP_switzerland_of_the_east"
+        texturefile = "gfx/interface/ideas/DRP/DRP_switzerland_of_the_east.dds"
+    }
+
+    spriteType = {
+        name = "GFX_idea_DRP_forge_of_the_dobrobats"
+        texturefile = "gfx/interface/ideas/DRP/DRP_forge_of_the_dobrobats.dds"
+    }    
+
+
+    spriteType = {
+        name = "GFX_idea_Radiation_icon"
+        texturefile = "gfx/interface/ideas/Radiation_icon.dds"
+    } 
+
+    spriteType = {
+        name = "GFX_idea_russian_fire_support_idea"
+        texturefile = "gfx/interface/ideas/russian_fire_support_idea.dds"
+    }  
+    
+    spriteType = {
+        name = "GFX_idea_donbass_state_idea"
+        texturefile = "gfx/interface/ideas/donbass_state_idea.dds"
+    }  
+
+    spriteType = {
+        name = "GFX_idea_prorussian_rallies_idea"
+        texturefile = "gfx/interface/ideas/prorussian_rallies_idea.dds"
+    } 
+    
+    spriteType = {
+        name = "GFX_idea_donetsk_castle_idea"
+        texturefile = "gfx/interface/ideas/donetsk_castle_idea.dds"
+    } 
+
+}

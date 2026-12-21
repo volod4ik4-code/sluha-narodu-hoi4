@@ -1,0 +1,26 @@
+state = { 
+	id = 346 
+	name = "STATE_346" 
+	manpower = 5558 
+	
+	state_category = slot_1 
+	buildings_max_level_factor = 2 
+	history = { 
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.001 } # MD
+
+		add_dynamic_modifier = { modifier = donbass_state_idea }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = UKR 
+		
+		
+	}
+	provinces = { 11288 15190 15230 15253 18573 18574 }
+}

@@ -1,0 +1,143 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_NV_btn_add"
+		texturefile = "gfx/interface/naviesview/btn_add.dds"
+	}
+	spriteType = {
+		name = "GFX_expand_button"
+		texturefile = "gfx/interface/topbar/dynamic_topbar/expand_button.dds"
+	}
+	spriteType = { name = "GFX_topbar_air_strength" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_strength_ratio.tga" }
+	spriteType = { name = "GFX_topbar_aluminium_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_aluminium.dds" }
+	spriteType = { name = "GFX_topbar_aluminium_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_aluminium.dds" }
+	spriteType = { name = "GFX_topbar_aluminium_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_aluminium.dds" }
+	spriteType = { name = "GFX_topbar_aluminium_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_aluminium.dds" }
+	spriteType = { name = "GFX_topbar_aluminium_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_aluminium.dds" }
+	spriteType = {
+		name = "GFX_topbar_army_strength"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_strength_ratio.tga"
+	}
+	spriteType = {
+		name = "GFX_topbar_casualties"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_casualties.tga"
+	}
+	spriteType = { name = "GFX_topbar_chromium_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_precious_metals.dds" }
+	spriteType = { name = "GFX_topbar_chromium_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_precious_metals.dds" }
+	spriteType = { name = "GFX_topbar_chromium_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_precious_metals.dds" }
+	spriteType = { name = "GFX_topbar_chromium_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_precious_metals.dds" }
+	spriteType = { name = "GFX_topbar_chromium_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_precious_metals.dds" }
+	spriteType = {
+		name = "GFX_topbar_civilian_factory"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_civilian_factory.dds"
+	}
+	spriteType = { name = "GFX_topbar_command_power_daily" texturefile = "gfx/texticons/modifier_icons/command_power_texticon.dds" }
+	spriteType = { name = "GFX_topbar_composites_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_composites.dds" }
+	spriteType = { name = "GFX_topbar_composites_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_composites.dds" }
+	spriteType = { name = "GFX_topbar_composites_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_composites.dds" }
+	spriteType = { name = "GFX_topbar_composites_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_composites.dds" }
+	spriteType = { name = "GFX_topbar_composites_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_composites.dds" }
+	spriteType = {
+		name = "GFX_topbar_conscription"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_conscription.tga"
+		legacy_lazy_load = no
+	}
+	spriteType = { name = "GFX_topbar_consumer_goods" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_consumer.tga" }
+	spriteType = { name = "GFX_topbar_economy_gdp" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_weekly_balance.dds" }
+	spriteType = { name = "GFX_topbar_economy_gdp_per_capita" texturefile = "gfx/texticons/modifier_icons/gdp_capita_cost_factor.dds" }
+	spriteType = { name = "GFX_topbar_economy_inflation" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_weekly_balance.dds" }
+	spriteType = { name = "GFX_topbar_economy_interest" texturefile = "gfx/texticons/modifier_icons/interest_rate_multiplier_modifier.dds" }
+	spriteType = { name = "GFX_topbar_economy_monthly_productivity_change" texturefile = "gfx/texticons/modifier_icons/construction_speed_fuelsilo_texticon.dds" }
+	spriteType = { name = "GFX_topbar_economy_total_productivity" texturefile = "gfx/texticons/modifier_icons/construction_speed_fuelsilo_texticon.dds" }
+	spriteType = { name = "GFX_topbar_economy_treasury" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_weekly_balance.dds" }
+	spriteType = { name = "GFX_topbar_empty" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_blank.dds" }
+	spriteType = { name = "GFX_topbar_energy_percentage" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_energy_balance.dds" }
+	spriteType = { name = "GFX_topbar_energy_stored" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_energy_balance.dds" }
+	spriteType = { name = "GFX_topbar_eu_council_cooldown" texturefile = "gfx/texticons/decision_europe.dds" }
+	spriteType = { name = "GFX_topbar_eu_country_europeanism" texturefile = "gfx/texticons/decision_europe.dds" }
+	spriteType = { name = "GFX_topbar_eu_global_europeanism" texturefile = "gfx/texticons/decision_europe.dds" }
+	spriteType = { name = "GFX_topbar_eu_parliament_cooldown" texturefile = "gfx/texticons/decision_europe.dds" }
+	spriteType = { name = "GFX_topbar_influence_cap" texturefile = "gfx/texticons/modifier_icons/foreign_influence_auto_influence_cap_modifier.dds" }
+	spriteType = { name = "GFX_topbar_influence_defense" texturefile = "gfx/texticons/modifier_icons/foreign_influence_defense_modifier.dds" }
+	spriteType = { name = "GFX_topbar_influence_modifier" texturefile = "gfx/texticons/modifier_icons/foreign_influence_modifier.dds" }
+	spriteType = { name = "GFX_topbar_investment_foreign" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_weekly_balance.dds" }
+	spriteType = { name = "GFX_topbar_menu_economy" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_weekly_balance.dds" }
+	spriteType = { name = "GFX_topbar_menu_energy" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_energy_balance.dds" }
+	spriteType = { name = "GFX_topbar_menu_eu" texturefile = "gfx/texticons/decision_europe.dds" }
+	spriteType = { name = "GFX_topbar_menu_factories" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_civilian_factory.dds" }
+	spriteType = { name = "GFX_topbar_menu_influence" texturefile = "gfx/texticons/modifier_icons/foreign_influence_modifier.dds" }
+	spriteType = { name = "GFX_topbar_menu_popularity" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_menu_resource_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_menu_resource_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_menu_resource_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_menu_resource_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_menu_resource_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_microchips_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_microchips.dds" }
+	spriteType = { name = "GFX_topbar_microchips_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_microchips.dds" }
+	spriteType = { name = "GFX_topbar_microchips_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_microchips.dds" }
+	spriteType = { name = "GFX_topbar_microchips_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_microchips.dds" }
+	spriteType = { name = "GFX_topbar_microchips_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_microchips.dds" }
+	spriteType = {
+		name = "GFX_topbar_military_factory"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_military_factory.dds"
+	}
+	spriteType = { name = "GFX_topbar_naval_factory" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_dockyard.dds" }
+	spriteType = {
+		name = "GFX_topbar_naval_strength_ratio"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_strength_ratio_nav.tga"
+	}
+	spriteType = {
+		name = "GFX_topbar_navy_strength"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_strength_ratio_nav.tga"
+	}
+	spriteType = {
+		name = "GFX_topbar_office"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_office.dds"
+	}
+	spriteType = { name = "GFX_topbar_oil_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_oil_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_oil_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_oil_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_oil_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_oil.dds" }
+	spriteType = { name = "GFX_topbar_political_power_daily" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_pp.tga" }
+	spriteType = { name = "GFX_topbar_pop_coalition" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_pop_communism" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_pop_democratic" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_pop_fascism" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_pop_nationalist" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = { name = "GFX_topbar_pop_neutrality" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_ruling_coalition.dds" }
+	spriteType = {
+		name = "GFX_topbar_protests"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_protests.dds"
+	}
+	spriteType = { name = "GFX_topbar_rubber_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_rubber.dds" }
+	spriteType = { name = "GFX_topbar_rubber_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_rubber.dds" }
+	spriteType = { name = "GFX_topbar_rubber_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_rubber.dds" }
+	spriteType = { name = "GFX_topbar_rubber_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_rubber.dds" }
+	spriteType = { name = "GFX_topbar_rubber_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_rubber.dds" }
+	spriteType = {
+		name = "GFX_topbar_ships"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_ships.tga"
+	}
+	spriteType = { name = "GFX_topbar_stability" texturefile = "gfx/texticons/modifier_icons/stability_popularity_texticon.dds" }
+	spriteType = { name = "GFX_topbar_steel_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_steel.dds" }
+	spriteType = { name = "GFX_topbar_steel_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_steel.dds" }
+	spriteType = { name = "GFX_topbar_steel_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_steel.dds" }
+	spriteType = { name = "GFX_topbar_steel_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_steel.dds" }
+	spriteType = { name = "GFX_topbar_steel_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_steel.dds" }
+	spriteType = {
+		name = "GFX_topbar_strength_ratio"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_strength_ratio.tga"
+	}
+	spriteType = {
+		name = "GFX_topbar_surrender_progress"
+		textureFile = "gfx/interface/topbar/dynamic_topbar/topbar_surrender_progress.dds"
+	}
+	spriteType = { name = "GFX_topbar_tungsten_consumed" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_technology_metals.dds" }
+	spriteType = { name = "GFX_topbar_tungsten_exported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_technology_metals.dds" }
+	spriteType = { name = "GFX_topbar_tungsten_imported" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_technology_metals.dds" }
+	spriteType = { name = "GFX_topbar_tungsten_produced" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_technology_metals.dds" }
+	spriteType = { name = "GFX_topbar_tungsten_total" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_technology_metals.dds" }
+	spriteType = { name = "GFX_topbar_unemployment" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_unemployment_rate.dds" }
+	spriteType = { name = "GFX_topbar_war_support" texturefile = "gfx/texticons/modifier_icons/war_support_modifiericons_texticon.dds" }
+	spriteType = { name = "GFX_topbar_workforce_fulfillment" texturefile = "gfx/interface/topbar/dynamic_topbar/topbar_total_pop.dds" }
+}

@@ -1,0 +1,9 @@
+on_actions = {
+	# «Слуга народу»: економіку DF (cash, debt, ключова ставка, ділова активність, корупція) вимкнено 2026-12-03,
+	# замість неї власна — common/scripted_effects/SN_economy.txt. Лишився тільки підрахунок будівель DF, бо з нього бере дані JAM (боєприпаси).
+	on_daily = {
+		effect = {
+			DF_buildings_setup = yes
+		}
+	}
+}

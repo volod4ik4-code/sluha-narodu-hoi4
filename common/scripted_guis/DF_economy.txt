@@ -1,0 +1,387 @@
+scripted_gui = {
+
+	economy_button_window_sg = {
+		window_name = "economy_button_window"
+		context_type = player_context
+		parent_window_name = topbar
+		# «Слуга народу»: сховано до власної системи економіки (користувач, 2026-12-03)
+		visible = { always = no }
+
+		triggers = {
+			cash_button_visible = {
+				check_variable = {
+					cash > 0
+				}
+			}
+			debt_button_visible = {
+				check_variable = {
+					cash < 0
+				}
+			}
+		}
+
+		effects = {
+			cash_button_click = {
+				if = {
+					limit = {
+						has_global_flag = economy_tab_on
+					}
+					clr_global_flag = economy_tab_on
+					else = {
+						set_global_flag = economy_tab_on
+					}
+				}
+				if = {
+					limit = {
+						has_global_flag = economy_decisions_tab_on
+					}
+					clr_global_flag = economy_decisions_tab_on
+				}
+				if = {
+					limit = {
+						has_global_flag = cental_bank_tab_on
+					}
+					clr_global_flag = cental_bank_tab_on
+				}
+			}
+			debt_button_click = {
+				if = {
+					limit = {
+						has_global_flag = economy_tab_on
+					}
+					clr_global_flag = economy_tab_on
+					else = {
+						set_global_flag = economy_tab_on
+					}
+				}
+
+			}
+		}
+	}
+
+	debt_window = {
+		window_name = "debt_window"
+		context_type = player_context
+		parent_window_name = topbar
+		# «Слуга народу»: сховано до власної системи економіки (користувач, 2026-12-03)
+		visible = { always = no }
+
+		triggers = {
+
+		}
+
+		effects = {
+			debt_button_click = {
+				if = {
+					limit = {
+						has_global_flag = economy_tab_on
+					}
+					clr_global_flag = economy_tab_on
+					else = {
+						set_global_flag = economy_tab_on
+					}
+				}
+
+			}			
+		}
+	}
+
+	economy_window_sg = {
+		window_name = "economy_window"
+		context_type = player_context
+
+		visible = {
+			has_global_flag = economy_tab_on
+		}
+
+		triggers = {
+			cash_bg_visible = {
+				check_variable = {
+					cash > 0
+				}
+			}
+			cash_icon_visible = {
+				check_variable = {
+					cash > 0
+				}
+			}
+			cash_balance_value_visible = {
+				check_variable = {
+					cash > 0
+				}
+			}
+			debt_bg_visible = {
+				check_variable = {
+					cash < 0
+				}
+			}
+			debt_icon_visible = {
+				check_variable = {
+					cash < 0
+				}
+			}
+			debt_balance_value_visible = {
+				check_variable = {
+					cash < 0
+				}
+			}
+		}
+
+		effects = {
+			close_button_click = {
+				clr_global_flag = economy_tab_on
+			}
+			## Key rate
+			increase_key_rate_click = {
+				add_to_variable = {
+					var = key_rate
+					value = 0.5
+				}
+				clamp_variable = {
+					var = key_rate
+					max = 20
+				}
+				add_political_power = -10
+				subtract_from_variable = {
+					var = business_activity
+					value = 1
+				}
+				clamp_variable = {
+                    var = business_activity
+                    min = 0
+                }
+			}
+			decrease_key_rate_click = {
+				subtract_from_variable = {
+					var = key_rate
+					value = 0.5
+				}
+				clamp_variable = {
+					var = key_rate
+					min = 0
+				}
+				add_political_power = -10
+			}	
+			## Sales tax
+			increase_sales_taxes_click = {
+				add_to_variable = {
+					var = sales_tax_rate
+					value = 0.5
+				}
+				clamp_variable = {
+					var = sales_tax_rate
+					max = 25
+				}
+				add_political_power = -10
+				random_list = {
+					20 = {
+						add_to_variable = {
+							var = percentage_shadow_economy
+							value = 0.5
+						}
+					}
+					10 = {
+						add_to_variable = {
+							var = percentage_shadow_economy
+							value = 1
+						}
+					}	
+					clamp_variable = {
+                        var = percentage_shadow_economy
+                        min = 0
+						max = 100
+                    }				
+				}
+				random_list = {
+					20 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 200
+						}
+					}
+					10 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 250
+						}
+					}
+					5 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 350
+						}
+					}										
+				}
+				random_list = {
+					20 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 500
+						}
+					}
+					10 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 700
+						}
+					}
+					5 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 1250
+						}
+					}
+				}
+				clamp_variable = {
+                    var = small_businesses
+                    min = 0
+                }
+				clamp_variable = {
+                    var = individual_enterprises
+                    min = 0
+                }
+				subtract_from_variable = {
+					var = business_activity
+					value = 2
+				}
+				clamp_variable = {
+                    var = business_activity
+                    min = 0
+                }				
+			}			
+			decrease_sales_taxes_click = {
+				subtract_from_variable = {
+					var = sales_tax_rate
+					value = 0.5
+				}
+				clamp_variable = {
+					var = sales_tax_rate
+					min = 5
+				}
+				add_political_power = -10
+			}
+			## Corporate tax
+			increase_corporate_tax_click = {
+				add_to_variable = {
+					var = corporate_tax_rate
+					value = 1
+				}
+				clamp_variable = {
+					var = corporate_tax_rate
+					max = 25
+				}
+				add_political_power = -10
+			}			
+			decrease_corporate_tax_click = {
+				subtract_from_variable = {
+					var = corporate_tax_rate
+					value = 1
+				}
+				clamp_variable = {
+					var = corporate_tax_rate
+					min = 3
+				}
+				add_political_power = -10
+			}			
+			## Income_tax
+			increase_income_tax_click = {
+				add_to_variable = {
+					var = income_tax_rate
+					value = 1
+				}
+				clamp_variable = {
+					var = income_tax_rate
+					max = 25
+				}
+				add_political_power = -10
+				random_list = {
+					20 = {
+						add_to_variable = {
+							var = percentage_shadow_economy
+							value = 0.5
+						}
+					}
+					10 = {
+						add_to_variable = {
+							var = percentage_shadow_economy
+							value = 1
+						}
+					}					
+				}
+				clamp_variable = {
+                    var = percentage_shadow_economy
+                    min = 0
+					max = 100
+                }
+				random_list = {
+					20 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 100
+						}
+					}
+					10 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 200
+						}
+					}
+					5 = {
+						subtract_from_variable = {
+							var = small_businesses
+							value = 350
+						}
+					}										
+				}
+				random_list = {
+					20 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 500
+						}
+					}
+					10 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 700
+						}
+					}
+					5 = {
+						subtract_from_variable = {
+							var = individual_enterprises
+							value = 1250
+						}
+					}
+				}				
+				clamp_variable = {
+                    var = small_businesses
+                    min = 0
+                }
+				clamp_variable = {
+                    var = individual_enterprises
+                    min = 0
+                }	
+				subtract_from_variable = {
+					var = business_activity
+					value = 2
+				}
+				clamp_variable = {
+                    var = business_activity
+                    min = 0
+                }			
+			}			
+			decrease_income_tax_click = {
+				subtract_from_variable = {
+					var = income_tax_rate
+					value = 1
+				}
+				clamp_variable = {
+					var = income_tax_rate
+					min = 3
+				}
+				add_political_power = -10
+			}			
+		}
+	}
+
+}

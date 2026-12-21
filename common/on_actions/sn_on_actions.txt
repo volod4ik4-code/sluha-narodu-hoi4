@@ -1,0 +1,90 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# У серіалі не було ні війни на Донбасі, ні анексії Криму: уся земля повертається Україні через transfer_state
+			# (НЕ через annex_country, бо annex_country на старті генерує ~75% світової напруженості й піднімає ставку за боргом MD з 4% до 16.5%!).
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_by = DPR
+						is_owned_by = LPR
+						is_owned_by = NDR
+						is_owned_by = SDR
+						is_owned_by = SKR
+						is_owned_by = SLR
+						is_owned_by = CRI
+					}
+				}
+				transfer_state_to = UKR
+			}
+
+			# DF на 2014 рік знімає з Криму ядро UKR, тому Крим шукаємо за ядром CRI.
+			every_state = {
+				limit = { is_core_of = CRI }
+				add_core_of = UKR
+				remove_core_of = RUS
+			}
+
+			every_state = {
+				limit = {
+					is_core_of = UKR
+					NOT = { is_owned_by = UKR }
+				}
+				UKR = { transfer_state = PREV }
+			}
+
+			every_state = {
+				limit = { is_owned_by = UKR }
+				remove_core_of = DPR
+				remove_core_of = LPR
+				remove_core_of = NDR
+				remove_core_of = SDR
+				remove_core_of = SKR
+				remove_core_of = SLR
+				remove_core_of = CRI
+			}
+
+			# власна економіка: калібрується після приєднання земель (ВВП ≈ $91 млрд)
+			# UKR = { sn_economy_init = yes } # вимкнено: економіка тепер Millennium Dawn (md_install.py)
+
+			# За замовчуванням показувати тижневий баланс (±$) у динамічній верхній панелі та авто-політику енергії
+			every_country = {
+				limit = { check_variable = { topbar_array^num = 0 } }
+				add_to_array = { topbar_array = token:topbar_economy_treasury }
+				add_to_variable = { BI_topbar_update = 1 }
+			}
+			every_country = {
+				set_country_flag = automation_energy_consumption_policy
+			}
+
+			UKR = {
+				country_event = { id = sluha.1 }
+				set_temp_variable = { sn_mils = num_of_military_factories }
+				set_variable = { sn_mil_build_bonus = 25 }
+				subtract_from_variable = { sn_mil_build_bonus = sn_mils }
+				multiply_variable = { sn_mil_build_bonus = 0.50 }
+				divide_variable = { sn_mil_build_bonus = 15 }
+				clamp_variable = { var = sn_mil_build_bonus min = 0 max = 0.50 }
+				if = {
+					limit = { check_variable = { sn_mil_build_bonus > 0 } }
+					add_dynamic_modifier = { modifier = sn_mil_buildup_spirit }
+				}
+			}
+		}
+	}
+
+	on_weekly_UKR = {
+		effect = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = sn_mil_buildup_spirit } }
+				set_temp_variable = { sn_mils = num_of_military_factories }
+				set_variable = { sn_mil_build_bonus = 25 }
+				subtract_from_variable = { sn_mil_build_bonus = sn_mils }
+				multiply_variable = { sn_mil_build_bonus = 0.50 }
+				divide_variable = { sn_mil_build_bonus = 15 }
+				clamp_variable = { var = sn_mil_build_bonus min = 0 max = 0.50 }
+				force_update_dynamic_modifier = yes
+			}
+		}
+	}
+}

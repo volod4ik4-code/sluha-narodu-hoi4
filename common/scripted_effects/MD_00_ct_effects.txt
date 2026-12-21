@@ -1,0 +1,226 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_ct_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+add_on_creation = {
+	if = {
+		limit = {
+			country_exists = THIS
+			NOT = {
+				OR = {
+					is_in_array = { global.ct_first_week = THIS }
+					is_in_array = { global.ct_second_week = THIS }
+					is_in_array = { global.ct_third_week = THIS }
+					is_in_array = { global.ct_last_week = THIS }
+				}
+			}
+		}
+		counter_terror_nation_startup = yes
+		if = {
+			limit = { check_variable = { global.staggered_setup_tracker = 0 } }
+			add_to_variable = { global.staggered_setup_tracker = 1 }
+			add_to_array = { global.ct_first_week = THIS }
+		}
+		else_if = {
+			limit = { check_variable = { global.staggered_setup_tracker = 1 } }
+			add_to_variable = { global.staggered_setup_tracker = 1 }
+			add_to_array = { global.ct_second_week = THIS }
+		}
+		else_if = {
+			limit = { check_variable = { global.staggered_setup_tracker = 2 } }
+			add_to_variable = { global.staggered_setup_tracker = 1 }
+			add_to_array = { global.ct_third_week = THIS }
+		}
+		else = {
+			set_variable = { global.staggered_setup_tracker = 0 }
+			add_to_array = { global.ct_last_week = THIS }
+		}
+	}
+}
+
+calculate_national_global_threat_detection = {
+	
+	set_temp_variable = {
+		base_detection = {
+			value = modifier@terror_threat_base_detect_modifier
+			add = ct_global_base_detect_var
+		}
+	}
+
+	set_temp_variable = {
+		base_mod = {
+			value = 1
+			add = modifier@terror_threat_detection_modifier
+		}
+	}
+
+	set_variable = {
+		ct_defense_total = {
+			value = modifier@terror_threat_base_defense_modifier
+			add = ct_home_defense_var
+			multiply = base_mod
+		}
+	}
+
+	set_temp_variable = {
+		foreign_ct_mod = {
+			value = foreign_counter_terror_support
+			multiply = 0.01
+			add = 1
+		}
+	}
+
+	for_each_loop = {
+		array = international_terror_org_intel
+		value = v
+		index = i
+
+		set_temp_variable = { cur_con = global.active_terror_hq_country^i }
+		set_variable = {
+			international_terror_org_intel^i = {
+				value = civilian_intel@var:cur_con
+				add = base_detection
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { ct_mass_gather_store_var^i > 0 }
+			}
+			add_to_variable = {
+				international_terror_org_intel^i = {
+					value = ct_mass_gather_store_var^i
+					multiply = 0.5
+				}
+			}
+		}
+
+		multiply_variable = { international_terror_org_intel^i = 0.4 }
+		if = {
+			limit = {
+				check_variable = { foreign_counter_terror_support > 0 }
+			}
+			multiply_variable = { international_terror_org_intel^i = foreign_ct_mod }
+		}
+		multiply_variable = { international_terror_org_intel^i = base_mod }
+
+		
+		clamp_variable = { var = international_terror_org_specific_intel^i min = -0.9 }
+
+		if = {
+			limit = {
+				NOT = { check_variable = { international_terror_org_specific_intel^i = 0 } }
+			}
+			multiply_variable = {
+				international_terror_org_intel^i = {
+					value = international_terror_org_specific_intel^i
+					add = 1
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { international_terror_org_temp_specific_intel^i > 0 }
+			}
+			add_to_variable = { international_terror_org_intel^i = international_terror_org_temp_specific_intel^i }
+			add_to_variable = { international_terror_org_temp_specific_intel^i = -1 }
+		}
+
+		add_to_variable = {
+			international_terror_org_intel^i = {
+				value = global.active_terror_org_vis_lvl^i
+				subtract = 25
+			}
+		}
+
+		clamp_variable = {
+			var = international_terror_org_intel^i
+			min = 0
+			max = 100
+		}
+	}
+}
+
+counter_terror_individual = {
+	
+	if = {
+		limit = { is_debug = yes }
+		log = "[GetDateText]: [THIS.GetName] starting counter terror run."
+	}
+	if = {
+		limit = {
+			has_variable = social_conservatism_government
+			OR = {
+				check_variable = { global.month = 4 }
+				check_variable = { global.month = 8 }
+				check_variable = { global.month = 12 }
+			}
+		}
+		social_conservatism_adjust = yes
+	}
+	
+	
+	
+	
+	if = {
+		limit = {
+			NOT = { salafist_caliphate_are_in_power = yes }
+			NOT = { salafist_caliphate_are_in_coalition = yes }
+		}
+		calculate_national_global_threat_detection = yes
+		if = { limit = { NOT = { is_ai = yes } }
+			international_systems_update = yes
+		}
+	}
+}
+
+counter_terror_nation_startup = {
+	set_temp_variable = { ct_org_count = global.active_terror_orgs^num }
+	ct_resize_nation_intel = yes
+	resize_array = { ct_attacked_by_org_arr = 10 }
+	resize_array = { ct_infiltrated_org_arr = 10 }
+	resize_array = { ct_failed_infil_org_arr = 10 }
+	counter_terror_individual = yes
+}
+
+ct_resize_nation_intel = {
+	resize_array = { international_terror_org_intel = ct_org_count }
+	resize_array = { international_terror_org_specific_intel = ct_org_count }
+	resize_array = { international_terror_org_temp_specific_intel = ct_org_count }
+	resize_array = { ct_mass_gather_store_var = ct_org_count }
+}
+
+social_conservatism_adjust = {
+	
+	
+	set_temp_variable = {
+		social_conservatism_government_track = {
+			value = social_conservatism_government
+			subtract = social_conservatism_society
+			max = {
+				value = social_conservatism_society
+				subtract = social_conservatism_government
+			}
+			add = 50
+			clamp = { min = 0 max = 100 }
+		}
+	}
+
+	if = {
+		limit = {
+			check_variable = { social_conservatism_government < social_conservatism_society }
+		}
+		subtract_from_variable = { social_conservatism_society = 1 }
+		clamp_variable = { var = social_conservatism_society min = social_conservatism_government max = 100 }
+	} else = {
+		add_to_variable = { social_conservatism_society = 1 }
+		clamp_variable = { var = social_conservatism_society min = 0 max = social_conservatism_government }
+	}
+
+	random = {
+		chance = social_conservatism_government_track
+		country_event = { id = radicalization.1 random_hours = 24 }
+	}
+
+	update_social_conservatism_idea = yes
+}

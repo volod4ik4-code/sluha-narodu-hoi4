@@ -1,0 +1,13 @@
+spriteTypes = {
+	spriteType = { name = "GFX_sn_corr_bg" textureFile = "gfx/interface/sn_corruption/sn_corr_bg.png" }
+	spriteType = { name = "GFX_sn_corr_row" textureFile = "gfx/interface/sn_corruption/sn_corr_row.png" }
+	spriteType = { name = "GFX_sn_corr_card" textureFile = "gfx/interface/sn_corruption/sn_corr_card.png" }
+	spriteType = { name = "GFX_sn_corr_card2" textureFile = "gfx/interface/sn_corruption/sn_corr_card2.png" }
+	spriteType = { name = "GFX_sn_corr_evbar" textureFile = "gfx/interface/sn_corruption/sn_corr_evbar.png" noOfFrames = 11 }
+	spriteType = { name = "GFX_sn_corr_anger" textureFile = "gfx/interface/sn_corruption/sn_corr_anger.png" noOfFrames = 11 }
+	spriteType = { name = "GFX_sn_corr_btn" textureFile = "gfx/interface/sn_corruption/sn_corr_btn.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_corr_btn_m" textureFile = "gfx/interface/sn_corruption/sn_corr_btn_m.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_corr_arrest" textureFile = "gfx/interface/sn_corruption/sn_corr_arrest.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_corr_deal" textureFile = "gfx/interface/sn_corruption/sn_corr_deal.png" effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_sn_corr_tv" textureFile = "gfx/interface/sn_corruption/sn_corr_tv.png" effectFile = "gfx/FX/buttonstate.lua" }
+}

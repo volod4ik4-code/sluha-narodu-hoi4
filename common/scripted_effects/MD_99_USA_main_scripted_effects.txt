@@ -1,0 +1,12 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_USA_main_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+USA_modify_strength_of_wall_street = {
+	add_to_variable = { USA_strength_of_wall_street_var = modify_wall_street }
+	clamp_variable = {
+		var = USA_strength_of_wall_street_var
+		min = 0
+		max = 50
+	}
+	custom_effect_tooltip = USA_modify_strength_of_wall_street_tt
+}

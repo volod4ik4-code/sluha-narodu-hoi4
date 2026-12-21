@@ -1,0 +1,106 @@
+# «Слуга народу»: курс гривні до долара США (грн/$), прив'язаний до економіки MD з реальними ефектами.
+sn_uah_init = {
+	set_variable = { sn_uah_rate = 21.84 } # середній офіційний курс НБУ за 2015 рік
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = sn_uah_modifier } } }
+		add_dynamic_modifier = { modifier = sn_uah_modifier }
+	}
+	sn_uah_calc_pace = yes
+}
+
+sn_uah_apply_effects = {
+	set_variable = { sn_uah_stab_mod = 0 }
+	set_variable = { sn_uah_int_mod = 0 }
+	set_variable = { sn_uah_cg_mod = 0 }
+
+	if = {
+		limit = { check_variable = { sn_uah_rate > 60 } }
+		set_variable = { sn_uah_stab_mod = -0.25 }
+		set_variable = { sn_uah_int_mod = 6.0 }
+		set_variable = { sn_uah_cg_mod = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_uah_rate > 40 } }
+		set_variable = { sn_uah_stab_mod = -0.16 }
+		set_variable = { sn_uah_int_mod = 3.5 }
+		set_variable = { sn_uah_cg_mod = 0.07 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_uah_rate > 30 } }
+		set_variable = { sn_uah_stab_mod = -0.09 }
+		set_variable = { sn_uah_int_mod = 1.8 }
+		set_variable = { sn_uah_cg_mod = 0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_uah_rate > 25 } }
+		set_variable = { sn_uah_stab_mod = -0.04 }
+		set_variable = { sn_uah_int_mod = 0.8 }
+		set_variable = { sn_uah_cg_mod = 0.02 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_uah_rate < 16 } }
+		set_variable = { sn_uah_stab_mod = 0.08 }
+		set_variable = { sn_uah_int_mod = -1.2 }
+		set_variable = { sn_uah_cg_mod = -0.04 }
+	}
+	else_if = {
+		limit = { check_variable = { sn_uah_rate < 20 } }
+		set_variable = { sn_uah_stab_mod = 0.04 }
+		set_variable = { sn_uah_int_mod = -0.6 }
+		set_variable = { sn_uah_cg_mod = -0.02 }
+	}
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = sn_uah_modifier } } }
+		add_dynamic_modifier = { modifier = sn_uah_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+sn_uah_calc_pace = {
+	if = { limit = { check_variable = { sn_uah_rate < 1 } }
+		set_variable = { sn_uah_rate = 21.84 }
+	}
+	# річний темп зміни курсу (% на рік; плюс = девальвація/ріст курсу, мінус = зміцнення гривні)
+	# інфляція > 4% тисне вгору (+0.5% за кожен пункт), ставка НБУ > 10% стримує (-0.6% за кожен пункт)
+	set_variable = { sn_uah_pace = inflation_rate_var }
+	multiply_variable = { sn_uah_pace = 100 }
+	subtract_from_variable = { sn_uah_pace = 4 }
+	multiply_variable = { sn_uah_pace = 0.5 }
+
+	set_temp_variable = { sn_cb_def = cb_policy_rate }
+	subtract_from_temp_variable = { sn_cb_def = 10 }
+	multiply_temp_variable = { sn_cb_def = 0.6 }
+	subtract_from_variable = { sn_uah_pace = sn_cb_def }
+
+	if = { limit = { check_variable = { treasury_rate < 0 } }
+		add_to_variable = { sn_uah_pace = 4 }
+	}
+	else_if = { limit = { check_variable = { treasury_rate > 0 } }
+		subtract_from_variable = { sn_uah_pace = 2 }
+	}
+
+	if = { limit = { check_variable = { debt_ratio > 0.8 } }
+		add_to_variable = { sn_uah_pace = 3 }
+	}
+
+	if = { limit = { has_country_flag = monetary_austerity_active }
+		subtract_from_variable = { sn_uah_pace = 6 }
+	}
+
+	clamp_variable = { var = sn_uah_pace min = -15 max = 60 }
+	set_variable = { sn_uah_monthly_pct = sn_uah_pace }
+	divide_variable = { sn_uah_monthly_pct = 12 }
+	sn_uah_apply_effects = yes
+}
+
+sn_uah_monthly = {
+	sn_uah_calc_pace = yes
+	set_temp_variable = { sn_uah_mult = sn_uah_pace }
+	divide_temp_variable = { sn_uah_mult = 1200 }
+	add_to_temp_variable = { sn_uah_mult = 1 }
+	multiply_variable = { sn_uah_rate = sn_uah_mult }
+	clamp_variable = { var = sn_uah_rate min = 5 max = 250 }
+	sn_uah_apply_effects = yes
+	update_money_dirty_variable = yes
+}

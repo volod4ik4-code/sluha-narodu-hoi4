@@ -1,0 +1,91 @@
+# Ідеї MD, на які посилається економіка (з ideas/German.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		GER_idea_carbon_neutral = {
+			picture = sustainable_development
+			allowed_civil_war = {
+				always = yes
+			}
+			cancel = {
+				OR = {
+					has_idea = nuclear_energy
+					has_idea = nuclear_power_def
+					has_idea = nuclear_power_off
+				}
+			}
+			modifier = {
+				renewable_energy_gain_multiplier = 0.45
+				stability_factor = 0.15
+				production_speed_nuclear_reactor_factor = -2.0
+				production_speed_renewable_energy_infra_factor = 1.0
+			}
+		}
+		GER_idea_okosteuer = {
+			picture = eco_factories
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = -0.05
+			}
+		}
+		GER_idea_war_reparations = {
+			picture = GER_war_debt_eagle
+			allowed_civil_war = {
+				always = yes
+			}
+			cancel = {
+				OR = {
+					has_government = nationalism
+					has_government = fascism
+					has_government = communism
+					has_country_flag = USoE
+				}
+			}
+			modifier = {
+				political_power_factor = -0.05
+				custom_modifier_tooltip = GER_war_debt_contributions_TT
+			}
+		}
+		GER_russian_buddies = {
+			picture = soviet_german_friendship
+			cancel = {
+				NOT = {
+					western_social_democrats_are_in_power = yes
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = GER_russian_buddies_income_tt
+			}
+		}
+		german_legacy = {
+			picture = german_legacy_2
+			allowed_civil_war = {
+				always = yes
+			}
+			cancel = {
+				OR = {
+					has_government = nationalism
+					has_government = fascism
+					has_government = communism
+					has_country_flag = USoE
+				}
+			}
+			modifier = {
+				military_spending_cost_factor = 8.0
+				conscription = -0.0075
+				expected_adm_modifier = -2
+				stability_factor = 0.005
+				hidden_modifier = {
+					autoritarian_democracy_acceptance = 15
+					autoritarian_democracy_drift = 0.01
+					liberal_democracy_acceptance = 70
+					liberal_democracy_drift = 0.03
+					communism_acceptance = 5
+					nationalism_acceptance = 5
+					party_popularity_stability_factor = 0.20
+				}
+			}
+		}
+	}
+}

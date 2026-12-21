@@ -1,0 +1,34 @@
+state = { 
+	id = 378 
+	name = "STATE_378" 
+	manpower = 37521 
+	
+	state_category = slot_3 
+	buildings_max_level_factor = 2 
+	
+	resources = { 
+		steel = 3 
+		coal = 24 
+	} 
+	history = { 
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.004 } # MD
+
+		add_dynamic_modifier = { modifier = donbass_state_idea }
+		
+		victory_points = { 15459 15 }
+		victory_points = { 18587 3 }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = UKR 
+		
+		
+	}
+	provinces = { 15459 18248 18249 18250 18251 18253 18585 18586 18587 18922 18923 }
+}

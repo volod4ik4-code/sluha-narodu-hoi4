@@ -1,0 +1,13 @@
+# «Слуга народу»: таймер розгляду законопроєкту у Верховній Раді (30 днів). Згенеровано bills_gen.py.
+SN_rada_bills = {
+	sn_bill_vote = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = UKR }
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 30
+		is_good = yes
+		timeout_effect = { sn_bill_vote_effect = yes }
+		ai_will_do = { factor = 0 }
+	}
+}

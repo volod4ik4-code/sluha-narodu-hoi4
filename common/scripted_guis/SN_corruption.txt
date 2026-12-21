@@ -1,0 +1,157 @@
+scripted_gui = {
+	# «Слуга народу»: меню корупції (відкривається кнопкою корупції у верхній панелі). Згенеровано corruption_gen.py.
+	sn_corr_window_sg = {
+		context_type = player_context
+		window_name = "sn_corr_window"
+		parent_window_token = top_bar
+		visible = {
+			original_tag = UKR
+			has_variable = sn_show_corr
+		}
+		effects = {
+			sn_corr_close_click = { clear_variable = sn_show_corr add_to_variable = { sn_econ_dirty = 1 } }
+			sn_sch1_inv_btn_click = { sn_sch1_investigate = yes }
+			sn_sch1_arrest_click = { sn_sch1_arrest = yes }
+			sn_sch1_deal_click = { sn_sch1_deal = yes }
+			sn_sch1_tv_click = { sn_sch1_tv = yes }
+			sn_sch2_inv_btn_click = { sn_sch2_investigate = yes }
+			sn_sch2_arrest_click = { sn_sch2_arrest = yes }
+			sn_sch2_deal_click = { sn_sch2_deal = yes }
+			sn_sch2_tv_click = { sn_sch2_tv = yes }
+			sn_sch3_inv_btn_click = { sn_sch3_investigate = yes }
+			sn_sch3_arrest_click = { sn_sch3_arrest = yes }
+			sn_sch3_deal_click = { sn_sch3_deal = yes }
+			sn_sch3_tv_click = { sn_sch3_tv = yes }
+			sn_sch4_inv_btn_click = { sn_sch4_investigate = yes }
+			sn_sch4_arrest_click = { sn_sch4_arrest = yes }
+			sn_sch4_deal_click = { sn_sch4_deal = yes }
+			sn_sch4_tv_click = { sn_sch4_tv = yes }
+			sn_sch5_inv_btn_click = { sn_sch5_investigate = yes }
+			sn_sch5_arrest_click = { sn_sch5_arrest = yes }
+			sn_sch5_deal_click = { sn_sch5_deal = yes }
+			sn_sch5_tv_click = { sn_sch5_tv = yes }
+			sn_sch6_inv_btn_click = { sn_sch6_investigate = yes }
+			sn_sch6_arrest_click = { sn_sch6_arrest = yes }
+			sn_sch6_deal_click = { sn_sch6_deal = yes }
+			sn_sch6_tv_click = { sn_sch6_tv = yes }
+			sn_sch7_inv_btn_click = { sn_sch7_investigate = yes }
+			sn_sch7_arrest_click = { sn_sch7_arrest = yes }
+			sn_sch7_deal_click = { sn_sch7_deal = yes }
+			sn_sch7_tv_click = { sn_sch7_tv = yes }
+			sn_sch8_inv_btn_click = { sn_sch8_investigate = yes }
+			sn_sch8_arrest_click = { sn_sch8_arrest = yes }
+			sn_sch8_deal_click = { sn_sch8_deal = yes }
+			sn_sch8_tv_click = { sn_sch8_tv = yes }
+			sn_ref_nabu_btn_click = { sn_ref_nabu_do = yes }
+			sn_ref_decl_btn_click = { sn_ref_decl_do = yes }
+			sn_ref_prozorro_btn_click = { sn_ref_prozorro_do = yes }
+			sn_ref_customs_btn_click = { sn_ref_customs_do = yes }
+			sn_ref_police_btn_click = { sn_ref_police_do = yes }
+			sn_ref_court_btn_click = { sn_ref_court_do = yes }
+		}
+		triggers = {
+			sn_sch1_inv_btn_visible = { check_variable = { sn_sch1_str > 0 } check_variable = { sn_sch1_inv = 0 } check_variable = { sn_sch1_ev < 100 } }
+			sn_sch1_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch1_running_visible = { check_variable = { sn_sch1_inv = 1 } }
+			sn_sch1_broken_visible = { check_variable = { sn_sch1_str < 0.001 } check_variable = { sn_sch1_ev < 100 } }
+			sn_sch1_arrest_visible = { check_variable = { sn_sch1_ev > 99.999 } }
+			sn_sch1_deal_visible = { check_variable = { sn_sch1_ev > 99.999 } }
+			sn_sch1_tv_visible = { check_variable = { sn_sch1_ev > 99.999 } }
+			sn_sch2_inv_btn_visible = { check_variable = { sn_sch2_str > 0 } check_variable = { sn_sch2_inv = 0 } check_variable = { sn_sch2_ev < 100 } }
+			sn_sch2_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch2_running_visible = { check_variable = { sn_sch2_inv = 1 } }
+			sn_sch2_broken_visible = { check_variable = { sn_sch2_str < 0.001 } check_variable = { sn_sch2_ev < 100 } }
+			sn_sch2_arrest_visible = { check_variable = { sn_sch2_ev > 99.999 } }
+			sn_sch2_deal_visible = { check_variable = { sn_sch2_ev > 99.999 } }
+			sn_sch2_tv_visible = { check_variable = { sn_sch2_ev > 99.999 } }
+			sn_sch3_inv_btn_visible = { check_variable = { sn_sch3_str > 0 } check_variable = { sn_sch3_inv = 0 } check_variable = { sn_sch3_ev < 100 } }
+			sn_sch3_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch3_running_visible = { check_variable = { sn_sch3_inv = 1 } }
+			sn_sch3_broken_visible = { check_variable = { sn_sch3_str < 0.001 } check_variable = { sn_sch3_ev < 100 } }
+			sn_sch3_arrest_visible = { check_variable = { sn_sch3_ev > 99.999 } }
+			sn_sch3_deal_visible = { check_variable = { sn_sch3_ev > 99.999 } }
+			sn_sch3_tv_visible = { check_variable = { sn_sch3_ev > 99.999 } }
+			sn_sch4_inv_btn_visible = { check_variable = { sn_sch4_str > 0 } check_variable = { sn_sch4_inv = 0 } check_variable = { sn_sch4_ev < 100 } }
+			sn_sch4_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch4_running_visible = { check_variable = { sn_sch4_inv = 1 } }
+			sn_sch4_broken_visible = { check_variable = { sn_sch4_str < 0.001 } check_variable = { sn_sch4_ev < 100 } }
+			sn_sch4_arrest_visible = { check_variable = { sn_sch4_ev > 99.999 } }
+			sn_sch4_deal_visible = { check_variable = { sn_sch4_ev > 99.999 } }
+			sn_sch4_tv_visible = { check_variable = { sn_sch4_ev > 99.999 } }
+			sn_sch5_inv_btn_visible = { check_variable = { sn_sch5_str > 0 } check_variable = { sn_sch5_inv = 0 } check_variable = { sn_sch5_ev < 100 } }
+			sn_sch5_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch5_running_visible = { check_variable = { sn_sch5_inv = 1 } }
+			sn_sch5_broken_visible = { check_variable = { sn_sch5_str < 0.001 } check_variable = { sn_sch5_ev < 100 } }
+			sn_sch5_arrest_visible = { check_variable = { sn_sch5_ev > 99.999 } }
+			sn_sch5_deal_visible = { check_variable = { sn_sch5_ev > 99.999 } }
+			sn_sch5_tv_visible = { check_variable = { sn_sch5_ev > 99.999 } }
+			sn_sch6_inv_btn_visible = { check_variable = { sn_sch6_str > 0 } check_variable = { sn_sch6_inv = 0 } check_variable = { sn_sch6_ev < 100 } }
+			sn_sch6_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch6_running_visible = { check_variable = { sn_sch6_inv = 1 } }
+			sn_sch6_broken_visible = { check_variable = { sn_sch6_str < 0.001 } check_variable = { sn_sch6_ev < 100 } }
+			sn_sch6_arrest_visible = { check_variable = { sn_sch6_ev > 99.999 } }
+			sn_sch6_deal_visible = { check_variable = { sn_sch6_ev > 99.999 } }
+			sn_sch6_tv_visible = { check_variable = { sn_sch6_ev > 99.999 } }
+			sn_sch7_inv_btn_visible = { check_variable = { sn_sch7_str > 0 } check_variable = { sn_sch7_inv = 0 } check_variable = { sn_sch7_ev < 100 } }
+			sn_sch7_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch7_running_visible = { check_variable = { sn_sch7_inv = 1 } }
+			sn_sch7_broken_visible = { check_variable = { sn_sch7_str < 0.001 } check_variable = { sn_sch7_ev < 100 } }
+			sn_sch7_arrest_visible = { check_variable = { sn_sch7_ev > 99.999 } }
+			sn_sch7_deal_visible = { check_variable = { sn_sch7_ev > 99.999 } }
+			sn_sch7_tv_visible = { check_variable = { sn_sch7_ev > 99.999 } }
+			sn_sch8_inv_btn_visible = { check_variable = { sn_sch8_str > 0 } check_variable = { sn_sch8_inv = 0 } check_variable = { sn_sch8_ev < 100 } }
+			sn_sch8_inv_btn_click_enabled = { has_political_power > 124.99 check_variable = { sn_inv_busy < sn_inv_max } }
+			sn_sch8_running_visible = { check_variable = { sn_sch8_inv = 1 } }
+			sn_sch8_broken_visible = { check_variable = { sn_sch8_str < 0.001 } check_variable = { sn_sch8_ev < 100 } }
+			sn_sch8_arrest_visible = { check_variable = { sn_sch8_ev > 99.999 } }
+			sn_sch8_deal_visible = { check_variable = { sn_sch8_ev > 99.999 } }
+			sn_sch8_tv_visible = { check_variable = { sn_sch8_ev > 99.999 } }
+			sn_ref_nabu_btn_visible = { NOT = { has_country_flag = sn_ref_nabu } }
+			sn_ref_nabu_btn_click_enabled = { has_political_power > 50 check_variable = { treasury > 0.1 } }
+			sn_ref_nabu_done_visible = { has_country_flag = sn_ref_nabu }
+			sn_ref_decl_btn_visible = { NOT = { has_country_flag = sn_ref_decl } }
+			sn_ref_decl_btn_click_enabled = { has_political_power > 75 has_country_flag = sn_ref_nabu }
+			sn_ref_decl_done_visible = { has_country_flag = sn_ref_decl }
+			sn_ref_prozorro_btn_visible = { NOT = { has_country_flag = sn_ref_prozorro } }
+			sn_ref_prozorro_btn_click_enabled = { has_political_power > 50 check_variable = { treasury > 0.05 } }
+			sn_ref_prozorro_done_visible = { has_country_flag = sn_ref_prozorro }
+			sn_ref_customs_btn_visible = { NOT = { has_country_flag = sn_ref_customs } }
+			sn_ref_customs_btn_click_enabled = { has_political_power > 75 check_variable = { treasury > 0.2 } }
+			sn_ref_customs_done_visible = { has_country_flag = sn_ref_customs }
+			sn_ref_police_btn_visible = { NOT = { has_country_flag = sn_ref_police } }
+			sn_ref_police_btn_click_enabled = { has_political_power > 100 check_variable = { treasury > 0.3 } }
+			sn_ref_police_done_visible = { has_country_flag = sn_ref_police }
+			sn_ref_court_btn_visible = { NOT = { has_country_flag = sn_ref_court } }
+			sn_ref_court_btn_click_enabled = { has_political_power > 150 check_variable = { treasury > 0.2 } has_country_flag = sn_ref_nabu has_country_flag = sn_ref_decl }
+			sn_ref_court_done_visible = { has_country_flag = sn_ref_court }
+		}
+		properties = {
+			sn_sch1_evbar = { frame = sn_sch1_evf }
+			sn_sch2_evbar = { frame = sn_sch2_evf }
+			sn_sch3_evbar = { frame = sn_sch3_evf }
+			sn_sch4_evbar = { frame = sn_sch4_evf }
+			sn_sch5_evbar = { frame = sn_sch5_evf }
+			sn_sch6_evbar = { frame = sn_sch6_evf }
+			sn_sch7_evbar = { frame = sn_sch7_evf }
+			sn_sch8_evbar = { frame = sn_sch8_evf }
+			sn_olig1_bar = { frame = sn_olig1_angf }
+			sn_olig2_bar = { frame = sn_olig2_angf }
+			sn_olig3_bar = { frame = sn_olig3_angf }
+		}
+	}
+	# кнопка штабу у верхній панелі (на місці блоку корупції старої панелі SN, коли та вимкнена)
+	sn_corr_topbar_sg = {
+		context_type = player_context
+		window_name = "sn_corr_topbar"
+		parent_window_name = topbar
+		dirty = sn_econ_dirty
+		visible = {
+			original_tag = UKR
+			has_variable = sn_corruption
+			NOT = { has_variable = sn_gdp }
+		}
+		effects = {
+			sn_corr_tb_click = { sn_corr_toggle_window = yes }
+		}
+	}
+}

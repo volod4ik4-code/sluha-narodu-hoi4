@@ -1,0 +1,14 @@
+scripted_gui = {
+	sn_superevent = {
+		window_name = "sn_superevent_window"
+		context_type = player_context
+
+		visible = { has_country_flag = sn_superevent_open }
+
+		effects = {
+			sn_superevent_close_button_click = {
+				clr_country_flag = sn_superevent_open
+			}
+		}
+	}
+}

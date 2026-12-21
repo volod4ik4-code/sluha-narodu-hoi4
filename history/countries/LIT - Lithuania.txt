@@ -1,0 +1,102 @@
+capital = 4
+set_variable = { cash = 1 }
+set_variable = { debt = -1 }
+
+recruit_character = LIT_dalia_grybauskaite
+recruit_character = LIT_gitanas_nauseda
+
+
+# ---- Економіка Millennium Dawn (з MD history/countries, джерело LIT; лише приватна гра, md_history.py) ----
+set_variable = { currency_strength = 1.2 }
+set_variable = { gdp_per_capita = 13.847 }
+set_variable = { domestic_influence_amount = 90 }
+set_variable = { landowners_opinion = 60 }
+set_variable = { debt = 10.79 }
+set_variable = { treasury = 3 }
+set_variable = { corporate_tax_rate = 15 }
+set_variable = { population_tax_rate = 20 }
+set_variable = { int_investments = 0 }
+set_variable = { inflation_rate_var = 0.00728 }
+set_variable = { cb_policy_rate = 3 }
+add_ideas = {
+	partially_nationalized_healthcare
+	partial_environmental_protections
+	extensive_maintenance
+	us_dollar
+	strong_regulations
+	christian
+	defence_01
+	edu_03
+	health_03
+	social_04
+	bureau_02
+	police_03
+	small_medium_business_owners
+	landowners
+	industrial_conglomerates
+	corruption_level_07
+	nuclear_energy
+	no_currency_backing
+}
+
+2013.11.21 = {
+	set_research_slots = 3
+
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		infantry_weapons3 = 1
+
+		atgl_weapons = 1
+		atgl_weapons_1 = 1
+		atgl_weapons_2 = 1
+		atgl_weapons_3 = 1
+
+		uniform_equipment = 1
+		uniform_equipment1 = 1
+		uniform_equipment2 = 1
+		uniform_equipment3 = 1
+
+		atgm_weapons = 1
+		atgm_weapons1 = 1
+		atgm_weapons2 = 1
+
+		mortar_weapons = 1
+		mortar_weapons1 = 1
+		mortar_weapons2 = 1
+
+		manpads_weapons = 1
+		manpads_weapons1 = 1
+		manpads_weapons2 = 1
+
+		tech_support = 1
+
+		tech_trucks = 1
+		tech_trucks_1 = 1
+
+		basic_train = 1
+	}
+
+	set_politics = {
+		ruling_party = liberal_democracy
+		last_election = "2012.10.14"
+		election_frequency = 60
+		elections_allowed = yes
+	}
+
+	add_ideas = {
+		volunteer_only
+		# free_trade # торгівля — закон MD
+		civilian_economy
+}
+
+	set_popularities = {
+		liberal_democracy = 42
+		conservatism_democracy = 18
+		social_democracy = 22
+		nationalism = 6
+		communism = 1
+		autoritarian_democracy = 11
+	}
+}

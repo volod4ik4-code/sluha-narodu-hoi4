@@ -1,0 +1,441 @@
+characters = {
+	UKR_victor_yanukovich = {
+		name = victor_yanukovich
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_victor_yanukovich"
+			}
+		}
+		country_leader = {
+			desc = "UKR_victor_yanukovich_desc"
+			ideology = autoritarian_democracy
+			traits = { df_russophile df_authoritarian_tendencies }
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_lyudmila_yanukovich = {
+		name = UKR_lyudmila_yanukovich
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_Lyudmila_yanukovich"
+			}
+		}
+		country_leader = {
+			ideology = autoritarian_democracy
+			expire = "1965.1.1.1"
+			traits = { df_russophile df_authoritarian_tendencies df_revenge_for_her_husband }
+			id = -1
+		}
+	}
+	UKR_mykhaylo_dobkin = {
+		name = UKR_mykhaylo_dobkin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_UKR_mykhaylo_dobkin"
+			}
+		}
+		country_leader = {
+			ideology = autoritarian_democracy
+			expire = "1965.1.1.1"
+			traits = { df_russophile }
+			id = -1
+		}
+	}
+	UKR_victor_medvechuk = {
+		name = UKR_victor_medvechuk
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_UKR_victor_medvechuk"
+			}
+		}
+		country_leader = {
+			ideology = autoritarian_democracy
+			expire = "1965.1.1.1"
+			traits = { df_russophile df_oligarch }
+			id = -1
+		}
+	}
+	UKR_irina_farion = {
+		name = UKR_irina_farion
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_Irina_Farion"
+			}
+		}
+		country_leader = {
+			ideology = nationalism
+			expire = "1965.1.1.1"
+			traits = { df_russophobe }
+			id = -1
+		}
+	}
+	UKR_dmitro_yarosh = {
+		name = UKR_dmitro_yarosh
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_Dmitro_Yarosh"
+			}
+		}
+		country_leader = {
+			ideology = nationalism
+			expire = "1965.1.1.1"
+			traits = { df_russophobe }
+			id = -1
+		}
+	}	
+	UKR_vitali_klitschko = {
+		name = UKR_vitali_klitschko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_vitali_klitschko"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	volodymir_zelenskyy = {
+		name = volodymir_zelenskyy
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_volodymir_zelenskyy"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_petro_poroshenko = {
+		name = petro_poroshenko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_petro_poroshenko"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { df_russophobe df_oligarch }
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_alexander_tyrchinov = {
+		name = alexander_tyrchinov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_Turchinov"
+			}
+		}
+		country_leader = {
+			desc = "UKR_alexander_tyrchinov_desc"
+			ideology = conservatism
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_yulia_timoshenko = {
+		name = UKR_yulia_timoshenko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_yulia_timoshenko"
+			}
+		}
+		country_leader = {
+			ideology = social_democracy
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_oleg_lyashko = {
+		name = UKR_oleg_lyashko
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_oleg_lyashko"
+			}
+		}
+		country_leader = {
+			ideology = populism
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	UKR_darth_alekseevich_vader = {
+		name = UKR_darth_alekseevich_vader
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_darth_alekseeovich_vader"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = {}
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+	victor_muzhenko = {
+		name = victor_muzhenko
+		portraits = {
+			army = {
+				large = "GFX_portrait_victor_muzhenko"
+			}
+		}
+		field_marshal = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1
+		}
+	}
+	stepan_poltorak = {
+		name = stepan_poltorak
+		portraits = {
+			army = {
+				large = "GFX_portrait_stepan_poltorak"
+			}
+		}
+		field_marshal = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1
+		}
+	}
+	mikhail_koval = {
+		name = mikhail_koval
+		portraits = {
+			army = {
+				large = "GFX_portrait_mikhail_koval"
+			}
+		}
+		field_marshal = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1
+		}
+	}
+	aleksandr_sirskiy = {
+		name = aleksandr_sirskiy
+		portraits = {
+			army = {
+				large = "GFX_portrait_aleksandr_sirskiy"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1
+		}
+	}
+	valery_zaluzhny = {
+		name = valery_zaluzhny
+		portraits = {
+			army = {
+				large = "GFX_portrait_valery_zaluzhny"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	mikhail_drapatiy = {
+		name = mikhail_drapatiy
+		portraits = {
+			army = {
+				large = "GFX_portrait_mikhail_drapatiy"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	sergey_krivonos = {
+		name = sergey_krivonos
+		portraits = {
+			army = {
+				large = "GFX_portrait_sergey_krivonos"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	mikhail_zabrodsky = {
+		name = mikhail_zabrodsky
+		portraits = {
+			army = {
+				large = "GFX_portrait_mikhail_zabrodsky"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	andrey_taran = {
+		name = andrey_taran
+		portraits = {
+			army = {
+				large = "GFX_portrait_andrey_taran"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	oleg_mikats = {
+		name = oleg_mikats
+		portraits = {
+			army = {
+				large = "GFX_portrait_oleg_mikats"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	yuri_allerov = {
+		name = yuri_allerov
+		portraits = {
+			army = {
+				large = "GFX_portrait_yuri_allerov"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	sergey_naev = {
+		name = sergey_naev
+		portraits = {
+			army = {
+				large = "GFX_portrait_sergey_naev"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	sergey_kulchitsky = {
+		name = sergey_kulchitsky
+		portraits = {
+			army = {
+				large = "GFX_portrait_sergei_kulchitsky"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	yuri_sodol = {
+		name = yuri_sodol
+		portraits = {
+			army = {
+				large = "GFX_portrait_yuri_sodol"
+			}
+		}
+		corps_commander = {
+			traits = {}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1
+		}
+	}
+	UKR_igor_kolomoyskyy = {
+		name = UKR_igor_kolomoyskyy
+		country_leader = {
+			ideology = autoritarian_democracy
+			expire = "1965.1.1.1"
+			traits = {}
+			id = -1
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+}

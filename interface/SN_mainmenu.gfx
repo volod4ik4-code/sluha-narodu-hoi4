@@ -1,0 +1,41 @@
+spriteTypes = {
+	# бюлетень під кнопками головного меню (малює sluha_narodu_tools/loadart.ps1)
+	spriteType = {
+		name = "GFX_sn_ballot"
+		texturefile = "gfx/interface/sn_ballot.dds"
+	}
+}
+
+spriteTypes = {
+	# іконка фону меню для вибору фону (так вимагає common/frontend/backgrounds)
+	spriteType = {
+		name = "GFX_mainmenuimage_small"
+		texturefile = "gfx/loadingscreens/mainmenuimage_small.dds"
+	}
+}
+
+spriteTypes = {
+	# мерехтіння заграви в головному меню: 2 кадри, гра плавно змішує їх; різна частота — нерівне блимання
+	frameAnimatedSpriteType = {
+		name = "GFX_sn_fireglow"
+		texturefile = "gfx/interface/sn_fireglow.dds"
+		noOfFrames = 2
+		animation_rate_fps = 0.7
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_sn_fireglow2"
+		texturefile = "gfx/interface/sn_fireglow2.dds"
+		noOfFrames = 2
+		animation_rate_fps = 1.9
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+}

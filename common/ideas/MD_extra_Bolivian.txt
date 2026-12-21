@@ -1,0 +1,20 @@
+# Ідеї MD, на які посилається економіка (з ideas/Bolivian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		BOL_tourism = {
+			picture = BRA_departamento_nacional_do_cafe
+			modifier = {
+				custom_modifier_tooltip = bolivia_tourism_income_TT
+			}
+		}
+		BOL_tourism2 = {
+			picture = BRA_departamento_nacional_do_cafe
+			modifier = {
+				production_factory_start_efficiency_factor = 0.05
+				industrial_capacity_factory = 0.05
+				stability_factor = 0.10
+				custom_modifier_tooltip = bolivia_tourism_income_TT
+			}
+		}
+	}
+}

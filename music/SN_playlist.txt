@@ -1,0 +1,30 @@
+# Музичний плейліст «Слуга народу»
+music_station = "sn_playlist"
+
+music = {
+	song = "sn_leto_i_arbalety"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "sn_sluha_narodu"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "sn_nikogda_my_ne_budem_bratyami"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "sn_vstavai_donbass"
+	chance = {
+		factor = 1
+	}
+}

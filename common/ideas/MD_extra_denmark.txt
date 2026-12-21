@@ -1,0 +1,40 @@
+# Ідеї MD, на які посилається економіка (з ideas/denmark.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		DEN_direct_governance_idea = {
+
+			picture = refining_concern
+
+			modifier = {
+				bureaucracy_cost_multiplier_modifier = 0.50
+				political_power_gain = 0.50
+				tax_gain_multiplier_modifier = 0.05
+				stability_factor = 0.05
+				custom_modifier_tooltip = cannot_go_lower_than_bureau_03_tt
+			}
+		}
+		DEN_intensify_the_flexicurity_idea = {
+
+			picture = central_management
+
+			modifier = {
+				social_cost_multiplier_modifier = 0.10
+				liberal_democracy_drift = 0.03
+				political_power_gain = 0.25
+				custom_modifier_tooltip = cannot_go_lower_than_social_01_tt
+				if_labour_unions_minimum_opinion = 10
+			}
+		}
+		DEN_special_municipal_districts_idea = {
+
+			picture = refining_concern
+
+			modifier = {
+				bureaucracy_cost_multiplier_modifier = 0.35
+				political_power_gain = 0.25
+				tax_gain_multiplier_modifier = 0.02
+				custom_modifier_tooltip = cannot_go_lower_than_bureau_01_tt
+			}
+		}
+	}
+}

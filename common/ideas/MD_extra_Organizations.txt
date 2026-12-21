@@ -1,0 +1,121 @@
+# Ідеї MD, на які посилається економіка (з ideas/Organizations.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		EU_member = {
+			picture = european_union_member
+			allowed_civil_war = { always = yes }
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: add idea EU_member"
+				if = {
+					limit = { NOT = { is_in_array = { global.EU_member = THIS } } }
+					add_to_array = { global.EU_member = THIS }
+				}
+				EU_init_default_europeanism = yes
+				EU_adopt_passed_laws = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: remove idea EU_member"
+				if = {
+					limit = { is_in_array = { global.EU_member = THIS } }
+					remove_from_array = { global.EU_member = THIS }
+				}
+
+				
+				set_country_flag = EUU_do_not_remove_eu_idea
+				leaving_EU = yes
+				clr_country_flag = EUU_do_not_remove_eu_idea
+			}
+
+			modifier = {
+				liberal_democracy_drift = 0.05
+				autoritarian_democracy_drift = 0.03
+				political_power_factor = -0.2
+				war_support_factor = -0.05
+				trade_opinion_factor = 0.15
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		at_member = {
+			on_add = {
+				if = {
+					limit = { NOT = { is_in_array = { global.at_members = THIS } } }
+					add_to_array = { global.at_members = THIS }
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = antarctica_laboratory_dynamic_modifier } } }
+					add_dynamic_modifier = { modifier = antarctica_laboratory_dynamic_modifier }
+				}
+				antarctica_rebuild_regular_at_member_list = yes
+			}
+
+			on_remove = {
+				if = {
+					limit = { is_in_array = { global.at_members = THIS } }
+					remove_from_array = { global.at_members = THIS }
+				}
+				if = {
+					limit = { is_in_array = { global.atcp_members = THIS } }
+					remove_from_array = { global.atcp_members = THIS }
+				}
+				clr_country_flag = is_antarctica_atcp_consultative_member
+				clr_country_flag = antarctica_atcp_application_pending
+				antarctica_rebuild_regular_at_member_list = yes
+				antarctica_clear_laboratory_country_effects = yes
+			}
+
+			modifier = {
+				political_power_gain = 0.15
+				research_speed_factor = 0.08
+				opinion_gain_monthly_factor = 0.05
+			}
+		}
+		idea_GUAM_member_state = {
+			picture = GUAM
+			modifier = {
+				political_power_factor = 0.03
+				trade_opinion_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+		idea_GUAM_member_state_2 = {
+			picture = GUAM
+			modifier = {
+				political_power_factor = 0.05
+				trade_opinion_factor = 0.20
+				stability_factor = 0.05
+			}
+		}
+		p5_member = {
+			picture = p5_member
+
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea p5_member added"
+				if = {
+					limit = { NOT = { is_in_array = { global.p5_sc_members = THIS } } }
+					add_to_array = { global.p5_sc_members = THIS }
+				}
+				if = {
+					limit = { NOT = { is_in_array = { global.security_council_members = THIS } } }
+					add_to_array = { global.security_council_members = THIS }
+				}
+			}
+
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: Idea p5_member removed"
+				if = {
+					limit = { is_in_array = { global.p5_sc_members = THIS } }
+					remove_from_array = { global.p5_sc_members = THIS }
+				}
+				if = {
+					limit = { is_in_array = { global.security_council_members = THIS } }
+					remove_from_array = { global.security_council_members = THIS }
+				}
+			}
+
+			modifier = {
+				political_power_gain = 0.5
+			}
+		}
+	}
+}

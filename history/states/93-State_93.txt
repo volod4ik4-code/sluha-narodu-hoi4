@@ -1,0 +1,27 @@
+state = { 
+	id = 93 
+	name = "STATE_93" 
+	manpower = 18560 
+	
+	state_category = slot_2 
+	buildings_max_level_factor = 1 
+	history = { 
+		owner = RUS 
+		set_variable = { productivity_state_var = 602.515 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 0.915 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.003 } # MD
+		
+		victory_points = { 9963 2 }
+		victory_points = { 10591 5 }
+		victory_points = { 11664 2 }
+		victory_points = { 12991 2 }
+		
+		buildings = {
+ 
+			infrastructure = 3 
+		}
+		
+		add_core_of = RUS 
+	}
+	provinces = { 1577 5996 6191 6460 7943 9703 9963 10591 11134 11664 12982 12991 12992 13055 13092 }
+}

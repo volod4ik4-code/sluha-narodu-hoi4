@@ -1,0 +1,209 @@
+# Ідеї MD, на які посилається економіка (з ideas/AA_law_religion.txt). Згенеровано md_port.py.
+ideas = {
+	religion = {
+		law = yes
+		use_list_view = yes
+		UKR_idea_orthodox_christian_church = {
+			picture = ukrainian_orthodox_christian_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -20
+				fascism_drift = -0.05
+				communism_acceptance = -20
+				communism_drift = -0.05
+				liberal_democracy_acceptance = 10
+				liberal_democracy_drift = 0.03
+				stability_factor = 0.03
+				political_power_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		buddism = {
+			picture = buddism_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		cheondo = {
+			picture = cheondo_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				liberal_democracy_acceptance = -10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		christian = {
+			picture = christian_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		eastern_church_arm = {
+			picture = eastern_church_arm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_acceptance = 5
+				communism_acceptance = 5
+				nationalism_acceptance = 5
+				nationalism_drift = 0.01
+				communism_drift = 0.01
+				fascism_acceptance = -20
+				fascism_drift = -0.02
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		eastern_church_egy = {
+			picture = eastern_church_eth
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_acceptance = 5
+				communism_acceptance = 5
+				autoritarian_democracy_drift = 0.01
+				fascism_acceptance = -20
+				fascism_drift = -0.02
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		eastern_church_eth = {
+			picture = eastern_church_eth
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_acceptance = 5
+				communism_acceptance = 5
+				communism_drift = 0.01
+				fascism_acceptance = -20
+				fascism_drift = -0.02
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		hindu = {
+			picture = hindu_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		ibadi = {
+			picture = ibadi_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				communism_acceptance = 5
+				liberal_democracy_acceptance = 5
+				fascism_acceptance = 5
+				fascism_drift = -0.02
+				autoritarian_democracy_drift = 0.02
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea ibadi added"
+				update_religion_classification_arrays = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: Idea ibadi removed"
+				update_religion_classification_arrays = yes
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		orthodox_christian = {
+			picture = orthodox_christian_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+				communism_drift = 0.02 
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		pluralist = {
+			picture = pluralist_religion_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.02
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		shia = {
+			picture = shia_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_acceptance = -10
+				fascism_acceptance = -10
+				fascism_drift = -0.05
+			}
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea shia added"
+				update_religion_classification_arrays = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: Idea shia removed"
+				update_religion_classification_arrays = yes
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		shinto = {
+			picture = shinto_idea
+			allowed_civil_war = { always = yes }
+			modifier = {
+				fascism_acceptance = -10
+				liberal_democracy_acceptance = 10
+				fascism_drift = -0.05
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		sufi_islam = {
+			picture = sufi_islam
+			allowed_civil_war = { always = yes }
+			modifier = {
+				liberal_democracy_acceptance = -5
+				fascism_acceptance = -10
+				fascism_drift = -0.02
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+		sunni = {
+			picture = religion_sunni
+			allowed_civil_war = { always = yes }
+			modifier = { fascism_acceptance = 15 }
+			on_add = {
+				log = "[GetDateText]: [Root.GetName]: Idea sunni added"
+				update_religion_classification_arrays = yes
+			}
+			on_remove = {
+				log = "[GetDateText]: [Root.GetName]: Idea sunni removed"
+				update_religion_classification_arrays = yes
+			}
+			available = { always = no }
+			cancel_if_invalid = no
+		}
+	}
+}

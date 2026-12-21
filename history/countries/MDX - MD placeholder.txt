@@ -1,0 +1,14 @@
+# Країна-заглушка MD: без регіонів, у грі не існує. Згенеровано md_port.py.
+capital = 154
+set_research_slots = 0
+set_stability = 0.5
+set_war_support = 0.5
+set_politics = {
+	ruling_party = liberal_democracy
+	last_election = "2014.10.26"
+	election_frequency = 60
+	elections_allowed = yes
+}
+set_popularities = {
+	liberal_democracy = 100
+}

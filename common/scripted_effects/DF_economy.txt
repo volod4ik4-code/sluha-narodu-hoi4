@@ -1,0 +1,1449 @@
+DF_buildings_setup = {
+	set_variable = { num_of_agro_industrial_complex = 0 }
+	set_variable = { num_of_offices_building = 0 }
+	set_variable = { num_of_ammunition_plant = 0 }
+	set_variable = { num_of_steel_mill = 0 }
+
+	set_variable = { num_of_available_agro_industrial_complex = 0 }
+	set_variable = { num_of_available_offices_building = 0 }
+	set_variable = { num_of_available_ammunitons_plants_building = 0 }
+	set_variable = { num_of_available_num_of_steel_mill = 0 }
+
+	every_controlled_state = {
+		# Total Custom Buildings Amount
+		add_to_variable = { PREV.num_of_agro_industrial_complex = building_level@agro_industrial_complex }
+		add_to_variable = { PREV.num_of_offices_building = building_level@offices_building }
+		add_to_variable = { PREV.num_of_ammunition_plant = building_level@ammunition_plant }
+		add_to_variable = { PREV.num_of_steel_mill = building_level@steel_mill }
+
+		# Available Custom Buildings Amount
+		add_to_variable = { PREV.num_of_available_agro_industrial_complex = non_damaged_building_level@agro_industrial_complex }
+		add_to_variable = { PREV.num_of_available_offices_building = non_damaged_building_level@offices_building }
+		add_to_variable = { PREV.num_of_available_ammunitons_plants_building = non_damaged_building_level@ammunition_plant }
+		add_to_variable = { PREV.num_of_available_num_of_steel_mill = non_damaged_building_level@steel_mill }
+	}
+}
+
+DF_economy_setup = {
+	DF_buildings_setup = yes
+
+	set_variable = {
+		var = income
+		value = 0
+	}
+	set_variable = {
+		var = expense
+		value = 0
+	}
+	set_variable = {
+		var = corporation_tax
+		value = 0
+	}
+
+
+	if = {
+		limit = {
+			#check_variable = { #This prevents the integer limit being beaten
+			#	var = cash
+			#	value < 1800000000
+			#}
+		}
+		set_variable = {
+			var = mil_factories_income
+			value = ROOT.num_of_military_factories
+		}
+		multiply_variable = {
+			var = mil_factories_income
+			value = 0.035
+		}
+		multiply_variable = {
+			var = mil_factories_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = mil_factories_income
+		}
+
+		set_variable = {
+			var = doc_factories_income
+			value = ROOT.num_of_naval_factories
+		}
+		multiply_variable = {
+			var = doc_factories_income
+			value = 0.3
+		}
+		multiply_variable = {
+			var = doc_factories_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = doc_factories_income
+		}
+
+		set_variable = {
+			var = civ_factories_income
+			value = ROOT.num_of_civilian_factories
+		}
+		multiply_variable = {
+			var = civ_factories_income
+			value = 0.045
+		}
+		multiply_variable = {
+			var = civ_factories_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = civ_factories_income
+		}
+
+		set_variable = {
+			var = steel_mill_income
+			value = ROOT.num_of_steel_mill
+		}
+		multiply_variable = {
+			var = steel_mill_income
+			value = 0.05
+		}
+		multiply_variable = {
+			var = steel_mill_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = steel_mill_income
+		}
+
+		
+		set_variable = {
+			var = agro_income
+			value = ROOT.num_of_agro_industrial_complex
+		}
+		multiply_variable = {
+			var = agro_income
+			value = 0.01
+		}
+		multiply_variable = {
+			var = agro_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = agro_income
+		}
+
+		set_variable = {
+			var = office_income
+			value = ROOT.num_of_offices_building
+		}
+		multiply_variable = {
+			var = office_income
+			value = 0.05
+		}
+		multiply_variable = {
+			var = office_income
+			value = corporate_tax_rate
+		}
+		add_to_variable = {
+			var = corporation_tax
+			value = office_income
+		}
+		divide_variable = {
+			var = corporation_tax
+			value = percentage_shadow_economy 
+		}
+		divide_variable = {
+			var = corporation_tax
+			value = 40
+		}
+	}
+
+
+	
+
+	if = {
+		limit = {
+			#check_variable = { #This prevents the integer limit being beaten
+			#	var = cash
+			#	value > -1800000000
+			#}
+		}
+
+		###################
+		### HEALTH CARE ###
+		###################
+
+		set_variable = {
+			var = healthcare_expense_show
+			value = ROOT.max_manpower_k
+		}
+		divide_variable = {
+			var = healthcare_expense_show
+			value = 10000
+		}
+		round_variable = healthcare_expense_show
+		multiply_variable = {
+			var = healthcare_expense_show
+			value = 1.3
+		}
+
+		set_variable = {
+			var = healthcare_expense_universal_health_care
+			value = healthcare_expense_show
+		}
+		multiply_variable = {
+			var = healthcare_expense_universal_health_care
+			value = 0.5
+		}
+
+		set_variable = {
+			var = healthcare_expense_free_checkups
+			value = healthcare_expense_show
+		}
+		multiply_variable = {
+			var = healthcare_expense_free_checkups
+			value = 0.3
+		}
+
+		set_variable = {
+			var = healthcare_expense_free_emergencies_only
+			value = healthcare_expense_show
+		}
+		multiply_variable = {
+			var = healthcare_expense_free_emergencies_only
+			value = 0.2
+		}
+
+		divide_variable = {
+			var = healthcare_expense_show
+			value = 15
+		}
+
+		set_variable = {
+			var = healthcare_expense
+			value = healthcare_expense_show
+		}
+		if = {
+			limit = {
+				has_idea = universal_health_care
+			}
+			multiply_variable = {
+				var = healthcare_expense
+				value = 0.9
+			}
+			else_if = {
+				limit = {
+					has_idea = free_checkups
+				}
+				multiply_variable = {
+					var = healthcare_expense
+					value = 0.6
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = free_emergencies_only
+				}
+				multiply_variable = {
+					var = healthcare_expense
+					value = 0.3
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = private_healthcare
+				}
+				multiply_variable = {
+					var = healthcare_expense
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = add_remove_cash_flag
+			}
+			subtract_from_variable = {
+				var = cash
+				value = healthcare_expense
+			}
+		}
+		add_to_variable = {
+			var = expense
+			value = healthcare_expense
+		}
+
+		#######################
+		### SOCIAL SECURITY ###
+		#######################
+
+		set_variable = {
+			var = social_security_expense_show
+			value = ROOT.max_manpower_k
+		}
+		divide_variable = {
+			var = social_security_expense_show
+			value = 5000
+		}
+		round_variable = social_security_expense_show
+
+		multiply_variable = {
+			var = social_security_expense_show
+			value = 2.5
+		}
+
+		set_variable = {
+			var = social_security_expense_welfare_state
+			value = social_security_expense_show
+		}
+		multiply_variable = {
+			var = social_security_expense_welfare_state
+			value = 1.6
+		}
+
+		set_variable = {
+			var = social_security_expense_old_age_benefits
+			value = social_security_expense_show
+		}
+		multiply_variable = {
+			var = social_security_expense_old_age_benefits
+			value = 0.9
+		}
+
+		set_variable = {
+			var = social_security_expense_veteran_benefits
+			value = social_security_expense_show
+		}
+		multiply_variable = {
+			var = social_security_expense_veteran_benefits
+			value = 0.6
+		}
+		divide_variable = {
+			var = social_security_expense_show
+			value = 15
+		}
+		set_variable = {
+			var = social_security_expense
+			value = social_security_expense_show
+		}
+
+		if = {
+			limit = {
+				has_idea = welfare_state
+			}
+			multiply_variable = {
+				var = social_security_expense
+				value = 1.6
+			}
+			else_if = {
+				limit = {
+					has_idea = old_age_benefits
+				}
+				multiply_variable = {
+					var = social_security_expense
+					value = 0.9
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = veteran_benefits
+				}
+				multiply_variable = {
+					var = social_security_expense
+					value = 0.6
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = no_social_security
+				}
+				multiply_variable = {
+					var = social_security_expense
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = add_remove_cash_flag
+			}
+			subtract_from_variable = {
+				var = cash
+				value = social_security_expense
+			}
+		}
+		add_to_variable = {
+			var = expense
+			value = social_security_expense
+		}
+
+		#################
+		### EDUCATION ###
+		#################
+
+		set_variable = {
+			var = education_expense_show
+			value = ROOT.max_manpower_k
+		}
+		divide_variable = {
+			var = education_expense_show
+			value = 12000
+		}
+		round_variable = education_expense_show
+		multiply_variable = {
+			var = education_expense_show
+			value = 0.82
+		}
+
+		set_variable = {
+			var = education_expense_free_universities
+			value = education_expense_show
+		}
+		multiply_variable = {
+			var = education_expense_free_universities
+			value = 0.8
+		}
+
+		set_variable = {
+			var = education_expense_free_high_schools
+			value = education_expense_show
+		}
+		multiply_variable = {
+			var = education_expense_free_high_schools
+			value = 0.7
+		}
+
+		set_variable = {
+			var = education_expense_free_elementary_and_middle_schools
+			value = education_expense_show
+		}
+		multiply_variable = {
+			var = education_expense_free_elementary_and_middle_schools
+			value = 0.5
+		}
+
+		divide_variable = {
+			var = education_expense_show
+			value = 10
+		}
+		set_variable = {
+			var = education_expense
+			value = education_expense_show
+		}
+		if = {
+			limit = {
+				has_idea = free_universities
+			}
+			multiply_variable = {
+				var = education_expense
+				value = 0.8
+			}
+			else_if = {
+				limit = {
+					has_idea = free_high_schools
+				}
+				multiply_variable = {
+					var = education_expense
+					value = 0.7
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = free_elementary_and_middle_schools
+				}
+				multiply_variable = {
+					var = education_expense
+					value = 0.5
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = private_education
+				}
+				multiply_variable = {
+					var = education_expense
+					value = 0
+				}
+			}
+		}
+		#round_variable = education_expense
+		if = {
+			limit = {
+				has_global_flag = add_remove_cash_flag
+			}
+			subtract_from_variable = {
+				var = cash
+				value = education_expense
+			}
+		}
+		add_to_variable = {
+			var = expense
+			value = education_expense
+		}
+
+		###############################################################
+		####################	  ARMY		#########################
+		###############################################################
+
+		set_variable = {
+			var = army_expense_show
+			value = ROOT.deployed_army_manpower_k
+		}
+		divide_variable = {
+			var = army_expense_show
+			value = 100
+		}
+
+		set_variable = {
+			var = army_expense
+			value = army_expense_show
+		}
+		#if = {
+		#	limit = {
+		#		has_idea = free_universities
+		#	}
+		#	multiply_variable = {
+		#		var = army_expense
+		#		value = 0.53
+		#	}
+		#	else_if = {
+		#		limit = {
+		#			has_idea = free_high_schools
+		#		}
+		#		multiply_variable = {
+		#			var = army_expense
+		#			value = 1.1
+		#		}
+		#	}
+		#	else_if = {
+		#		limit = {
+		#			has_idea = free_elementary_and_middle_schools
+		#		}
+		#		multiply_variable = {
+		#			var = army_expense
+		#			value = 0.5
+		#		}
+		#	}
+		#	else_if = {
+		#		limit = {
+		#			has_idea = private_army
+		#		}
+		#		multiply_variable = {
+		#			var = army_expense
+		#			value = 0
+		#		}
+		#	}
+		#}
+		if = {
+			limit = {
+				has_global_flag = add_remove_cash_flag
+			}
+			subtract_from_variable = {
+				var = cash
+				value = army_expense
+			}
+		}
+		add_to_variable = {
+			var = expense
+			value = army_expense
+		}
+
+		################
+		### POLICING ###
+		################
+
+		set_variable = {
+			var = policing_expense_show
+			value = ROOT.max_manpower_k
+		}
+		divide_variable = {
+			var = policing_expense_show
+			value = 10000
+		}
+		multiply_variable = {
+			var = policing_expense_show
+			value = 10
+		}
+		round_variable = policing_expense_show
+		divide_variable = {
+			var = policing_expense_show
+			value = 10
+		}
+
+		set_variable = {
+			var = policing_expense_police_state
+			value = policing_expense_show
+		}
+		multiply_variable = {
+			var = policing_expense_police_state
+			value = 1.1
+		}
+
+		set_variable = {
+			var = policing_expense_militarized_police
+			value = policing_expense_show
+		}
+		multiply_variable = {
+			var = policing_expense_militarized_police
+			value = 0.8
+		}
+
+		set_variable = {
+			var = policing_expense_regular_policing
+			value = policing_expense_show
+		}
+		multiply_variable = {
+			var = policing_expense_regular_policing
+			value = 0.6
+		}
+		divide_variable = {
+			var = policing_expense_show
+			value = 10
+		}
+		set_variable = {
+			var = policing_expense
+			value = policing_expense_show
+		}
+		if = {
+			limit = {
+				has_idea = police_state
+			}
+			multiply_variable = {
+				var = policing_expense
+				value = 1.1
+			}
+			else_if = {
+				limit = {
+					has_idea = militarized_police
+				}
+				multiply_variable = {
+					var = policing_expense
+					value = 0.8
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = regular_policing
+				}
+				multiply_variable = {
+					var = policing_expense
+					value = 0.6
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = fuck_tha_police
+				}
+				multiply_variable = {
+					var = policing_expense
+					value = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = add_remove_cash_flag
+			}
+			subtract_from_variable = {
+				var = cash
+				value = policing_expense
+			}
+		}
+		add_to_variable = {
+			var = expense
+			value = policing_expense
+		}
+	}
+
+	multiply_variable = {
+		var = cash
+		value = 10
+	}
+	round_variable = cash
+	divide_variable = {
+		var = cash
+		value = 10
+	}
+
+
+	###########
+	### GDP ###
+	###########
+	# Reset GDP Calc
+	set_variable = { gdp = 0 }
+	set_variable = { mil_factories_gdp = 0 }
+	set_variable = { doc_factories_gdp = 0 }
+	set_variable = { civ_factories_gdp = 0 }
+	set_variable = { agro_complex_gdp = 0 }
+	set_variable = { office_gdp = 0 }
+
+	# New GDP Calc
+	set_variable = {
+		var = mil_factories_gdp
+		value = ROOT.num_of_military_factories
+	}
+	multiply_variable = {
+		var = mil_factories_gdp
+		value = 0.2
+	}
+	add_to_variable = {
+		var = gdp
+		value = mil_factories_gdp
+	}
+	set_variable = {
+		var = doc_factories_gdp
+		value = ROOT.num_of_naval_factories
+	}
+	multiply_variable = {
+		var = doc_factories_gdp
+		value = 0.5
+	}
+	add_to_variable = {
+		var = gdp
+		value = doc_factories_gdp
+	}
+	set_variable = {
+		var = civ_factories_gdp
+		value = ROOT.num_of_civilian_factories
+	}
+	multiply_variable = {
+		var = civ_factories_gdp
+		value = 0.4
+	}
+	add_to_variable = {
+		var = gdp
+		value = civ_factories_gdp
+	}
+	set_variable = {
+		var = agro_complex_gdp
+		value = ROOT.num_of_agro_industrial_complex
+	}
+	multiply_variable = {
+		var = agro_complex_gdp
+		value = 0.15
+	}
+	add_to_variable = {
+		var = gdp
+		value = agro_complex_gdp
+	}
+	set_variable = {
+		var = office_gdp
+		value = ROOT.num_of_offices_building
+	}
+	multiply_variable = {
+		var = office_gdp
+		value = 0.5
+	}
+	add_to_variable = {
+		var = gdp
+		value = office_gdp
+	}
+
+
+
+	set_variable = {
+		var = small_buissnes_gdp
+		value = small_businesses
+	}
+	divide_variable = {
+		var = small_buissnes_gdp
+		value = 15500
+	}
+	add_to_variable = {
+		var = gdp
+		value = small_buissnes_gdp
+	}
+
+	set_variable = {
+		var = individual_enterprises_gdp
+		value = individual_enterprises
+	}
+	divide_variable = {
+		var = individual_enterprises_gdp
+		value = 100000
+	}
+	add_to_variable = {
+		var = gdp
+		value = individual_enterprises_gdp
+	}
+
+	######################
+	### GDP Per Capita ###
+	######################
+	set_variable = {
+		var = gdp_per_population
+		value = gdp
+	}
+	divide_variable = {
+		var = gdp_per_population
+		value = ROOT.max_manpower_k
+	}
+	multiply_variable = {
+		var = gdp_per_population
+		value = 1000000
+	}
+
+	###################
+	#### INFLATION ####
+	###################
+	add_to_variable = {
+		var = temp_inflation
+		value = inflation
+	}
+	add_to_variable = {
+		var = year_inflation
+		value = temp_inflation
+	}
+	clear_variable = temp_inflation
+	set_variable = {
+		var = inflation
+		value = 0
+	}
+	set_variable = {
+		GEN_inflation_political_power_gain = 0.0
+	}
+	divide_variable = {
+		var = GEN_inflation_consumer_goods_factor
+		value = 2
+	}
+	set_variable = {
+		var = ROOT.inflation
+		value = ROOT.inflation
+	}
+
+	#####################
+	####### taxes #######
+	#####################
+	# Population Total
+	set_variable = {
+		var = population_total
+		value = max_manpower
+	}
+	round_variable = population_total
+
+	set_variable = { population_total_m = population_total }
+	multiply_variable = { population_total_m = 0.000001 }
+	clamp_variable = { var = population_total_m min = 0.0001 }
+
+	set_variable = {
+		var = income_tax
+		value = population_total_m
+	}
+	multiply_variable = {
+		var = income_tax
+		value = gdp_per_population		
+	}
+	multiply_variable = {
+		var = income_tax
+		value = income_tax_rate		
+	}
+	multiply_variable = {
+		var = income_tax
+		value = 2.5		
+	}
+	divide_variable = {
+		var = income_tax
+		value = 1000000000
+	}
+	multiply_variable = {
+		var = income_tax
+		value = percentage_shadow_economy
+	}
+	divide_variable = {
+		var = income_tax
+		value = 5
+	}
+
+	set_variable = {
+		var = sale_tax
+		value = population_total_m
+	}
+	multiply_variable = {
+		var = sale_tax
+		value = gdp_per_population		
+	}
+	multiply_variable = {
+		var = sale_tax
+		value = sales_tax_rate		
+	}
+	divide_variable = {
+		var = sale_tax
+		value = 10000000000
+	}
+	multiply_variable = {
+		var = sale_tax
+		value = percentage_shadow_economy
+	}
+	multiply_variable = {
+		var = sale_tax
+		value = consumer_activity
+	}
+	divide_variable = {
+		var = sale_tax
+		value = 10
+	}
+
+	########################################
+	########## exported resources ##########
+	########################################
+	set_variable = {
+		var = oil_exported
+		value = resource_exported@oil
+	}
+	set_variable = {
+		var = aluminium_exported
+		value = resource_exported@aluminium
+	}
+	set_variable = {
+		var = rubber_exported
+		value = resource_exported@rubber
+	}
+	set_variable = {
+		var = tungsten_exported
+		value = resource_exported@tungsten
+	}
+	set_variable = {
+		var = steel_exported
+		value = resource_exported@steel
+	}
+
+
+	divide_variable = {
+		var = oil_exported
+		value = 1700
+	}
+	divide_variable = {
+		var = aluminium_exported
+		value = 1400
+	}
+	divide_variable = {
+		var = rubber_exported
+		value = 1500
+	}
+	divide_variable = {
+		var = tungsten_exported
+		value = 1750
+	}
+	divide_variable = {
+		var = steel_exported
+		value = 2500
+	}
+
+	########################################
+	########## imported resources ##########
+	########################################
+	set_variable = {
+		var = oil_imported
+		value = resource_imported@oil
+	}
+	set_variable = {
+		var = aluminium_imported
+		value = resource_imported@aluminium
+	}
+	set_variable = {
+		var = rubber_imported
+		value = resource_imported@rubber
+	}
+	set_variable = {
+		var = tungsten_imported
+		value = resource_imported@tungsten
+	}
+	set_variable = {
+		var = steel_imported
+		value = resource_imported@steel
+	}
+
+
+	divide_variable = {
+		var = oil_imported
+		value = 1700
+	}
+	divide_variable = {
+		var = aluminium_imported
+		value = 1400
+	}
+	divide_variable = {
+		var = rubber_imported
+		value = 1500
+	}
+	divide_variable = {
+		var = tungsten_imported
+		value = 1750
+	}
+	divide_variable = {
+		var = steel_imported
+		value = 2500
+	}
+	
+
+	set_variable = {
+		var = resources_expense
+		value = 0
+	}
+
+	add_to_variable = {
+		var = resources_expense
+		value = steel_imported
+	}
+	add_to_variable = {
+		var = resources_expense
+		value = tungsten_imported
+	}
+	add_to_variable = {
+		var = resources_expense
+		value = rubber_imported
+	}
+	add_to_variable = {
+		var = resources_expense
+		value = aluminium_imported
+	}
+	add_to_variable = {
+		var = resources_expense
+		value = oil_imported
+	}
+
+	add_to_variable = {
+		var = expense
+		value = resources_expense
+	}
+	
+	
+	set_variable = {
+		var = resources_income
+		value = 0
+	}
+
+	add_to_variable = {
+		var = resources_income
+		value = steel_exported
+	}
+	add_to_variable = {
+		var = resources_income
+		value = tungsten_exported
+	}
+	add_to_variable = {
+		var = resources_income
+		value = rubber_exported
+	}
+	add_to_variable = {
+		var = resources_income
+		value = aluminium_exported
+	}
+	add_to_variable = {
+		var = resources_income
+		value = oil_exported
+	}
+	
+	
+	add_to_variable = {
+		var = income
+		value = resources_income
+	}
+	add_to_variable = {
+		var = income
+		value = sale_tax
+	}
+	add_to_variable = {
+		var = income
+		value = corporation_tax
+	}
+	add_to_variable = {
+		var = income
+		value = income_tax
+	}
+
+	# Income Tax Modifier (СН: неіснуючий токен DF вимкнено)
+	set_temp_variable = { income_tax_multiplier_modifier = 1 }
+
+	clamp_variable = { var = income_tax min = 0 }
+	clamp_variable = { var = sale_tax min = 0 }
+	clamp_variable = { var = corporation_tax min = 0 }
+
+	#############################################################
+	####### small businesses and individual entrepreneurs #######
+	#############################################################
+
+	set_variable = {
+		var =  employed_in_small_businesses
+		value = small_businesses
+	}
+	multiply_variable = {
+		var =  employed_in_small_businesses
+		value = 5		
+	}
+
+	set_variable = {
+		var =  employed_in_individual_enterprises
+		value = individual_enterprises
+	}
+	multiply_variable = {
+		var =  employed_in_individual_enterprises
+		value = 2		
+	}
+
+
+	add_to_variable = {
+		var = Total_employed_in_small_businesses
+		value = employed_in_individual_enterprises	
+	}
+	add_to_variable = {
+		var = Total_employed_in_small_businesses
+		value = employed_in_small_businesses	
+	}
+
+
+
+
+	############################################################
+	####################### Unemployment #######################
+	############################################################
+	set_variable = {
+		var = economically_active_population_percentage
+		value = 0.60
+	}
+	set_variable = {
+		var = economically_active_population
+		value = population_total
+	}
+	multiply_variable = {
+		var = economically_active_population
+		value = economically_active_population_percentage
+	}
+	set_variable = {
+		var = unemployed_population
+		value = economically_active_population
+	}
+
+
+	# Civil factories
+	set_variable = {
+		var = employed_per_civil_factory
+		value = 52000
+	}
+	set_variable = {
+		var = employed_in_civil_factories
+		value = employed_per_civil_factory
+	}
+	multiply_variable = {
+		var = employed_in_civil_factories
+		value = ROOT.num_of_civilian_factories
+	}
+	# Military factories
+	set_variable = {
+		var = employed_per_military_factory
+		value = 25000
+	}
+	set_variable = {
+		var = employed_in_military_factories
+		value = employed_per_military_factory
+	}
+	multiply_variable = {
+		var = employed_in_military_factories
+		value = ROOT.num_of_military_factories
+	}
+	# naval factories
+	set_variable = {
+		var = employed_per_naval_factory
+		value = 1500
+	}
+	set_variable = {
+		var = employed_in_naval_factories
+		value = employed_per_naval_factory
+	}
+	multiply_variable = {
+		var = employed_in_naval_factories
+		value = ROOT.num_of_naval_factories
+	}
+	# farms
+	set_variable = {
+		var = employed_per_agroculture_industry
+		value = 5000
+	}
+	set_variable = {
+		var = employed_in_agroculture_industry
+		value = employed_per_agroculture_industry
+	}
+	multiply_variable = {
+		var = employed_in_agroculture_industry
+		value = ROOT.num_of_agro_industrial_complex
+	}
+	# steel mills
+	set_variable = {
+		var = employed_per_agroculture_industry
+		value = 5000
+	}
+	set_variable = {
+		var = employed_in_agroculture_industry
+		value = employed_per_agroculture_industry
+	}
+	multiply_variable = {
+		var = employed_in_agroculture_industry
+		value = ROOT.num_of_agro_industrial_complex
+	}
+	# offices
+	set_variable = {
+		var = employed_per_office
+		value = 77500
+	}
+	set_variable = {
+		var = employed_in_offices
+		value = employed_per_office
+	}
+	multiply_variable = {
+		var = employed_in_offices
+		value = ROOT.num_of_offices_building
+	}
+
+
+	# calculation unemployment
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_civil_factories 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_military_factories 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_naval_factories 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_agroculture_industry 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_offices 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_small_businesses 
+	}
+	subtract_from_variable = {
+		var = unemployed_population
+		value = employed_in_individual_enterprises 
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = unemployed_population
+				value = 0
+				compare = less_than_or_equals
+			}
+		}
+		set_variable = {
+			var = unemployed_population
+			value = 0
+		}
+	}
+	
+	set_variable = {
+		var = unemployed_population_percentage
+		value = unemployed_population 
+	}
+	divide_variable = {
+		var = unemployed_population_percentage
+		value = economically_active_population
+	}
+	multiply_variable = {
+		var = unemployed_population_percentage
+		value = 100
+	}
+
+
+	#set_variable = {
+	#	var = corporate_tax_rate
+	#	value = 0
+	#}
+	#set_variable = {
+	#	var = sales_tax_rate
+	#	value = 0
+	#}
+
+}
+
+###########################
+#### KEY RATE AND INFLATION CALC########
+###########################
+DF_key_rate_calc = {
+	set_temp_variable = { temp_inflation = var:inflation }
+	add_to_variable = {
+		var = weekly_inflation
+		value = 0.02
+	}
+	if = {
+		limit = {
+			has_idea = civilian_economy
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.03
+		}
+	}
+	if = {
+		limit = {
+			has_idea = low_economic_mobilisation
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.06
+		}
+	}
+	if = {
+		limit = {
+			has_idea = partial_economic_mobilisation
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.09
+		}
+	}
+	if = {
+		limit = {
+			has_idea = war_economy
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.12
+		}
+	}
+	if = {
+		limit = {
+			has_idea = UKR_helpless_government
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.02
+		}
+	}
+	if = {
+		limit = {
+			has_idea = UKR_disorderly_government
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.05
+		}
+	}
+	if = {
+		limit = {
+			has_war = yes
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.04
+		}
+	}
+	if = {
+		limit = {
+			has_idea = RUS_western_sanctions
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.04
+		}
+	}
+	if = {
+		limit = {
+			has_idea = RUS_western_sanctions_2
+		}
+		add_to_variable = {
+			var = weekly_inflation
+			value = 0.07
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = Inflation_factor
+		}
+		random_list = {
+			20 = {
+				add_to_variable = {
+					var = weekly_inflation
+					value = 0.11
+				}
+			}
+			20 = {
+				add_to_variable = {
+					var = weekly_inflation
+					value = 0.07
+				}
+			}
+			20 = {
+				add_to_variable = {
+					var = weekly_inflation
+					value = 0.14
+				}
+			}
+			10 = {
+				add_to_variable = {
+					var = weekly_inflation
+					value = 0.07
+				}
+			}
+		}
+	}
+
+	add_to_variable = {
+		var = inflation
+		value = weekly_inflation
+	}
+
+	set_variable = {
+		var = consumer_infl
+		value = weekly_inflation
+	}
+	divide_variable = {
+		var = consumer_infl
+		value = 5
+	}
+
+	set_variable = {
+		var = weekly_inflation
+		value = 0
+	}
+
+	add_to_variable = { GEN_inflation_consumer_goods_factor = consumer_infl }
+
+}
+
+DF_business_activity_calc = {
+	if = {
+		limit = {
+			check_variable = {
+                var = business_activity
+                value = 20
+                compare = less_than_or_equals
+            }
+		}
+		set_variable = {
+			var = small_business_decline
+			value = 20
+		}
+		multiply_variable = {
+			var = small_business_decline
+			value = business_activity
+		}
+		subtract_from_variable = {
+			var = small_businesses 
+			value = 30
+		}
+	}
+	else = {
+		set_variable = {
+			var = small_business_growth
+			value = 20
+		}
+		multiply_variable = {
+			var = small_business_growth
+			value = business_activity
+		}
+		add_to_variable = {
+			var = small_businesses
+			value = small_business_growth 
+		}
+	}
+}

@@ -1,0 +1,6 @@
+﻿l_russian:
+ CHI_tribute:0 "Економічна експлуатація з боку [CHI.GetName]"
+ ENG_tribute:0 "Економічна експлуатація з боку [ENG.GetName]"
+ JAP_tribute:0 "Економічна експлуатація з боку [JAP.GetName]"
+ RUS_tribute:0 "Економічна експлуатація з боку [RUS.GetName]"
+ SOV_tribute:0 "Економічна експлуатація з боку [SOV.GetName]"

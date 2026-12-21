@@ -1,0 +1,110 @@
+# Ідеї MD, на які посилається економіка (з ideas/Egyptian.txt). Згенеровано md_port.py.
+ideas = {
+	country = {
+		EGY_al_azhar_uni_idea = {
+			picture = research_bonus
+			cancel = { NOT = { has_government = fascism } }
+			modifier = {
+				research_speed_factor = 0.1
+				education_budget_cost_factor = -0.1
+				education_cost_multiplier_modifier = -0.1
+				custom_modifier_tooltip = azhar_income_tt
+			}
+		}
+		EGY_broken_economy_idea = {
+			picture = egy_broken_economy_idea
+			modifier = {
+				production_speed_buildings_factor = -0.15
+				industrial_capacity_factory = -0.2
+				consumer_goods_factor = 0.4
+				corruption_cost_factor = 0.35
+				research_speed_factor = -0.15
+				custom_modifier_tooltip = egyptian_broken_econ_TT
+			}
+		}
+		EGY_broken_economy_idea_1 = {
+			name = EGY_broken_economy_idea
+			picture = egy_broken_economy_idea
+			modifier = {
+				production_speed_buildings_factor = -0.1
+				industrial_capacity_factory = -0.15
+				consumer_goods_factor = 0.3
+				corruption_cost_factor = 0.25
+				research_speed_factor = -0.10
+				custom_modifier_tooltip = egyptian_broken_econ_TT
+			}
+		}
+		EGY_broken_economy_idea_2 = {
+			name = EGY_broken_economy_idea
+			picture = egy_broken_economy_idea
+			modifier = {
+				production_speed_buildings_factor = -0.07
+				industrial_capacity_factory = -0.10
+				consumer_goods_factor = 0.2
+				corruption_cost_factor = 0.15
+				research_speed_factor = -0.07
+				custom_modifier_tooltip = egyptian_broken_econ_TT
+			}
+		}
+		EGY_broken_economy_idea_3 = {
+			name = EGY_broken_economy_idea
+			picture = egy_broken_economy_idea
+			modifier = {
+				production_speed_buildings_factor = -0.03
+				industrial_capacity_factory = -0.05
+				consumer_goods_factor = 0.1
+				corruption_cost_factor = 0.07
+				research_speed_factor = -0.05
+				custom_modifier_tooltip = egyptian_broken_econ_TT
+			}
+		}
+		EGY_mubarak_money = {
+			picture = BRA_plano_real
+			cancel = { NOT = { has_government = liberal_democracy } }
+			modifier = {
+				custom_modifier_tooltip = alaa_income_tt
+			}
+		}
+		EGY_suez_deal_idea = {
+			picture = fra_market_dynamism
+			modifier = {
+				custom_modifier_tooltip = suez_deal_income_tt
+			}
+		}
+		EGY_us_helps = {
+			picture = pro-american
+			cancel = { NOT = { has_government = liberal_democracy } }
+			modifier = {
+				custom_modifier_tooltip = us_helps_income_tt
+			}
+		}
+		full_control_of_suez = {
+			cancel = {
+				NOT = {
+					OR = {
+						controls_state = 214
+						controls_state = 213
+					}
+				}
+			}
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				custom_modifier_tooltip = full_control_of_suez_idea_TT
+			}
+		}
+		partial_control_of_suez = {
+			cancel = {
+				OR = {
+					NOT = { controls_state = 214 }
+					NOT = { controls_state = 213 }
+				}
+			}
+			allowed_civil_war = { always = yes }
+			modifier = {
+				production_speed_buildings_factor = 0.025
+				custom_modifier_tooltip = partial_control_of_suez_idea_TT
+			}
+		}
+	}
+}

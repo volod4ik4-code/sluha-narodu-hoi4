@@ -1,0 +1,104 @@
+# Скопійовано з Millennium Dawn (scripted_effects/99_SOV_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+SOV_modify_capitalisation_gazprom_support = {
+	add_to_variable = { SOV_capitalisation_gazprom = SOV_modify_capitalisation_gazprom }
+	custom_effect_tooltip = SOV_capitalisation_gazprom_tt
+	clamp_variable = {
+		var = SOV_capitalisation_gazprom
+		min = 0.100
+		max = 8000
+	}
+}
+
+SOV_update_political_modifiers = {
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_revived_politburo_modifier } } remove_dynamic_modifier = { modifier = SOV_revived_politburo_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_500_days_modifier } } remove_dynamic_modifier = { modifier = SOV_500_days_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_russian_oligarchs_modifier } } remove_dynamic_modifier = { modifier = SOV_russian_oligarchs_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_navalny_inner_modifier } } remove_dynamic_modifier = { modifier = SOV_navalny_inner_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_koba_politic_modifier } } remove_dynamic_modifier = { modifier = SOV_koba_politic_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_putin_politic_modifier } } remove_dynamic_modifier = { modifier = SOV_putin_politic_modifier } }
+	if = { limit = { has_dynamic_modifier = { modifier = SOV_just_inner_modifier } } remove_dynamic_modifier = { modifier = SOV_just_inner_modifier } }
+
+	if = {
+		limit = {
+			always = no
+			OR = {
+				emerging_communist_state_are_in_power = yes
+				neutrality_neutral_communism_are_in_power = yes
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_revived_politburo_modifier }
+	}
+	if = {
+		limit = {
+			always = no
+			has_country_flag = SOV_500_days_in_progress
+			OR = {
+				western_liberals_are_in_power = yes
+				western_conservatism_are_in_power = yes
+				western_social_democrats_are_in_power = yes
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_500_days_modifier }
+	}
+	if = {
+		limit = {
+			has_country_flag = SOV_oligarch_takeover
+			neutrality_neutral_oligarch_are_in_power = yes
+		}
+		add_dynamic_modifier = { modifier = SOV_russian_oligarchs_modifier }
+	}
+	if = {
+		limit = {
+			OR = {
+				always = no
+				always = no
+				always = no
+			}
+			OR = {
+				western_liberals_are_in_power = yes
+				western_conservatism_are_in_power = yes
+				western_social_democrats_are_in_power = yes
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_navalny_inner_modifier }
+	}
+	if = {
+		limit = {
+			always = no
+			OR = {
+				nationalist_military_junta_are_in_power = yes
+				has_country_leader = {
+					name = "Constantine Petrov"
+					ruling_only = yes
+				}
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_koba_politic_modifier }
+	}
+	if = {
+		limit = {
+			always = no
+			NOT = { always = no }
+			NOT = { always = no }
+			NOT = { has_country_flag = SOV_oligarch_takeover }
+			OR = {
+				emerging_reactionaries_are_in_power = yes
+				neutrality_neutral_oligarch_are_in_power = yes
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_putin_politic_modifier }
+	}
+	if = {
+		limit = {
+			always = no
+			OR = {
+				emerging_anarchist_communism_are_in_power = yes
+				western_social_democrats_are_in_power = yes
+				emerging_autocracy_are_in_power = yes
+			}
+		}
+		add_dynamic_modifier = { modifier = SOV_just_inner_modifier }
+	}
+}

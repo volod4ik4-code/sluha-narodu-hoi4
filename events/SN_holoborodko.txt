@@ -1,0 +1,87 @@
+add_namespace = sluha
+
+# Старт гри: три вікна одне за одним. Після останнього Голобородько стає президентом.
+
+# Учень знімає емоційну промову вчителя, відео стає вірусним.
+country_event = {
+	id = sluha.1
+	title = sluha.1.t
+	desc = sluha.1.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sluha.1.a
+		country_event = { id = sluha.2 }
+	}
+}
+
+# Учні збирають гроші на реєстрацію кандидата.
+country_event = {
+	id = sluha.2
+	title = sluha.2.t
+	desc = sluha.2.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = sluha.2.a
+		country_event = { id = sluha.3 }
+	}
+}
+
+# Вибори: Голобородько — президент.
+country_event = {
+	id = sluha.3
+	title = sluha.3.t
+	desc = sluha.3.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = sluha.3.a
+		set_politics = {
+			ruling_party = liberal_democracy
+			last_election = "2015.10.25"
+			election_frequency = 48
+			elections_allowed = yes
+		}
+		set_popularities = { # підібрано; Голобородько позапартійний — 0 (користувач)
+			conservatism_democracy = 30
+			autoritarian_democracy = 18
+			communism = 14
+			nationalism = 12
+			social_democracy = 12
+			socialism = 8
+			fascism = 6
+			liberal_democracy = 0
+		}
+		promote_character = SN_vasyl_holoborodko
+		country_event = { id = sluha.4 days = 7 } # 23.11.2015: перший робочий день команди (9-та серія)
+		set_country_flag = sn_holoborodko_president
+		set_country_flag = sn_superevent_open # вікно суперівенту, interface/SN_superevent.gui
+		scoped_play_song = "sn_ya_lyublyu" # «Я люблю свою страну»: music/SN_music.asset + станція music/SN_superevents.txt (як у TNO)
+	}
+}
+
+# Команда Голобородька: конкурс на посади міністрів корумпований, Президент кличе своїх (8-ма серія, 19.11.2015; перший робочий день — 9-та серія, 23.11.2015).
+country_event = {
+	id = sluha.4
+	title = sluha.4.t
+	desc = sluha.4.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	option = {
+		name = sluha.4.a
+		recruit_character = SN_sergiy_mukhin
+		activate_advisor = SN_sergiy_mukhin
+		recruit_character = SN_olga_mishchenko
+		activate_advisor = SN_olga_mishchenko
+		recruit_character = SN_mykhailo_sanin
+		activate_advisor = SN_mykhailo_sanin
+		recruit_character = SN_nina_tretiak # голова СБУ в 1-му сезоні (Тасунян — пізніше, коли саме — не відомо)
+		activate_advisor = SN_nina_tretiak
+		# Скорик: у 8-й серії його нема (користувач), коли з'являється — ще не відомо
+	}
+}

@@ -1,0 +1,3 @@
+spriteTypes = {
+	spriteType = { name = "GFX_sn_support_button" textureFile = "gfx/interface/sn_menu/sn_support_button.png" effectFile = "gfx/FX/buttonstate.lua" }
+}

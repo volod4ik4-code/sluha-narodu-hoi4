@@ -1,0 +1,1341 @@
+spriteTypes = {
+	### Separatism gui
+	spriteType = {
+		name = "GFX_ukraine_separatism_btn"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Ukraine_separatism_btn.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_dpr_icon"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/dpr.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_hpr_icon"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/hpr.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_lpr_icon"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/lpr.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_opr_icon"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/opr.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_zkr_icon"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/ZKP.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_background_separatism"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Background_separatism.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_separatism_map"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Ukraine_separatism_background.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_cherkasy_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_cherkasy_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_chernihiv_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_chernihiv_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_chernivtsi_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_chernivtsi_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_dnipro_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_dnipro_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_donetsk_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_donetsk_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_ivanofrankivsk_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_ivanofrankivsk_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_kharkiv_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_kharkiv_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_kherson_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_kherson_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_khmelnytskyi_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_khmelnytskyi_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_krym_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_krym_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_kyiv_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_kyiv_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_kyrovohrad_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_kyrovohrad_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_luhansk_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_luhansk_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_lviv_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_lviv_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_mykolaiv_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_mykolaiv_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_odesa_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_odesa_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_poltava_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_poltava_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_sumy_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_sumy_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_ternopil_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_ternopil_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_vinnytsia_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_vinnytsia_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_volyn_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_volyn_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_zakarpattya_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_zakarpattya_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_zaporizhzhia_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_zaporizhzhia_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_zhytomyr_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_zhytomyr_button.png"
+	}
+
+	spriteType = {
+		name = "GFX_ukraine_rivne_coat_of_arms"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Coats/separatismgui_rivne_button.png"
+	}	
+
+	# 
+
+	spriteType = {
+		name = "GFX_placeholder_nothing"
+		textureFile = "gfx/interface/nothing.dds"
+	}
+
+    # Regions
+
+	spriteType = {
+		name = "GFX_crimea_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Crimea.png"
+	}
+
+	spriteType = {
+		name = "GFX_donetsk_glow_separatism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Donetsk.png"
+	}
+
+	spriteType = {
+		name = "GFX_kharkov_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Kharkov.png"
+	}
+
+	spriteType = {
+		name = "GFX_luhansk_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Luhansk.png"
+	}
+
+	spriteType = {
+		name = "GFX_odessa_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Odessa.png"
+	}
+
+	spriteType = {
+		name = "GFX_chernihiv_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Chernihiv.png"
+	}
+
+	spriteType = {
+		name = "GFX_chernivtsi_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Chernivtsi.png"
+	}
+
+	spriteType = {
+		name = "GFX_dnipro_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Dnieper.png"
+	}
+
+	spriteType = {
+		name = "GFX_ivanofrankivsk_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/IvanoFrankivsk.png"
+	}
+
+	spriteType = {
+		name = "GFX_khmelnytskyi_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Khmelnytskyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_kherson_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Herson.png"
+	}
+
+	spriteType = {
+		name = "GFX_kyiv_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Kyiv.png"
+	}
+
+	spriteType = {
+		name = "GFX_kyrovohrad_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Kirovohrad.png"
+	}
+
+	spriteType = {
+		name = "GFX_lviv_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Lviv.png"
+	}
+
+	spriteType = {
+		name = "GFX_mykolaiv_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Nikolaev.png"
+	}
+
+	spriteType = {
+		name = "GFX_poltava_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Poltava.png"
+	}
+
+	spriteType = {
+		name = "GFX_sumy_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Sumy.png"
+	}
+
+	spriteType = {
+		name = "GFX_ternopil_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Ternopil.png"
+	}
+
+	spriteType = {
+		name = "GFX_vinnytsia_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Vinnytsia.png"
+	}
+
+	spriteType = {
+		name = "GFX_volyn_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Volyn.png"
+	}
+
+	spriteType = {
+		name = "GFX_zakarpattya_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Zakarpatie.png"
+	}
+
+	spriteType = {
+		name = "GFX_zaporizhzhia_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Zaporozhie.png"
+	}
+
+	spriteType = {
+		name = "GFX_zhytomyr_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Zhytomyr.png"
+	}
+
+	spriteType = {
+		name = "GFX_rivne_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Rivne.png"
+	}
+
+	spriteType = {
+		name = "GFX_cherkasy_glow_seapartism_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/regions/Cherkasy.png"
+	}
+	
+
+    ### Maidan powers
+
+	spriteType = {
+		name = "GFX_maidanites_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Maidanovci.png"
+	}
+
+	spriteType = {
+		name = "GFX_nationalists_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Nationalists.png"
+	}
+
+	spriteType = {
+		name = "GFX_prorussians_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Prorussians.png"
+	}
+
+	spriteType = {
+		name = "GFX_maidanites_icon_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Maidanits_icon.png"
+	}
+
+	spriteType = {
+		name = "GFX_nationalists_icon_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Nationalists_icon.png"
+	}
+
+	spriteType = {
+		name = "GFX_prorussians_icon_maidan_powers_gui"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/Maidan_powers/Prorussians_icon.png"
+	}
+
+
+    # Portraits
+
+	spriteType = {
+		name = "GFX_separatismgui_ukraine_noleader"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_ukraine_noleader.png"
+	}	
+
+	#DPR
+	spriteType = {
+		name = "GFX_separatismgui_Aleksandr_Zaharchenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Aleksandr_Zaharchenko.png"
+	}	
+
+	spriteType = {
+		name = "GFX_separatismgui_Denis_Pushilin"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Denis_Pushilin.png"
+	}	
+
+	spriteType = {
+		name = "GFX_separatismgui_Dmitrii_Trapeznikov"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Dmitrii_Trapeznikov.png"
+	}	
+
+	#OPR
+
+	spriteType = {
+		name = "GFX_separatismgui_Anton_Davidchenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Anton_Davidchenko.png"
+	}	
+
+	spriteType = {
+		name = "GFX_separatismgui_opr_noleader"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_opr_noleader.png"
+	}
+
+	#Donetsk ukranian
+
+	spriteType = {
+		name = "GFX_separatismgui_Serhii_Taruta"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Serhii_Taruta.png"
+	}
+
+	#Odesa
+	spriteType = {
+		name = "GFX_separatismgui_separatismgui_Ihor_Palytsia"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Ihor_Palytsia.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_dpr_noleader"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_dpr_noleader.png"
+	}	
+
+	spriteType = {
+		name = "separatismgui_Hennadii_Kernes"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Hennadii_Kernes.png"
+	}	
+
+	#LPR
+
+	spriteType = {
+		name = "GFX_separatismgui_Valerii_Bolotov"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Valerii_Bolotov.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Igor_Plotnitskii"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Igor_Plotnitskii.png"
+	}	
+
+	spriteType = {
+		name = "GFX_separatismgui_lpr_noleader"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_lpr_noleader.png"
+	}
+
+	#KPR
+
+	spriteType = {
+		name = "GFX_separatismgui_Yevgenii_Zhylin"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Yevgenii_Zhylin.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_hpr_noleader"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_hpr_noleader.png"
+	}
+
+	# Additional Portraits
+
+	spriteType = {
+		name = "GFX_separatismgui_Mykolai_Skoryk"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Mykolai_Skoryk.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Volodymyr_Nemyrovskyi"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Volodymyr_Nemyrovskyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Mykhailo_Saakashvili"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Mykhailo_Saakashvili.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Serhii_Paraschenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Serhii_Paraschenko.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Svitlana_Shatalova"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Svitlana_Shatalova.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Maksym_Kutsyi"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Maksym_Kutsyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Vyacheslav_Ovechkyn"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Vyacheslav_Ovechkyn.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Serhii_Hrynevetskyi"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Serhii_Hrynevetskyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Maksym_Marchenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Maksym_Marchenko.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleh_Kiper"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleh_Kiper.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Shyshatskyi_Andrii"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Shyshatskyi_Andrii.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleksandr_Kikhtenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleksandr_Kikhtenko.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Pavlo_Zhebrovskyi"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Pavlo_Zhebrovskyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleksandr_Kuts"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleksandr_Kuts.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Pavlo_Kyrylenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Pavlo_Kyrylenko.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Vadym_Filashkyn"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Vadym_Filashkyn.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Hennadii_Moskal"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Hennadii_Moskal.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleksandr_Antipov"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleksandr_Antipov.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Valerii_Holenko"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Valerii_Holenko.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Volodymyr_Pristiuk"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Volodymyr_Pristiuk.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Heorhii_Tuka"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Heorhii_Tuka.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Yurii_Harbuz"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Yurii_Harbuz.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Vitalii_Komarnytskyi"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Vitalii_Komarnytskyi.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Serhii_Haidai"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Serhii_Haidai.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Artem_Lysohor"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Artem_Lysohor.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Ihor_Baluta"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Ihor_Baluta.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Ihor_Rainyn"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Ihor_Rainyn.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Yulia_Svitlychna"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Yulia_Svitlychna.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleksii_Kucher"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleksii_Kucher.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Aina_Tymchuk"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Aina_Tymchuk.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleksandr_Skakun"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleksandr_Skakun.png"
+	}
+
+	spriteType = {
+		name = "GFX_separatismgui_Oleh_Synehubov"
+		textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Portraits/separatismgui_Oleh_Synehubov.png"
+	}
+
+    # Buttons
+
+	spriteType = {
+    	name = "GFX_separatism_counteract_button"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_counteract_button.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatism_increase_button"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatism_gui_button.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_backbutton_nw"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_backbutton_nw.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_backbutton_w"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_backbutton_w.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_closebutton_nw"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_closebutton_nw.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_closebutton_w"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_closebutton_w.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_nextbutton_nw"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_nextbutton_nw.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_nextbutton_w"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Buttons/separatismgui_nextbutton_w.png"
+	}				
+
+# Backgrounds
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgempty"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgempty.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgodesa"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgodesa.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgluhansk"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgluhansk.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkrym"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkrym.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkharkiv"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkharkiv.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgdonetsk"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgdonetsk.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgzhytomyr"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgzhytomyr.png"
+	}
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgzaporizhzhia"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgzaporizhzhia.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgzakarpattya"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgzakarpattya.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgvinnytsia"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgvinnytsia.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgternopil"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgternopil.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgsumy"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgsumy.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgrivne"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgrivne.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgpoltava"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgpoltava.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgmykolaiv"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgmykolaiv.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bglviv"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bglviv.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bglutsk"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bglutsk.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkyrovohrad"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkyrovohrad.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkyiv"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkyiv.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkhmelnytskyi"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkhmelnytskyi.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgkherson"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgkherson.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgivanofrankivsk"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgivanofrankivsk.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_separatismgui_bgdnipro"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgdnipro.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgchernivtsi"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgchernivtsi.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgchernihiv"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgchernihiv.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_separatismgui_bgcherkasy"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Backgrounds/separatismgui_bgcherkasy.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_DF_background_generic_1"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/separatism_gui/Background_Gen_2.png"
+	}
+
+
+    #######################################################
+	#################### ELECTIONS GUI ####################
+	#######################################################
+
+	spriteType = {
+    	name = "GFX_ukraine_background_elections"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Background_elections_gui.png"
+	}
+
+	spriteType = {
+    	name = "GFX_timoshenko_texticon"
+    	textureFile = "gfx/texticons/timoshenko_texticon.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+    	name = "GFX_poroshenko_texticon"
+    	textureFile = "gfx/texticons/poroshenko_texticon.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+    	name = "GFX_lyashko_texticon"
+    	textureFile = "gfx/texticons/lyashko_texticon.dds"
+		legacy_lazy_load = no
+	}	
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_btn"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Ukraine_elections_btn.png"
+	}
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_big_background"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Ukraine_elections_background.png"
+	}
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_results_background"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Elections_results_gui.png"
+	}
+
+
+	## Luck
+	spriteType = {
+    	name = "GFX_ukraine_elections_luck_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_Color/Luck_red.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_luck_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_Color/Luck_blue.png"
+	}	
+    
+	## Zakarpatie
+	spriteType = {
+    	name = "GFX_ukraine_elections_zakarpatie_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Zakarpatie_red.png"
+	}
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_zakarpatie_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Zakarpatie_blue.png"
+	}
+    
+	## Zaporozhie
+	spriteType = {
+    	name = "GFX_ukraine_elections_zaporizhzhia_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Zaporizhzhia_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_zaporizhzhia_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Zaporizhzhia_blue.png"
+	}	
+
+    ## Zhytomir
+	spriteType = {
+    	name = "GFX_ukraine_elections_zhytomyr_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Zhytomyr_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_zhytomyr_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Zhytomyr_blue.png"
+	}
+
+	## Vinitsa
+	spriteType = {
+    	name = "GFX_ukraine_elections_vinnytsia_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Vinnitsa_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_vinnytsia_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Vinnytsia_blue.png"
+	}	
+
+	## Ternopil
+	spriteType = {
+    	name = "GFX_ukraine_elections_ternopil_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Ternopil_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_ternopil_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Ternopil_blue.png"
+	}	
+
+    ## Sumy
+	spriteType = {
+    	name = "GFX_ukraine_elections_sumy_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Sumy_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_sumy_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Sumy_blue.png"
+	}
+
+    ## Rivne
+	spriteType = {
+    	name = "GFX_ukraine_elections_rivne_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Rivne_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_rivne_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Rivne_blue.png"
+	}	
+
+    ## Poltava
+	spriteType = {
+    	name = "GFX_ukraine_elections_poltava_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Poltava_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_poltava_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Poltava_blue.png"
+	}	
+
+    ## Odesa
+	spriteType = {
+    	name = "GFX_ukraine_elections_odessa_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Odesa_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_odessa_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Odesa_blue.png"
+	}	
+
+    ## Mykolaiv
+	spriteType = {
+    	name = "GFX_ukraine_elections_mykolaiv_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Mykolaiv_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_mykolaiv_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Mykolaiv_blue.png"
+	}	
+
+    ## Lvov
+	spriteType = {
+    	name = "GFX_ukraine_elections_lviv_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Lvov_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_lviv_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Lvov_blue.png"
+	}	
+
+    ## Luhansk
+	spriteType = {
+    	name = "GFX_ukraine_elections_luhansk_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Luhansk_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_luhansk_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Luhansk_blue.png"
+	}	
+
+    ## Luhansk
+	
+    ## Kyrovohrad
+	spriteType = {
+    	name = "GFX_ukraine_elections_kyrovohrad_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Kyrovohrad_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kyrovohrad_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Kyrovohrad_blue.png"
+	}
+
+    ## Kiyv
+	spriteType = {
+    	name = "GFX_ukraine_elections_kiyv_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Kiyv_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kiyv_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Kyiv_blue.png"
+	}	
+
+    ## Krym
+	spriteType = {
+    	name = "GFX_ukraine_elections_krym_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Krym_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_krym_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Krym_blue.png"
+	}	
+
+    ## Khmelnytskyi
+	spriteType = {
+    	name = "GFX_ukraine_elections_khmelnytskyi_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Khmelnytskyi_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_khmelnytskyi_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Khmelnytskyi_blue.png"
+	}
+
+    ## Kherson
+	spriteType = {
+    	name = "GFX_ukraine_elections_kherson_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Kherson_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kherson_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Kherson_blue.png"
+	}	
+
+    ## Kharkiv
+	spriteType = {
+    	name = "GFX_ukraine_elections_kharkiv_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Kharkiv_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kharkiv_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Kharkiv_blue.png"
+	}
+
+    ## IvanoFrankivsk
+	spriteType = {
+    	name = "GFX_ukraine_elections_ivano_frankivsk_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/IvanoFrankivsk_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_ivano_frankivsk_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/IvanoFrankivsk_blue.png"
+	}
+	
+    ## Donetsk
+	spriteType = {
+    	name = "GFX_ukraine_elections_donetsk_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Donetsk_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_donetsk_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Donetsk_blue.png"
+	}	
+
+    ## Dnipro
+	spriteType = {
+    	name = "GFX_ukraine_elections_dnipro_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Dnipro_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_dnipro_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Dnipro_blue.png"
+	}	
+
+    ## Chernivtsi
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernivtsi_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Chernivtsi_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernivtsi_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Chernivtsi_blue.png"
+	}	
+
+    ## Chernihiv
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernihiv_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Chernihiv_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernihiv_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Chernihiv_blue.png"
+	}	
+
+    ## Cherkasy
+	spriteType = {
+    	name = "GFX_ukraine_elections_cherkasy_region_red"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Red_color/Cherkasy_red.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_cherkasy_region_blue"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Blue_color/Cherkasy_blue.png"
+	}	
+
+    ######################################
+	############## Lyashko ###############
+	######################################	
+	spriteType = {
+    	name = "GFX_ukraine_elections_luck_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Volyn_Liashko.png"
+	}	
+
+	spriteType = {
+    	name = "GFX_ukraine_elections_zakarpatie_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Zakarpattia_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_zaporizhzhia_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Zaporizhzhia_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_zhytomyr_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Zhytomyr_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_vinnytsia_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Vinnitsia_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_ternopil_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Ternopil_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_sumy_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Sumy_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_rivne_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Rivne_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_poltava_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Poltava_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_odessa_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Odesa_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_mykolaiv_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Mykolaiv_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_lviv_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Lviv_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_luhansk_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Luhansk_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kyrovohrad_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Kirovohrad_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kiyv_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Kyiv_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_krym_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Krym_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_khmelnytskyi_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Khmelnytskyi_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kherson_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Kherson_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_kharkiv_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Kharkiv_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_ivano_frankivsk_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Ivano-Frankivsk_Liashko.png"
+	}
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_donetsk_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Donetsk_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_dnipro_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Dnipro_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernivtsi_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Chernivtsi_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_chernihiv_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Chernihiv_Liashko.png"
+	}	
+	
+	spriteType = {
+    	name = "GFX_ukraine_elections_cherkasy_region_Liashko"
+    	textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Liashko/Cherkasy_Liashko.png"
+	}
+    ################################################
+	############## Party of Regions ################
+	################################################
+	spriteType = {
+        name = "GFX_ukraine_elections_luck_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Luck_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_zakarpatie_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Zakarpatie_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_zaporizhzhia_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Zaporizhzhia_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_zhytomyr_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Zhytomyr_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_vinnytsia_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Vinnytsia_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_ternopil_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Ternopil_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_sumy_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Sumy_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_rivne_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Rivne_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_poltava_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Poltava_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_odessa_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Odesa_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_mykolaiv_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Mykolaiv_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_lviv_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Lvov_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_luhansk_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Luhansk_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_kyrovohrad_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Kyrovohrad_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_kiyv_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Kyiv_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_krym_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Krym_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_khmelnytskyi_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Khmelnytskyi_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_kherson_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Kherson_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_kharkiv_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Kharkiv_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_ivano_frankivsk_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/IvanoFrankivsk_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_donetsk_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Donetsk_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_dnipro_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Dnipro_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_chernivtsi_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Chernivtsi_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_chernihiv_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Chernihiv_Party_of_Regions.png"
+    }
+
+    spriteType = {
+        name = "GFX_ukraine_elections_cherkasy_region_Party_of_Regions"
+        textureFile = "gfx/interface/scripted_guis/ukraine_gui/Elections_gui/Regions/Party_of_Regions/Cherkasy_Party_of_Regions.png"
+    }
+
+}
+

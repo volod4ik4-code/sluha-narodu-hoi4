@@ -1,0 +1,211 @@
+# Скопійовано з Millennium Dawn (scripted_effects/00_scripted_effects.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+add_threat_from_wargoal_effect = {
+	if = {
+		limit = { check_variable = { wargoal_by = 0 } }
+		set_temp_variable = { wargoal_by = THIS.id }
+	}
+
+	set_temp_variable = { temp_threat = 5 }
+	if = {
+		limit = {
+			var:wargoal_by = { has_idea = non_power }
+		}
+
+		add_to_temp_variable = { temp_threat = -2 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_by = { has_idea = minor_power }
+		}
+
+		add_to_temp_variable = { temp_threat = -1 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_by = { has_idea = large_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 1 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_by = { has_idea = great_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 2 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_by = { has_idea = super_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 3 }
+	}
+
+	if = {
+		limit = {
+			var:wargoal_on = { has_idea = non_power }
+		}
+
+		add_to_temp_variable = { temp_threat = -2 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_on = { has_idea = minor_power }
+		}
+
+		add_to_temp_variable = { temp_threat = -1 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_on = { has_idea = large_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 1 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_on = { has_idea = great_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 2 }
+	}
+	else_if = {
+		limit = {
+			var:wargoal_on = { has_idea = super_power }
+		}
+
+		add_to_temp_variable = { temp_threat = 3 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { wargoal_type = 1 }
+		}
+
+		multiply_temp_variable = { temp_threat = 0.5 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { wargoal_type = 2 }
+		}
+
+		multiply_temp_variable = { temp_threat = 2 }
+	}
+
+	clamp_temp_variable = {
+		var = temp_threat
+		min = 1
+		max = 10
+	}
+
+	var:wargoal_by = {
+		add_threat = temp_threat
+	}
+}
+
+ingame_startup_nations_effect = {
+	hidden_effect = {
+		set_temp_variable = { fresh_nation_temp = 0 }
+		if = { limit = { NOT = { has_variable = last_quarter_gdp_total } }
+			set_temp_variable = { fresh_nation_temp = 1 }
+		}
+		setup_employment_variables = yes
+		if = { limit = { PREV = { has_variable = gdpc_converging_var } }
+			set_variable = { gdpc_converging_var = PREV.gdpc_converging_var }
+			inherit_technology = PREV
+		}
+		else_if = { limit = { NOT = { has_variable = gdpc_converging_var } }
+			set_variable = { gdpc_converging_var = overall_productivity }
+			multiply_variable = { gdpc_converging_var = 0.05 }
+			clamp_variable = { var = gdpc_converging_var min = 2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = domestic_influence_amount }
+			}
+			set_variable = { domestic_influence_amount = 100 }
+		}
+		if = {
+			limit = { NOT = { has_variable = corporate_tax_rate } }
+			set_variable = { var = corporate_tax_rate value = 20 }
+		}
+		if = {
+			limit = { NOT = { has_variable = population_tax_rate } }
+			set_variable = { var = population_tax_rate value = 20 }
+		}
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier } } }
+			add_dynamic_modifier = { modifier = civilian_microchip_consumption_modifier }
+		}
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = inflation_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = inflation_dynamic_modifier }
+		}
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = currency_effects_modifier } } }
+			add_dynamic_modifier = { modifier = currency_effects_modifier }
+		}
+		calculate_influence_percentage = yes 
+		startup_politics = yes
+		set_law_vars = yes	 
+		currency_startup = yes
+		set_variable = { currency_inflation_feed = 0 }
+		set_variable = { inflation_cost_combined_var = 0 }
+		set_variable = { reserve_roi_bonus = 0 }
+		set_variable = { reserve_trade_bonus = 0 }
+		if = { limit = { has_idea = no_foreign_reserve }
+			set_variable = { no_foreign_reserve = 1 }
+		}
+		resize_array = { array = year_quarter_inflation_tracker value = inflation_rate_var size = 4 }
+		calculate_inflation_effects = yes
+		if = { limit = { NOT = { has_variable = cb_policy_rate } }
+			set_variable = { cb_policy_rate = 3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = gold_standard_back }
+				NOT = { has_idea = silver_standard }
+				NOT = { has_idea = bi_metal_standard }
+				NOT = { has_idea = no_currency_backing }
+			}
+			add_ideas = no_currency_backing
+		}
+		if = { limit = { NOT = { has_variable = cyber_capability } }
+			set_variable = { cyber_attribution_bonus = 0 }
+			set_variable = { cyber_ongoing_operations = 0 }
+			cyber_nation_startup = yes 
+		}
+		ingame_update_setup = yes	 
+		if = { limit = { NOT = { has_variable = last_quarter_gdp_total } }
+			set_variable = { last_quarter_gdp_total = gdp_total }
+		}
+		if = { limit = { NOT = { has_variable = last_quarter_gdpc_total } }
+			set_variable = { last_quarter_gdpc_total = gdp_per_capita }
+		}
+		setup_init_factions = yes	 
+		update_neighbors_effects = yes 
+		economic_cycle_drift_popularity = yes 
+		init_auto_influence_array = yes
+		research_slot_init_for_country = yes
+		calculate_expected_spending = yes
+		recalculate_law_desires = yes
+		un_recog_setup_check = yes
+		IP_idea_configuration = yes
+		mio_catalog_refresh_no_entries_yes = yes
+		setup_missile_configuration_effect = yes
+		microchip_startup = yes
+		add_country_to_power_ranking = yes
+		add_on_creation = yes
+		if = { limit = { check_variable = { fresh_nation_temp = 1 } }
+			increment_global_reserve_currency = yes
+			calculate_starting_utility_stockpile = yes
+			calculate_starting_mio_size = yes
+			AGRI_plant_the_seeds = yes
+			EDU_learn_your_ABCs_with_dread = yes
+			if = {
+				limit = { original_tag = MDX }
+				AFG_reapply_taliban_opinion_modifiers = yes
+			}
+		}
+	}
+}

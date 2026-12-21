@@ -1,0 +1,36 @@
+spriteTypes = {
+	#superevents
+	spriteType = {
+		name = "GFX_start_of_ato"
+		textureFile = "gfx/sp_events/Super_Event_start_of_ato.dds"
+	}
+	spriteType = {
+		name = "GFX_Super_Event_separatist_victory"
+		textureFile = "gfx/sp_events/Super_Event_separatist_victory.dds"
+	}
+
+	spriteType = {
+		name = "GFX_Super_Event_ukraine_victory_against_separatists"
+		textureFile = "gfx/sp_events/Super_Event_ukraine_victory_against_separatists.dds"
+	}
+
+	spriteType = {
+		name = "GFX_Super_Event_yanukovich_overthrow"
+		textureFile = "gfx/sp_events/Super_Event_yanukovich_overthrow.dds"
+	}
+
+	spriteType = {
+		name = "GFX_Super_Event_special_millitary_operation"
+		textureFile = "gfx/sp_events/Super_Event_special_military_operation.dds"
+	}	
+
+	spriteType = {
+		name = "GFX_Super_Event_start_of_civil_war_in_ukraine"
+		textureFile = "gfx/sp_events/Super_Event_start_of_civil_war_in_ukraine.dds"
+	}	
+
+	spriteType = {
+		name = "GFX_Super_Event_button"
+		textureFile = "gfx/sp_events/Super_Event_button.dds"
+	}
+}

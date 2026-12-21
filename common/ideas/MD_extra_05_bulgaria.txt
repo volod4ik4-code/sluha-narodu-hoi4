@@ -1,0 +1,97 @@
+# Ідеї MD, на які посилається економіка (з ideas/05_bulgaria.txt). Згенеровано md_port.py.
+ideas = {
+	hidden_ideas = {
+		BUL_borovets_revenue = {
+			name = BUL_borovets_revenue
+			picture = tourism
+			modifier = { custom_modifier_tooltip = BUL_borovets_revenue_tt }
+		}
+		BUL_gold_mining_revenue = {
+			name = BUL_gold_mining_revenue
+			picture = positive_gold
+			modifier = { custom_modifier_tooltip = BUL_gold_mining_revenue_tt }
+		}
+		BUL_lukoil_russian_idea = {
+			picture = sov_gas_streams_idea
+			cancel = {
+				OR = {
+					NOT = {
+						OR = {
+							153 = { is_owned_and_controlled_by = MDX }
+							country_exists = RUS
+						}
+					}
+					has_war_with = RUS
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = SOV_potocs_influency_TT
+				country_resource_oil = 5
+			}
+		}
+		BUL_lukoil_russian_idea1 = {
+			name = BUL_lukoil_russian_idea
+			picture = sov_gas_streams_idea
+			cancel = {
+				OR = {
+					NOT = {
+						OR = {
+							153 = { is_owned_and_controlled_by = MDX }
+							country_exists = RUS
+						}
+					}
+					has_war_with = RUS
+				}
+			}
+			modifier = {
+				custom_modifier_tooltip = SOV_potocs_influency_TT
+				country_resource_oil = 7
+			}
+		}
+		BUL_sunny_beach_revenue = {
+			name = BUL_sunny_beach_revenue
+			picture = tourism
+			modifier = {
+				custom_modifier_tooltip = BUL_sunny_beach_revenue_tt
+				drift_defence_factor = -0.02
+			}
+		}
+		BUL_tourism_0 = {
+			name = BUL_tourism
+			picture = foreign_capital
+			modifier = {
+				custom_modifier_tooltip = BUL_tourism_0_tt
+				corporate_tax_income_multiplier_modifier = 0.025
+				civilian_factories_productivity = 0.025
+			}
+		}
+		BUL_tourism_1 = {
+			name = BUL_tourism_1
+			picture = foreign_capital
+			modifier = {
+				custom_modifier_tooltip = BUL_tourism_1_tt
+				corporate_tax_income_multiplier_modifier = 0.05
+				civilian_factories_productivity = 0.05
+			}
+		}
+		BUL_tourism_2 = {
+			name = BUL_major_tourist_destination_idea
+			picture = tourism
+			modifier = {
+				tax_gain_multiplier_modifier = 0.02
+				monthly_population = 0.05
+				custom_modifier_tooltip = BUL_tourism_2_tt
+				corporate_tax_income_multiplier_modifier = 0.05
+				civilian_factories_productivity = 0.05
+			}
+		}
+		BUL_varna_beaches_revenue = {
+			name = BUL_varna_beaches_revenue
+			picture = tourism
+			modifier = {
+				custom_modifier_tooltip = BUL_varna_beaches_revenue_tt
+				drift_defence_factor = -0.02
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+state = { 
+	id = 224 
+	name = "STATE_224" 
+	manpower = 699610 
+	
+	state_category = slot_13 
+	buildings_max_level_factor = 2 
+	
+	resources = { coal = 2 } 
+	history = { 
+		owner = UKR 
+		set_variable = { productivity_state_var = 685.558 } # MD
+		set_variable = { state_renewable_capacity_factor_modifier_var = 1.005 } # MD
+		set_variable = { hydroelectric_energy_production_var = 0.074 } # MD
+		
+		victory_points = { 10998 50 }
+		
+		buildings = {
+			ammunition_plant = 1
+			rail_terminal = 1
+			arms_factory = 1
+			industrial_complex = 2
+			internet_station = 1
+			offices = 1
+ 
+			infrastructure = 4 
+		}
+		
+		add_core_of = UKR 
+	}
+	provinces = { 460 10998 14247 14267 }
+}

@@ -1,0 +1,13 @@
+﻿l_russian:
+ CZE_HUN_manipulating_our_commerce:0 "Манипулирование нашей торговлей"
+ CZE_HUN_manipulating_our_commerce_tt:0 "Мы теряем 10 % нашего торгового дохода. В настоящее время мы теряем: §R[?CZE_HUN_stolen_income]§!"
+ CZE_HUN_receive_additional_income_from_hungary_1:0 "Манипулирование венгерской торговлей"
+ CZE_HUN_receive_additional_income_from_hungary_1_tt:0 "Кража 1% торгового дохода Венгрии. В настоящее время получает: §G[?CZE_HUN_gain_income_trade]§!"
+ CZE_HUN_receive_additional_income_from_hungary_2_tt:0 "Кража 2% торгового дохода Венгрии. В настоящее время получает: §G[?CZE_HUN_gain_income_trade]§!"
+ CZE_HUN_receive_additional_income_from_hungary_3_tt:0 "Кража 3% торгового дохода Венгрии. В настоящее время получает: §G[?CZE_HUN_gain_income_trade]§!"
+ CZE_HUN_receive_additional_income_from_hungary_5_tt:0 "Кража 5% торгового дохода Венгрии. В настоящее время получает: §G[?CZE_HUN_gain_income_trade]§!"
+ CZE_foreign_monarchy_intromision:0 "Иностранные инвестиции в политические группы"
+ CZE_keynesianism:0 "Кейнсианство"
+ CZE_keynesianism_desc:0 "Кейнсианство выступает за увеличение государственных расходов с целью ускорения экономического роста и поддержания стабильного развития. ČSSD неукоснительно следует своим правилам и интегрировал их в свою программу развития."
+ CZE_skoda_superb_productivity_modifier:0 "£GFX_CZE_skoda_small Коэффициент производительности автомобилей Škoda Superb"
+ additional_expense_CZE_monarchy_intromision_TT:0 "Дополнительные расходы: $$[?0.5|-3]\n"

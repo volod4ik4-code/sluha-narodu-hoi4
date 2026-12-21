@@ -1,0 +1,560 @@
+# Скопійовано з Millennium Dawn (scripted_triggers/01_political_triggers.txt) — лише для приватної гри. Згенеровано md_port.py.
+
+
+emerging_anarchist_communism_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_anarchist_communism_government_TT
+		check_variable = { ruling_party = 5 }
+	}
+}
+
+emerging_autocracy_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_autocracy_government_TT
+		check_variable = { ruling_party = 7 }
+	}
+}
+
+emerging_communist_state_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_communist_state_government_TT
+		check_variable = { ruling_party = 4 }
+	}
+}
+
+emerging_hardline_shiite_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_vilayat_e_faqih_government_TT
+		check_variable = { ruling_party = 9 }
+	}
+}
+
+emerging_moderate_shiite_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_mod_vilayat_e_faqih_government_TT
+		check_variable = { ruling_party = 8 }
+	}
+}
+
+emerging_reactionaries_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_conserv_reactionary_government_TT
+		check_variable = { ruling_party = 6 }
+	}
+}
+
+has_autocratic_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_autocratic_government_TT
+		OR = {
+			western_autocrats_are_in_power = yes 
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 7 } 
+			check_variable = { ruling_party = 9 } 
+			check_variable = { ruling_party = 10 } 
+			check_variable = { ruling_party = 11 } 
+			check_variable = { ruling_party = 13 } 
+			check_variable = { ruling_party = 15 } 
+			check_variable = { ruling_party = 19 } 
+			check_variable = { ruling_party = 20 } 
+			check_variable = { ruling_party = 21 } 
+			check_variable = { ruling_party = 22 } 
+			check_variable = { ruling_party = 23 } 
+		}
+	}
+}
+
+has_communist_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_communist_government_TT
+		OR = {
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 5 } 
+			check_variable = { ruling_party = 19 } 
+		}
+	}
+}
+
+has_communist_government_or_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_communist_government_or_in_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 5 } 
+			check_variable = { ruling_party = 19 } 
+			is_in_array = { gov_coalition_array = 4 } 
+			is_in_array = { gov_coalition_array = 5 } 
+			is_in_array = { gov_coalition_array = 19 } 
+		}
+	}
+}
+
+has_conservative_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_conservative_government_TT
+		OR = {
+			western_autocrats_are_in_power = yes 
+			check_variable = { ruling_party = 1 } 
+			check_variable = { ruling_party = 6 } 
+			check_variable = { ruling_party = 7 } 
+			check_variable = { ruling_party = 10 } 
+			check_variable = { ruling_party = 11 } 
+			check_variable = { ruling_party = 12 } 
+			check_variable = { ruling_party = 13 } 
+			check_variable = { ruling_party = 14 } 
+			check_variable = { ruling_party = 15 } 
+			check_variable = { ruling_party = 20 } 
+			check_variable = { ruling_party = 21 } 
+			check_variable = { ruling_party = 22 } 
+			check_variable = { ruling_party = 23 } 
+		}
+	}
+}
+
+has_conservative_government_or_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_conservative_government_or_in_coalition_TT
+		OR = {
+			western_autocrats_are_in_power = yes 
+			check_variable = { ruling_party = 1 } 
+			check_variable = { ruling_party = 6 } 
+			check_variable = { ruling_party = 7 } 
+			check_variable = { ruling_party = 10 } 
+			check_variable = { ruling_party = 11 } 
+			check_variable = { ruling_party = 12 } 
+			check_variable = { ruling_party = 13 } 
+			check_variable = { ruling_party = 14 } 
+			check_variable = { ruling_party = 15 } 
+			check_variable = { ruling_party = 20 } 
+			check_variable = { ruling_party = 21 } 
+			check_variable = { ruling_party = 22 } 
+			check_variable = { ruling_party = 23 } 
+			is_in_array = { gov_coalition_array = 0 } 
+			is_in_array = { gov_coalition_array = 1 } 
+			is_in_array = { gov_coalition_array = 6 } 
+			is_in_array = { gov_coalition_array = 7 } 
+			is_in_array = { gov_coalition_array = 10 } 
+			is_in_array = { gov_coalition_array = 11 } 
+			is_in_array = { gov_coalition_array = 12 } 
+			is_in_array = { gov_coalition_array = 13 } 
+			is_in_array = { gov_coalition_array = 14 } 
+			is_in_array = { gov_coalition_array = 15 } 
+			is_in_array = { gov_coalition_array = 20 } 
+			is_in_array = { gov_coalition_array = 21 } 
+			is_in_array = { gov_coalition_array = 22 } 
+			is_in_array = { gov_coalition_array = 23 } 
+		}
+	}
+}
+
+has_economically_liberal_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_economically_liberal_government
+		OR = {
+			check_variable = { ruling_party = 1 } 
+			check_variable = { ruling_party = 2 } 
+			check_variable = { ruling_party = 14 } 
+			check_variable = { ruling_party = 16 } 
+		}
+	}
+}
+
+has_economically_liberal_government_or_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_economically_liberal_government_or_in_coalition
+		OR = {
+			has_economically_liberal_government = yes
+			has_economically_liberal_in_coalition = yes
+		}
+	}
+}
+
+has_economically_liberal_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_economically_liberal_in_coalition
+		OR = {
+			is_in_array = { gov_coalition_array = 1 } 
+			is_in_array = { gov_coalition_array = 2 } 
+			is_in_array = { gov_coalition_array = 14 } 
+			is_in_array = { gov_coalition_array = 16 } 
+		}
+	}
+}
+
+has_ip_autocrat_policy = {
+	OR = {
+		has_country_flag = PER_access_to_this
+		has_ip_base_autocrat_policy = yes
+		check_variable = { global.ip_party_policy_group^ruling_party = 8 }
+		check_variable = { global.ip_party_policy_group^ruling_party = 9 }
+	}
+}
+
+has_ip_base_autocrat_policy = {
+	OR = {
+		western_autocrats_have_autocrat_powers = yes
+		AND = {
+			NOT = { check_variable = { ruling_party = 0 } }
+			check_variable = { global.ip_party_policy_group^ruling_party = 7 }
+		}
+	}
+}
+
+has_ip_communist_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 1 }
+}
+
+has_ip_conservative_policy = {
+	OR = {
+		check_variable = { global.ip_party_policy_group^ruling_party = 4 }
+		check_variable = { global.ip_party_policy_group^ruling_party = 5 }
+	}
+}
+
+has_ip_emergency_policy = {
+	OR = {
+		has_country_flag = PER_access_to_this
+		has_ip_base_autocrat_policy = yes
+		check_variable = { global.ip_party_policy_group^ruling_party = 8 }
+	}
+}
+
+has_ip_emerging_fundamentalist_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 11 }
+}
+
+has_ip_fundamentalist_policy = {
+	OR = {
+		has_ip_emerging_fundamentalist_policy = yes
+		has_ip_salafist_fundamentalist_policy = yes
+	}
+}
+
+has_ip_green_socialist_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 3 }
+}
+
+has_ip_liberal_policy = {
+	OR = {
+		check_variable = { global.ip_party_policy_group^ruling_party = 6 }
+		has_country_leader_with_trait = western_technocrat
+	}
+}
+
+has_ip_monarchist_policy = {
+	OR = {
+		western_autocrats_have_monarchist_powers = yes
+		check_variable = { global.ip_party_policy_group^ruling_party = 10 }
+	}
+}
+
+has_ip_oligarch_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 8 }
+}
+
+has_ip_religious_conservative_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 5 }
+}
+
+has_ip_salafist_fundamentalist_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 12 }
+}
+
+has_ip_socialist_policy = {
+	OR = {
+		has_country_flag = PER_backbone_front
+		check_variable = { global.ip_party_policy_group^ruling_party = 2 }
+		check_variable = { global.ip_party_policy_group^ruling_party = 3 }
+	}
+}
+
+has_ip_standard_conservative_policy = {
+	check_variable = { global.ip_party_policy_group^ruling_party = 4 }
+}
+
+has_ip_standard_socialist_policy = {
+	OR = {
+		has_country_flag = PER_backbone_front
+		check_variable = { global.ip_party_policy_group^ruling_party = 2 }
+	}
+}
+
+has_liberal_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_liberal_government_TT
+		OR = {
+			check_variable = { ruling_party = 2 } 
+			check_variable = { ruling_party = 16 } 
+			check_variable = { ruling_party = 17 } 
+		}
+	}
+}
+
+has_liberal_government_or_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_liberal_government_or_in_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 2 } 
+			check_variable = { ruling_party = 16 } 
+			check_variable = { ruling_party = 17 } 
+			is_in_array = { gov_coalition_array = 2 } 
+			is_in_array = { gov_coalition_array = 16 } 
+			is_in_array = { gov_coalition_array = 17 } 
+		}
+	}
+}
+
+has_socialist_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_socialist_government_TT
+		OR = {
+			check_variable = { ruling_party = 3 } 
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 5 } 
+			check_variable = { ruling_party = 18 } 
+			check_variable = { ruling_party = 19 } 
+		}
+	}
+}
+
+has_socialist_government_or_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_socialist_government_or_in_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 3 } 
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 5 } 
+			check_variable = { ruling_party = 18 } 
+			check_variable = { ruling_party = 19 } 
+			is_in_array = { gov_coalition_array = 3 } 
+			is_in_array = { gov_coalition_array = 4 } 
+			is_in_array = { gov_coalition_array = 5 } 
+			is_in_array = { gov_coalition_array = 18 } 
+			is_in_array = { gov_coalition_array = 19 } 
+		}
+	}
+}
+
+has_totalitarian_government = {
+	custom_trigger_tooltip = {
+		tooltip = has_totalitarian_government_TT
+		OR = {
+			check_variable = { ruling_party = 4 } 
+			check_variable = { ruling_party = 11 } 
+			check_variable = { ruling_party = 21 } 
+		}
+	}
+}
+
+nationalist_fascist_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_fascist_government_TT
+		check_variable = { ruling_party = 21 }
+	}
+}
+
+nationalist_military_junta_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_nat_autocracy_government_TT
+		check_variable = { ruling_party = 22 }
+	}
+}
+
+nationalist_monarchists_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_monarchist_government_TT
+		check_variable = { ruling_party = 23 }
+	}
+}
+
+nationalist_right_wing_populists_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_nat_populism_TT
+		check_variable = { ruling_party = 20 }
+	}
+}
+
+neutrality_neutral_autocracy_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_autocracy_government_TT
+		check_variable = { ruling_party = 13 }
+	}
+}
+
+neutrality_neutral_autocracy_in_power_or_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = neutrality_neutral_autocracy_in_power_or_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 13 } 
+			is_in_array = { gov_coalition_array = 13 } 
+		}
+	}
+}
+
+neutrality_neutral_communism_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_communism_government_TT
+		check_variable = { ruling_party = 19 }
+	}
+}
+
+neutrality_neutral_conservatism_are_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_conservatism_coalition_TT
+		is_in_array = { gov_coalition_array = 14 }
+	}
+}
+
+neutrality_neutral_conservatism_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_conservatism_government_TT
+		check_variable = { ruling_party = 14 }
+	}
+}
+
+neutrality_neutral_green_are_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_green_coalition_TT
+		is_in_array = { gov_coalition_array = 17 }
+	}
+}
+
+neutrality_neutral_green_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_green_government_TT
+		check_variable = { ruling_party = 17 }
+	}
+}
+
+neutrality_neutral_libertarians_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_libertarian_government_TT
+		check_variable = { ruling_party = 16 }
+	}
+}
+
+neutrality_neutral_muslim_brotherhood_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_muslim_brotherhood_government_TT
+		check_variable = { ruling_party = 12 }
+	}
+}
+
+neutrality_neutral_oligarch_are_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_oligarchism_coalition_TT
+		is_in_array = { gov_coalition_array = 15 }
+	}
+}
+
+neutrality_neutral_oligarch_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_oligarchism_government_TT
+		check_variable = { ruling_party = 15 }
+	}
+}
+
+neutrality_neutral_social_are_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_social_coalition_TT
+		is_in_array = { gov_coalition_array = 18 }
+	}
+}
+
+neutrality_neutral_social_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_neutral_social_government_TT
+		check_variable = { ruling_party = 18 }
+	}
+}
+
+neutrality_oligarchism_in_power_or_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = neutrality_oligarchism_in_power_or_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 15 } 
+			is_in_array = { gov_coalition_array = 15 } 
+		}
+	}
+}
+
+salafist_caliphate_are_in_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = has_caliphate_coalition_TT
+		is_in_array = { gov_coalition_array = 11 }
+	}
+}
+
+salafist_caliphate_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_caliphate_government_TT
+		check_variable = { ruling_party = 11 }
+	}
+}
+
+salafist_kingdom_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_kingdom_government_TT
+		check_variable = { ruling_party = 10 }
+	}
+}
+
+western_autocrats_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_pro_western_autocrat_government_TT
+		has_variable = ruling_party
+		check_variable = { ruling_party = 0 } 
+	}
+}
+
+western_autocrats_have_autocrat_powers = {
+	western_autocrats_are_in_power = yes
+	NOT = { has_country_leader_with_trait = western_technocrat }
+	NOT = { original_tag = MDX }
+}
+
+western_autocrats_have_monarchist_powers = {
+	western_autocrats_are_in_power = yes
+	original_tag = MDX
+}
+
+western_conservatism_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_conservatism_government_TT
+		check_variable = { ruling_party = 1 } 
+	}
+}
+
+western_conservatism_are_in_power_or_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = western_conservatism_are_in_power_or_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 1 } 
+			is_in_array = { gov_coalition_array = 1 } 
+		}
+	}
+}
+
+western_liberal_are_in_power_or_coalition = {
+	custom_trigger_tooltip = {
+		tooltip = western_liberal_are_in_power_or_coalition_TT
+		OR = {
+			check_variable = { ruling_party = 2 } 
+			is_in_array = { gov_coalition_array = 2 } 
+		}
+	}
+}
+
+western_liberals_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_liberalism_government_TT
+		check_variable = { ruling_party = 2 } 
+	}
+}
+
+western_social_democrats_are_in_power = {
+	custom_trigger_tooltip = {
+		tooltip = has_socialism_government_TT
+		check_variable = { ruling_party = 3 }
+	}
+}
