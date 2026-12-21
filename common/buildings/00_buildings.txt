@@ -714,6 +714,8 @@ buildings = {
 		}
 	}
 	social_infrastructure = {
+		is_buildable = no
+		only_display_if_exists = yes
 		base_cost = 1000
 		per_level_extra_cost = 250
 		icon_frame = 3
