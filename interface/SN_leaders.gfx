@@ -75,4 +75,40 @@ spriteTypes = {
 		name = "GFX_portrait_SN_gen_haiduk"
 		texturefile = "gfx/leaders/UKR/SN_gen_haiduk.png"
 	}
+	spriteType = {
+		name = "GFX_portrait_SN_gen_haiduk_small"
+		texturefile = "gfx/leaders/UKR/small/SN_gen_haiduk.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_muzhenko"
+		texturefile = "gfx/leaders/UKR/SN_muzhenko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_muzhenko_small"
+		texturefile = "gfx/leaders/UKR/small/SN_muzhenko.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_zabrodsky"
+		texturefile = "gfx/leaders/UKR/SN_zabrodsky.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_zabrodsky_small"
+		texturefile = "gfx/leaders/UKR/small/SN_zabrodsky.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_sirskiy"
+		texturefile = "gfx/leaders/UKR/SN_sirskiy.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_sirskiy_small"
+		texturefile = "gfx/leaders/UKR/small/SN_sirskiy.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_drozdov"
+		texturefile = "gfx/leaders/UKR/SN_drozdov.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_SN_drozdov_small"
+		texturefile = "gfx/leaders/UKR/small/SN_drozdov.png"
+	}
 }

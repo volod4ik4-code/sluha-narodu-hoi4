@@ -187,10 +187,18 @@ characters = {
 		name = victor_muzhenko
 		portraits = {
 			army = {
-				large = "GFX_portrait_victor_muzhenko"
+				large = "GFX_portrait_SN_muzhenko"
+				small = "GFX_portrait_SN_muzhenko_small"
 			}
 		}
-		field_marshal = {
+		advisor = {
+			slot = army_chief
+			idea_token = victor_muzhenko_army_chief
+			cost = 100
+			traits = { army_chief_organizational_2 }
+			ai_will_do = { factor = 1 }
+		}
+		corps_commander = {
 			traits = {}
 			skill = 3
 			attack_skill = 2
@@ -238,8 +246,17 @@ characters = {
 		name = aleksandr_sirskiy
 		portraits = {
 			army = {
-				large = "GFX_portrait_aleksandr_sirskiy"
+				large = "GFX_portrait_SN_sirskiy"
+				small = "GFX_portrait_SN_sirskiy_small"
 			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = aleksandr_sirskiy_high_command
+			ledger = army
+			cost = 100
+			traits = { army_infantry_2 }
+			ai_will_do = { factor = 1 }
 		}
 		corps_commander = {
 			traits = {}
@@ -306,8 +323,17 @@ characters = {
 		name = mikhail_zabrodsky
 		portraits = {
 			army = {
-				large = "GFX_portrait_mikhail_zabrodsky"
+				large = "GFX_portrait_SN_zabrodsky"
+				small = "GFX_portrait_SN_zabrodsky_small"
 			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = mikhail_zabrodsky_high_command
+			ledger = army
+			cost = 100
+			traits = { army_commando_2 }
+			ai_will_do = { factor = 1 }
 		}
 		corps_commander = {
 			traits = {}

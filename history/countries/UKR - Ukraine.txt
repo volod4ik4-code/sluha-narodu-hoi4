@@ -184,6 +184,8 @@ recruit_character = oleg_mikats
 recruit_character = yuri_allerov
 recruit_character = SN_mykola_balan
 recruit_character = SN_serhiy_haiduk
+recruit_character = victor_muzhenko
+recruit_character = SN_serhiy_drozdov
 recruit_character = sergey_naev
 
 add_ideas = {
