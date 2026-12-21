@@ -2,8 +2,8 @@
 buildings = {
 	industrial_complex = {
 		show_on_map = 6
-		base_cost = 33150
-		base_cost_conversion = 24000
+		base_cost = 10000
+		base_cost_conversion = 7500
 		general_production = 1
 		icon_frame = 1
 		level_cap = {
@@ -17,8 +17,8 @@ buildings = {
 	}
 	arms_factory = {
 		show_on_map = 6
-		base_cost = 42000
-		base_cost_conversion = 32500
+		base_cost = 8000
+		base_cost_conversion = 4000
 		military_production = 1
 		icon_frame = 2
 		damage_factor = 1
@@ -31,8 +31,8 @@ buildings = {
 		}
 	}
 	infrastructure = {
-		base_cost = 10000
-		per_level_extra_cost = 4500
+		base_cost = 3500
+		per_level_extra_cost = 1500
 		icon_frame = 3
 		infrastructure = yes
 		damage_factor = 1
@@ -65,7 +65,7 @@ buildings = {
 	dockyard = {
 		show_on_map = 1
 		show_on_map_meshes = 3
-		base_cost = 45000
+		base_cost = 6000
 		only_costal = yes
 		naval_production = 1
 		icon_frame = 4
@@ -139,7 +139,7 @@ buildings = {
 	}
 	synthetic_refinery = {
 		show_on_map = 1
-		base_cost = 32000
+		base_cost = 10000
 		icon_frame = 38
 		
 		local_resources_rubber = 3 
@@ -200,7 +200,7 @@ buildings = {
 	}
 	offices = {
 		
-		base_cost = 40000
+		base_cost = 15000
 		icon_frame = 35
 		damage_factor = 1
 		value = 1
@@ -624,7 +624,7 @@ buildings = {
 		}
 	}
 	energy_infrastructure = {
-		base_cost = 33000
+		base_cost = 10000
 		icon_frame = 30
 		value = 1
 
@@ -643,7 +643,7 @@ buildings = {
 		}
 	}
 	industrial_infrastructure = {
-		base_cost = 36000
+		base_cost = 12000
 		icon_frame = 31
 		value = 1
 
