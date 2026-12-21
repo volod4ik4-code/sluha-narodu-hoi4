@@ -1,0 +1,32 @@
+defined_text = {
+	name = sn_bs_econ_cycle
+	text = { trigger = { has_idea = economic_boom } localization_key = SN_BS_ECON_BOOM }
+	text = { trigger = { has_idea = fast_growth } localization_key = SN_BS_ECON_FAST }
+	text = { trigger = { has_idea = stable_growth } localization_key = SN_BS_ECON_STABLE }
+	text = { trigger = { has_idea = stagnation } localization_key = SN_BS_ECON_STAG }
+	text = { trigger = { has_idea = recession } localization_key = SN_BS_ECON_REC }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_energy
+	text = { trigger = { has_idea = heavy_additional_consumption_spirit } localization_key = SN_BS_EN_HEAVY_PLUS }
+	text = { trigger = { has_idea = some_additional_consumption_spirit } localization_key = SN_BS_EN_SOME_PLUS }
+	text = { trigger = { has_idea = some_power_restrictions_spirit } localization_key = SN_BS_EN_SOME_MINUS }
+	text = { trigger = { has_idea = heavy_power_restrictions_spirit } localization_key = SN_BS_EN_HEAVY_MINUS }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_oligarchs
+	text = { trigger = { has_idea = sn_nemchuk_jailed } localization_key = SN_BS_OLIG_NEMCHUK }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_infra_olig
+	text = { trigger = { has_idea = sn_mamatov_jailed } localization_key = SN_BS_OLIG_MAMATOV }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_mil_buildup
+	text = { trigger = { check_variable = { sn_mil_build_bonus > 0.001 } } localization_key = SN_BS_MIL_BUILDUP }
+	text = { localization_key = SN_BS_EMPTY }
+}

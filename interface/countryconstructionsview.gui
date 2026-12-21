@@ -51,7 +51,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_infrastructure_TT"
 		}
 
 		instantTextBoxType = {
@@ -62,7 +62,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_internet_station_TT"
 		}
 
 		instantTextBoxType = {
@@ -73,7 +73,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_air_base_TT"
 		}
 
 		instantTextBoxType = {
@@ -84,7 +84,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_radar_station_TT"
 		}
 
 		instantTextBoxType = {
@@ -95,7 +95,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_anti_air_building_TT"
 		}
 
 		instantTextBoxType = {
@@ -106,7 +106,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_nuclear_reactor_TT"
 		}
 
 		instantTextBoxType = {
@@ -117,7 +117,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_renewable_energy_infra_TT"
 		}
 
 		instantTextBoxType = {
@@ -128,7 +128,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_fuel_silo_TT"
 		}
 
 		instantTextBoxType = {
@@ -139,7 +139,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_fossil_powerplant_TT"
 		}
 
 		instantTextBoxType = {
@@ -150,7 +150,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_rocket_site_TT"
 		}
 
 		instantTextBoxType = {
@@ -161,7 +161,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_rail_terminal_TT"
 		}
 
 		instantTextBoxType = {
@@ -172,7 +172,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_enrichment_facility_TT"
 		}
 
 		instantTextBoxType = {
@@ -183,7 +183,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_ammunition_depot_TT"
 		}
 
 		instantTextBoxType = {
@@ -194,7 +194,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_industrial_complex_TT"
 		}
 
 		instantTextBoxType = {
@@ -205,7 +205,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_arms_factory_TT"
 		}
 
 		instantTextBoxType = {
@@ -216,7 +216,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_dockyard_TT"
 		}
 
 		instantTextBoxType = {
@@ -227,7 +227,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_synthetic_refinery_TT"
 		}
 
 		instantTextBoxType = {
@@ -238,7 +238,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_offices_TT"
 		}
 
 		instantTextBoxType = {
@@ -249,7 +249,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_agriculture_district_TT"
 		}
 
 		instantTextBoxType = {
@@ -260,7 +260,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_energy_infrastructure_TT"
 		}
 
 		instantTextBoxType = {
@@ -271,7 +271,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_industrial_infrastructure_TT"
 		}
 
 		instantTextBoxType = {
@@ -282,7 +282,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_ammunition_plant_TT"
 		}
 
 		instantTextBoxType = {
@@ -293,7 +293,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_naval_base_TT"
 		}
 
 		instantTextBoxType = {
@@ -304,7 +304,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_bunker_TT"
 		}
 
 		instantTextBoxType = {
@@ -315,7 +315,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_coastal_bunker_TT"
 		}
 
 		instantTextBoxType = {
@@ -326,7 +326,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_supply_node_TT"
 		}
 
 		instantTextBoxType = {
@@ -337,7 +337,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_rail_way_TT"
 		}
 
 		instantTextBoxType = {
@@ -348,7 +348,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_naval_supply_hub_TT"
 		}
 
 		instantTextBoxType = {
@@ -359,7 +359,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_naval_headquarters_TT"
 		}
 
 		instantTextBoxType = {
@@ -370,7 +370,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_naval_facility_TT"
 		}
 
 		instantTextBoxType = {
@@ -381,7 +381,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_land_facility_TT"
 		}
 
 		instantTextBoxType = {
@@ -392,7 +392,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_air_facility_TT"
 		}
 
 		instantTextBoxType = {
@@ -403,7 +403,7 @@ guiTypes = {
 			maxWidth = 50
 			maxHeight = 20
 			format = center
-			alwaystransparent = yes
+			pdx_tooltip = "SN_BS_nuclear_facility_TT"
 		}
 
 	}
