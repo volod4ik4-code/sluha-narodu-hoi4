@@ -83,6 +83,7 @@ idea_categories = {
 
 	md_hidden_laws = {
 		hidden = yes
+		politics_tab = no
 		slot = religion
 		slot = migration_laws
 		slot = conscription_law
