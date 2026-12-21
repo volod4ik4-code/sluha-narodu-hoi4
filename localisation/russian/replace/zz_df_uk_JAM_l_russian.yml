@@ -84,7 +84,7 @@
  JAM_dccat_ammo_priorities_desc:0 "$JAM_dccat_army_header$\n$JAM_tt_army_demand_now$\n$JAM_tt_army_demand_bkdn$\n$JAM_tt_army_demand_max$\n\n$JAM_dccat_navy_header$\n$JAM_tt_navy_demand_now$\n$JAM_tt_navy_demand_max$\n\n$JAM_dccat_air_header$\n$JAM_tt_air_demand_now$\n$JAM_tt_air_demand_max$"
  JAM_tt_header:0 "§HБоєприпаси§!"
  JAM_tt_current_ammo:0 "Зараз боєприпасів: §Y[JAM_sl_ammo_stockpile]§!"
- JAM_tt_gain_breakdown:0 "Щоденний приріст: §Y[JAM_sl_ammo_produced]§!\n  З £mil_factory  $arms_factory_plural$: §Y[JAM_sl_ammo_gain_busy]§!"
+ JAM_tt_gain_breakdown:0 "Щоденний приріст: §Y[JAM_sl_ammo_produced]§!\n  З £mil_factory  заводів боєприпасів: §Y[JAM_sl_ammo_gain_busy]§!"
  JAM_tt_capacity:0 "Місткість складів: §Y[JAM_sl_ammo_capacity]§!"
  JAM_tt_demand_now:0 "Поточне щоденне споживання: §Y[JAM_sl_total_ammo_demand_now]§!"
  JAM_tt_demand_max:0 "Максимальне щоденне споживання: §Y[JAM_sl_total_ammo_demand_max]§!"
