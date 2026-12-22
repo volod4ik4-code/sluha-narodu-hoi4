@@ -190,6 +190,12 @@ recruit_character = sergey_naev
 
 add_ideas = {
 	UKR_ukrainian_mic
+	victor_muzhenko_army_chief
+	SN_serhiy_haiduk_navy_chief
+	SN_serhiy_drozdov_air_chief
+	mikhail_zabrodsky_high_command
+	aleksandr_sirskiy_high_command
+	SN_ivan_skoryk_high_command
 
 	volunteer_only
 	# export_focus # торгівля — закон MD
