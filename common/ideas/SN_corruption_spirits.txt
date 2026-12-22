@@ -1,0 +1,44 @@
+ideas = {
+	country = {
+		sn_corr_spirit_01 = {
+			picture = corruption_1
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_02 = {
+			picture = corruption_2
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_03 = {
+			picture = corruption_3
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_04 = {
+			picture = corruption_4
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_05 = {
+			picture = corruption_5
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_06 = {
+			picture = corruption_6
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_07 = {
+			picture = corruption_7
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_08 = {
+			picture = corruption_8
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_09 = {
+			picture = corruption_9
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+		sn_corr_spirit_10 = {
+			picture = corruption_10
+			modifier = { custom_modifier_tooltip = sn_corr_spirit_tt }
+		}
+	}
+}

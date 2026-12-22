@@ -185,7 +185,6 @@ build_ip_active_policy_groups = {
 		limit = { check_variable = { ruling_party = 0 } }
 		if = {
 			limit = {
-				NOT = { has_country_leader_with_trait = western_technocrat }
 				NOT = { original_tag = MDX }
 			}
 			add_to_temp_array = { ip_active_policy_groups = 7 }
@@ -197,13 +196,6 @@ build_ip_active_policy_groups = {
 		}
 	}
 
-	if = {
-		limit = {
-			has_country_leader_with_trait = western_technocrat
-			NOT = { is_in_array = { ip_active_policy_groups = 6 } }
-		}
-		add_to_temp_array = { ip_active_policy_groups = 6 }
-	}
 	if = {
 		limit = {
 			check_variable = { ruling_party = 0 }

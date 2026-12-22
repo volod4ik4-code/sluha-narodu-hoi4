@@ -31,13 +31,13 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.20
-				drift_defence_factor = -0.2 					#Easier for other Countries to influence you
-				foreign_subversive_activites = 0.2 				#Easier for other countries to do stuff to you
-				industrial_capacity_factory = -0.2 				#Decreases equipment prod efficiency
-				research_speed_factor = -0.15 					#Research is more inefficient
+				country_productivity_growth_modifier = -0.35
+				drift_defence_factor = -0.35 					#Easier for other Countries to influence you
+				foreign_subversive_activites = 0.35 				#Easier for other countries to do stuff to you
+				industrial_capacity_factory = -0.35 				#Decreases equipment prod efficiency
+				research_speed_factor = -0.25 					#Research is more inefficient
 				encryption = -1 								#Lowers encryption
-				army_morale_factor = -0.2
+				army_morale_factor = -0.30
 				army_speed_factor = -0.025
 				intelligence_agency_defense = -1
 				foreign_influence_defense_modifier = -0.50
@@ -46,6 +46,8 @@ ideas = {
 				migration_rate_value_factor = -0.15
 				terror_threat_base_detect_modifier = -9
 				literacy_rate_education_modifier = -0.06
+				stability_factor = -0.20
+				political_power_factor = -0.20
 			}
 
 			cancel_if_invalid = no
@@ -90,13 +92,13 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.18
-				drift_defence_factor = -0.16 					#Easier for other Countries to influence you
-				foreign_subversive_activites = 0.16 		#Easier for other countries to do stuff to you
-				industrial_capacity_factory = -0.18 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.13 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.32
+				drift_defence_factor = -0.30 					#Easier for other Countries to influence you
+				foreign_subversive_activites = 0.30 		#Easier for other countries to do stuff to you
+				industrial_capacity_factory = -0.32 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.22 				#Research is more inefficient
 				encryption = -1 							#Lowers encryption
-				army_morale_factor = -0.15
+				army_morale_factor = -0.25
 				army_speed_factor = -0.010
 				intelligence_agency_defense = -0.9
 				foreign_influence_defense_modifier = -0.45
@@ -106,6 +108,8 @@ ideas = {
 				terror_threat_base_detect_modifier = -7
 				literacy_rate_education_modifier = -0.04
 				political_manipulation_corruption_factor = 0.07
+				stability_factor = -0.18
+				political_power_factor = -0.18
 			}
 
 			cancel_if_invalid = no
@@ -152,13 +156,13 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.16
-				drift_defence_factor = -0.12 					#Easier for other Countries to influence you
-				foreign_subversive_activites = 0.12 			#Easier for other countries to do stuff to you
-				industrial_capacity_factory = -0.16 			#Decreases equipment prod efficiency
-				research_speed_factor = -0.13 					#Research is more inefficient
+				country_productivity_growth_modifier = -0.28
+				drift_defence_factor = -0.25 					#Easier for other Countries to influence you
+				foreign_subversive_activites = 0.25 			#Easier for other countries to do stuff to you
+				industrial_capacity_factory = -0.28 			#Decreases equipment prod efficiency
+				research_speed_factor = -0.20 					#Research is more inefficient
 				encryption = -1 								#Lowers encryption
-				army_morale_factor = -0.10
+				army_morale_factor = -0.20
 				intelligence_agency_defense = -0.8
 				foreign_influence_defense_modifier = -0.40
 				international_market_income_modifier = 0.35
@@ -167,6 +171,8 @@ ideas = {
 				literacy_rate_education_modifier = -0.02
 				terror_threat_base_detect_modifier = -6
 				political_manipulation_corruption_factor = 0.06
+				stability_factor = -0.15
+				political_power_factor = -0.15
 			}
 
 			cancel_if_invalid = no
@@ -211,12 +217,12 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.14
-				drift_defence_factor = -0.08 					#Easier for other Countries to influence you
-				foreign_subversive_activites = 0.08 		#Easier for other countries to do stuff to you
-				industrial_capacity_factory = -0.14 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.11 				#Research is more inefficient
-				army_morale_factor = -0.05
+				country_productivity_growth_modifier = -0.24
+				drift_defence_factor = -0.20 					#Easier for other Countries to influence you
+				foreign_subversive_activites = 0.20 		#Easier for other countries to do stuff to you
+				industrial_capacity_factory = -0.24 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.18 				#Research is more inefficient
+				army_morale_factor = -0.15
 				intelligence_agency_defense = -0.7
 				foreign_influence_defense_modifier = -0.35
 				international_market_income_modifier = 0.30
@@ -224,6 +230,8 @@ ideas = {
 				migration_rate_value_factor = -0.08
 				terror_threat_base_detect_modifier = -5
 				political_manipulation_corruption_factor = 0.05
+				stability_factor = -0.12
+				political_power_factor = -0.12
 			}
 
 			cancel_if_invalid = no
@@ -268,11 +276,12 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.12
-				drift_defence_factor = -0.04 					#Easier for other Countries to influence you
-				foreign_subversive_activites = 0.04 		#Easier for other countries to do stuff to you
-				industrial_capacity_factory = -0.12 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.08 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.20
+				drift_defence_factor = -0.15 					#Easier for other Countries to influence you
+				foreign_subversive_activites = 0.15 		#Easier for other countries to do stuff to you
+				industrial_capacity_factory = -0.20 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.14 				#Research is more inefficient
+				army_morale_factor = -0.10
 				intelligence_agency_defense = -0.6
 				foreign_influence_defense_modifier = -0.30
 				international_market_income_modifier = 0.25
@@ -280,6 +289,8 @@ ideas = {
 				migration_rate_value_factor = -0.05
 				terror_threat_base_detect_modifier = -4
 				political_manipulation_corruption_factor = 0.04
+				stability_factor = -0.10
+				political_power_factor = -0.10
 			}
 
 			cancel_if_invalid = no
@@ -324,9 +335,12 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.10
-				industrial_capacity_factory = -0.10 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.06 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.16
+				drift_defence_factor = -0.10
+				foreign_subversive_activites = 0.10
+				industrial_capacity_factory = -0.16 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.10 				#Research is more inefficient
+				army_morale_factor = -0.05
 				intelligence_agency_defense = -0.5
 				foreign_influence_defense_modifier = -0.25
 				international_market_income_modifier = 0.20
@@ -334,6 +348,8 @@ ideas = {
 				migration_rate_value_factor = -0.03
 				terror_threat_base_detect_modifier = -3
 				political_manipulation_corruption_factor = 0.03
+				stability_factor = -0.08
+				political_power_factor = -0.08
 			}
 
 			cancel_if_invalid = no
@@ -386,15 +402,19 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.08
-				industrial_capacity_factory = -0.08 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.04 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.12
+				drift_defence_factor = -0.05
+				foreign_subversive_activites = 0.05
+				industrial_capacity_factory = -0.12 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.07 				#Research is more inefficient
 				intelligence_agency_defense = -0.4
 				foreign_influence_defense_modifier = -0.20
 				international_market_income_modifier = 0.15
 				international_market_purchase_modifier = 0.15
 				terror_threat_base_detect_modifier = -2
 				political_manipulation_corruption_factor = 0.02
+				stability_factor = -0.06
+				political_power_factor = -0.06
 			}
 
 			cancel_if_invalid = no
@@ -435,9 +455,9 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.06
-				industrial_capacity_factory = -0.06 		#Decreases equipment prod efficiency
-				research_speed_factor = -0.02 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.09
+				industrial_capacity_factory = -0.08 		#Decreases equipment prod efficiency
+				research_speed_factor = -0.04 				#Research is more inefficient
 				intelligence_agency_defense = -0.3
 				foreign_influence_defense_modifier = -0.15
 				international_market_income_modifier = 0.1
@@ -445,6 +465,8 @@ ideas = {
 				migration_rate_value_factor = 0.05
 				terror_threat_base_detect_modifier = -1
 				political_manipulation_corruption_factor = 0.017
+				stability_factor = -0.04
+				political_power_factor = -0.04
 			}
 
 			cancel_if_invalid = no
@@ -497,13 +519,16 @@ ideas = {
 			}
 
 			modifier = {
-				country_productivity_growth_modifier = -0.04
-				research_speed_factor = -0.01 				#Research is more inefficient
+				country_productivity_growth_modifier = -0.05
+				industrial_capacity_factory = -0.04
+				research_speed_factor = -0.02 				#Research is more inefficient
 				intelligence_agency_defense = -0.2
 				foreign_influence_defense_modifier = -0.10
 				international_market_purchase_modifier = 0.05
 				migration_rate_value_factor = 0.10
 				political_manipulation_corruption_factor = 0.015
+				stability_factor = -0.02
+				political_power_factor = -0.02
 			}
 
 			cancel_if_invalid = no

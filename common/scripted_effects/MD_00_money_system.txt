@@ -4441,6 +4441,10 @@ calculate_tax_adjustments = {
 calculate_tax_gain = {
 	
 	calculate_tax_rate = yes
+	# «Слуга народу»: калібрування податків 2015 року множить усю суму, тож бонус +5% дає +5%, а не +5% від бази MD
+	if = { limit = { has_country_flag = sn_md_2015_calibrated NOT = { has_variable = sn_mult_tax } } set_variable = { sn_mult_tax = 0.098 } } # старі збереження
+	set_temp_variable = { sn_m_tax = sn_mult_tax }
+	if = { limit = { check_variable = { sn_m_tax < 0.0005 } } set_temp_variable = { sn_m_tax = 1 } }
 
 	
 	
@@ -4453,6 +4457,7 @@ calculate_tax_gain = {
 				add = 1
 				multiply = corporate_tax_rate
 				multiply = 0.00019
+				multiply = sn_m_tax
 			}
 			clamp = { min = 0.001 max = 100000000 }
 		}
@@ -4468,6 +4473,7 @@ calculate_tax_gain = {
 				add = modifier@tax_gain_multiplier_modifier
 			}
 			multiply = 0.007
+			multiply = sn_m_tax
 			
 			multiply = {
 				value = 1
@@ -4772,6 +4778,7 @@ calculate_tax_gain = {
 					add = modifier@tax_gain_multiplier_modifier
 				}
 				multiply = 0.007
+				multiply = sn_m_tax
 				multiply = {
 					value = 1
 					add = modifier@corporate_tax_income_multiplier_modifier
@@ -4825,6 +4832,7 @@ calculate_tax_gain = {
 					add = modifier@population_tax_income_multiplier_modifier
 				}
 				multiply = 0.007
+				multiply = sn_m_tax
 			}
 			clamp = { min = 0 max = 100000000 }
 		}

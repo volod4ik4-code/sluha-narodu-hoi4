@@ -147,6 +147,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch1_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig1_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch1_ev > 99.999 } }
@@ -164,6 +166,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch2_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig2_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch2_ev > 99.999 } }
@@ -181,6 +185,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch3_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig3_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch3_ev > 99.999 } }
@@ -198,6 +204,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch4_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig1_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch4_ev > 99.999 } }
@@ -215,6 +223,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch5_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig3_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch5_ev > 99.999 } }
@@ -232,6 +242,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch6_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig2_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch6_ev > 99.999 } }
@@ -249,6 +261,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch7_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig1_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch7_ev > 99.999 } }
@@ -266,6 +280,8 @@ sn_corruption_weekly = { # викликає sn_economy_weekly, він і пер�
 		subtract_from_temp_variable = { sn_p = sn_t }
 		clamp_temp_variable = { var = sn_p min = 1 }
 		add_to_variable = { sn_sch8_ev = sn_p }
+		add_political_power = -0.10
+		subtract_from_variable = { treasury = 0.05 }
 		add_to_variable = { sn_olig2_anger = 1.3 }
 		if = {
 			limit = { check_variable = { sn_sch8_ev > 99.999 } }
@@ -666,45 +682,71 @@ sn_corr_md_monthly = { # дрейф індексу, як у старій еко�
 	clamp_variable = { var = sn_corruption min = 0 max = 100 }
 	sn_corruption_monthly = yes
 }
-sn_corr_md_sync = { # індекс -> закон MD + податковий штраф «Тіньової економіки»
+sn_corr_md_sync = { # індекс -> закон MD + нац. дух + податковий штраф «Тіньової економіки» + івент зміни рівня
 	if = { limit = { check_variable = { sn_corruption > 90 } }
+		set_temp_variable = { sn_corr_level_new = 10 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.35 }
 		if = { limit = { NOT = { has_idea = corruption_level_10 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } add_ideas = corruption_level_10 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_10 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } add_ideas = sn_corr_spirit_10 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 80 } }
+		set_temp_variable = { sn_corr_level_new = 9 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.30 }
 		if = { limit = { NOT = { has_idea = corruption_level_09 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_09 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_09 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_09 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 70 } }
+		set_temp_variable = { sn_corr_level_new = 8 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.25 }
 		if = { limit = { NOT = { has_idea = corruption_level_08 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_08 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_08 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_08 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 60 } }
+		set_temp_variable = { sn_corr_level_new = 7 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.20 }
 		if = { limit = { NOT = { has_idea = corruption_level_07 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_07 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_07 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_07 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 50 } }
+		set_temp_variable = { sn_corr_level_new = 6 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.15 }
 		if = { limit = { NOT = { has_idea = corruption_level_06 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_06 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_06 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_06 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 40 } }
+		set_temp_variable = { sn_corr_level_new = 5 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.10 }
 		if = { limit = { NOT = { has_idea = corruption_level_05 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_05 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_05 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_05 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 30 } }
+		set_temp_variable = { sn_corr_level_new = 4 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.05 }
 		if = { limit = { NOT = { has_idea = corruption_level_04 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_04 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_04 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_04 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 20 } }
+		set_temp_variable = { sn_corr_level_new = 3 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.03 }
 		if = { limit = { NOT = { has_idea = corruption_level_03 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_03 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_03 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_03 }
 	}
 	else_if = { limit = { check_variable = { sn_corruption > 10 } }
+		set_temp_variable = { sn_corr_level_new = 2 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = -0.01 }
 		if = { limit = { NOT = { has_idea = corruption_level_02 } } if = { limit = { has_idea = corruption_level_01 } remove_ideas = corruption_level_01 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_02 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_02 } } if = { limit = { has_idea = sn_corr_spirit_01 } remove_ideas = sn_corr_spirit_01 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_02 }
 	}
 	else_if = { limit = { always = yes }
+		set_temp_variable = { sn_corr_level_new = 1 }
 		set_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier = 0 }
 		if = { limit = { NOT = { has_idea = corruption_level_01 } } if = { limit = { has_idea = corruption_level_02 } remove_ideas = corruption_level_02 } if = { limit = { has_idea = corruption_level_03 } remove_ideas = corruption_level_03 } if = { limit = { has_idea = corruption_level_04 } remove_ideas = corruption_level_04 } if = { limit = { has_idea = corruption_level_05 } remove_ideas = corruption_level_05 } if = { limit = { has_idea = corruption_level_06 } remove_ideas = corruption_level_06 } if = { limit = { has_idea = corruption_level_07 } remove_ideas = corruption_level_07 } if = { limit = { has_idea = corruption_level_08 } remove_ideas = corruption_level_08 } if = { limit = { has_idea = corruption_level_09 } remove_ideas = corruption_level_09 } if = { limit = { has_idea = corruption_level_10 } remove_ideas = corruption_level_10 } add_ideas = corruption_level_01 }
+		if = { limit = { NOT = { has_idea = sn_corr_spirit_01 } } if = { limit = { has_idea = sn_corr_spirit_02 } remove_ideas = sn_corr_spirit_02 } if = { limit = { has_idea = sn_corr_spirit_03 } remove_ideas = sn_corr_spirit_03 } if = { limit = { has_idea = sn_corr_spirit_04 } remove_ideas = sn_corr_spirit_04 } if = { limit = { has_idea = sn_corr_spirit_05 } remove_ideas = sn_corr_spirit_05 } if = { limit = { has_idea = sn_corr_spirit_06 } remove_ideas = sn_corr_spirit_06 } if = { limit = { has_idea = sn_corr_spirit_07 } remove_ideas = sn_corr_spirit_07 } if = { limit = { has_idea = sn_corr_spirit_08 } remove_ideas = sn_corr_spirit_08 } if = { limit = { has_idea = sn_corr_spirit_09 } remove_ideas = sn_corr_spirit_09 } if = { limit = { has_idea = sn_corr_spirit_10 } remove_ideas = sn_corr_spirit_10 } add_ideas = sn_corr_spirit_01 }
 	}
+	if = {
+		limit = { has_variable = sn_corr_level_prev NOT = { check_variable = { sn_corr_level_new = sn_corr_level_prev } } }
+		if = { limit = { check_variable = { sn_corr_level_new > sn_corr_level_prev } } country_event = { id = sn_corr.30 } }
+		else = { country_event = { id = sn_corr.31 } }
+	}
+	set_variable = { sn_corr_level_prev = sn_corr_level_new }
 }

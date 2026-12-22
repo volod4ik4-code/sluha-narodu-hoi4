@@ -87,20 +87,14 @@ sn_md_2015_cost_probe = {
 		multiply_variable = { sn_mult_infra = sn_t }
 		clamp_variable = { var = sn_mult_infra min = 0.005 max = 5 }
 	}
-	set_variable = { sn_cal_tax_c0 = tax_gain }
-	set_variable = { sn_cal_tax_m0 = sn_cal_tax }
-	add_to_variable = { sn_cal_tax = 0.1 }
-	sn_md_2015_eval = yes
-	# доходи: ціль 29.848 млрд $ на рік = податки + сировина + інвестиції + інше
-	set_temp_variable = { sn_slope = tax_gain } subtract_from_temp_variable = { sn_slope = sn_cal_tax_c0 } divide_temp_variable = { sn_slope = 0.1 }
-	if = { limit = { check_variable = { sn_slope > 0.0001 } }
+	# доходи: ціль 29.848 млрд $ на рік = податки + сировина + інвестиції + інше (мультиплікативно, як видатки)
+	if = { limit = { check_variable = { tax_gain > 0.0001 } }
 		set_temp_variable = { sn_t = 0.574 }
 		subtract_from_temp_variable = { sn_t = resource_sale_rate } subtract_from_temp_variable = { sn_t = int_investments_collected_rate } subtract_from_temp_variable = { sn_t = additional_income_rate }
-		subtract_from_temp_variable = { sn_t = sn_cal_tax_c0 } divide_temp_variable = { sn_t = sn_slope }
-		set_variable = { sn_cal_tax = sn_cal_tax_m0 } add_to_variable = { sn_cal_tax = sn_t }
+		divide_temp_variable = { sn_t = tax_gain }
+		multiply_variable = { sn_mult_tax = sn_t }
+		clamp_variable = { var = sn_mult_tax min = 0.005 max = 5 }
 	}
-	else = { set_variable = { sn_cal_tax = sn_cal_tax_m0 } }
-	clamp_variable = { var = sn_cal_tax min = -0.98 max = 10 }
 	# ставка за боргом: ціль 4.051 млрд $ на рік при борзі 65.5 з урахуванням debt_fx_factor; модифікатор MD додається до ставки
 	set_temp_variable = { sn_t = 6.259 }
 	if = { limit = { check_variable = { debt_fx_factor > 0.01 } } divide_temp_variable = { sn_t = debt_fx_factor } }
@@ -125,7 +119,7 @@ sn_md_2015_calibrate = {
 	set_variable = { sn_mult_social = 1 }
 	set_variable = { sn_mult_infra = 1 }
 	set_variable = { sn_cal_wf = 0 }
-	set_variable = { sn_cal_tax = 0 }
+	set_variable = { sn_mult_tax = 1 }
 	set_variable = { sn_cal_int = 0 }
 	set_variable = { sn_cal_gdp_r = 0 }
 	sn_md_2015_gdp_step = yes
@@ -152,6 +146,6 @@ sn_md_2015_log = {
 	log = "SN2015 [?gdp_total|3] gdp, unemp [?total_unemployed_percentage_display|3], income/wk [?display_income|3] tax [?tax_gain|3], expense/wk [?display_expense|3], debt [?debt|3] rate [?interest_rate|3] interest/wk [?debt_rate|3], treasury [?treasury|3]"
 	log = "SN2015 wk: bureau [?bureaucracy_gain|3] defence [?defence_gain|3] police [?security_gain|3] edu [?education_gain|3] health [?health_gain|3] social [?welfare_gain|3] infra [?infra_gain|3] other [?additional_expenses_rate|3]"
 	log = "SN2015 parts/wk: resources [?resource_sale_rate|3] investments [?int_investments_collected_rate|3] other_income [?additional_income_rate|3] border [?border_control_gain|3] UN [?united_nations_expenses|3] other_exp [?additional_expenses_rate|3] debt_fx [?debt_fx_factor|3] corruption [?sn_corruption|0]"
-	log = "SN2015 cal: tax [?sn_cal_tax|3] int [?sn_cal_int|3] wf [?sn_cal_wf|3] bureau [?sn_mult_bureau|3] defence [?sn_mult_defence|3] police [?sn_mult_police|3] edu [?sn_mult_edu|3] health [?sn_mult_health|3] social [?sn_mult_social|3] infra [?sn_mult_infra|3]"
+	log = "SN2015 cal: tax [?sn_mult_tax|3] int [?sn_cal_int|3] wf [?sn_cal_wf|3] bureau [?sn_mult_bureau|3] defence [?sn_mult_defence|3] police [?sn_mult_police|3] edu [?sn_mult_edu|3] health [?sn_mult_health|3] social [?sn_mult_social|3] infra [?sn_mult_infra|3]"
 	log = "SN2015 prod/en: prod [?overall_productivity|1] mult_gdp [?sn_mult_gdp|3] const_spd [?construction_speed_output_var|3] mil_out [?military_factories_output_var|3] en_sum [?energy_sum|1] en_use [?energy_consumption|1] en_pen [?unfulfilled_energy_demand_dynmod_var|3]"
 }

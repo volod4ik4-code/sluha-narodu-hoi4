@@ -2656,7 +2656,9 @@ country_event = {
 		random_list = {
 			no_civil_war_chance = {
 				custom_effect_tooltip = bankruptcy.11.a_tt
-				hidden_effect = { put_the_largest_opposition_party_in_power = yes }
+				hidden_effect = {
+			if = { limit = { is_ai = no } put_the_largest_opposition_party_in_power = yes }
+		}
 				hidden_effect = { news_event = { id = News_bankruptcy.5 hours = 6 } }
 			}
 			civil_war_chance = {
@@ -2699,7 +2701,9 @@ country_event = {
 		log = "[GetDateText]: [This.GetName]: bankruptcy.12.a executed"
 		restructure_debt_after_financial_collapse = yes
 		custom_effect_tooltip = bankruptcy_financial_collapse_restructuring_tt
-		hidden_effect = { put_the_largest_opposition_party_in_power = yes }
+		hidden_effect = {
+			if = { limit = { is_ai = no } put_the_largest_opposition_party_in_power = yes }
+		}
 		custom_effect_tooltip = bankruptcy.11.a_tt
 		if = {
 			limit = { is_major = yes }

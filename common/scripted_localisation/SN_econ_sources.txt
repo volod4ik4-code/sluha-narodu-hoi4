@@ -5,7 +5,7 @@ defined_text = {
 }
 defined_text = {
 	name = sn_es_tax_cal
-	text = { trigger = { OR = { check_variable = { sn_cal_tax > 0.0005 } check_variable = { sn_cal_tax < -0.0005 } } } localization_key = SN_ES_TAX_CAL }
+	text = { trigger = { check_variable = { sn_mult_tax > 0.0005 } } localization_key = SN_ES_TAX_CAL }
 	text = { localization_key = SN_ES_EMPTY }
 }
 defined_text = {

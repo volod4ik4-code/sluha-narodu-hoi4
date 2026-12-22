@@ -1,7 +1,6 @@
 # «Слуга народу»: множники, що роблять економіку MD України рівно як у 2015 році. Згенеровано md_ukr2015.py.
 sn_md_2015_calibration = {
 	icon = GFX_idea_sn_taxes
-	tax_gain_multiplier_modifier = sn_cal_tax
 	interest_rate_multiplier_modifier = sn_cal_int
 	total_workforce_modifier = sn_cal_wf
 	agriculture_workers_modifier = -0.75

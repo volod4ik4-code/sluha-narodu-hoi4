@@ -111,12 +111,7 @@ economic_cycle_drift_popularity = {
 }
 
 reset_coalition_ideas = {
-	clear_coalition_count_ideas = yes
-	reset_democratic_coalition_ideas = yes
-	reset_communism_coalition_ideas = yes
-	reset_fascism_coalition_ideas = yes
-	reset_neutrality_coalition_ideas = yes
-	reset_nationalist_coalition_ideas = yes
+	# Disabled: global.coalition_*_idea arrays are not defined in this mod (fixes C0000005 crash).
 }
 
 reset_communism_coalition_ideas = {

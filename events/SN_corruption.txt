@@ -260,3 +260,27 @@ country_event = {
 		}
 	}
 }
+
+# Рівень корупції зріс
+country_event = {
+	id = sn_corr.30
+	title = sn_corr.30.t
+	desc = sn_corr.30.desc
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.30.a
+	}
+}
+
+# Рівень корупції знизився
+country_event = {
+	id = sn_corr.31
+	title = sn_corr.31.t
+	desc = sn_corr.31.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sn_corr.31.a
+	}
+}
