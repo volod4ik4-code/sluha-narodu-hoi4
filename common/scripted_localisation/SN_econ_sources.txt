@@ -1,0 +1,50 @@
+defined_text = {
+	name = sn_es_tax_shadow
+	text = { trigger = { check_variable = { UKR_ukrainian_economy_tax_gain_multiplier_modifier < -0.0005 } has_dynamic_modifier = { modifier = UKR_ukrainian_economy_idea } } localization_key = SN_ES_TAX_SHADOW }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_tax_cal
+	text = { trigger = { OR = { check_variable = { sn_cal_tax > 0.0005 } check_variable = { sn_cal_tax < -0.0005 } } } localization_key = SN_ES_TAX_CAL }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_res_mult
+	text = { trigger = { check_variable = { sn_mult_res_exp > 0.0005 } } localization_key = SN_ES_RES_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_bureau_mult
+	text = { trigger = { check_variable = { sn_mult_bureau > 0.0005 } } localization_key = SN_ES_BUREAU_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_defence_mult
+	text = { trigger = { check_variable = { sn_mult_defence > 0.0005 } } localization_key = SN_ES_DEFENCE_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_police_mult
+	text = { trigger = { check_variable = { sn_mult_police > 0.0005 } } localization_key = SN_ES_POLICE_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_health_mult
+	text = { trigger = { check_variable = { sn_mult_health > 0.0005 } } localization_key = SN_ES_HEALTH_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_social_mult
+	text = { trigger = { check_variable = { sn_mult_social > 0.0005 } } localization_key = SN_ES_SOCIAL_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_infra_mult
+	text = { trigger = { check_variable = { sn_mult_infra > 0.0005 } } localization_key = SN_ES_INFRA_MULT }
+	text = { localization_key = SN_ES_EMPTY }
+}
+defined_text = {
+	name = sn_es_civ_cal
+	text = { trigger = { has_dynamic_modifier = { modifier = sn_md_2015_calibration } } localization_key = SN_ES_CIV_CAL }
+	text = { localization_key = SN_ES_EMPTY }
+}

@@ -1,0 +1,12 @@
+﻿l_russian:
+ SN_ES_EMPTY:0 ""
+ SN_ES_TAX_SHADOW:0 "\n  Тіньова економіка (корупція): §Y[?UKR_ukrainian_economy_tax_gain_multiplier_modifier|%0=+]§!"
+ SN_ES_TAX_CAL:0 "\n  Калібрування економіки 2015: §Y[?sn_cal_tax|%1=+]§!"
+ SN_ES_RES_MULT:0 "\n  Множник експорту ресурсів (2015): §Yx[?sn_mult_res_exp|2]§!"
+ SN_ES_BUREAU_MULT:0 "\n  Множник бюджету 2015 (адмін): §Yx[?sn_mult_bureau|3]§!"
+ SN_ES_DEFENCE_MULT:0 "\n  Множник бюджету 2015 (оборона): §Yx[?sn_mult_defence|3]§!"
+ SN_ES_POLICE_MULT:0 "\n  Множник бюджету 2015 (поліція): §Yx[?sn_mult_police|3]§!"
+ SN_ES_HEALTH_MULT:0 "\n  Множник бюджету 2015 (медицина): §Yx[?sn_mult_health|3]§!"
+ SN_ES_SOCIAL_MULT:0 "\n  Множник бюджету 2015 (соцзахист): §Yx[?sn_mult_social|3]§!"
+ SN_ES_INFRA_MULT:0 "\n  Множник бюджету 2015 (інфра): §Yx[?sn_mult_infra|3]§!"
+ SN_ES_CIV_CAL:0 "\n  Калібрування економіки 2015: §G-75%§!"
