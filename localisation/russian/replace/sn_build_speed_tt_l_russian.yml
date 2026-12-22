@@ -1,7 +1,7 @@
 ﻿l_russian:
  sn_ukr_economy_spirit:0 "Українське зерно"
  sn_ukr_economy_spirit_desc:0 "Потужний аграрний сектор України. Поточні бонуси та штрафи до будівництва цивільних заводів, комерційного сільського господарства та продуктивності агросектору."
- SN_UKR_ECON_SPIRIT_TT:0 "Цивільні заводи: §Y[?modifier@production_speed_industrial_complex_factor|%1=+]§!\nКомерційне сільське господарство: §Y[?modifier@production_speed_agriculture_district_factor|%1=+]§!\nТЕС (викопне паливо): §Y[?modifier@production_speed_fossil_powerplant_factor|%1=+]§!\nВДЕ (відновлювана енергетика): §Y[?modifier@production_speed_renewable_energy_infra_factor|%1=+]§!\nВерфі: §Y[?modifier@production_speed_dockyard_factor|%1=+]§!\nОфіси: §Y[?modifier@production_speed_offices_factor|%1=+]§!"
+ SN_UKR_ECON_SPIRIT_TT:0 "$MODIFIER_PRODUCTION_SPEED_INDUSTRIAL_COMPLEX_FACTOR$: §Y[?modifier@production_speed_industrial_complex_factor|%1=+]§!\n$modifier_production_speed_agriculture_district_factor$: §Y[?modifier@production_speed_agriculture_district_factor|%1=+]§!\n$modifier_production_speed_fossil_powerplant_factor$: §Y[?modifier@production_speed_fossil_powerplant_factor|%1=+]§!\n$modifier_production_speed_renewable_energy_infra_factor$: §Y[?modifier@production_speed_renewable_energy_infra_factor|%1=+]§!\n$MODIFIER_PRODUCTION_SPEED_DOCKYARD_FACTOR$: §Y[?modifier@production_speed_dockyard_factor|%1=+]§!\n$modifier_production_speed_offices_factor$: §Y[?modifier@production_speed_offices_factor|%1=+]§!"
  SN_BS_EMPTY:0 ""
  SN_BS_ECON_BOOM:0 "\n  Економічний бум: §G+55%§!"
  SN_BS_ECON_FAST:0 "\n  Швидке зростання: §G+45%§!"
