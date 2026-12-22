@@ -5,11 +5,15 @@ on_actions = {
 			UKR = {
 				sn_md_2015_calibrate = yes
 				if = { limit = { has_variable = sn_corruption NOT = { has_variable = sn_ppu0 } } sn_corr_md_calc = yes }
+				add_dynamic_modifier = { modifier = sn_ukr_economy_spirit }
 			}
 		}
 	}
 	on_weekly_UKR = {
 		effect = {
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = sn_ukr_economy_spirit } } }
+				add_dynamic_modifier = { modifier = sn_ukr_economy_spirit }
+			}
 			if = { limit = { NOT = { has_country_flag = sn_md_2015_week4 } }
 				add_to_variable = { sn_md_2015_weeks = 1 }
 				sn_md_2015_log = yes

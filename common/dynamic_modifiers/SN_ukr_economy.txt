@@ -1,0 +1,5 @@
+# «Слуга народу»: національний дух «Українська економіка» (показує бонуси будівництва цивільних заводів і агросектору без подвоєння модифікаторів MD).
+sn_ukr_economy_spirit = {
+	icon = GFX_idea_generic_production_bonus
+	custom_modifier_tooltip = SN_UKR_ECON_SPIRIT_TT
+}

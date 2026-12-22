@@ -30,3 +30,38 @@ defined_text = {
 	text = { trigger = { check_variable = { sn_mil_build_bonus > 0.001 } } localization_key = SN_BS_MIL_BUILDUP }
 	text = { localization_key = SN_BS_EMPTY }
 }
+defined_text = {
+	name = sn_bs_gdp_all
+	text = { trigger = { OR = { check_variable = { production_speed_buildings_factor_gdp_modifier > 0.0005 } check_variable = { production_speed_buildings_factor_gdp_modifier < -0.0005 } } } localization_key = SN_BS_GDP_ALL }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_prod_all
+	text = { trigger = { OR = { check_variable = { construction_speed_output_var > 0.0005 } check_variable = { construction_speed_output_var < -0.0005 } } } localization_key = SN_BS_PROD_ALL }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_ukr_econ_civ
+	text = { trigger = { OR = { check_variable = { OLI_psic_factor_var > 0.0005 } check_variable = { OLI_psic_factor_var < -0.0005 } } } localization_key = SN_BS_UKR_ECON_CIV }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_ukr_econ_agro
+	text = { trigger = { OR = { check_variable = { FARM_production_speed_agricultural_district_factor_var > 0.0005 } check_variable = { FARM_production_speed_agricultural_district_factor_var < -0.0005 } } } localization_key = SN_BS_UKR_ECON_AGRO }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_agro_prod
+	text = { trigger = { OR = { check_variable = { agriculture_district_output_var > 0.0005 } check_variable = { agriculture_district_output_var < -0.0005 } } } localization_key = SN_BS_AGRO_PROD }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_bankers
+	text = { trigger = { OR = { check_variable = { INTB_psof_var > 0.0005 } check_variable = { INTB_psof_var < -0.0005 } } } localization_key = SN_BS_BANKERS }
+	text = { localization_key = SN_BS_EMPTY }
+}
+defined_text = {
+	name = sn_bs_gdp_fpp
+	text = { trigger = { OR = { check_variable = { fossil_pp_construction_gdp_c_modifier_var > 0.0005 } check_variable = { fossil_pp_construction_gdp_c_modifier_var < -0.0005 } } } localization_key = SN_BS_GDP_FPP }
+	text = { localization_key = SN_BS_EMPTY }
+}
