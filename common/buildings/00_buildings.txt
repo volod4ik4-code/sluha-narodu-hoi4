@@ -46,6 +46,10 @@ buildings = {
 				max_fuel_building = 2.5 
 			}
 		}
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.05
+			local_building_slots = 1
+		}
 	}
 	internet_station = {
 		show_on_map = 1
